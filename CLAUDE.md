@@ -89,6 +89,8 @@ lesson order.
 - **Color**: purple and teal only, and only where the figure draws the same
   quantity in that color. A real GNU Radio screenshot keeps its own colors
   ("real GNURadio screenshots are important").
+- **No shadow on a card** (Neil, 2026-12-26: "The cards have a really thick
+  shadow"): a thin border only. Menus and the pen bar, which float, keep one.
 - **Title page**: the title, one sentence on what today is for, then
   `Module N: Name · Lesson N`. No names. A converted lesson adds `title-art`
   and a hero from `scripts/graphics/hero_figures.py`. The closing frame is

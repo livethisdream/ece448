@@ -194,7 +194,7 @@ body.pointing .deck { touch-action: none; }
 }
 .card {
   background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
-  padding: clamp(.9rem, 2.2vh, 1.25rem); box-shadow: var(--shadow);
+  padding: clamp(.9rem, 2.2vh, 1.25rem);
   display: flex; flex-direction: column; gap: .45em;
 }
 .card h3 {
@@ -342,7 +342,7 @@ ol.plan li::marker { color: var(--blue); font-weight: 700; }
 .viz-frame .wrap { gap: .8rem; }
 iframe.viz {
   width: 100%; border: 1px solid var(--rule); border-radius: 6px;
-  background: #ffffff; display: block; box-shadow: var(--shadow);
+  background: #ffffff; display: block;
   color-scheme: light;
 }
 
@@ -445,7 +445,7 @@ iframe.viz {
      stuff"; a design check then flagged every side stripe on the site). The
      box is a full thin border and a tint; the number badge marks a step. */
   border-radius: 6px;
-  padding: .5em .85em .45em .7em; box-shadow: var(--shadow);
+  padding: .5em .85em .45em .7em;
   transition: opacity .18s ease;
 }
 .step::before {

@@ -83,7 +83,7 @@
     --rail:        rgba(140, 196, 238, 0.16);
     --shadow:      0 1px 2px rgba(0, 0, 0, .35), 0 10px 30px rgba(0, 0, 0, .30);
     --card-rule:   rgba(140, 196, 238, 0.18);
-    --card-shadow: var(--shadow);
+    --card-shadow: none;
     --card-title:  #b4d4f0;
     --card-foot:   #1d7a4d;
     --key-ink:     #a9b4c0;
@@ -117,7 +117,7 @@
   --rail:        rgba(140, 196, 238, 0.16);
   --shadow:      0 1px 2px rgba(0, 0, 0, .35), 0 10px 30px rgba(0, 0, 0, .30);
   --card-rule:   rgba(140, 196, 238, 0.18);
-  --card-shadow: var(--shadow);
+  --card-shadow: none;
   --card-title:  #b4d4f0;
   --card-foot:   #1d7a4d;
   --key-ink:     #a9b4c0;
