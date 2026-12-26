@@ -664,7 +664,7 @@ html[data-theme="dark"] .inkbar .ink-q2 { color: #62c6d8; }
     width: 100% !important; max-width: 100% !important; height: auto;
     max-height: 28vh; object-fit: contain;
   }
-  [data-mode="present"] .frame.figure-first .step { align-content: start; }
+  [data-mode="present"] .frame.figure-first .step { align-content: start; align-items: start; }
 }
 /* A panel's figure inside a card: keep it small where the cards stack. */
 .frame.compare .step img { display: block; margin: .2em auto; max-width: min(100%, 300px); }
