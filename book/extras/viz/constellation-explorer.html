@@ -7,7 +7,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --purple:#8e3a80; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; padding:12px; align-items:start; }
   @media (max-width:620px) { .app { grid-template-columns:1fr; gap:8px; padding:8px; } }
@@ -27,14 +27,14 @@
         border:1px solid var(--edge2); border-radius:6px; background:#eef4fa; }
   .ro .k { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink3); white-space:nowrap; }
   .ro .v { font-size:14px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--navy); }
-  .ro.err .v { color:var(--red); }
+  .ro.err .v { color:var(--purple); }
   .row { display:flex; gap:6px; }
   .row button { font:inherit; font-size:11.5px; font-weight:600; color:var(--navy); background:#fff; border:1px solid var(--edge2); border-radius:14px; padding:3px 10px; cursor:pointer; }
 </style>
 </head>
 <body>
 <div class="app">
-  <canvas id="iq" aria-label="Received symbols on the I-Q plane with decision regions; symbols in the wrong region in red"></canvas>
+  <canvas id="iq" aria-label="Received symbols on the I-Q plane with decision regions; symbols in the wrong region in purple"></canvas>
   <div class="side">
     <div class="controls">
       <div class="ctl"><label>Modulation</label><span></span>
@@ -55,7 +55,7 @@
 <script>
 'use strict';
 const SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const COL = { navy:'#004a85', mid:'#0067b9', red:'#b01e24', amber:'#8a5a00', rule:'#cddce9', ink3:'#5b6573' };
+const COL = { navy:'#004a85', mid:'#0067b9', purple:'#8e3a80', rule:'#cddce9', ink3:'#5b6573' };
 const REGION = ['#e4eef7', '#f8fbfd'];          // alternating decision-region tints
 
 // Constellations at unit average symbol energy, each point with its Gray label.
@@ -161,9 +161,9 @@ function draw() {
   ctx.fillStyle = COL.ink3; ctx.font = '11px ' + SANS; ctx.textBaseline = 'top';
   ctx.textAlign = 'right'; ctx.fillText('I', W - 4, Y(0) + 3);
   ctx.textAlign = 'left'; ctx.fillText('Q', X(0) + 4, 3);
-  // received symbols: right region in blue, wrong region in red on top
+  // received symbols: right region in blue, wrong region in purple on top
   for (const pass of [false, true]) {
-    ctx.fillStyle = pass ? COL.red : 'rgba(0,103,185,0.45)';
+    ctx.fillStyle = pass ? COL.purple : 'rgba(0,103,185,0.45)';
     for (const r of state.rx) if (r[2] === pass) { ctx.beginPath(); ctx.arc(X(r[0]), Y(r[1]), pass ? 2.2 : 1.6, 0, 2*Math.PI); ctx.fill(); }
   }
   // the transmitted points
