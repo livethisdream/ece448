@@ -25,6 +25,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.colors import to_rgba
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from svg_font_stack import apply_font_stack  # noqa: E402
@@ -44,6 +45,51 @@ def save(fig, name):
     plt.close(fig)
     (OUT / name).write_text(apply_font_stack(buf.getvalue()), encoding="utf-8")
     print("wrote", OUT / name)
+
+
+def l02():
+    """Lesson 2, the link budget: a wave leaves the transmitting antenna and
+    weakens as it spreads, until a dish collects what reaches it."""
+    fig, ax = plt.subplots(figsize=(7.0, 5.6))
+    ax.set_aspect("equal"); ax.axis("off")
+    x0, y0 = 0.0, 5.0                              # the radiating element
+    # wavefronts: each one longer, thinner, and fainter than the last
+    n = 11
+    for k in range(n):
+        r = 0.85 + 0.72 * k
+        t = np.radians(np.linspace(-37, 28, 90))
+        ax.plot(x0 + r * np.cos(t), y0 + r * np.sin(t), lw=6.2 / (1 + 0.36 * k),
+                color=to_rgba(BLUE, 0.95 - 0.055 * k), solid_capstyle="round")
+    # transmitter: a mast on a lattice tower
+    ax.plot([x0, x0], [y0 - 0.75, y0 + 0.75], color=PURPLE, lw=8, solid_capstyle="round")
+    top, bot, h0, h1 = 0.16, 0.95, y0 - 0.95, 0.0
+    lev = np.linspace(0, 1, 6)
+    hw = lambda u: top + (bot - top) * u
+    yy = lambda u: h0 + (h1 - h0) * u
+    for s in (-1, 1):
+        ax.plot([x0 + s * top, x0 + s * bot], [h0, h1], color=PURPLE, lw=3.4, solid_capstyle="round")
+    for i, (a, b) in enumerate(zip(lev[:-1], lev[1:])):
+        for s in (-1, 1):
+            ax.plot([x0 - s * hw(a), x0 + s * hw(b)], [yy(a), yy(b)], color=to_rgba(PURPLE, 0.7), lw=1.8)
+        ax.plot([x0 - hw(b), x0 + hw(b)], [yy(b)] * 2, color=to_rgba(PURPLE, 0.7), lw=1.8)
+    # receiver: a dish on a tripod, facing the transmitter
+    vx, vy, foc = 9.35, 1.75, 0.95
+    ang = np.arctan2(y0 - vy, x0 - vx)
+    u, v = np.array([np.cos(ang), np.sin(ang)]), np.array([-np.sin(ang), np.cos(ang)])
+    q = np.linspace(-1.35, 1.35, 60)
+    pts = np.array([vx, vy]) + np.outer(q ** 2 / (4 * foc), u) + np.outer(q, v)
+    ax.fill(pts[:, 0], pts[:, 1], color=to_rgba(TEAL, 0.22), lw=0)
+    ax.plot(pts[:, 0], pts[:, 1], color=TEAL, lw=7, solid_capstyle="round")
+    f = np.array([vx, vy]) + foc * u
+    for e in (pts[0], pts[-1]):
+        ax.plot([e[0], f[0]], [e[1], f[1]], color=to_rgba(TEAL, 0.8), lw=2)
+    ax.plot(*f, "o", ms=11, color=TEAL)
+    base = np.array([vx, vy]) - 0.12 * u
+    ax.plot([base[0], base[0] + 0.1], [base[1], 0.85], color=TEAL, lw=5, solid_capstyle="round")
+    for dx in (-0.55, 0.1, 0.75):
+        ax.plot([base[0] + 0.1, base[0] + 0.1 + dx], [0.85, 0], color=TEAL, lw=3.4, solid_capstyle="round")
+    ax.set_xlim(-1.1, 10.6); ax.set_ylim(-0.15, 9.1)
+    save(fig, "L02-hero.svg")
 
 
 if __name__ == "__main__":
