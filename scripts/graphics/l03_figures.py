@@ -281,7 +281,7 @@ def binary_sets(d) -> None:
             ax.plot([-1.75, 2], [-1.75, 2], color=TEAL, lw=2.2, zorder=3)
             ax.text(2.06, 0, "tone 1", ha="left", va="center", color=GRAY, fontsize=15)
             ax.text(0, 2.06, "tone 2", ha="center", va="bottom", color=GRAY, fontsize=15)
-            ax.text(-1.2, -1.45, "boundary", ha="left", va="top", color=TEAL, fontsize=15)
+            ax.text(-1.3, -1.05, "boundary", ha="right", va="center", color=TEAL, fontsize=15)
         else:
             ax.plot([0, 0], [-2, 2], color=TEAL, lw=2.2, zorder=3)
             ax.text(0.1, -1.9, "boundary", ha="left", va="bottom", color=TEAL, fontsize=15)
