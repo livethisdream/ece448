@@ -482,7 +482,7 @@ td .doc-link.doc-key:hover, th .doc-link.doc-key:hover {
 }
 .hud button:hover { color: var(--ink); background: var(--soft); }
 .hud button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.hud button[aria-pressed="true"] { color: var(--red); background: var(--soft-red); font-weight: 700; }
+.hud button[aria-pressed="true"] { color: var(--blue); background: var(--soft); font-weight: 700; }
 
 /* ---- HUD nav links --------------------------------------------------- */
 /* These are real links, so they arrive underlined and blue. Make them read
@@ -526,7 +526,7 @@ td .doc-link.doc-key:hover, th .doc-link.doc-key:hover {
   outline: 2px solid var(--blue); outline-offset: -2px;
 }
 .hud .pop button[aria-pressed="true"] {
-  color: var(--red); background: var(--soft-red); font-weight: 700;
+  color: var(--blue); background: var(--soft); font-weight: 700;
 }
 .hud .pop-empty { padding: .4rem .55rem; color: var(--muted); opacity: .7; }
 /* A popover row that is a CHOICE, not an action: it stacks a short note under
@@ -550,7 +550,7 @@ td .doc-link.doc-key:hover, th .doc-link.doc-key:hover {
 /* A laser left running is invisible once the panel closes, so light the button
    that opens it. */
 .hud button[data-active="true"] {
-  color: var(--red); background: var(--soft-red); font-weight: 700;
+  color: var(--blue); background: var(--soft); font-weight: 700;
 }
 
 /* ---- HUD on a phone -------------------------------------------------- */

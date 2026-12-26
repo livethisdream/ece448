@@ -636,7 +636,6 @@ is the Integrator, as in ECE 444 (`project/ROADMAP.md` sections 1-3 there).
 | What | Path |
 | :-- | :-- |
 | the lesson page and its lab page | `book/moduleMM/LNN-*/index.md` |
-| its deck | `book/extras/slides/LNN-*.md` and the generated `.html` |
 | its lab packet | `latex/ECE448_Lab_LNN_*.tex` and the blank PDF in `book/extras/labs/`; the KEY to `ECE448-faculty/lab-keys/` |
 | its figures | `book/extras/{viz/img,slides/fig,slides/img/NN-*}/LNN-*` and `scripts/graphics/lNN_figures.py` |
 | its flowgraphs and scripts | `book/extras/grc/LNN-*` |
@@ -648,10 +647,10 @@ thread lists what it needs under "For the Integrator" in its PR body.
 
 **Every lesson PR carries, before it opens:**
 
-1. A frame page within 20 beats and 40 words a frame, opening from the
+1. A step-frame page ("The ECE 343 lesson format") within the budgets, opening from the
    signal and closing with an application frame on the SDR or in GNU Radio.
-2. The deck and, where the lesson has a lab, the packet. No practice set
-   (retired 2026-11-21).
+2. Where the lesson has a lab, the packet. No deck (retired 2026-12-26) and
+   no practice set (retired 2026-11-21).
 3. Every flowgraph normalized, compiled, and, if it needs no hardware, run
    for its screenshots (CLAUDE.md, "Flowgraphs").
 4. `mech_check.sh NN <slug>` with 0 failures, which includes the phone-math

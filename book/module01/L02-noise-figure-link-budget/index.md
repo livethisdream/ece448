@@ -71,7 +71,7 @@ The chart shows every allocation in the United States, from 3 kHz at the top lef
 :::
 :::{step} The FCC and NTIA allocate every band, and most require a license.
 :::
-:::{step} The **ISM** bands (915 MHz, 2.4 GHz, 5.8 GHz) allow low-power unlicensed use, so Wi-Fi, Bluetooth, and most drones live there.
+:::{step} The **ISM** bands (915 MHz, 2.4 GHz, 5.8 GHz) allow low‑power unlicensed use, so Wi‑Fi, Bluetooth, and most drones live there.
 :::
 :::{step} Receiving is unrestricted. Transmitting is not: we transmit only at 915 MHz, and only when the lesson says to.
 :::
@@ -203,7 +203,7 @@ That is why a 915 MHz telemetry radio outranges a 2.4 GHz radio at the same powe
 <img src="../../viz/img/L02-ant-horizontal.svg"
      alt="Horizontal cut of the same antenna's gain pattern in dB: a circle, equal in every horizontal direction">
 :::
-:::{step} A directional antenna puts its **gain** into one beam. At the edge of its **beamwidth** the gain is 3 dB lower.
+:::{step} A directional antenna puts its **gain** into one beam. At the edge of its **beamwidth** the gain is 3&nbsp;dB lower.
 <img src="../../viz/img/L02-ant-directional.svg"
      alt="Gain pattern of a directional antenna in dB: one narrow main beam with its half-power edges, 3 dB below the peak, marked 10 degrees either side, for a 20 degree beamwidth">
 :::
@@ -326,7 +326,7 @@ $$\class{q1}{10\log_{10}10^6 = 60\ \text{dB}}$$
 :::
 :::{step} The receiver's **noise figure**, here 7 dB, adds on top, and the sum is the **noise floor**.
 :class: result
-$$\begin{aligned} N_\text{floor} = {} &-174 + \class{q1}{10\log_{10}B} \\ &+ \class{q2}{\text{NF}} \\ = {} &-174 + \class{q1}{60} + \class{q2}{7} \\ = {} &-107.0\ \text{dBm} \end{aligned}$$
+$$\begin{aligned} N_\text{floor} = {} &{-174} + \class{q1}{10\log_{10}B} \\ &+ \class{q2}{\text{NF}} \\ = {} &{-174} + \class{q1}{60} + \class{q2}{7} \\ = {} &{-107.0}\ \text{dBm} \end{aligned}$$
 :::
 :::{takeaway}
 Halving the bandwidth lowers the floor by 3 dB, which is one reason narrowband signals such as CW reach so far.
