@@ -41,7 +41,6 @@ LEGACY = BOOK / "extras" / "legacy"
 COURSE = "ECE 448"
 COURSE_TITLE = "Software Defined Radios"
 TERM = "Spring 2027"
-INSTRUCTORS = "Dr. Neil Rogers"
 
 # ---- Learning objectives (Neil, 2026-10-17) --------------------------------
 # The seven-module list from the 2026 site syllabus. Edited: 3.3 (adds RDS),
@@ -255,8 +254,6 @@ def title_frame(title, synopsis, footer):
     return f"""::::{{frame}}
 :class: title-frame
 
-<div class="course-mark">{COURSE} · {TERM}</div>
-
 <h1 class="frame-title">{title}</h1>
 
 <div class="title-rule"></div>
@@ -296,7 +293,7 @@ frame_view: true
 
 # L{num} - {title}
 
-{title_frame(title, synopsis, f"Lesson {num} · Module {mnum}: {m['name']} · {INSTRUCTORS}")}
+{title_frame(title, synopsis, f"Module {mnum}: {m['name']} · Lesson {num}")}
 {lo_frame(lo_ids)}
 {legacy_frame(decks)}
 {UNDER_CONSTRUCTION}"""
@@ -317,7 +314,7 @@ frame_view: true
 
 # {title}
 
-{title_frame(topic, synopsis, f"{title.split(' — ')[0]} · Module {mnum}: {m['name']} · {INSTRUCTORS}")}
+{title_frame(topic, synopsis, f"Module {mnum}: {m['name']} · {title.split(' — ')[0]}")}
 {lo_frame(lo_ids)}
 ::::{{frame}} Lab Packet
 :class: read-only
@@ -337,7 +334,7 @@ frame_view: true
 
 # {title}
 
-{title_frame(title, synopsis, f"Module {mnum}: {m['name']} · {INSTRUCTORS}")}
+{title_frame(title, synopsis, f"Module {mnum}: {m['name']}")}
 {lo_frame(lo_ids)}
 {legacy_frame(decks)}
 {UNDER_CONSTRUCTION}"""
@@ -388,7 +385,7 @@ def module_index_md(mnum):
         cards.append(
             f"""  <a class="mt-card mt-lesson" href="{slug}/index.html">
     <span class="mt-kind">{kind if kind.startswith('Lesson') else ttl.split(' — ')[0]}</span>
-    <h4>{name}</h4>
+    <h2>{name}</h2>
     <p>{synopsis}{tail}</p>
   </a>"""
         )
@@ -413,18 +410,16 @@ nav: {m['name']}
 ::::{{frame}}
 :class: title-frame
 
-<div class="course-mark">{COURSE} · Module {mnum:02d}</div>
-
 <h1 class="frame-title">{m['name'].replace('&', '&amp;')}</h1>
 
 <div class="title-rule"></div>
 
 {m['tagline']}
 
-{rng} · {COURSE_TITLE} · {INSTRUCTORS}
+Module {mnum} · {rng}
 ::::
 
-::::{{frame}} Where This Module Goes
+::::{{frame}} The Big Picture
 {m['synopsis']}
 ::::
 

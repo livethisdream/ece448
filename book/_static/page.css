@@ -28,7 +28,8 @@ body.chrome-away .hud { transform: translateX(-50%) translateY(160%); opacity: 0
    Docutils nests each section in its own <section>, so those wrappers are
    flattened with display:contents to let their children reach the grid. */
 .page {
-  --text-w: min(54rem, 100% - 2.4rem);
+  /* About 75 characters of body type a line; 54rem ran 105 to 110. */
+  --text-w: min(40rem, 100% - 2.4rem);
   --gutter: minmax(0, 7rem);
   display: grid;
   grid-template-columns:
@@ -49,11 +50,10 @@ body.chrome-away .hud { transform: translateX(-50%) translateY(160%); opacity: 0
 .page .module-toc,
 .page .schedule-grid,
 .page .deliverable-cards,
-.page .hero,
-.page .pst-scrollable-table-container,
-.page .table-scroll,
-.page > table,
-.page section > table { grid-column: wide; }
+.page .hero { grid-column: wide; }
+/* Tables stay in the text column (Neil, 2026-12-23: "the full LO table goes
+   all the way across the page and the heading is at a weird spot"), so a
+   table's edges line up with the heading and the paragraph above it. */
 
 /* ---- document rhythm --------------------------------------------------- */
 /* shell.css sets margin:0 on p/h1/h2 because a frame lays out with flex gap.

@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">DTMF</h1>
 
 <div class="title-rule"></div>
 
 A phone number as pairs of tones: generate them, capture them, and decode them in GNU Radio with a bank of Goertzel bins.
 
-Lesson 13 · Module 6: Waveform Applications & RF Reverse Engineering · Dr. Neil Rogers
+Module 6: Waveform Applications & RF Reverse Engineering · Lesson 13
 ::::
 
 ::::{frame} Slides
@@ -312,7 +310,7 @@ Part 1 of the L13 Lab packet, the Pre-Lab, prepares you for the lab. Do it befor
 - <a class="doc-link" href="../../labs/ECE448_Lab_L13_DTMF_blank.pdf" target="_blank" rel="noopener">L13 Lab packet (PDF)</a>
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - The L13 Lab builds the keypad, decodes a capture, finds the decoder's limits, and decodes a real phone.
 - Lesson 14 receives HD Radio, a digital signal beside an FM station.

@@ -45,6 +45,35 @@ notes and slides replace these on the lesson page.
 | AIS | L19 | <a class="doc-link" href="legacy/L36-ais.pdf" target="_blank" rel="noopener">slides</a> |
 | Final Project Introduction | Final Project | <a class="doc-link" href="legacy/L16-final-project-intro.pdf" target="_blank" rel="noopener">slides</a> |
 
+## Slide decks
+
+The separate slide decks from before each lesson page carried its own slides.
+As a lesson moves to the new step-by-step slides, its deck comes off the lesson
+page and stays here.
+
+| Deck | Lesson | Slides |
+| :- | :-: | :- |
+| Course Introduction | L1 | <a class="doc-link" href="slides/L01-course-intro.html" target="_blank" rel="noopener">slides</a> |
+| Noise Figure and Link Budget | L2 | <a class="doc-link" href="slides/L02-noise-figure-link-budget.html" target="_blank" rel="noopener">slides</a> |
+| Signal Space | L3 | <a class="doc-link" href="slides/L03-signal-space.html" target="_blank" rel="noopener">slides</a> |
+| SDR Introduction | L4 | <a class="doc-link" href="slides/L04-sdr-introduction.html" target="_blank" rel="noopener">slides</a> |
+| GNU Radio Introduction | L5 | <a class="doc-link" href="slides/L05-gnu-radio-intro.html" target="_blank" rel="noopener">slides</a> |
+| AM Simulation | L6 | <a class="doc-link" href="slides/L06-am-simulation.html" target="_blank" rel="noopener">slides</a> |
+| AM and FM Receivers | L7 | <a class="doc-link" href="slides/L07-am-fm-receivers.html" target="_blank" rel="noopener">slides</a> |
+| FSK | L8 | <a class="doc-link" href="slides/L08-fsk.html" target="_blank" rel="noopener">slides</a> |
+| PAM Theory | L9 | <a class="doc-link" href="slides/L09-pam-theory.html" target="_blank" rel="noopener">slides</a> |
+| ASCII over PAM | L10 | <a class="doc-link" href="slides/L10-ascii-pam.html" target="_blank" rel="noopener">slides</a> |
+| Out-of-Tree Modules and Custom Blocks | L11 | <a class="doc-link" href="slides/L11-custom-blocks.html" target="_blank" rel="noopener">slides</a> |
+| CW | L12 | <a class="doc-link" href="slides/L12-cw.html" target="_blank" rel="noopener">slides</a> |
+| DTMF | L13 | <a class="doc-link" href="slides/L13-dtmf.html" target="_blank" rel="noopener">slides</a> |
+| HD Radio | L14 | <a class="doc-link" href="slides/L14-hd-radio.html" target="_blank" rel="noopener">slides</a> |
+| mPSK | L15 | <a class="doc-link" href="slides/L15-mpsk.html" target="_blank" rel="noopener">slides</a> |
+| Frequency Hopping | L16 | <a class="doc-link" href="slides/L16-fhss.html" target="_blank" rel="noopener">slides</a> |
+| RF Reverse Engineering | L17 | <a class="doc-link" href="slides/L17-rf-reverse-engineering.html" target="_blank" rel="noopener">slides</a> |
+| ADS-B | L18 | <a class="doc-link" href="slides/L18-adsb.html" target="_blank" rel="noopener">slides</a> |
+| AIS | L19 | <a class="doc-link" href="slides/L19-ais.html" target="_blank" rel="noopener">slides</a> |
+| QAM and OFDM | L20 | <a class="doc-link" href="slides/L20-qam-ofdm.html" target="_blank" rel="noopener">slides</a> |
+
 ## Supplemental references
 
 Third-party technical documents referenced by specific lessons.

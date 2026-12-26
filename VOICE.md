@@ -211,7 +211,7 @@ fact; do not close on it.
 "You" survives for what the reader will do at a bench or an analyzer (§9).
 For the derivation and the reasoning, the lesson is something we do together.
 
-### 13. Titles are Title Case noun phrases
+### 13. Titles are Title Case, and may state the point in plain English
 
 > **Before:** What doubling the wire bought you
 >
@@ -233,7 +233,26 @@ For the derivation and the reasoning, the lesson is something we do together.
 >
 > **After:** The Impossible Antenna
 
-A title names the topic. It does not make the point; the frame does.
+A title is plain. The five edits above each replaced a clever or
+conversational title with a plain one, and that still holds.
+
+A title may also state the frame's point (Neil, 2026-12-22, asked whether a
+title may make the point the way the example deck's do: "yes, but in plain
+English"). It is a short sentence a person would say, with the fact in it
+and no flourish.
+
+> **Before:** The Lumped-Element Section
+>
+> **After:** Four Elements Model One Short Section
+
+> **Before:** Derivatives Become jω
+>
+> **After:** A Derivative in Time Becomes Multiplication by jω
+
+A noun-phrase title is still right where the frame has no single point to
+state: "Learning Objectives", "Where We Were", "Summary", "What's Next", and
+a "Worked Example: ..." or "Example Problem: ..." title, which names its
+subject after the colon.
 
 ### 14. Bold a term, not a claim
 
@@ -265,6 +284,28 @@ A title names the topic. It does not make the point; the frame does.
 
 Also "donut," not "doughnut"; "thick," not "fat"; "out of phase," not "out of
 step"; "narrower," not "slimmer."
+
+Headings use the phrase a person would say (Neil, 2026-12-21: "I really don't
+like the 'where this goes' language - I would prefer more normal language").
+
+> **Before:** Where This Is Going
+>
+> **After:** What's Next
+
+> **Before:** Where This Module Goes
+>
+> **After:** The Big Picture
+
+A module's Big Picture frame, and any overview, tells the story: where the
+cadet is coming from and what this part adds. It is not a list of topics.
+
+> **Before:** What electromagnetics is for, the language of fields and
+> phasors, and the transmission line: wave propagation, reflection, impedance
+> matching, the Smith chart, and transients.
+>
+> **After (his wording):** This module transitions from the circuit theory you
+> understand, which holds for electrically short wires, to wave theory, which
+> applies for electrically long lines.
 
 ### 16. A physical picture over a theorem
 
@@ -420,8 +461,9 @@ something true.
 
 Neil, 2026-10-31: "I NEVER speak or write in 3rd person." The pages are his
 voice, so the person who assigns kits, keeps fallback cards, tapes the firing
-line, and opens the boxes is "I", and a cadet tells "me". The byline on a title
-frame and the syllabus's Instructor heading are labels, not prose, and stay.
+line, and opens the boxes is "I", and a cadet tells "me". The syllabus's
+Instructor heading is a label, not prose, and stays. A title frame carries no
+names (Neil, 2026-12-26).
 
 ### 26. Every sentence earns its place
 
@@ -690,6 +732,126 @@ stem gives the quantity to predict and the givens a cadet cannot know, never
 the result ("the first sidelobes sit near ±21.5°") and never the steps.
 
 In 448: the four things an analysis answer is graded on are a claim, the evidence, the reasoning, and the uncertainty; the packet's first page says so.
+
+## Step frames (Neil, 2026-12-22 to 12-24, on ECE 343)
+
+Rules 44 and 45 are ECE 343's rules 27 and 28; the numbers differ because
+448's lab rules already held 27-43.
+
+### 44. A derivation builds one explained step at a time
+
+Neil, 2026-12-22, after a deck that taught this way: "the slides (the ones
+that don't have widgets and graphics) are a little too minimal. When we
+build slides, especially ones that have equation derivations, [they] need to
+have explanations or descriptions of each step that build with the slide."
+
+> **Before:** one present block holding the four lines of a derivation, with
+> every reason in the reading text below, which the room never sees.
+>
+> **After:** four `:::{step}` cards. Each opens with one sentence that says
+> what we did ("We move both voltages to the left and divide by Δz."), then
+> shows the equation that step gives. The cards appear one per advance, and
+> the last carries the result.
+
+The step's sentence is a complete sentence in the lesson's voice: "we" for
+the move, the reason in it where there is one. It does not repeat the
+equation in words, and it is not a label ("Step 2", "Divide"). The reading
+text below still tells the derivation in full; the steps are its outline,
+shown.
+
+The same form carries a method (the three moves of the lumped-element
+model), a set of definitions that belong to one figure (R′, L′, G′, C′), and
+a worked example. A worked example built this way shows its working, not
+only its answer.
+
+In 448 (Neil, 2026-12-26): every step of the math a lesson already has is
+shown, and no derivation is added. A result the course states without deriving
+stays stated. A signal chain is a natural set of steps: each card says what one
+block does to the signal, beside its flowgraph or its plot.
+
+### 45. No slide is a wall of text, and none is bare
+
+Neil, 2026-12-22: "I'm less concerned about 'how many words' than I am 'no
+slide should be a wall of text'. Text and images/widgets working together to
+tell a story is the way."
+
+A frame that teaches something pairs its text with a figure, a widget, or a
+table that the text points at. A frame that is a title, a sentence, and an
+equation is too thin: draw the figure the equation describes (the section
+with the loop marked, the phasor in the complex plane) and put it beside the
+steps. The figure stays in place while the steps build.
+
+A frame may end with one `:::{takeaway}` bar: the sentence the room should
+leave the frame with. It states the result with its number or its mechanism
+(rule 23), in one or two plain sentences. It is not a kicker (rule 11) and
+not a restatement of the title.
+
+**Color and every other form of emphasis mean something** (Neil,
+2026-12-23: "This has to be a rule: colors and other forms of emphasis mean
+something. They direct your eyes to an important distinction."). Before a
+color, a fill, a bold, a box, or a larger size goes on a slide or a figure,
+name the distinction it draws for the cadet: this term is that leg of the
+figure, this element is the one the step is about, this word is a term being
+defined. If the reader could not say what it marks from the slide alone, it
+comes out. Decoration is not a reason, and neither is "this is the result":
+the green result card failed this test. The rules below are cases of this
+one.
+
+**The layout follows what the frame is doing** (Neil, 2026-12-24, of three
+lessons that all came out figure-left, steps-right: "does every slide have to
+have that exact same format?"). A build is still `:::{step}` blocks; the
+frame's `:class:` picks how they sit in present mode:
+
+- no class: steps beside a figure. Use it when the figure is what the steps
+  walk through, such as a phasor diagram or a circuit whose parts the steps
+  name.
+- `chain`: a derivation that is algebra, with no figure. The equations run
+  down the middle as one chain and each step's sentence is the note beside
+  its line. No color here, since there is no figure for a color to match.
+- `compare`: two or three cases side by side. Each step is a panel with its
+  own small figure (an `<img>` in the step body) and its result.
+- `figure-first`: the picture is the point. A wide figure takes the full
+  width and the steps are a row of short captions under it.
+
+No more than two frames in a row use the same layout. A figure that sits
+beside a build without changing or being pointed at by the steps is not
+earning half the slide: use `chain`, or draw the figure the steps need.
+Leave a blank line after the frame's `:class:` line.
+
+**Color on a step frame is blue, with purple for the one thing pointed at**
+(Neil, 2026-12-23, on the first pilot: "there are some red/blue conflicts I
+don't love"; and of a dark navy result card, "I hate that dark blue ...
+Green?"). The step cards and the takeaway are light blue. The result
+step is a card like the others: a pale green result card came out the same
+day ("What's the green card telling me?!"), because a color nothing on the
+slide explains tells the reader nothing. Nothing on a slide is a dark filled box. A
+figure draws its main quantity in navy or blue and marks what the frame is
+about in purple (a projection, an angle, a sum, a current; Neil,
+2026-12-23: "Use teal and purple", in place of an amber that read as brown) or, on a circuit,
+in blue with the rest faded. Red is not a highlight color: it appears only
+where it is the physical convention, such as a positive charge.
+
+**Edges line up** (Neil, 2026-12-23). No box carries a color bar down one
+side: "No rectangle over oval stuff." A box is a full thin border and a tint,
+and a title bar spans the whole box. On a reading page a table stays in the text
+column, so its edges line up with the heading and paragraph above it ("the
+full LO table goes all the way across the page and the heading is at a weird
+spot"). Reading text runs about 75 characters a line. A title frame has no
+small label above the title; the course and lesson go in the line below it.
+Card titles are `h2`, so headings never skip a level.
+
+**A term in an equation takes the color its figure draws it in** (Neil,
+2026-12-23, of L2's Euler slide: "How does the green card on that slide
+relate to the image?"). Where a step's equation names parts of the figure,
+write `\class{q1}{...}` (purple) and `\class{q2}{...}` (teal) around those
+terms and draw the same parts in `PURPLE` and `TEAL`. Label the figure with
+the term as the equation writes it ($j\sin\theta$, not $\sin\theta$), and
+show in the figure anything a step refers to. Two colored quantities a frame
+at most.
+
+In 448 (Neil, 2026-12-26: "real GNURadio screenshots are important"): a real GNU
+Radio screenshot keeps GNU Radio's own colors, blue against red included. The
+color rules are for the figures and widgets we draw.
 
 ## What he does *not* want changed
 

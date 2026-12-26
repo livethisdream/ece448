@@ -65,6 +65,11 @@ class FrameDirective(_Wrapper):
         outer["classes"] = ["frame"] + self.options.get("class", [])
         if cut:
             outer["classes"].append("cut")
+            # A figure beside a step column needs a wider measure than prose
+            # does: the steps carry full-width equations (frames.css).
+            if any("with-steps" in n.get("classes", [])
+                   for n in inner.traverse(nodes.container)):
+                outer["classes"].append("step-frame")
         outer["ids"] = [self._frame_id()]
         outer += inner
         return [outer]
@@ -112,6 +117,54 @@ class PresentDirective(_Wrapper):
     default_class = "present"
 
 
+class StepDirective(_Wrapper):
+    """:::{step} What this step does -- one step of a derivation or a method.
+
+    Neil, 2026-12-22: "slides ... that have equation derivations need to have
+    explanations or descriptions of each step that build with the slide." A
+    step is a short label that says what was done and why, then the equation
+    or result it produces. Consecutive steps in a frame form one numbered
+    column that sits beside the frame's present block (its figure), and in
+    present mode frames.js shows them one per advance while the figure stays
+    where it is. Read mode and print show every step.
+
+    The label is the directive's argument, parsed as inline text so it can
+    carry math.
+    """
+    default_class = "step"
+    optional_arguments = 1
+    final_argument_whitespace = True
+
+    def run(self):
+        node = nodes.container()
+        node["classes"] = ["step"] + self.options.get("class", [])
+        if self.arguments:
+            label = nodes.paragraph()
+            label["classes"] = ["step-label"]
+            kids, msgs = self.state.inline_text(self.arguments[0], self.lineno)
+            label.extend(kids)
+            node += label
+            node.extend(msgs)
+        if self.content:
+            body = nodes.container()
+            body["classes"] = ["step-body"]
+            self.state.nested_parse(self.content, self.content_offset, body)
+            node += body
+        else:
+            # A step that is only its sentence: the label is the content.
+            node["classes"].append("bare")
+        return [node]
+
+
+class TakeawayDirective(_Wrapper):
+    """:::{takeaway} -- the one sentence a frame leaves the room with.
+
+    A full-width bar under the stage, in both modes. In present mode it is
+    the last thing a step frame builds.
+    """
+    default_class = "takeaway"
+
+
 def _has_class(node, cls):
     return isinstance(node, nodes.container) and cls in node.get("classes", [])
 
@@ -133,9 +186,9 @@ def _cut(inner):
     reading as the page the author wrote.
     """
     kids = list(inner.children)
-    if not any(_has_class(k, "present") for k in kids):
+    if not any(_has_class(k, "present") or _has_class(k, "step") for k in kids):
         return False
-    out, run, stage = [], [], []
+    out, run, stage, steps = [], [], [], []
 
     def flush_run():
         if run:
@@ -145,19 +198,37 @@ def _cut(inner):
             out.append(d)
             run.clear()
 
+    def flush_steps():
+        # Consecutive steps are one numbered column, and that column is a
+        # present block: it takes a place in the stage beside the figure.
+        if steps:
+            col = nodes.container()
+            col["classes"] = ["present", "steps"]
+            col.extend(steps)
+            stage.append(col)
+            steps.clear()
+
     def flush_stage():
+        flush_steps()
         if stage:
             st = nodes.container()
             st["classes"] = ["stage"]
+            # A figure beside a step column: the steps carry the equations, so
+            # they get the wider track (frames.css).
+            if len(stage) > 1 and any("steps" in k["classes"] for k in stage):
+                st["classes"].append("with-steps")
             st.extend(stage)
             out.append(st)
             stage.clear()
 
     for k in kids:
-        if isinstance(k, nodes.rubric) or _has_class(k, "depth"):
+        if (isinstance(k, nodes.rubric) or _has_class(k, "depth")
+                or _has_class(k, "takeaway")):
             flush_run(); flush_stage(); out.append(k)
+        elif _has_class(k, "step"):
+            flush_run(); steps.append(k)
         elif _has_class(k, "present"):
-            flush_run(); stage.append(k)
+            flush_run(); flush_steps(); stage.append(k)
         else:
             flush_stage(); run.append(k)
     flush_run(); flush_stage()
@@ -382,6 +453,8 @@ def setup(app):
     app.add_directive("depth", DepthDirective)
     app.add_directive("present", PresentDirective)
     app.add_directive("callout", CalloutDirective)
+    app.add_directive("step", StepDirective)
+    app.add_directive("takeaway", TakeawayDirective)
     app.connect("html-page-context", add_asset_helper)
     app.connect("html-page-context", choose_template)
     return {"version": "0.1", "parallel_read_safe": True}

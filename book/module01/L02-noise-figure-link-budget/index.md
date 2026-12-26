@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">Noise Figure and Link Budget</h1>
 
 <div class="title-rule"></div>
 
 A link budget adds every gain and loss between two radios and compares the result to the noise floor.
 
-Lesson 2 · Module 1: Foundations of Detection & Link Budgets · Dr. Neil Rogers
+Module 1: Foundations of Detection & Link Budgets · Lesson 2
 ::::
 
 ::::{frame} Slides
@@ -347,7 +345,7 @@ The hands-on step, reading SNR off a spectrum display, is a demo I run with the 
 | Margin | received $-$ sensitivity | design for about 10 dB |
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - Lesson 3 shows what a digital signal looks like as the SNR falls.
 - Lesson 4 opens the SDR and its front end, where the noise figure is set.

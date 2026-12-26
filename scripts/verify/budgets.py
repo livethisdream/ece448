@@ -69,3 +69,14 @@ def beat_budget(lesson):
     if "-lab-" in lesson:
         return LAB_BEATS
     return BEATS
+
+
+# ---- step frames (Neil, 2026-12-22) ----------------------------------------
+# "I'm less concerned about 'how many words' than I am 'no slide should be a
+# wall of text'. Text and images/widgets working together to tell a story is
+# the way." A frame may explain each step of a derivation in a `:::{step}`
+# card that builds with the slide, so its words arrive one sentence at a time
+# and are budgeted per card, not against WORDS:
+STEP_WORDS = 24      # one step's sentence (inline math counts 1, display math 0)
+STEPS = 5            # step cards in one frame
+TAKEAWAY_WORDS = 30  # the takeaway bar

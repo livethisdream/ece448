@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">QAM and OFDM</h1>
 
 <div class="title-rule"></div>
 
 QAM puts more bits on each symbol, OFDM spreads the symbols across many subcarriers, Wi-Fi and LTE use both, and HD Radio uses OFDM.
 
-Lesson 20 · Module 7: Final Project · Dr. Neil Rogers
+Module 7: Final Project · Lesson 20
 ::::
 
 ::::{frame} Slides
@@ -337,7 +335,7 @@ Open a `.grc` file from GRC's File menu, or run `gnuradio-companion L20-ofdm-lin
 | Use cases | OFDM: Wi-Fi, LTE, 5G, DVB-T, ATSC 3.0, HD Radio; single carrier: cable, microwave links | |
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - The final project starts now: pick a signal, write success criteria, and build it.
 - Today's two flowgraphs are starting points for a QAM or OFDM project.

@@ -154,6 +154,37 @@ body.pointing .deck { touch-action: none; }
   letter-spacing: .22em; text-transform: uppercase; color: var(--blue);
 }
 .title-rule { height: 3px; background: var(--blue-dark); width: 5.5rem; border-radius: 2px; }
+
+/* The title page is on screen while cadets walk in (Neil, 2026-12-24). It
+   reads top to bottom: the title, one sentence on what today is for, then
+   where the lesson sits, "Module 1: Foundations · Lesson 2". The purpose
+   sentence is the larger of the two; the locator is a quiet label. */
+.frame.title-frame .wrap > p:first-of-type { font-size: var(--step-1); line-height: 1.4; max-width: 34ch; }
+.frame.title-frame .wrap > p:last-of-type:not(:first-of-type) {
+  font-size: var(--step-0); font-weight: 600; color: var(--key-ink); max-width: none;
+}
+
+/* `title-art` adds a hero figure (scripts/graphics/hero_figures.py): the text
+   keeps the left half and the picture takes the right. The four text rows
+   sit between two flexible rows, so a tall picture centers the text block
+   on itself and never stretches the gaps inside it. */
+.frame.title-frame.title-art .wrap {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  grid-template-rows: 1fr auto auto auto auto 1fr;
+  column-gap: clamp(1.5rem, 4vw, 4rem); align-content: center;
+}
+.title-frame.title-art .wrap > * { grid-column: 1; }
+.title-frame.title-art .wrap > .frame-title { grid-row: 2; }
+.title-frame.title-art .wrap > .title-rule { grid-row: 3; }
+.title-frame.title-art .wrap > p:first-of-type { grid-row: 4; }
+.title-frame.title-art .wrap > p:last-of-type { grid-row: 5; }
+.title-frame.title-art .wrap > .title-hero { grid-column: 2; grid-row: 1 / -1; align-self: center; }
+.title-hero img { display: block; width: 100%; height: auto; max-height: 64vh; object-fit: contain; }
+@media screen and (max-width: 800px) {
+  .frame.title-frame.title-art .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .title-frame.title-art .wrap > * { grid-row: auto !important; }
+  .title-frame.title-art .wrap > .title-hero { grid-column: 1; max-width: 22rem; }
+}
 .meta { color: var(--muted); font-size: var(--step--1); }
 
 /* ---- notes frame ---------------------------------------------------- */
@@ -393,6 +424,254 @@ iframe.viz {
 [data-mode="present"] .frame.cut .present table { font-size: var(--step-0); }
 [data-mode="present"] .frame.cut .present img { max-height: 58vh; width: auto; max-width: 100%; }
 
+/* ---- steps and the takeaway ------------------------------------------ */
+/* `:::{step} Label` is one step of a derivation or a method: a numbered card
+   with a short label that says what was done, then the equation it gives.
+   _ext/frames.py gathers consecutive steps into one `.present.steps` column,
+   which takes its place in the stage beside the frame's figure. In present
+   mode frames.js shows the cards one per advance (Neil, 2026-12-22: the
+   explanation of each step "builds with the slide"); the figure does not
+   move, because a hidden card keeps its room. Read mode and print show all. */
+.present.steps {
+  display: flex; flex-direction: column; gap: .55rem;
+  counter-reset: step; min-width: 0; max-width: 46rem;
+}
+.step {
+  counter-increment: step;
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  column-gap: .75em; row-gap: .1em; align-items: start;
+  background: var(--panel); border: 1px solid var(--rule);
+  /* No color bar down the side (Neil, 2026-12-23: "No rectangle over oval
+     stuff"; a design check then flagged every side stripe on the site). The
+     box is a full thin border and a tint; the number badge marks a step. */
+  border-radius: 6px;
+  padding: .5em .85em .45em .7em; box-shadow: var(--shadow);
+  transition: opacity .18s ease;
+}
+.step::before {
+  content: counter(step);
+  grid-row: 1 / span 2;
+  width: 1.7em; height: 1.7em; border-radius: 50%;
+  display: grid; place-items: center; margin-top: .1em;
+  background: var(--blue); color: #fff;
+  font-size: .82em; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.step > .step-label {
+  grid-column: 2; margin: 0; max-width: none;
+  font-size: .95em; line-height: 1.3; font-weight: 600; color: var(--ink);
+}
+.step > .step-body { grid-column: 2; min-width: 0; }
+.step > .step-body > :first-child { margin-top: 0; }
+.step > .step-body > :last-child { margin-bottom: 0; }
+.step > .step-body p { margin: .15em 0; max-width: none; }
+.frame .step div.math { padding: .15em 0 0; font-size: .92em; }
+.frame .step mjx-container[display="true"] { margin: .3em 0 !important; }
+.step.bare { align-items: center; }
+.step.bare::before { grid-row: 1; margin-top: 0; }
+.step.bare > .step-label { font-size: 1em; font-weight: 500; color: var(--ink); }
+/* A step that states a result rather than a move: `:class: result`. It looks
+   like every other step (Neil, 2026-12-23, of a green result card: "What's
+   the green card telling me?!"); the one difference, below, is that it stays
+   at full strength after later steps come in. No color marks a result. */
+
+.takeaway {
+  background: var(--soft); color: var(--ink); border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: .6em 1em; font-weight: 600; line-height: 1.35;
+}
+.takeaway p { margin: 0; max-width: none; color: inherit; }
+.takeaway a { color: inherit; }
+
+/* `print` too: the slide export prints the present layout, and a browser
+   reads `min-width` in print against the default paper, not the page. */
+@media (min-width: 900px), print {
+  [data-mode="present"] .frame.step-frame .wrap { max-width: 76rem; }
+  [data-mode="present"] .frame.cut .stage.with-steps {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+[data-mode="present"] .frame.cut .present.steps {
+  font-size: var(--step-0); line-height: 1.35; gap: clamp(.4rem, 1.2vh, .7rem);
+}
+[data-mode="present"] .frame.cut .takeaway { font-size: var(--step-0); }
+/* The build. Only under `html.builds`, which frames.js sets once it is
+   running: without the script nothing would ever un-hide a card. */
+html.builds[data-mode="present"] .frame .step:not(.shown),
+html.builds[data-mode="present"] .frame .takeaway.build:not(.shown) {
+  visibility: hidden; opacity: 0;
+}
+html.builds[data-mode="present"] .frame .step.shown:not(.current):not(.result) { opacity: .78; }
+html.builds[data-mode="present"] .frame .steps { cursor: pointer; }
+/* A phone stacks the figure over the steps, and four cards under a full-size
+   figure run past the screen. The figure gives up the room: it is the thing
+   the cards point at, so it stays, but short. */
+@media (max-width: 430px) {
+  [data-mode="present"] .frame.cut .stage.with-steps { gap: .5rem; }
+  [data-mode="present"] .frame.cut .stage.with-steps .present:not(.steps) img {
+    max-height: 19vh; width: auto !important; max-width: 100% !important;
+  }
+  [data-mode="present"] .frame.cut .present.steps { font-size: .8rem; line-height: 1.25; gap: .28rem; }
+  [data-mode="present"] .frame.cut .step { padding: .28em .5em .25em .45em; column-gap: .5em; box-shadow: none; }
+  [data-mode="present"] .frame.cut .step::before { width: 1.45em; height: 1.45em; }
+  [data-mode="present"] .frame.cut .step div.math { font-size: .82em; padding: .05em 0 0; }
+  [data-mode="present"] .frame.cut .step mjx-container[display="true"] { margin: .18em 0 !important; }
+  [data-mode="present"] .frame.cut .step table { font-size: .8rem; }
+  [data-mode="present"] .frame.cut .takeaway { font-size: .8rem; padding: .4em .65em; }
+}
+
+/* ---- the pen ------------------------------------------------------------ */
+/* ink.js lays one transparent canvas over each frame, so handwriting stays
+   on its slide and scrolls with it (Neil, 2026-12-24: "a way to annotate the
+   slides by hand ... another layer"). With the pen away the canvas takes no
+   pointer events. Ink belongs to the slide view, so read mode hides it. */
+.frame { position: relative; }
+canvas.ink {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 5; pointer-events: none;
+}
+[data-mode="read"] canvas.ink { display: none; }
+body.inking canvas.ink { pointer-events: auto; touch-action: none; cursor: crosshair; }
+body.inking.ink-erasing canvas.ink { cursor: cell; }
+/* The board: the slide steps aside and leaves a blank page to work on. */
+html[data-mode="present"] body.ink-board .frame > .wrap { visibility: hidden !important; }
+html[data-mode="present"] body.ink-board .frame > .wrap * { visibility: hidden !important; }
+.inkbar {
+  position: fixed; left: .7rem; top: 50%; transform: translateY(-50%); z-index: 70;
+  display: flex; flex-direction: column; align-items: stretch; gap: .3rem;
+  padding: .45rem .4rem; border: 1px solid var(--rule); border-radius: 12px;
+  background: var(--panel); box-shadow: var(--shadow);
+  font-family: var(--mono); font-size: .68rem;
+}
+.inkbar[hidden] { display: none; }
+[data-mode="read"] .inkbar { display: none; }
+.inkbar button {
+  font: inherit; color: var(--ink); background: none; cursor: pointer;
+  border: 1px solid transparent; border-radius: 7px; padding: .3rem .35rem;
+  min-width: 2.6rem; min-height: 1.9rem;
+}
+.inkbar button:hover { background: var(--soft); }
+.inkbar button[aria-pressed="true"] { border-color: var(--blue); background: var(--soft); font-weight: 700; }
+.inkbar .ink-dot { display: grid; place-items: center; }
+.inkbar .ink-dot::before {
+  content: ""; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: currentColor;
+}
+.inkbar .ink-ink  { color: var(--ink); }
+.inkbar .ink-blue { color: var(--blue); }
+.inkbar .ink-q1   { color: #8e3a80; }
+.inkbar .ink-q2   { color: #0b6b7d; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .inkbar .ink-q1 { color: #dda0d4; }
+  html:not([data-theme="light"]) .inkbar .ink-q2 { color: #62c6d8; }
+}
+html[data-theme="dark"] .inkbar .ink-q1 { color: #dda0d4; }
+html[data-theme="dark"] .inkbar .ink-q2 { color: #62c6d8; }
+.inkbar .ink-nav { font-size: 1.1rem; line-height: 1; }
+@media print { canvas.ink, .inkbar { display: none !important; } }
+/* The export (ink.js, X): the browser prints the lesson as slides. The page
+   is the size of the window, so a frame fills one sheet and lays out as it
+   does on screen; every step is shown, the reading text is left out, and the
+   ink is on top. These outrank the plain print rules at the end of the file,
+   which turn a frame page into a reading handout. */
+.ink-export-board { display: none; }
+@media print {
+  html.slides-export, html.slides-export body { background: #fff !important; }
+  html.slides-export .frame {
+    height: var(--export-h, 100vh) !important; min-height: 0 !important;
+    overflow: hidden !important; break-after: page; break-inside: avoid;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  html.slides-export .frame.read-only { display: none !important; }
+  html.slides-export .frame.ink-last { break-after: auto; }
+  html.slides-export .frame .depth { display: none !important; }
+  /* "More detail +" keeps its room, unseen: without it the column is shorter,
+     sits lower on the sheet, and the ink drawn on screen lands above its mark. */
+  html.slides-export .frame .more { display: block !important; visibility: hidden !important; }
+  html.slides-export canvas.ink { display: block !important; }
+  html.slides-export .ink-export-board { display: block !important; padding: 0 !important; }
+  html.slides-export .ink-export-board canvas { width: 100%; height: 100%; display: block; }
+}
+
+/* ---- more than one way to lay out a build ------------------------------ */
+/* Neil, 2026-12-24, of three lessons that all came out "figure on the left,
+   numbered steps on the right": "does every slide have to have that exact
+   same format?" No. The layout follows what the frame is doing, and the
+   frame's `:class:` picks it. Each is the same `:::{step}` markup, so read
+   mode, print, and a phone are unchanged: these rules are present mode on a
+   screen wide enough for a row.
+
+   chain         a derivation with no picture: the equations run down the
+                 middle as one chain, and each step's sentence is the note
+                 beside its line. The frame has steps and no figure.
+   compare       two or three cases side by side: each step is a panel, with
+                 its own small figure and its result.
+   figure-first  the picture is the point: the figure takes the full width
+                 and the steps are a row of captions under it.            */
+/* `print` too: the slide export prints the present layout, and a browser
+   reads `min-width` in print against the default paper, not the page. */
+@media (min-width: 900px), print {
+  [data-mode="present"] .frame.chain .wrap,
+  [data-mode="present"] .frame.compare .wrap,
+  [data-mode="present"] .frame.figure-first .wrap { max-width: 76rem; }
+
+  /* chain */
+  [data-mode="present"] .frame.chain .present.steps { max-width: none; gap: 0; }
+  [data-mode="present"] .frame.chain .step {
+    grid-template-columns: 2.1em minmax(0, 13fr) minmax(0, 9fr);
+    column-gap: 1.3em; align-items: center;
+    background: none; border: 0; border-radius: 0; box-shadow: none;
+    border-top: 1px solid var(--rule);
+    padding: clamp(.45rem, 1.7vh, 1rem) .2em;
+  }
+  [data-mode="present"] .frame.chain .step:first-child { border-top: 0; }
+  [data-mode="present"] .frame.chain .step::before { grid-row: 1; grid-column: 1; margin-top: 0; }
+  [data-mode="present"] .frame.chain .step > .step-body { grid-row: 1; grid-column: 2; }
+  [data-mode="present"] .frame.chain .step > .step-label {
+    grid-row: 1; grid-column: 3; font-weight: 500; color: var(--muted);
+    font-size: .98em; line-height: 1.35;
+  }
+  [data-mode="present"] .frame.chain .step div.math { font-size: 1.22em; padding: 0; }
+  [data-mode="present"] .frame.chain .step.current > .step-label { color: var(--ink); }
+
+  /* compare, and the caption row of figure-first */
+  [data-mode="present"] .frame.compare .present.steps,
+  [data-mode="present"] .frame.figure-first .present.steps {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    max-width: none; align-items: stretch; gap: clamp(.6rem, 1.4vw, 1.1rem);
+  }
+  /* The panels share their rows, so a caption that wraps to three lines in
+     one panel does not push that panel's figure below its neighbors'. */
+  [data-mode="present"] .frame.compare .present.steps { grid-template-rows: auto 1fr; }
+  [data-mode="present"] .frame.compare .step {
+    grid-row: span 2; grid-template-rows: subgrid; align-content: start; row-gap: .5em;
+  }
+  [data-mode="present"] .frame.compare .step::before { grid-row: 1; }
+  [data-mode="present"] .frame.compare .step > .step-body { grid-column: 1 / -1; }
+  [data-mode="present"] .frame.compare .step img {
+    display: block; margin: 0 auto; max-height: 34vh; width: auto; max-width: 100%;
+  }
+  /* Two panels are each half the slide wide, so their figures can stand taller. */
+  [data-mode="present"] .frame.compare .present.steps:not(:has(.step:nth-child(3))) .step img { max-height: 42vh; }
+  [data-mode="present"] .frame.compare .step div.math { font-size: 1.05em; }
+
+  /* figure-first */
+  [data-mode="present"] .frame.cut.figure-first .stage.with-steps {
+    grid-template-columns: minmax(0, 1fr); gap: clamp(.6rem, 1.6vh, 1rem);
+  }
+  /* Full width, whatever the file's own size: `contain` keeps its shape
+     when the height limit binds first. */
+  [data-mode="present"] .frame.cut.figure-first .present:not(.steps) p { max-width: none; }
+  [data-mode="present"] .frame.cut.figure-first .present:not(.steps) img {
+    width: 100% !important; max-width: 100% !important; height: auto;
+    max-height: 28vh; object-fit: contain;
+  }
+  [data-mode="present"] .frame.figure-first .step { align-content: start; }
+}
+/* A panel's figure inside a card: keep it small where the cards stack. */
+.frame.compare .step img { display: block; margin: .2em auto; max-width: min(100%, 300px); }
+@media (max-width: 430px) {
+  [data-mode="present"] .frame.cut.compare .step img { max-height: 11vh; width: auto; }
+}
+
 /* A read-only frame is a beat that exists on the page and not in class: a
    derivation, a link list, a preview of the practice set. Present mode skips
    it, and frames.js leaves it out of the counter and the contents overlay in
@@ -413,7 +692,7 @@ iframe.viz {
 /* The theme supplies this wrapper's scrolling; frame pages do not load the
    theme CSS, so it has to be restated here or wide tables push the frame out. */
 .frame .pst-scrollable-table-container { overflow-x: auto; max-width: 100%; }
-.frame > .wrap > .docutils.container:not(.depth):not(.callout):not(.stage):not(.present) { display: contents; }
+.frame > .wrap > .docutils.container:not(.depth):not(.callout):not(.stage):not(.present):not(.takeaway) { display: contents; }
 .frame img { max-width: 100%; height: auto; }
 /* the page H1 is Sphinx's section title; the title frame carries the real one */
 .deck > section > h1, .deck > section > h1 + p { display: none; }
@@ -442,7 +721,7 @@ iframe.viz {
 @media (max-width: 430px) {
   [data-mode="present"] .frame .deliverable-cards { margin: 6px 0; gap: 6px; }
   [data-mode="present"] .frame .deliverable-card { padding: 9px 14px 8px; }
-  [data-mode="present"] .frame .deliverable-card h3 { margin: 1px 0 3px; font-size: 19px; }
+  [data-mode="present"] .frame .deliverable-card h2 { margin: 1px 0 3px; font-size: 19px; }
   [data-mode="present"] .frame .deliverable-card .d-weight { margin: 0 0 2px; }
   [data-mode="present"] .frame .deliverable-card .d-due { margin: 0 0 4px; }
 }
@@ -486,6 +765,9 @@ iframe.viz {
      button that does nothing. */
   .more { display: none !important; }
 
+  /* Paper has no clicker: every step of a build is on the sheet. */
+  .step, .takeaway { visibility: visible !important; opacity: 1 !important; }
+
   /* Screen-only chrome: the bottom bar and its panels, the progress rail,
      the jump overlay, and the presenter's laser and spotlight. None of it
      means anything on a printed page. */
@@ -501,9 +783,9 @@ iframe.viz {
   gap: 0.4rem 0.9rem;
   margin: 0.9rem 0;
   padding: 0.75rem 0.9rem;
-  border-left: 3px solid var(--blue);
+  border: 1px solid var(--rule);
   background: var(--soft);
-  border-radius: 0 6px 6px 0;
+  border-radius: 6px;
 }
 .rec label {
   display: contents;

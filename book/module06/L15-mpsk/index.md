@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">mPSK</h1>
 
 <div class="title-rule"></div>
 
 BPSK, QPSK, and 8PSK in GNU Radio, with carrier and symbol-timing recovery.
 
-Lesson 15 · Module 6: Waveform Applications & RF Reverse Engineering · Dr. Neil Rogers
+Module 6: Waveform Applications & RF Reverse Engineering · Lesson 15
 ::::
 
 ::::{frame} Slides
@@ -341,7 +339,7 @@ Part 1 of the L15 Lab packet, the Pre-Lab, prepares you for the lab. Do it befor
 - <a class="doc-link" href="../../labs/ECE448_Lab_L15_MPSK_blank.pdf" target="_blank" rel="noopener">L15 Lab packet (PDF)</a>
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - The L15 Lab builds a carrier-recovery loop, finds the noise and offset limits, and runs QPSK on a PlutoSDR.
 - Lesson 16 hops the carrier itself from channel to channel.

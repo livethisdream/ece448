@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">HD Radio</h1>
 
 <div class="title-rule"></div>
 
 We find and measure the digital sidebands beside an FM station, demodulate them to QPSK, and play the station with gr-hdradio.
 
-Lesson 14 · Module 6: Waveform Applications & RF Reverse Engineering · Dr. Neil Rogers
+Module 6: Waveform Applications & RF Reverse Engineering · Lesson 14
 ::::
 
 ::::{frame} Slides
@@ -407,7 +405,7 @@ Part 1 of the L14 Lab packet, the Pre-Lab, prepares you for the lab. Do it befor
 - <a class="doc-link" href="../../labs/ECE448_Lab_L14_HDRadio_blank.pdf" target="_blank" rel="noopener">L14 Lab packet (PDF)</a>
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - The L14 Lab builds a sideband meter, identifies a station's mode, and measures a live station.
 - Lesson 15 recovers the carrier phase and symbol timing of a single mPSK carrier.

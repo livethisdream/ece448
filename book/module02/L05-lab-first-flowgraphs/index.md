@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">First Flowgraphs</h1>
 
 <div class="title-rule"></div>
 
 Build a tone flowgraph from an empty canvas, then receive, record, and plot the FM band on the PlutoSDR.
 
-L5 Lab · Module 2: SDR & GNU Radio Foundations · Dr. Neil Rogers
+Module 2: SDR & GNU Radio Foundations · L5 Lab
 ::::
 
 ::::{frame} Learning Objectives
@@ -178,7 +176,7 @@ Do Part 3 after class, with your tables and figures beside you. It asks about th
 I grade each answer on a claim, the evidence from your own tables and figures, the reasoning that connects them, and the uncertainty in your readings.
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :class: read-only
 
 Keep both capture files: Lesson 7's FM receiver plays `fm_capture.sigmf-data` back through a SigMF Source before it receives the live band.

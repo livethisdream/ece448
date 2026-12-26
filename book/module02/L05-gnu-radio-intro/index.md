@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">GNU Radio Introduction</h1>
 
 <div class="title-rule"></div>
 
 Everything after the analog-to-digital converter is software, and in this course that software is a GNU Radio flowgraph.
 
-Lesson 5 · Module 2: SDR & GNU Radio Foundations · Dr. Neil Rogers
+Module 2: SDR & GNU Radio Foundations · Lesson 5
 ::::
 
 ::::{frame} Slides
@@ -354,7 +352,7 @@ Install radioconda and run the three checks in "Verify the Install" before the p
 - <a class="doc-link" href="../L05-lab-first-flowgraphs/index.html">L5 Lab page</a>
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - The L5 Lab builds both flowgraphs and records the FM band.
 - Lesson 6 modulates and demodulates AM in a flowgraph.

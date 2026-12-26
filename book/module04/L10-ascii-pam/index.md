@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">ASCII over PAM</h1>
 
 <div class="title-rule"></div>
 
 Text through Lesson 9's PAM link: bits, packets, the access code, and what noise and the matched filter do.
 
-Lesson 10 · Module 4: Digital Modulation · Dr. Neil Rogers
+Module 4: Digital Modulation · Lesson 10
 ::::
 
 ::::{frame} Slides
@@ -355,7 +353,7 @@ Part 1 of the L10 Lab packet is a line of text of your own and two predictions, 
 - <a class="doc-link" href="../L10-lab-pam-link/index.html">L10 Lab page</a>
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - The L10 Lab sends your line through a PlutoSDR and fixes what the radio does to it.
 - Lesson 11 writes a custom block like the Text Sink.

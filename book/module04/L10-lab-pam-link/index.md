@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">PAM Link</h1>
 
 <div class="title-rule"></div>
 
 Get your own line across a PlutoSDR at 915 MHz with the course's PAM chain, and fix what a real radio does to it.
 
-L10 Lab · Module 4: Digital Modulation · Dr. Neil Rogers
+Module 4: Digital Modulation · L10 Lab
 ::::
 
 ::::{frame} Learning Objectives
@@ -176,7 +174,7 @@ Do Part 3 after class, with your table and figures beside you. It asks about thr
 I grade each answer on a claim, the evidence from your own table and figures, the reasoning that connects them, and the uncertainty in your readings.
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :class: read-only
 
 Lesson 11 writes and packages a custom block like the Text Sink that showed your line today.

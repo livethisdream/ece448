@@ -65,8 +65,17 @@ MOD="$(basename "$(dirname "$(dirname "$page")")" | sed 's/^module0*//')"
 # 1. files exist, page is not a stub
 [ -s "$page" ] && ! grep -q "under construction" "$page" \
   && ok "lesson page non-stub (module $MOD)" || bad "lesson page missing/stub"
-[ -s "$REPO/book/extras/slides/$LNN.md" ] && ok "deck md" || bad "deck md missing"
-[ -s "$REPO/book/extras/slides/$LNN.html" ] && ok "deck html" || bad "deck html missing"
+# A lesson in the step-frame format has no deck: its old one is listed on
+# materials.md only (Neil, 2026-12-26). The deck gates run where the page
+# still links one.
+has_deck=""
+grep -q "slides/$LNN.html" "$page" && has_deck=1
+if [ -n "$has_deck" ]; then
+  [ -s "$REPO/book/extras/slides/$LNN.md" ] && ok "deck md" || bad "deck md missing"
+  [ -s "$REPO/book/extras/slides/$LNN.html" ] && ok "deck html" || bad "deck html missing"
+else
+  ok "no deck linked (retired to materials.md)"
+fi
 
 widgets="$(grep -oE 'viz/[a-z0-9-]+\.html' "$page" 2>/dev/null | sed 's|viz/||' | sort -u)"
 for w in $widgets; do
@@ -76,6 +85,7 @@ done
 [ -n "$widgets" ] && ok "page references $(echo "$widgets" | wc -w) widget(s)" \
   || bad "page references no interactive graphic"
 
+if [ -n "$has_deck" ]; then
 # 3a. deck separators -- must run before the render check, because a dead
 # separator merges two slides and then shows up as a bogus "slide too tall"
 # rather than as what it is.
@@ -91,6 +101,7 @@ if python3 "$HERE/check_deck.py" "$LNN" >"/tmp/mc_deck_$NN.log" 2>&1; then
   ok "deck render: $(grep -m1 -E '^[A-Za-z0-9._-]+: [0-9]+ slides' "/tmp/mc_deck_$NN.log")"
 else
   bad "deck render (see /tmp/mc_deck_$NN.log)"
+fi
 fi
 
 # 3c. frame budget -- only for a lesson that has opted into the frame view.
@@ -143,13 +154,14 @@ for w in $widgets; do
 done
 
 # 5. greps for the gotchas that ship silently
-files="$page $REPO/book/extras/slides/$LNN.md"
+deck=""; [ -n "$has_deck" ] && deck="$REPO/book/extras/slides/$LNN.md"
+files="$page $deck"
 grep -lP '\x{2009}' $files 2>/dev/null | grep -q . \
   && bad "U+2009 thin space found" || ok "no thin spaces"
-grep -nE '\\[,;]' "$REPO/book/extras/slides/$LNN.md" 2>/dev/null \
+[ -n "$deck" ] && grep -nE '\\[,;]' "$deck" 2>/dev/null \
   | grep -v '\\lbrace\|\\rbrace' | head -3 | grep -q . \
   && bad "deck has \\, or \; in math" || ok "deck free of \\, \;"
-if python3 "$HERE/check_tables.py" "$page" "$REPO/book/extras/slides/$LNN.md"; then
+if python3 "$HERE/check_tables.py" "$page" $deck; then
   ok "no | inside table math"
 else
   bad "raw | inside \$..\$ splits a table cell (use \\vert)"
@@ -159,10 +171,10 @@ grep -q 'class="lo-list"' "$page" && grep -q -- "--module: '$MOD'" "$page" \
 
 # 6. voice self-check (VOICE.md) -- self-praise words, never in course prose
 if grep -nEi '\b(honest|genuinely|rigorous|no hand-waving|is the price)\b' \
-     "$page" "$REPO/book/extras/slides/$LNN.md" 2>/dev/null | head -5 | grep -q .; then
+     "$page" $deck 2>/dev/null | head -5 | grep -q .; then
   bad "VOICE.md: self-vouching wording found"
   grep -nEi '\b(honest|genuinely|rigorous|no hand-waving|is the price)\b' \
-    "$page" "$REPO/book/extras/slides/$LNN.md" 2>/dev/null | head -5 | sed 's/^/          /'
+    "$page" $deck 2>/dev/null | head -5 | sed 's/^/          /'
 else
   ok "VOICE.md: no self-vouching wording"
 fi

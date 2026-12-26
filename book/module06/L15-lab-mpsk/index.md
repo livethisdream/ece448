@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">mPSK</h1>
 
 <div class="title-rule"></div>
 
 Build a carrier-recovery loop, turn up the noise until each constellation breaks, find the Costas Loop's limits, and send QPSK through a PlutoSDR.
 
-L15 Lab · Module 6: Waveform Applications & RF Reverse Engineering · Dr. Neil Rogers
+Module 6: Waveform Applications & RF Reverse Engineering · L15 Lab
 ::::
 
 ::::{frame} Learning Objectives
@@ -159,7 +157,7 @@ The Writeup is Question 8, in three parts. Part (a) explains, in words, why the 
 - <a class="doc-link" href="../../grc/L15-psk-pluto.grc" download>L15-psk-pluto.grc</a>: the link on one PlutoSDR, transmitting at 915 MHz into a cable from its TX port to its RX port through a 30 dB attenuator. Needs a PlutoSDR.
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - Lesson 16 hops the carrier from channel to channel.
 - Lesson 20 adds amplitude to the constellation with QAM.

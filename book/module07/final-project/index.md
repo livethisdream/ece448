@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">Final Project</h1>
 
 <div class="title-rule"></div>
 
 A self-defined SDR project: proposal, background research, design, prototype, then a report and live demonstration.
 
-Module 7: Final Project · Dr. Neil Rogers
+Module 7: Final Project
 ::::
 
 ::::{frame} Learning Objectives

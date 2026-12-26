@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">Signal Space</h1>
 
 <div class="title-rule"></div>
 
 Every digital modulation is a set of points, and noise decides how often the receiver picks the wrong one.
 
-Lesson 3 · Module 1: Foundations of Detection & Link Budgets · Dr. Neil Rogers
+Module 1: Foundations of Detection & Link Budgets · Lesson 3
 ::::
 
 ::::{frame} Slides
@@ -254,7 +252,7 @@ Downloads:
 | Gray coding | neighbors differ in one bit | a slip costs one bit |
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - Lesson 4 opens the SDR that turns a carrier into $I + jQ$.
 - Lesson 7 puts a constellation sink on a real signal.

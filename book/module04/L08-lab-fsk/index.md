@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">FSK</h1>
 
 <div class="title-rule"></div>
 
 Decode an FSK recording whose tones and baud you find yourself, then find out why a frequency offset stops your decoder and fix it.
 
-L8 Lab · Module 4: Digital Modulation · Dr. Neil Rogers
+Module 4: Digital Modulation · L8 Lab
 ::::
 
 ::::{frame} Learning Objectives
@@ -175,7 +173,7 @@ Do Part 3 after class, with your tables and figures beside you. It asks about th
 I grade each answer on a claim, the evidence from your own table and figures, the reasoning that connects them, and the uncertainty in your readings.
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :class: read-only
 
 Lesson 9 sends each bit as the height of a pulse instead of a frequency: PAM.

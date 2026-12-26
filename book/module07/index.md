@@ -8,18 +8,16 @@ nav: Final Project
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Module 07</div>
-
 <h1 class="frame-title">Final Project</h1>
 
 <div class="title-rule"></div>
 
 Your project, your success criteria, your defense.
 
-Lesson 20 · Software Defined Radios · Dr. Neil Rogers
+Module 7 · Lesson 20
 ::::
 
-::::{frame} Where This Module Goes
+::::{frame} The Big Picture
 QAM and OFDM, then the self-defined final project: proposal, research, prototype, and a report and live demonstration against the success criteria you wrote.
 ::::
 
@@ -38,12 +36,12 @@ QAM and OFDM, then the self-defined final project: proposal, research, prototype
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L20-qam-ofdm/index.html">
     <span class="mt-kind">Lesson · L20</span>
-    <h4>QAM and OFDM</h4>
+    <h2>QAM and OFDM</h2>
     <p>QAM and OFDM, and where each one is used. Objective 7.1.</p>
   </a>
   <a class="mt-card mt-lesson" href="final-project/index.html">
     <span class="mt-kind">Final Project</span>
-    <h4>Final Project</h4>
+    <h2>Final Project</h2>
     <p>A self-defined SDR project: proposal, background research, design, prototype, then a report and live demonstration. Objectives 7.2, 7.3, 7.4.</p>
   </a>
 </div>

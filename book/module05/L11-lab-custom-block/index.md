@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">Custom Block</h1>
 
 <div class="title-rule"></div>
 
 Work out a keyed recording's code, write the block that reads it, and write the encoder that sends your own line.
 
-L11 Lab · Module 5: Custom Blocks & Midterm · Dr. Neil Rogers
+Module 5: Custom Blocks & Midterm · L11 Lab
 ::::
 
 ::::{frame} Learning Objectives
@@ -192,7 +190,7 @@ Do Part 3 after class, with your tables, code, and figures beside you. It asks a
 I grade each answer on a claim, the evidence from your own tables, code, and figures, the reasoning that connects them, and the uncertainty in your readings.
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :class: read-only
 
 Lesson 12 receives Morse code, another key whose meaning is in its timing.

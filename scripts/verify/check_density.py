@@ -12,7 +12,9 @@ a description of the site as it stands.
 
 What counts as "on screen" follows _ext/frames.py:
 
-* a frame with `:::{present}` blocks shows only those (a CUT frame);
+* a frame with `:::{present}` or `:::{step}` blocks shows only those and its
+  `:::{takeaway}` (a CUT frame). Steps build one per advance, so they are
+  budgeted per card (STEP_WORDS each, STEPS a frame) and not against WORDS;
 * a frame without any shows everything outside `:::{depth}` (LEGACY);
 * a frame marked `:class: read-only` is not shown at all, and is not a beat.
 
@@ -40,23 +42,25 @@ REPO = pathlib.Path(__file__).resolve().parents[2]
 BOOK = REPO / "book"
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from budgets import WORDS, beat_budget  # noqa: E402
+from budgets import WORDS, STEP_WORDS, STEPS, TAKEAWAY_WORDS, beat_budget  # noqa: E402
 
 _FRAME_OPEN = re.compile(r"^::::\{frame\}(.*)$", re.M)
 _OPT = re.compile(r"^:(\w[\w-]*):\s*(.*)$")
 
 
 def _blocks(body, name):
-    """Yield the bodies of the `:::{name}` blocks in a frame body."""
+    """Yield the bodies of the `:::{name}` blocks in a frame body. A block's
+    argument (a step's sentence) is part of what the screen shows, so it is
+    kept as the first line."""
     out = []
-    pat = re.compile(r"^:::\{%s\}[^\n]*\n(.*?)^:::\s*$" % name, re.M | re.S)
+    pat = re.compile(r"^:::\{%s\}([^\n]*)\n(.*?)^:::\s*$" % name, re.M | re.S)
     for m in pat.finditer(body):
-        inner = m.group(1)
+        inner = m.group(2)
         # drop option lines at the top of the block
         lines = inner.split("\n")
         while lines and _OPT.match(lines[0]):
             lines.pop(0)
-        out.append("\n".join(lines))
+        out.append(m.group(1).strip() + "\n" + "\n".join(lines))
     return out
 
 
@@ -108,15 +112,26 @@ def measure(path):
             rows.append(dict(title=title, kind="read-only", words=0, shown=False))
             continue
         present = _blocks(body, "present")
-        if present:
+        steps = [words(b) for b in _blocks(body, "step")]
+        take = [words(b) for b in _blocks(body, "takeaway")]
+        if present or steps:
             n = sum(words(b) for b in present)
             kind = "cut"
         else:
             n = words(_strip_blocks(body, "depth"))
             kind = "legacy"
         exempt = "lo-list" in body
+        notes = []
+        if len(steps) > STEPS:
+            notes.append(f"{len(steps)} steps; the limit is {STEPS}")
+        notes += [f"step {i} is {w} words; the limit is {STEP_WORDS}"
+                  for i, w in enumerate(steps, 1) if w > STEP_WORDS]
+        notes += [f"the takeaway is {w} words; the limit is {TAKEAWAY_WORDS}"
+                  for w in take if w > TAKEAWAY_WORDS]
+        if len(take) > 1:
+            notes.append(f"{len(take)} takeaways; a frame has one")
         rows.append(dict(title=title or "(title frame)", kind=kind, words=n,
-                         shown=True, exempt=bool(exempt)))
+                         shown=True, exempt=bool(exempt), steps=len(steps), notes=notes))
     return rows
 
 
@@ -129,7 +144,8 @@ def report(path, rows, verbose, strict, beats=None):
     name = path.relative_to(BOOK).parts[1] if len(path.relative_to(BOOK).parts) > 2 else path.parent.name
     FRAMES = beats if beats is not None else beat_budget(name)
     capped = FRAMES is not None
-    fail = (opted or strict) and (over or (capped and len(shown) > FRAMES))
+    bad_steps = [r for r in shown if r.get("notes")]
+    fail = (opted or strict) and (over or bad_steps or (capped and len(shown) > FRAMES))
     flag = "FAIL" if fail else ("ok  " if opted else "uncut")
     line = (f"{flag} {name:<34} beats {len(shown):>3}/{FRAMES if capped else '-':<2}  cut {len(cut):>3}  "
             f"legacy {len(legacy):>3}  over-{WORDS}w {len(over):>3}")
@@ -139,7 +155,12 @@ def report(path, rows, verbose, strict, beats=None):
             mark = "  " if r["shown"] and r["words"] <= WORDS else ("--" if not r["shown"] else "!!")
             if r.get("exempt") and r["words"] > WORDS:
                 mark = "LO"
-            print(f"   {mark} {i:>2} {r['kind']:<9} {r['words']:>3}w  {r['title'][:56]}")
+            st = f"+{r['steps']}s" if r.get("steps") else "   "
+            if r.get("notes"):
+                mark = "!!"
+            print(f"   {mark} {i:>2} {r['kind']:<9} {r['words']:>3}w {st}  {r['title'][:56]}")
+            for note in r.get("notes", []):
+                print(f"         {note}")
         if capped and len(shown) > FRAMES:
             print(f"   !! {len(shown)} present frames; the budget is {FRAMES}")
     return not fail

@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">AIS</h1>
 
 <div class="title-rule"></div>
 
 We build a simulated AIS transmitter with GMSK, then receive both channels and decode each ship's identity and position.
 
-Lesson 19 · Module 6: Waveform Applications & RF Reverse Engineering · Dr. Neil Rogers
+Module 6: Waveform Applications & RF Reverse Engineering · Lesson 19
 ::::
 
 ::::{frame} Slides
@@ -304,7 +302,7 @@ Part 1 of the L18–L19 Lab packet, the Pre-Lab, prepares you for the lab. Do it
 - <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSBAIS_blank.pdf" target="_blank" rel="noopener">L18–L19 Lab packet (PDF)</a>
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - The L18–L19 Lab decodes live aircraft and a recording of ships.
 - Lesson 20 turns to QAM and OFDM.

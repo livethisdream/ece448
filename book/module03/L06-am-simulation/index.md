@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">AM Simulation</h1>
 
 <div class="title-rule"></div>
 
 DSB-AM, DSB-SC, and SSB built and demodulated in GNU Radio.
 
-Lesson 6 · Module 3: Analog Modulation · Dr. Neil Rogers
+Module 3: Analog Modulation · Lesson 6
 ::::
 
 ::::{frame} Slides
@@ -339,7 +337,7 @@ Bring headphones: every receiver in the lab plays through the Audio Sink.
 - <a class="doc-link" href="../L06-lab-am-simulation/index.html">L6 Lab page</a>
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - The L6 Lab builds DSB-AM from an empty canvas and measures DSB-SC and SSB.
 - Lesson 7 receives real AM and FM with a PlutoSDR.
