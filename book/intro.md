@@ -58,13 +58,13 @@ theory only when the flowgraph needs it.
 <div class="block-grid">
   <a class="block-card" href="module01/index.html">
     <span class="num">01</span>
-    <h3>Foundations of Detection &amp; Link Budgets</h3>
+    <h2>Foundations of Detection &amp; Link Budgets</h2>
     <p>Noise figure, link budgets, and signal space: enough to predict whether a link closes.</p>
     <footer>Lessons 1–3</footer>
   </a>
   <a class="block-card" href="module02/index.html">
     <span class="num">02</span>
-    <h3>SDR &amp; GNU Radio Foundations</h3>
+    <h2>SDR &amp; GNU Radio Foundations</h2>
     <p>What is inside an SDR, and your first GNU Radio flowgraphs against real captures.</p>
     <footer>Lessons 4–5</footer>
   </a>
@@ -76,13 +76,13 @@ theory only when the flowgraph needs it.
 <div class="block-grid">
   <a class="block-card" href="module03/index.html">
     <span class="num">03</span>
-    <h3>Analog Modulation</h3>
+    <h2>Analog Modulation</h2>
     <p>AM and FM: simulate them, build receivers, and pull a live station and its RDS data off the air.</p>
     <footer>Lessons 6–7</footer>
   </a>
   <a class="block-card" href="module04/index.html">
     <span class="num">04</span>
-    <h3>Digital Modulation</h3>
+    <h2>Digital Modulation</h2>
     <p>FSK and PAM, end to end, finishing with a link that carries ASCII text.</p>
     <footer>Lessons 8–10</footer>
   </a>
@@ -94,19 +94,19 @@ theory only when the flowgraph needs it.
 <div class="block-grid">
   <a class="block-card" href="module05/index.html">
     <span class="num">05</span>
-    <h3>Custom Blocks &amp; Midterm</h3>
+    <h2>Custom Blocks &amp; Midterm</h2>
     <p>Write your own GNU Radio blocks, then the midterm: a fox hunt and a capture-the-flag.</p>
     <footer>Lesson 11 · Midterm</footer>
   </a>
   <a class="block-card" href="module06/index.html">
     <span class="num">06</span>
-    <h3>Waveform Applications &amp; RF Reverse Engineering</h3>
+    <h2>Waveform Applications &amp; RF Reverse Engineering</h2>
     <p>CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, AIS, and the unknown signal.</p>
     <footer>Lessons 12–19</footer>
   </a>
   <a class="block-card" href="module07/index.html">
     <span class="num">07</span>
-    <h3>Final Project</h3>
+    <h2>Final Project</h2>
     <p>QAM and OFDM, then your own project, graded against success criteria you write.</p>
     <footer>Lesson 20 · Final Project</footer>
   </a>
@@ -118,28 +118,28 @@ theory only when the flowgraph needs it.
 <div class="deliverable-cards">
   <div class="deliverable-card">
     <p class="d-eyebrow">Individual</p>
-    <h3>Final Project</h3>
+    <h2>Final Project</h2>
     <p class="d-weight"><span class="d-w-num">40%</span> of course grade</p>
     <p class="d-due">Self-defined success criteria, report, and live demonstration</p>
     <a class="d-link" href="syllabus.html#final-project">How it is graded →</a>
   </div>
   <div class="deliverable-card">
     <p class="d-eyebrow">Per lab</p>
-    <h3>Labs</h3>
+    <h2>Labs</h2>
     <p class="d-weight"><span class="d-w-num">25%</span> of course grade</p>
     <p class="d-due">One packet per lab: Predict, Measure, Analyze</p>
     <a class="d-link" href="syllabus.html#labs">How labs work →</a>
   </div>
   <div class="deliverable-card">
     <p class="d-eyebrow">Ongoing</p>
-    <h3>Engagement</h3>
+    <h2>Engagement</h2>
     <p class="d-weight"><span class="d-w-num">20%</span> of course grade</p>
     <p class="d-due">Quizzes, EI, peer review, and course improvement</p>
     <a class="d-link" href="syllabus.html#engagement-credits-ec">Ways to earn engagement →</a>
   </div>
   <div class="deliverable-card">
     <p class="d-eyebrow">Individual</p>
-    <h3>Midterm</h3>
+    <h2>Midterm</h2>
     <p class="d-weight"><span class="d-w-num">15%</span> of course grade</p>
     <p class="d-due">Fox hunt and capture-the-flag, after <strong>Lesson 11</strong></p>
     <a class="d-link" href="syllabus.html#midterm">How it is graded →</a>

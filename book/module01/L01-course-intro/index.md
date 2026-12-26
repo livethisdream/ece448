@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">Course Introduction</h1>
 
 <div class="title-rule"></div>
 
 Every wireless signal around you is generated, sent, and received the same way. In this course you build the radios that do it.
 
-Lesson 1 · Software Defined Radios · Dr. Neil Rogers
+Module 1: Foundations of Detection & Link Budgets · Lesson 1
 ::::
 
 ::::{frame} Slides

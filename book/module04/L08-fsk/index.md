@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">FSK</h1>
 
 <div class="title-rule"></div>
 
 Frequency-shift keying sends each bit as one of two tones. Today we send text through an FSK transmitter, a noisy channel, and a receiver.
 
-Lesson 8 · Module 4: Digital Modulation · Dr. Neil Rogers
+Module 4: Digital Modulation · Lesson 8
 ::::
 
 ::::{frame} Slides
@@ -316,7 +314,7 @@ Download the recording from the lab page before the period.
 - <a class="doc-link" href="../L08-lab-fsk/index.html">L8 Lab page</a>
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - The L8 Lab decodes a recording whose tones and baud you find yourself, then fixes the decoder when a frequency offset stops it.
 - Lesson 9 sends bits as amplitudes instead of frequencies: PAM.

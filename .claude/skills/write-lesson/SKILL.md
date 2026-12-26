@@ -1,18 +1,24 @@
 ---
 name: write-lesson
-description: Write a new ECE 448 lesson or lab page (or rewrite most of one) to the course's voice, "why", and illustration rules from the first draft, then run one parallel three-lens review and stop once for Neil's pick. Use it whenever a lesson thread creates or substantially rewrites a page under book/module*/; it replaces running the three sweeps afterwards.
+description: Write a new ECE 448 lesson or lab page (or rewrite most of one) to the course's voice, "why", and illustration rules from the first draft, with no review pass afterwards. Use it whenever a thread writes or rewrites a page under book/module*/, or adds so much as one frame, worked example, or paragraph to one.
 argument-hint: <lesson number, e.g. 25>
 ---
 
-# Write a lesson to the rules, then review it once
+# Write a lesson to the rules the first time
 
 Neil, 2026-11-04: "Why do I have to do 3 separate sweeps after a lesson is
-run? Why not just build those rules into the creation of lessons?" This skill
-is that answer. The rules the voice, why, and illustration sweeps enforce are
-applied while you write. One review pass at the end, three lenses in
-parallel, replaces the three sweeps in sequence, with one stop for Neil
-instead of three. The sweep skills stay for pages written before this one
-existed.
+run? Why not just build those rules into the creation of lessons?" And on
+2026-12-18, of the three-lens review that replaced the sweeps: "running 3
+reviews is really inefficient. We should just write like that from the
+beginning." So there is no review pass. Apply the rules while you write, and
+read your own draft against them once before the PR (section 4). No reviewer
+subagents, and no stop for Neil's pick. The sweep skills stay for pages
+written before this one existed.
+
+This covers every addition, not only whole lessons: one new frame, a worked
+example, or a paragraph added to an old page is written the same way. If the
+work is handed to a subagent, the subagent reads `VOICE.md` and this skill
+before it writes.
 
 The lesson is `$ARGUMENTS`. Read `CLAUDE.md` and `project/ROADMAP.md` first,
 as for any work. This skill came from ECE 444, which this course follows
@@ -29,7 +35,8 @@ and tutorials, then PySDR.org.
 
 - Read `VOICE.md` in full, every time. It grows, and the newest rules (25,
   first person; 26, every sentence earns its place; 27-43, lab pages, a
-  lesson's story, and packets) are the ones most often missed.
+  lesson's story, and packets; 44-45, step frames) are the ones most often
+  missed.
 - Read the earlier lessons this one builds on and note their notation and
   their flowgraphs with `grep -n`. A link to an earlier lesson names it.
 - Plan the figures and widgets with the outline, not after it. Candidates,
@@ -56,8 +63,8 @@ Every sentence, as you write it:
 - **Is in voice.** Complete sentences, active voice with the agent named,
   plain verbs, no kickers, no figurative or money framing, "we" for the
   lesson's own reasoning, first person for Neil and never "the instructor",
-  bold on terms not claims, Title Case noun-phrase frame titles, American
-  spelling (VOICE.md, all of it).
+  bold on terms not claims, Title Case frame titles that are plain and may state
+  the point (VOICE 13), American spelling (VOICE.md, all of it).
 - **Says where a result comes from**, as far as the flowgraph needs it: a
   block, a plot the cadet can make, or one physical reason, not a
   derivation. Define every term the course has not; grep the earlier lessons
@@ -80,7 +87,39 @@ Every frame:
 - A present block is two to four short bullets, a figure, a table, an
   equation chain, or a callout: 40 words at most, and it states the point,
   never a teaser for it. The connective prose goes outside the present
-  blocks, where read mode shows it.
+  blocks, where read mode shows it. The one exception is an `Example Problem`
+  frame: its present block is the problem statement alone, with open space,
+  because Neil works it by hand with the pen, and the full solution is the
+  reading text below it.
+- **A derivation, a method, a signal chain, or a worked example is a step
+  frame** (VOICE 44 and 45). Write it as `:::{step} <one sentence saying what
+  we did>` blocks, each holding what that step gives, with the result in the
+  last one (`:class: result`, which keeps it at full strength and adds no
+  color). The steps build one per advance in present mode. Put the figure the
+  steps point at in a `:::{present}` block before them. End the frame with a
+  `:::{takeaway}` where one sentence carries the result. `check_density.py`
+  budgets a step frame per card: 24 words a step, 5 steps a frame, 30 words a
+  takeaway. L2 and L3 are the worked examples.
+- Show every step of the math the lesson already has, and add no derivation
+  (Neil, 2026-12-26).
+- The title frame holds the title, one sentence on what today is for, and the
+  locator `Module N: Name · Lesson N`, with a hero figure on the right
+  (`title-art`; `scripts/graphics/hero_figures.py`). No course number, no
+  names. The closing frame is "What's Next".
+- No frame is a title, a sentence, and an equation alone. Pair the text with a
+  figure, a widget, a real screenshot, or a table.
+- Pick the layout for each build (VOICE 45): steps beside a figure, `chain`
+  for algebra with no figure, `compare` for two or three cases in panels,
+  `figure-first` for a wide figure with captions under it. No more than two
+  frames in a row share a layout.
+- A figure beside a step column gets the narrow track: draw it about 6 in wide
+  with 13 to 17 pt type.
+- Every color, fill, bold, or box draws a distinction the cadet can name from
+  the slide alone. Our figures use navy or blue for the main quantity, and
+  purple, then teal, for the thing the frame points at, with `\class{q1}{}`
+  and `\class{q2}{}` on the same term in the math. No amber, no red against
+  blue, no green cards, no dark fills, no side stripes. A real GNU Radio
+  screenshot keeps its own colors.
 - A non-trivial equation gets its own display line, and a derivation runs
   general to specific as one chain aligned on the equals signs.
 - The frame title is a directive argument, fences nest (`::::` frame, `:::`
@@ -138,7 +177,7 @@ budget; the lab follows it.
   prediction. Read-only after the procedure: **No Hardware?** (the SigMF
   recording or the simulated flowgraph a cadet uses without a working
   PlutoSDR or signal), **Your Part 2 Entries**, **Lab Packet**, **For Part
-  3** (only what the analysis asks for), and a one-line **Looking Ahead**.
+  3** (only what the analysis asks for), and a one-line **What's Next**.
   No teaching on the lab page: a frame that explains goes in the lesson, or
   goes.
 - **The packet's** Part 1 produces exactly the predictions Part 2 compares
@@ -224,33 +263,27 @@ python3 scripts/verify/check_grc.py                 # every flowgraph compiles
 ```
 
 `check_voice.py` runs in CI on every page, so a FAIL there blocks the PR
-anyway; a WARN (passive, money words) is a sentence to read and usually
-rewrite.
+anyway. A WARN on a sentence you wrote is yours to rewrite before the PR.
+Compare the WARN count against `main` and say both numbers in the PR body.
 
-## 4. One review, three lenses, in parallel
+## 4. Read your own draft once against the rules
 
-Start three `reviewer` subagents in one message, so they run at once. Give
-each the page(s), the lab packet source if there is one, the earlier lessons
-the page links to, and exactly one lens:
-
-| Prefix | Lens | Give it |
-| :-- | :-- | :-- |
-| `VOI` | voice | `VOICE.md`, and the reading list in `.claude/skills/voice-sweep/SKILL.md` phase 1 |
-| `WHY` | why | the "Look for" list in `.claude/skills/why-sweep/SKILL.md` phase 1, including recomputing every number |
-| `ILL` | illustration | the ranking list in `.claude/skills/illustration-sweep/SKILL.md` phase 1, and the beat budget |
-
-Merge their findings into one table: rank by student impact, drop
-duplicates, and put each finding's proposed fix in one line. Then **stop
-and wait for Neil's pick**, once, for all three lenses. Fix what he picks,
-rerun section 3, and look at the present-mode screenshot of every frame you
-changed at 390 and 1280.
+Nobody reads the draft for the rules after you. Before the PR, read every
+sentence you wrote, once, with `VOICE.md` and its "Self-check before
+reporting" list open, then the "Look for" list in
+`.claude/skills/why-sweep/SKILL.md` phase 1 and the ranking list in
+`.claude/skills/illustration-sweep/SKILL.md` phase 1. Fix what you find, rerun
+section 3, and look at the present-mode screenshot of every step of every
+frame you wrote or changed, at 390 and 1280. Anything you could not settle
+goes in the PR body as a question.
 
 ## 5. Finish
 
-The PR body lists the review findings fixed and the ones Neil left, every
-number corrected, and anything outside the lesson's files under "For the
-Integrator". A lesson thread does not edit `project/ECE448_PROJECT.md` or the ROADMAP; report status in the PR body.
+The PR body lists the open questions from section 4, the voice WARN count
+before and after, every number corrected, and anything outside the lesson's
+files under "For the Integrator". A lesson thread does not edit
+`project/ECE448_PROJECT.md` or the ROADMAP; report status in the PR body.
 
 After the lesson is taught, what the cadets actually tripped over is the one
-thing no draft review can catch: when Neil reports it, fix the page in a
-short follow-up PR.
+thing no draft can catch: when Neil reports it, fix the page in a short
+follow-up PR.

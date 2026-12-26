@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">Midterm — Fox Hunt and CTF</h1>
 
 <div class="title-rule"></div>
 
 Find a hidden transmitter at 915 MHz with your own PlutoSDR, then find, identify, and decode recorded signals to their flags.
 
-Module 5: Custom Blocks & Midterm · Dr. Neil Rogers
+Module 5: Custom Blocks & Midterm
 ::::
 
 ::::{frame} Learning Objectives
@@ -185,7 +183,7 @@ A flag without its writeup does not count. Partial work on an unsolved challenge
 - The L7 Lab page shows how to play a `.sigmf-data` file through a File Source; the SigMF Source (Minimal) does the same and reads the sample rate for you.
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - Module 6 builds the receivers for real signals: CW, DTMF, HD Radio, PSK, hopping, and more.
 - Keep your midterm flowgraphs; they are a start on Module 6.

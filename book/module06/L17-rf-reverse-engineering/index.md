@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">RF Reverse Engineering</h1>
 
 <div class="title-rule"></div>
 
 Take an unknown signal from spectrum to bits with a PlutoSDR and GNU Radio.
 
-Lesson 17 · Module 6: Waveform Applications & RF Reverse Engineering · Dr. Neil Rogers
+Module 6: Waveform Applications & RF Reverse Engineering · Lesson 17
 ::::
 
 ::::{frame} Slides
@@ -398,7 +396,7 @@ Part 1 of the L17 Lab packet, the Pre-Lab, prepares you for the lab. Do it befor
 - <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">L17 Lab packet (PDF)</a>
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - The L17 Lab hands you a different remote's recording and no description.
 - Lessons 18 and 19 decode signals whose formats are published: ADS-B and AIS.

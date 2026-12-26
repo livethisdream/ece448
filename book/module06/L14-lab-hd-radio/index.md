@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">HD Radio</h1>
 
 <div class="title-rule"></div>
 
 Build a sideband power meter, identify a station's configuration from a capture, and measure a live station on the PlutoSDR.
 
-L14 Lab · Module 6: Waveform Applications & RF Reverse Engineering · Dr. Neil Rogers
+Module 6: Waveform Applications & RF Reverse Engineering · L14 Lab
 ::::
 
 ::::{frame} Learning Objectives
@@ -139,7 +137,7 @@ The Writeup is three questions. The first compares the live station with the les
 - gr-hdradio, for the optional Question 6, is at <a href="https://github.com/livethisdream/gr-hdradio" target="_blank" rel="noopener">github.com/livethisdream/gr-hdradio</a>; its README covers installing it and nrsc5.
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - Lesson 15 recovers the carrier phase and symbol timing of mPSK.
 - Lesson 20 returns to OFDM, with QAM on each subcarrier.

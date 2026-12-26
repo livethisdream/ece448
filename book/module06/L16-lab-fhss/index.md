@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">Frequency Hopping</h1>
 
 <div class="title-rule"></div>
 
 Hop a transmitter and keep a receiver on it.
 
-L16 Lab · Module 6: Waveform Applications & RF Reverse Engineering · Dr. Neil Rogers
+Module 6: Waveform Applications & RF Reverse Engineering · L16 Lab
 ::::
 
 ::::{frame} Learning Objectives
@@ -161,7 +159,7 @@ The Writeup is Question 7, in three parts. Part (a) describes what happened to t
 - <a class="doc-link" href="../../grc/L16-fhss-pluto.grc" download>L16-fhss-pluto.grc</a>: the link on one PlutoSDR, transmitting at 915 MHz into a cable from its TX port to its RX port through a 30 dB attenuator. Needs a PlutoSDR.
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - Lesson 17 takes an unknown signal from capture to bits.
 - A hopper is one of the signals it has to find first.

@@ -8,18 +8,16 @@ nav: SDR & GNU Radio Foundations
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Module 02</div>
-
 <h1 class="frame-title">SDR &amp; GNU Radio Foundations</h1>
 
 <div class="title-rule"></div>
 
 The radio is software now. Meet the hardware, then build your first flowgraph.
 
-Lessons 4–5 · Software Defined Radios · Dr. Neil Rogers
+Module 2 · Lessons 4–5
 ::::
 
-::::{frame} Where This Module Goes
+::::{frame} The Big Picture
 What is inside an SDR, how sample rate and bandwidth trade, and your first GNU Radio flowgraphs against real captured signals.
 ::::
 
@@ -38,17 +36,17 @@ What is inside an SDR, how sample rate and bandwidth trade, and your first GNU R
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L04-sdr-introduction/index.html">
     <span class="mt-kind">Lesson · L4</span>
-    <h4>SDR Introduction</h4>
+    <h2>SDR Introduction</h2>
     <p>The SDR platforms in this course, what is inside them, and the sample-rate, bandwidth, and dynamic-range trade-offs. Objectives 2.1, 2.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="L05-gnu-radio-intro/index.html">
     <span class="mt-kind">Lesson · L5</span>
-    <h4>GNU Radio Introduction</h4>
+    <h2>GNU Radio Introduction</h2>
     <p>GNU Radio Companion from install to a running flowgraph, then a real capture in time and frequency. Objectives 2.3, 2.4.</p>
   </a>
   <a class="mt-card mt-lesson" href="L05-lab-first-flowgraphs/index.html">
     <span class="mt-kind">L5 Lab</span>
-    <h4>First Flowgraphs</h4>
+    <h2>First Flowgraphs</h2>
     <p>Build, run, and inspect your first flowgraphs against a real capture. Objectives 2.3, 2.4.</p>
   </a>
 </div>

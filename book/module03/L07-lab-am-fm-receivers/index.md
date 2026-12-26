@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">AM and FM Receivers</h1>
 
 <div class="title-rule"></div>
 
 Receive a live FM broadcast and decode its RDS data.
 
-L7 Lab · Module 3: Analog Modulation · Dr. Neil Rogers
+Module 3: Analog Modulation · L7 Lab
 ::::
 
 ::::{frame} Learning Objectives
@@ -188,7 +186,7 @@ Do Part 3 after class, with your tables and figures beside you. It asks about th
 I grade each answer on a claim, the evidence from your own tables and figures, the reasoning that connects them, and the uncertainty in your readings.
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :class: read-only
 
 Keep your receiver: Lesson 8's FSK receiver reuses its Quadrature Demod.

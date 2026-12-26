@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">PAM Theory</h1>
 
 <div class="title-rule"></div>
 
 A PAM link in GNU Radio: levels, noise, Gray coding, pulse shaping, the eye, matched filtering, and timing recovery.
 
-Lesson 9 · Module 4: Digital Modulation · Dr. Neil Rogers
+Module 4: Digital Modulation · Lesson 9
 ::::
 
 ::::{frame} Slides
@@ -354,7 +352,7 @@ This lesson follows Dr. Rogers's 2025 PAM slides, <a class="doc-link" href="../.
 | Symbol Sync | timing error detector, loop, interpolator | Gardner, loop bandwidth 0.045 |
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - Lesson 10 sends ASCII text over this PAM link.
 - It adds bytes to bits, a frame marker, and a slicer back to bits.

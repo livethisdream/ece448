@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">CW</h1>
 
 <div class="title-rule"></div>
 
 Key your initials by hand, find where noise, filter width, speed, and tuning stop the decoder, and send CW through a PlutoSDR.
 
-L12 Lab · Module 6: Waveform Applications & RF Reverse Engineering · Dr. Neil Rogers
+Module 6: Waveform Applications & RF Reverse Engineering · L12 Lab
 ::::
 
 ::::{frame} Learning Objectives
@@ -166,7 +164,7 @@ Tutorials this lab follows:
 - PySDR: <a class="doc-link" href="https://pysdr.org/content/filters.html" target="_blank" rel="noopener">Filters</a> and <a class="doc-link" href="https://pysdr.org/content/noise.html" target="_blank" rel="noopener">Noise and dB</a>.
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - Lesson 13 decodes DTMF, two tones at a time.
 - Lesson 17 receives other on-off keyed signals: remotes.

@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""ECE 448 title-page hero figures: one picture per lesson, for the right half of the
+title frame.
+
+Neil, 2026-12-24, on what a title page is for: "should it have an image for
+eye candy? I think yes", and of the three ways to get one, "Purpose-made hero
+figure". A hero is drawn to be looked at while cadets walk in, so it carries
+no labels, no axes, and no caption. It shows the lesson's subject in the
+lesson's own drawing style and colors: blue for the thing itself, purple and
+teal where two things need telling apart.
+
+    python scripts/graphics/hero_figures.py          # all
+    python scripts/graphics/hero_figures.py L02      # one
+
+Output: book/extras/viz/img/LNN-hero.svg, transparent, so it sits on the
+light and the dark page alike. Use mid-tones; a near-black or near-white
+stroke disappears on one of the two.
+"""
+from __future__ import annotations
+import io
+import sys
+from pathlib import Path
+
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.colors import to_rgba
+
+
+from matplotlib.patches import Circle
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from svg_font_stack import apply_font_stack  # noqa: E402
+
+BLUE = "#2f7fc4"      # mid blue: reads on white and on the dark page
+PURPLE = "#a04f93"
+TEAL = "#1f8a9c"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "book/extras/viz/img"
+
+plt.rcParams.update({"svg.fonttype": "none"})
+
+
+def save(fig, name):
+    buf = io.StringIO()
+    fig.savefig(buf, format="svg", bbox_inches="tight", pad_inches=0.02, transparent=True)
+    plt.close(fig)
+    (OUT / name).write_text(apply_font_stack(buf.getvalue()), encoding="utf-8")
+    print("wrote", OUT / name)
+
+
+def l02():
+    """Lesson 2, the link budget: a wave leaves the transmitting antenna and
+    weakens as it spreads, until a dish collects what reaches it."""
+    fig, ax = plt.subplots(figsize=(7.0, 5.6))
+    ax.set_aspect("equal"); ax.axis("off")
+    x0, y0 = 0.0, 5.0                              # the radiating element
+    # wavefronts: each one longer, thinner, and fainter than the last
+    n = 11
+    for k in range(n):
+        r = 0.85 + 0.72 * k
+        t = np.radians(np.linspace(-37, 28, 90))
+        ax.plot(x0 + r * np.cos(t), y0 + r * np.sin(t), lw=6.2 / (1 + 0.36 * k),
+                color=to_rgba(BLUE, 0.95 - 0.055 * k), solid_capstyle="round")
+    # transmitter: a mast on a lattice tower
+    ax.plot([x0, x0], [y0 - 0.75, y0 + 0.75], color=PURPLE, lw=8, solid_capstyle="round")
+    top, bot, h0, h1 = 0.16, 0.95, y0 - 0.95, 0.0
+    lev = np.linspace(0, 1, 6)
+    hw = lambda u: top + (bot - top) * u
+    yy = lambda u: h0 + (h1 - h0) * u
+    for s in (-1, 1):
+        ax.plot([x0 + s * top, x0 + s * bot], [h0, h1], color=PURPLE, lw=3.4, solid_capstyle="round")
+    for i, (a, b) in enumerate(zip(lev[:-1], lev[1:])):
+        for s in (-1, 1):
+            ax.plot([x0 - s * hw(a), x0 + s * hw(b)], [yy(a), yy(b)], color=to_rgba(PURPLE, 0.7), lw=1.8)
+        ax.plot([x0 - hw(b), x0 + hw(b)], [yy(b)] * 2, color=to_rgba(PURPLE, 0.7), lw=1.8)
+    # receiver: a dish on a tripod, facing the transmitter
+    vx, vy, foc = 9.35, 1.75, 0.95
+    ang = np.arctan2(y0 - vy, x0 - vx)
+    u, v = np.array([np.cos(ang), np.sin(ang)]), np.array([-np.sin(ang), np.cos(ang)])
+    q = np.linspace(-1.35, 1.35, 60)
+    pts = np.array([vx, vy]) + np.outer(q ** 2 / (4 * foc), u) + np.outer(q, v)
+    ax.fill(pts[:, 0], pts[:, 1], color=to_rgba(TEAL, 0.22), lw=0)
+    ax.plot(pts[:, 0], pts[:, 1], color=TEAL, lw=7, solid_capstyle="round")
+    f = np.array([vx, vy]) + foc * u
+    for e in (pts[0], pts[-1]):
+        ax.plot([e[0], f[0]], [e[1], f[1]], color=to_rgba(TEAL, 0.8), lw=2)
+    ax.plot(*f, "o", ms=11, color=TEAL)
+    base = np.array([vx, vy]) - 0.12 * u
+    ax.plot([base[0], base[0] + 0.1], [base[1], 0.85], color=TEAL, lw=5, solid_capstyle="round")
+    for dx in (-0.55, 0.1, 0.75):
+        ax.plot([base[0] + 0.1, base[0] + 0.1 + dx], [0.85, 0], color=TEAL, lw=3.4, solid_capstyle="round")
+    ax.set_xlim(-1.1, 10.6); ax.set_ylim(-0.15, 9.1)
+    save(fig, "L02-hero.svg")
+
+
+def l03():
+    """Lesson 3, signal space: 8-PSK received through noise. Each point has
+    become a cloud, the boundaries run between the clouds, and the few samples
+    that strayed into a neighbor's region stand out."""
+    rng = np.random.default_rng(3)
+    fig, ax = plt.subplots(figsize=(6.4, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    ang = np.pi / 4 * np.arange(8) + np.pi / 8
+    c = np.exp(1j * ang)
+    for a in ang + np.pi / 8:                      # the decision boundaries
+        ax.plot([0.12 * np.cos(a), 1.62 * np.cos(a)], [0.12 * np.sin(a), 1.62 * np.sin(a)],
+                color=TEAL, lw=2.0, alpha=0.6, solid_capstyle="round")
+    for p in c:                                    # a soft glow behind each cloud
+        for r in np.linspace(0.36, 0.08, 8):
+            ax.add_patch(Circle((p.real, p.imag), r, fc=BLUE, ec="none", alpha=0.045))
+    k = np.repeat(np.arange(8), 52)
+    z = c[k] + 0.155 * (rng.standard_normal(k.size) + 1j * rng.standard_normal(k.size))
+    wrong = np.argmin(np.abs(z[:, None] - c[None, :]), axis=1) != k
+    ax.scatter(z[~wrong].real, z[~wrong].imag, s=26, color=BLUE, alpha=0.62, lw=0)
+    ax.scatter(z[wrong].real, z[wrong].imag, s=62, color=PURPLE, lw=0, zorder=4)
+    ax.scatter(c.real, c.imag, s=210, color=BLUE, edgecolor="white", lw=2.2, zorder=5)
+    ax.set_xlim(-1.65, 1.65); ax.set_ylim(-1.65, 1.65)
+    save(fig, "L03-hero.svg")
+
+
+if __name__ == "__main__":
+    FIGS = {k.upper(): f for k, f in list(globals().items())
+            if k[0] == "l" and k[1:].isdigit()}
+    for key in (sys.argv[1:] or FIGS):
+        FIGS[key.upper()]()

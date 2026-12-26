@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">SDR Introduction</h1>
 
 <div class="title-rule"></div>
 
 One USB radio receives broadcast FM, aircraft, and key fobs, because software decides what to do with its samples.
 
-Lesson 4 · Module 2: SDR & GNU Radio Foundations · Dr. Neil Rogers
+Module 2: SDR & GNU Radio Foundations · Lesson 4
 ::::
 
 ::::{frame} Slides
@@ -357,7 +355,7 @@ This lesson follows Dr. Rogers's 2025 slides and these pages:
 | Clipping | strongest signal above 0 dBFS | false signals across the band |
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - Lesson 5 installs GNU Radio and builds the first flowgraphs.
 - It shows complex sampling, aliasing, and gain on a live PlutoSDR.

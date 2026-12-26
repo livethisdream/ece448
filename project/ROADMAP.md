@@ -1,6 +1,6 @@
 # ECE 448 roadmap
 
-Last updated 2026-11-21. Read with ECE 444's `project/ROADMAP.md`, whose
+Last updated 2026-12-26. Read with ECE 444's `project/ROADMAP.md`, whose
 working rules apply here.
 
 ## Course philosophy (Neil, 2026-10-17)
@@ -316,7 +316,7 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     **No Hardware?** (448's version: the SigMF recording or the simulated
     flowgraph a cadet uses without a working PlutoSDR or signal), **Your
     Part 2 Entries**, **Lab Packet**, **For Part 3** (only what the analysis
-    asks for), and a one-line **Looking Ahead**. No step states a value Part
+    asks for), and a one-line **What's Next**. No step states a value Part
     1 predicts; it says to compare with the prediction. **No teaching on the
     lab page**: a frame that explains goes in the lesson, or goes. Every
     entry box's label reads `Step N: what it is (unit)`.
@@ -412,6 +412,24 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     - Module 5: L11 Lab.
     - Module 6: L12 Lab, L13 Lab, L14 Lab, L15 Lab, L16 Lab, L17 Lab, and
       the L18–L19 Lab.
+
+### The ECE 343 lesson format (Neil, 2026-12-26)
+
+448's site follows ECE 343: step frames, the takeaway bar, four layouts, a
+title page with a hero figure, and the pen. `CLAUDE.md`, "Converting a
+lesson", holds the rules. The decisions specific to 448:
+
+- **Assignments, not problems.** "There won't be many practice problems here -
+  every lesson will bring an assignment associated with finishing what we
+  started, or modifying it." So 448 has no solution-release machinery.
+- **Math.** Every step of the math already in a lesson is shown; no derivation
+  is added.
+- **Screenshots.** "Real GNURadio screenshots are important": they stay, in GNU
+  Radio's own colors.
+- **Old decks** leave the lesson pages and stay on the Materials page.
+- **Labs** take the shell, title page, and colors only.
+- **Order.** L2 and L3 are the pilot. After Neil has looked at them, L1 and the
+  rest follow about three at a time, one PR a batch.
 
 ## Lesson list (approved by Neil, 2026-10-17)
 
@@ -618,7 +636,6 @@ is the Integrator, as in ECE 444 (`project/ROADMAP.md` sections 1-3 there).
 | What | Path |
 | :-- | :-- |
 | the lesson page and its lab page | `book/moduleMM/LNN-*/index.md` |
-| its deck | `book/extras/slides/LNN-*.md` and the generated `.html` |
 | its lab packet | `latex/ECE448_Lab_LNN_*.tex` and the blank PDF in `book/extras/labs/`; the KEY to `ECE448-faculty/lab-keys/` |
 | its figures | `book/extras/{viz/img,slides/fig,slides/img/NN-*}/LNN-*` and `scripts/graphics/lNN_figures.py` |
 | its flowgraphs and scripts | `book/extras/grc/LNN-*` |
@@ -630,10 +647,10 @@ thread lists what it needs under "For the Integrator" in its PR body.
 
 **Every lesson PR carries, before it opens:**
 
-1. A frame page within 20 beats and 40 words a frame, opening from the
+1. A step-frame page ("The ECE 343 lesson format") within the budgets, opening from the
    signal and closing with an application frame on the SDR or in GNU Radio.
-2. The deck and, where the lesson has a lab, the packet. No practice set
-   (retired 2026-11-21).
+2. Where the lesson has a lab, the packet. No deck (retired 2026-12-26) and
+   no practice set (retired 2026-11-21).
 3. Every flowgraph normalized, compiled, and, if it needs no hardware, run
    for its screenshots (CLAUDE.md, "Flowgraphs").
 4. `mech_check.sh NN <slug>` with 0 failures, which includes the phone-math

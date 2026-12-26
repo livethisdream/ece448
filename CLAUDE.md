@@ -61,13 +61,49 @@ so change them together with the manifest.
 
 ## Converting a lesson
 
-**Write it with the `write-lesson` skill** (Neil, 2026-11-04, from ECE 444:
-"why not just build those rules into the creation of lessons?"). A new or
-rewritten lesson or lab page applies the voice, why, and illustration rules
-while it is written, then runs one review with the three lenses in parallel
-and stops once for Neil's pick; the three sweep skills are for pages written
-before it. `scripts/verify/check_voice.py` holds the mechanical rules and
-runs in CI on every page, so a FAIL blocks the PR.
+**ECE 343 is the reference for the lesson format** (Neil, 2026-12-26).
+`livethisdream/ece343` built the step frames, the four layouts, the title page
+with a hero figure, and the pen; 448's copy is 343's with the names changed.
+
+**Write it with the `write-lesson` skill** (Neil, 2026-11-04: "why not just
+build those rules into the creation of lessons?"). Anything a cadet reads,
+from a whole lesson to one added frame, follows the voice, why, and
+illustration rules while it is written, and **there is no review pass
+afterwards** (Neil, 2026-12-18). `scripts/verify/check_voice.py` holds the
+mechanical rules and runs in CI on every page, so a FAIL blocks the PR.
+
+**Step frames** (Neil, 2026-12-22, on 343: slides "need to have explanations
+or descriptions of each step that build with the slide", and "no slide should
+be a wall of text"). A method, a signal chain, a worked example, or a
+derivation is `:::{step} <sentence>` blocks beside a figure, with a
+`:::{takeaway}` bar where one sentence carries the result; present mode shows
+one step per advance. A frame's `:class:` picks the layout (beside a figure,
+`chain`, `compare`, `figure-first`), and no more than two frames in a row
+share one. An example-problem frame is the statement alone with open space;
+its solution is in the reading text. `VOICE.md` rules 13, 44, and 45 hold the
+rules. **L2 and L3 are the pilot**; the rest move about three at a time, in
+lesson order.
+
+- **Math** (Neil, 2026-12-26): every step of the math a lesson already has is
+  shown, and no derivation is added.
+- **Color**: purple and teal only, and only where the figure draws the same
+  quantity in that color. A real GNU Radio screenshot keeps its own colors
+  ("real GNURadio screenshots are important").
+- **No shadow on a card** (Neil, 2026-12-26: "The cards have a really thick
+  shadow"): a thin border only. Menus and the pen bar, which float, keep one.
+- **Title page**: the title, one sentence on what today is for, then
+  `Module N: Name · Lesson N`. No names. A converted lesson adds `title-art`
+  and a hero from `scripts/graphics/hero_figures.py`. The closing frame is
+  "What's Next".
+- **The pen** (`book/_static/ink.js`): `W` turns it on in present mode, `1`-`4`
+  pick a color, `E` erases, `B` is a blank board, `X` exports the lesson with
+  the ink as a PDF. Ink stays in the browser tab.
+- **The old reveal.js decks** are listed on `book/materials.md` and come off a
+  lesson's page when it converts (Neil, 2026-12-26).
+- **Assignments** (Neil, 2026-12-26): "every lesson will bring an assignment
+  associated with finishing what we started, or modifying it."
+- **Lab pages** take the shell, the title page, and the colors, and otherwise
+  follow the lab rules below.
 
 Lessons move to the 444 format one at a time, in teaching order. A converted
 lesson replaces its generated page with a real frame lesson, following 444's

@@ -7,7 +7,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --purple:#8e3a80; --teal:#0b6b7d; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -24,10 +24,12 @@
         border:1px solid var(--edge2); border-radius:6px; background:#eef4fa; }
   .ro .k { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink3); white-space:nowrap; }
   .ro .v { font-size:14px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--navy); }
-  .ro.good { background:rgba(63,125,52,0.12); border-color:rgba(63,125,52,0.35); }
-  .ro.good .v { color:var(--grn); }
-  .ro.bad { background:rgba(176,30,36,0.10); border-color:rgba(176,30,36,0.30); }
-  .ro.bad .v { color:var(--red); }
+  /* The margin takes the color of its bracket. The box is tinted at 10 dB or
+     more and dashed and gray when the link does not close. */
+  #ro-m .v { color:var(--teal); }
+  .ro.good { background:rgba(11,107,125,0.13); border-color:rgba(11,107,125,0.45); }
+  .ro.bad { background:#fff; border-style:dashed; border-color:var(--ink3); }
+  #ro-m.bad .v { color:var(--ink3); }
   .row { display:flex; gap:6px; justify-content:center; }
   button { font:inherit; font-size:11.5px; font-weight:600; color:var(--navy); background:#fff; border:1px solid var(--edge2); border-radius:14px; padding:3px 10px; cursor:pointer; }
   button:hover { background:var(--bg); }
@@ -50,7 +52,7 @@
   </div>
 
   <div class="readouts">
-    <div class="ro"><span class="k">path loss</span><span class="v" id="o-fspl">—</span></div>
+    <div class="ro"><span class="k">path loss</span><span class="v" id="o-fspl" style="color:var(--purple)">—</span></div>
     <div class="ro"><span class="k">received</span><span class="v" id="o-pr">—</span></div>
     <div class="ro"><span class="k">noise floor</span><span class="v" id="o-fl">—</span></div>
     <div class="ro"><span class="k">SNR</span><span class="v" id="o-snr">—</span></div>
@@ -164,22 +166,22 @@ function draw() {
 
   // floor and sensitivity
   ctx.setLineDash([6, 4]); ctx.lineWidth = 1.8;
-  ctx.strokeStyle = '#b01e24';
+  ctx.strokeStyle = '#5b6573';
   ctx.beginPath(); ctx.moveTo(mL, Y(d.floor)); ctx.lineTo(mL + pW, Y(d.floor)); ctx.stroke();
-  ctx.setLineDash([2, 4]); ctx.strokeStyle = '#8a5a00';
+  ctx.setLineDash([2, 4]); ctx.strokeStyle = '#004a85';
   ctx.beginPath(); ctx.moveTo(mL, Y(d.sens)); ctx.lineTo(mL + pW, Y(d.sens)); ctx.stroke();
   ctx.setLineDash([]);
   // Each label sits on the side of its line away from the other line, so the
   // two never overprint, including when the sensitivity is below the floor.
   const sensAbove = d.sens >= d.floor;
-  txt('noise floor', mL + 6, Y(d.floor) + (sensAbove ? 9 : -9), 10.5, '#b01e24', 'left', true);
-  txt('sensitivity', mL + 6, Y(d.sens) + (sensAbove ? -9 : 9), 10.5, '#8a5a00', 'left', true);
+  txt('noise floor', mL + 6, Y(d.floor) + (sensAbove ? 9 : -9), 10.5, '#5b6573', 'left', true);
+  txt('sensitivity', mL + 6, Y(d.sens) + (sensAbove ? -9 : 9), 10.5, '#004a85', 'left', true);
 
   // the level steps: Tx, after the Tx antenna (losses come off at Rx in), after the path, Rx input
   const stages = [
     ['Tx', state.pt, '#004a85'],
     ['+ Tx ant', d.eirp, '#004a85'],
-    ['path', d.eirp - d.fspl, '#8a5a00'],
+    ['path', d.eirp - d.fspl, '#8e3a80'],
     ['Rx in', d.pr, '#0067b9'],
   ];
   const sw = pW / stages.length;
@@ -193,7 +195,12 @@ function draw() {
     ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(xa, Y(lv)); ctx.lineTo(xb, Y(lv)); ctx.stroke();
     const above = Y(lv) - 10 > mT + 2;
-    txt(M(lv), (xa + xb) / 2, above ? Y(lv) - 10 : Y(lv) + 12, 11.5, col, 'center', true);
+    // a white halo, so a level near the floor or the sensitivity stays readable over its line
+    const ty = above ? Y(lv) - 10 : Y(lv) + 12;
+    ctx.font = '700 11.5px ' + SANS; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+    ctx.strokeText(M(lv), (xa + xb) / 2, ty);
+    txt(M(lv), (xa + xb) / 2, ty, 11.5, col, 'center', true);
     txt(name, (xa + xb) / 2, h - 9, 11, '#15202b', 'center');
     prev = lv;
   });
@@ -201,11 +208,11 @@ function draw() {
   // margin bracket at the right
   const xm = mL + pW + 14;
   const ok = d.margin >= 0;
-  ctx.strokeStyle = ok ? '#3f7d34' : '#b01e24'; ctx.lineWidth = 3;
+  ctx.strokeStyle = ok ? '#0b6b7d' : '#5b6573'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(xm, Y(d.pr)); ctx.lineTo(xm, Y(d.sens)); ctx.stroke();
   const ym = (Y(d.pr) + Y(d.sens)) / 2;
-  txt('margin', xm + 8, ym - 8, 11, ok ? '#3f7d34' : '#b01e24', 'left', true);
-  txt(M(d.margin) + ' dB', xm + 8, ym + 8, 11, ok ? '#3f7d34' : '#b01e24', 'left', true);
+  txt('margin', xm + 8, ym - 8, 11, ok ? '#0b6b7d' : '#5b6573', 'left', true);
+  txt(M(d.margin) + ' dB', xm + 8, ym + 8, 11, ok ? '#0b6b7d' : '#5b6573', 'left', true);
 
   document.getElementById('o-fspl').textContent = d.fspl.toFixed(1) + ' dB';
   document.getElementById('o-pr').textContent = M(d.pr) + ' dBm';

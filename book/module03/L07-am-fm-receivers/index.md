@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">AM and FM Receivers</h1>
 
 <div class="title-rule"></div>
 
 We build FM and AM receivers and compare the two in noise.
 
-Lesson 7 · Module 3: Analog Modulation · Dr. Neil Rogers
+Module 3: Analog Modulation · Lesson 7
 ::::
 
 ::::{frame} Slides
@@ -367,7 +365,7 @@ Run `L07-fm-test-tx.grc` and `L07-am-test-tx.grc` once before the period too, as
 - <a class="doc-link" href="../L07-lab-am-fm-receivers/index.html">L7 Lab page</a>
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - The L7 Lab plays your L5 capture, then receives live FM, RDS, and ATIS.
 - Lesson 8 sends bits by switching frequency: FSK.

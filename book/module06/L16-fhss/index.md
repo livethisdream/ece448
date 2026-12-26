@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">Frequency Hopping</h1>
 
 <div class="title-rule"></div>
 
 An FHSS transmitter and receiver that stay on the same hop sequence.
 
-Lesson 16 · Module 6: Waveform Applications & RF Reverse Engineering · Dr. Neil Rogers
+Module 6: Waveform Applications & RF Reverse Engineering · Lesson 16
 ::::
 
 ::::{frame} Slides
@@ -351,7 +349,7 @@ Part 1 of the L16 Lab packet, the Pre-Lab, prepares you for the lab. Do it befor
 - <a class="doc-link" href="../../labs/ECE448_Lab_L16_FHSS_blank.pdf" target="_blank" rel="noopener">L16 Lab packet (PDF)</a>
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - The L16 Lab builds a hopper and a de-hopper, measures jamming and sync, and runs the link on a PlutoSDR.
 - Lesson 17 takes an unknown signal from spectrum to bits.

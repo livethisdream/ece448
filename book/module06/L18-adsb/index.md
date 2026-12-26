@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">ADS-B</h1>
 
 <div class="title-rule"></div>
 
 We generate ADS-B messages as pulses, receive them on a PlutoSDR at 1090 MHz, and decode each aircraft with gr-adsb.
 
-Lesson 18 · Module 6: Waveform Applications & RF Reverse Engineering · Dr. Neil Rogers
+Module 6: Waveform Applications & RF Reverse Engineering · Lesson 18
 ::::
 
 ::::{frame} Slides
@@ -303,7 +301,7 @@ Part 1 of the L18–L19 Lab packet, the Pre-Lab, prepares you for the lab. Do it
 - <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSBAIS_blank.pdf" target="_blank" rel="noopener">L18–L19 Lab packet (PDF)</a>
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - Lesson 19 decodes AIS, the ships' version of ADS-B.
 - The L18–L19 Lab decodes live aircraft and a recording of ships.

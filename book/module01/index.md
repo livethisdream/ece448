@@ -8,18 +8,16 @@ nav: Foundations of Detection & Link Budgets
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Module 01</div>
-
 <h1 class="frame-title">Foundations of Detection &amp; Link Budgets</h1>
 
 <div class="title-rule"></div>
 
 Will the link close? The few numbers you need before hardware touches a signal.
 
-Lessons 1–3 · Software Defined Radios · Dr. Neil Rogers
+Module 1 · Lessons 1–3
 ::::
 
-::::{frame} Where This Module Goes
+::::{frame} The Big Picture
 Noise figure, the link budget, and signal space: just enough to tell whether a link will work and to read a constellation.
 ::::
 
@@ -37,17 +35,17 @@ Noise figure, the link budget, and signal space: just enough to tell whether a l
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L01-course-intro/index.html">
     <span class="mt-kind">Lesson · L1</span>
-    <h4>Course Introduction</h4>
+    <h2>Course Introduction</h2>
     <p>What an SDR is, the signals around you, and how the course is run.</p>
   </a>
   <a class="mt-card mt-lesson" href="L02-noise-figure-link-budget/index.html">
     <span class="mt-kind">Lesson · L2</span>
-    <h4>Noise Figure and Link Budget</h4>
+    <h2>Noise Figure and Link Budget</h2>
     <p>Noise figure through a receiver chain, and the link budget that says whether a signal will arrive. Objectives 1.1, 1.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="L03-signal-space/index.html">
     <span class="mt-kind">Lesson · L3</span>
-    <h4>Signal Space</h4>
+    <h2>Signal Space</h2>
     <p>Basis functions, constellations, and decision regions: the picture every digital receiver works from. Objective 1.3.</p>
   </a>
 </div>

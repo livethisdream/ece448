@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">ADS-B and AIS</h1>
 
 <div class="title-rule"></div>
 
 Decode the aircraft overhead with your own PlutoSDR and gr-adsb receiver, and a recording of ships with your own AIS receiver.
 
-L18–L19 Lab · Module 6: Waveform Applications & RF Reverse Engineering · Dr. Neil Rogers
+Module 6: Waveform Applications & RF Reverse Engineering · L18–L19 Lab
 ::::
 
 ::::{frame} Learning Objectives
@@ -124,7 +122,7 @@ The Writeup is Question 9, in three parts. Part (a) compares your two receivers 
 - <a href="https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx" target="_blank" rel="noopener">ITU table of Maritime Identification Digits</a>, for the ships' flags.
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - Lesson 20 turns to QAM and OFDM.
 - The final project is an SDR application of your own.

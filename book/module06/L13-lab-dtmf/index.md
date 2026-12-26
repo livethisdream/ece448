@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">DTMF</h1>
 
 <div class="title-rule"></div>
 
 Build a DTMF keypad, decode a capture whose number you do not know, find where the decoder fails, and decode a real phone.
 
-L13 Lab · Module 6: Waveform Applications & RF Reverse Engineering · Dr. Neil Rogers
+Module 6: Waveform Applications & RF Reverse Engineering · L13 Lab
 ::::
 
 ::::{frame} Learning Objectives
@@ -171,7 +169,7 @@ Tutorials this lab follows:
 - <a class="doc-link" href="https://github.com/EliasOenal/multimon-ng" target="_blank" rel="noopener">multimon-ng</a>: the ready-made decoder from the 2025 deck.
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - Lesson 14 receives HD Radio beside an FM station.
 - Lesson 17 takes an unknown signal from the spectrum to its bits.

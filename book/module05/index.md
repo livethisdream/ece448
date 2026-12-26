@@ -8,18 +8,16 @@ nav: Custom Blocks & Midterm
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Module 05</div>
-
 <h1 class="frame-title">Custom Blocks &amp; Midterm</h1>
 
 <div class="title-rule"></div>
 
 When GNU Radio does not have the block, write it.
 
-Lesson 11 · Software Defined Radios · Dr. Neil Rogers
+Module 5 · Lesson 11
 ::::
 
-::::{frame} Where This Module Goes
+::::{frame} The Big Picture
 Out-of-tree modules and custom Python blocks, then the midterm: a fox hunt for a hidden transmitter and a capture-the-flag.
 ::::
 
@@ -38,17 +36,17 @@ Out-of-tree modules and custom Python blocks, then the midterm: a fox hunt for a
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L11-custom-blocks/index.html">
     <span class="mt-kind">Lesson · L11</span>
-    <h4>Out-of-Tree Modules and Custom Blocks</h4>
+    <h2>Out-of-Tree Modules and Custom Blocks</h2>
     <p>Package a GNU Radio out-of-tree module and write your own Python block. Objectives 5.1, 5.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="L11-lab-custom-block/index.html">
     <span class="mt-kind">L11 Lab</span>
-    <h4>Custom Block</h4>
+    <h2>Custom Block</h2>
     <p>Write a custom block and use it in a working flowgraph. Objectives 5.1, 5.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="midterm/index.html">
     <span class="mt-kind">Midterm</span>
-    <h4>Fox Hunt and CTF</h4>
+    <h2>Fox Hunt and CTF</h2>
     <p>A fox hunt for a hidden transmitter at 915 MHz, and a capture-the-flag of recorded signals. Objectives 5.3, 5.4.</p>
   </a>
 </div>

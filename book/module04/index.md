@@ -8,18 +8,16 @@ nav: Digital Modulation
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Module 04</div>
-
 <h1 class="frame-title">Digital Modulation</h1>
 
 <div class="title-rule"></div>
 
 From bits to waveforms and back: FSK and PAM, end to end.
 
-Lessons 8–10 · Software Defined Radios · Dr. Neil Rogers
+Module 4 · Lessons 8–10
 ::::
 
-::::{frame} Where This Module Goes
+::::{frame} The Big Picture
 FSK and PAM from the flowgraph up: pulse shaping, matched filtering, and timing recovery, finishing with a link that carries ASCII text.
 ::::
 
@@ -38,17 +36,17 @@ FSK and PAM from the flowgraph up: pulse shaping, matched filtering, and timing 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L08-fsk/index.html">
     <span class="mt-kind">Lesson · L8</span>
-    <h4>FSK</h4>
+    <h2>FSK</h2>
     <p>An FSK transmitter and receiver in GNU Radio. Objective 4.1.</p>
   </a>
   <a class="mt-card mt-lesson" href="L08-lab-fsk/index.html">
     <span class="mt-kind">L8 Lab</span>
-    <h4>FSK</h4>
+    <h2>FSK</h2>
     <p>Send and receive data over an FSK link. Objective 4.1.</p>
   </a>
   <a class="mt-card mt-lesson" href="L09-pam-theory/index.html">
     <span class="mt-kind">Lesson · L9</span>
-    <h4>PAM Theory</h4>
+    <h2>PAM Theory</h2>
     <p>Pulse shaping, symbol rate, bandwidth, matched filtering, and timing recovery. Objectives 4.2, 4.3.</p>
   </a>
 </div>
@@ -59,12 +57,12 @@ FSK and PAM from the flowgraph up: pulse shaping, matched filtering, and timing 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L10-ascii-pam/index.html">
     <span class="mt-kind">Lesson · L10</span>
-    <h4>ASCII over PAM</h4>
+    <h2>ASCII over PAM</h2>
     <p>A PAM link that carries ASCII text end to end. Objective 4.4.</p>
   </a>
   <a class="mt-card mt-lesson" href="L10-lab-pam-link/index.html">
     <span class="mt-kind">L10 Lab</span>
-    <h4>PAM Link</h4>
+    <h2>PAM Link</h2>
     <p>Send ASCII text over a PAM link, end to end. Objective 4.4.</p>
   </a>
 </div>

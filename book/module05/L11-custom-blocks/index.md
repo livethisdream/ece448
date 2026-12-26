@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">Out-of-Tree Modules and Custom Blocks</h1>
 
 <div class="title-rule"></div>
 
 A block of our own, packaged with gr_modtool: an Energy Detector that turns a keyed carrier into a key.
 
-Lesson 11 · Module 5: Custom Blocks & Midterm · Dr. Neil Rogers
+Module 5: Custom Blocks & Midterm · Lesson 11
 ::::
 
 ::::{frame} Slides
@@ -379,7 +377,7 @@ Part 1 of the L11 Lab packet is two entries in Table A, worked out before the la
 - <a class="doc-link" href="../L11-lab-custom-block/index.html">L11 Lab page</a>
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :class: read-only
 
 In the L11 Lab you write the block that reads a recorded key whose bits are in the lengths of its levels, not in samples at a fixed rate, and the encoder that sends your own line in the same code. Lesson 12, on CW, receives Morse code, whose receiver tells a dit from a dah by the timing of the key, as the Key Timer does.

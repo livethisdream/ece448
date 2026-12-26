@@ -116,6 +116,7 @@
   <div class="pop" id="toolspop" role="group" aria-label="Presenter tools" hidden>
     <button id="btnLaser" type="button" aria-pressed="false">laser<kbd>L</kbd></button>
     <button id="btnSpot" type="button" aria-pressed="false">spotlight<kbd>S</kbd></button>
+    <button id="btnInk" type="button" aria-pressed="false">pen<kbd>W</kbd></button>
     <button id="btnFull" type="button">fullscreen<kbd>F</kbd></button>
     <button id="btnHelp" type="button" data-help>help<kbd>?</kbd></button>
   </div>
@@ -136,6 +137,11 @@
 
 <script src="{{ asset('_static/shell.js') }}"></script>
 <script src="{{ asset('_static/frames.js') }}"></script>
+<script src="{{ asset('_static/ink.js') }}"></script>
+{#- Lab records: the Part 2 entry boxes on a lab page and its summary frame,
+    which writes them into the packet PDF (pdf-lib, loaded only on demand).
+    A no-op on a page without .rec blocks. -#}
+<script src="{{ asset('_static/records.js') }}"></script>
 {#- viz-autosize sizes each widget iframe to its content. Reading pages have
     always loaded it; frame pages never did, so every widget iframe on a frame
     lesson stayed pinned to the one hardcoded height in the markup -- correct at
@@ -146,9 +152,5 @@
     the iframe its true height trades an inner scrollbar for a frame whose
     bottom is simply gone in present mode. -#}
 <script src="{{ asset('_static/viz-autosize.js') }}"></script>
-{#- Lab records: the Part 2 entry boxes on a lab page and its summary frame,
-    which writes them into the packet PDF (pdf-lib, loaded only on demand).
-    A no-op on a page without .rec blocks. -#}
-<script src="{{ asset('_static/records.js') }}"></script>
 </body>
 </html>

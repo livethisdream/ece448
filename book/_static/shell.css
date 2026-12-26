@@ -49,8 +49,8 @@
   /* Table skin. custom.css styles the tables and used to hardcode these as
      light-mode literals -- including `color:#000 !important` on every cell,
      which went invisible the moment the palette flipped. Tokens instead. */
-  --tbl-head:     #0067b9;
-  --tbl-head-ink: #ffffff;
+  --tbl-head:     transparent;
+  --tbl-head-ink: #004a85;
   --tbl-stripe:   #f5f9fc;
   --tbl-hover:    #f0f5fa;
   --tbl-rule:     #b9d2e5;
@@ -83,7 +83,7 @@
     --rail:        rgba(140, 196, 238, 0.16);
     --shadow:      0 1px 2px rgba(0, 0, 0, .35), 0 10px 30px rgba(0, 0, 0, .30);
     --card-rule:   rgba(140, 196, 238, 0.18);
-    --card-shadow: var(--shadow);
+    --card-shadow: none;
     --card-title:  #b4d4f0;
     --card-foot:   #1d7a4d;
     --key-ink:     #a9b4c0;
@@ -91,7 +91,7 @@
     --key-soft:    rgba(169, 180, 192, 0.10);
     --fig-far:     #1d3350;
     --fig-line:    #93a3b5;
-    --tbl-head:     #17334f;
+    --tbl-head:     transparent;
     --tbl-head-ink: #cfe4f6;
     --tbl-stripe:   rgba(140, 196, 238, 0.07);
     --tbl-hover:    rgba(140, 196, 238, 0.13);
@@ -117,7 +117,7 @@
   --rail:        rgba(140, 196, 238, 0.16);
   --shadow:      0 1px 2px rgba(0, 0, 0, .35), 0 10px 30px rgba(0, 0, 0, .30);
   --card-rule:   rgba(140, 196, 238, 0.18);
-  --card-shadow: var(--shadow);
+  --card-shadow: none;
   --card-title:  #b4d4f0;
   --card-foot:   #1d7a4d;
   --key-ink:     #a9b4c0;
@@ -125,7 +125,7 @@
   --key-soft:    rgba(169, 180, 192, 0.10);
   --fig-far:     #1d3350;
   --fig-line:    #93a3b5;
-  --tbl-head:     #17334f;
+  --tbl-head:     transparent;
   --tbl-head-ink: #cfe4f6;
   --tbl-stripe:   rgba(140, 196, 238, 0.07);
   --tbl-hover:    rgba(140, 196, 238, 0.13);
@@ -201,8 +201,8 @@ li::marker { color: var(--blue); }
 /* ---- callout -------------------------------------------------------- */
 .callout {
   background: var(--soft);
-  border-left: 4px solid var(--blue);
-  border-radius: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
   padding: clamp(.8rem, 2vh, 1.15rem) clamp(1rem, 2.4vw, 1.5rem);
   display: flex; flex-direction: column; gap: .6em;
 }
@@ -345,6 +345,13 @@ figcaption { color: var(--muted); font-size: var(--step--1); max-width: 62ch; }
   border-color: var(--key-ink);
 }
 
+/* A solutions PDF that has not posted yet (book/_ext/practice_release.py).
+   Plain text, not a pill: there is nothing to click. */
+.doc-pending {
+  display: inline-flex; align-items: center;
+  font-size: var(--step--1); line-height: 1.35; color: var(--key-ink);
+}
+
 /* A row of them, not a bulleted list. `:class: doc-links` on the frame (or
    on any container) turns the list it wraps into the row; the chips wrap to
    the next line on a phone rather than overflowing the frame. */
@@ -475,7 +482,7 @@ td .doc-link.doc-key:hover, th .doc-link.doc-key:hover {
 }
 .hud button:hover { color: var(--ink); background: var(--soft); }
 .hud button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.hud button[aria-pressed="true"] { color: var(--red); background: var(--soft-red); font-weight: 700; }
+.hud button[aria-pressed="true"] { color: var(--blue); background: var(--soft); font-weight: 700; }
 
 /* ---- HUD nav links --------------------------------------------------- */
 /* These are real links, so they arrive underlined and blue. Make them read
@@ -519,7 +526,7 @@ td .doc-link.doc-key:hover, th .doc-link.doc-key:hover {
   outline: 2px solid var(--blue); outline-offset: -2px;
 }
 .hud .pop button[aria-pressed="true"] {
-  color: var(--red); background: var(--soft-red); font-weight: 700;
+  color: var(--blue); background: var(--soft); font-weight: 700;
 }
 .hud .pop-empty { padding: .4rem .55rem; color: var(--muted); opacity: .7; }
 /* A popover row that is a CHOICE, not an action: it stacks a short note under
@@ -543,7 +550,7 @@ td .doc-link.doc-key:hover, th .doc-link.doc-key:hover {
 /* A laser left running is invisible once the panel closes, so light the button
    that opens it. */
 .hud button[data-active="true"] {
-  color: var(--red); background: var(--soft-red); font-weight: 700;
+  color: var(--blue); background: var(--soft); font-weight: 700;
 }
 
 /* ---- HUD on a phone -------------------------------------------------- */
@@ -564,7 +571,7 @@ td .doc-link.doc-key:hover, th .doc-link.doc-key:hover {
 @media (max-width: 44rem) {
   .frame .block-card, .frame .deliverable-card { padding: .6rem .85rem; }
   .frame .block-card { padding: .6rem 1.2rem; border-radius: 22px; }
-  .frame .block-card h3, .frame .deliverable-card h3 { font-size: .98rem; }
+  .frame .block-card h2, .frame .deliverable-card h2 { font-size: .98rem; }
   .frame .block-card p, .frame .deliverable-card p { font-size: .84rem; line-height: 1.4; }
   .frame .block-grid, .frame .deliverable-cards { gap: .45rem; }
 }
@@ -725,3 +732,36 @@ td .doc-link.doc-key:hover, th .doc-link.doc-key:hover {
   font-size: var(--step--1); letter-spacing: .1em; text-transform: uppercase;
   font-weight: 700; color: var(--muted); margin: .9em 0 .2em; padding-left: .5rem;
 }
+
+/* ---- measure and paragraph endings ------------------------------------ */
+/* No paragraph ends on one stranded word, on a reading page or a frame. */
+.page p, .page li, .frame p, .frame li, .step-label { text-wrap: pretty; }
+/* Read mode: body text outside a slide's stage runs about 75 characters a
+   line, not the full 62rem of the frame. Present mode sets its own sizes. */
+/* The frame's one grid column takes the full width, so capping the text does
+   not shrink the frame's box and every frame keeps the same left edge. */
+[data-mode="read"] .frame { grid-template-columns: minmax(0, 1fr); }
+[data-mode="read"] .frame .wrap > p:not(.rubric),   /* .rubric is the frame title */
+[data-mode="read"] .frame .wrap > ul,
+[data-mode="read"] .frame .wrap > ol { max-width: 40rem; }
+
+/* A box's title bar spans the box: the page-wide 62ch cap on <p> is measured
+   in the title's smaller type, which left the bar short of the right edge.
+   A long equation scrolls inside its box instead of running past the border. */
+.admonition > .admonition-title { max-width: none !important; }
+.admonition .math { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+
+/* ---- a color per quantity ---------------------------------------------- */
+/* A term in an equation takes the color its figure draws it in (Neil,
+   2026-12-23: "How does the green card on that slide relate to the image?").
+   Write \class{q1}{...} and \class{q2}{...} in the math; the figure uses
+   PURPLE and TEAL from scripts/graphics (Neil, 2026-12-23: "Use teal and
+   purple"). Two at most on a frame. */
+.q1 { color: #8e3a80; }
+.q2 { color: #0b6b7d; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .q1 { color: #dda0d4; }
+  html:not([data-theme="light"]) .q2 { color: #62c6d8; }
+}
+html[data-theme="dark"] .q1 { color: #dda0d4; }
+html[data-theme="dark"] .q2 { color: #62c6d8; }

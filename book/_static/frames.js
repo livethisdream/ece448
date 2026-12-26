@@ -63,6 +63,64 @@
     setIndex(i, true);
   }
 
+  /* ---- builds ------------------------------------------------------- */
+  /* A frame with `:::{step}` cards builds: in present mode an advance shows
+     the next card, and only when the last is up does it move to the next
+     frame (Neil, 2026-12-22). The parts are the steps in order, then the
+     frame's takeaway bar. A frame whose stage holds something besides the
+     steps (a figure) opens with no card up, so the class sees the picture
+     first; a frame that is only steps opens with its first card, because a
+     bare title is not a slide. Read mode and print ignore all of this:
+     frames.css hides a card only in present mode. */
+  function parts(f) {
+    if (!f._parts) {
+      var p = Array.prototype.slice.call(f.querySelectorAll('.step'));
+      if (p.length) {
+        var t = f.querySelector('.takeaway');
+        if (t) { t.classList.add('build'); p.push(t); }
+      }
+      f._parts = p;
+      f._min = (p.length && !f.querySelector('.stage > .present:not(.steps)')) ? 1 : 0;
+    }
+    return f._parts;
+  }
+  function build(f, n) {
+    var p = parts(f);
+    n = Math.max(f._min, Math.min(p.length, n));
+    f._n = n;
+    p.forEach(function (el, k) {
+      el.classList.toggle('shown', k < n);
+      el.classList.toggle('current', k === n - 1);
+    });
+  }
+  function presenting() {
+    return document.documentElement.getAttribute('data-mode') === 'present';
+  }
+  /* true when the advance was spent on a card of this frame */
+  function stepForward() {
+    var f = frames[idx];
+    if (!presenting() || !f || f._n >= parts(f).length) return false;
+    build(f, f._n + 1); return true;
+  }
+  function stepBack() {
+    var f = frames[idx];
+    if (!presenting() || !f || !parts(f).length || f._n <= f._min) return false;
+    build(f, f._n - 1); return true;
+  }
+  function next() { if (!stepForward()) { if (idx < frames.length - 1) build(frames[idx + 1], 0); go(idx + 1); } }
+  function prev() { if (!stepBack()) { if (idx > 0) build(frames[idx - 1], 1e9); go(idx - 1); } }
+  frames.forEach(function (f) {
+    build(f, 0);
+    /* A phone and a mouse have no arrow key: a tap on the step column shows
+       the next card. A tap on a link inside a card is still a link. */
+    var col = f.querySelector('.steps');
+    if (col) col.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a, button')) return;
+      if (presenting()) build(f, f._n + 1);
+    });
+  });
+  document.documentElement.classList.add('builds');
+
   /* ---- pointer ------------------------------------------------------- */
   function paint() {
     laser.style.transform = 'translate(' + px + 'px,' + py + 'px)';
@@ -194,9 +252,9 @@
     if ((e.key === ' ' || e.key === 'Enter') && t && t.closest && t.closest('.pop, .pop-anchor')) return;
     switch (e.key) {
       case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ':
-        e.preventDefault(); go(idx + 1); break;
+        e.preventDefault(); next(); break;
       case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
-        e.preventDefault(); go(idx - 1); break;
+        e.preventDefault(); prev(); break;
       case 'Home': e.preventDefault(); go(0); break;
       case 'End':  e.preventDefault(); go(frames.length - 1); break;
       case 'l': case 'L': e.preventDefault(); toggleLaser(); break;

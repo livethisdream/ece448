@@ -8,18 +8,16 @@ nav: Analog Modulation
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Module 03</div>
-
 <h1 class="frame-title">Analog Modulation</h1>
 
 <div class="title-rule"></div>
 
 AM and FM: build them, receive them, and hear the difference.
 
-Lessons 6–7 · Software Defined Radios · Dr. Neil Rogers
+Module 3 · Lessons 6–7
 ::::
 
-::::{frame} Where This Module Goes
+::::{frame} The Big Picture
 Simulate AM, then build AM and FM receivers in GNU Radio and pull a live broadcast station, RDS data included, off the air.
 ::::
 
@@ -38,17 +36,17 @@ Simulate AM, then build AM and FM receivers in GNU Radio and pull a live broadca
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L06-am-simulation/index.html">
     <span class="mt-kind">Lesson · L6</span>
-    <h4>AM Simulation</h4>
+    <h2>AM Simulation</h2>
     <p>DSB-AM, DSB-SC, and SSB built and demodulated in GNU Radio. Objectives 3.1, 3.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="L06-lab-am-simulation/index.html">
     <span class="mt-kind">L6 Lab</span>
-    <h4>AM Simulation</h4>
+    <h2>AM Simulation</h2>
     <p>Build an AM modulator and demodulator and check the audio against the source. Objectives 3.1, 3.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="L07-am-fm-receivers/index.html">
     <span class="mt-kind">Lesson · L7</span>
-    <h4>AM and FM Receivers</h4>
+    <h2>AM and FM Receivers</h2>
     <p>AM and FM receivers, a live broadcast FM station, and its RDS data. Objectives 3.3, 3.4.</p>
   </a>
 </div>
@@ -59,7 +57,7 @@ Simulate AM, then build AM and FM receivers in GNU Radio and pull a live broadca
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L07-lab-am-fm-receivers/index.html">
     <span class="mt-kind">L7 Lab</span>
-    <h4>AM and FM Receivers</h4>
+    <h2>AM and FM Receivers</h2>
     <p>Receive a live FM broadcast and decode its RDS data. Objectives 3.3, 3.4.</p>
   </a>
 </div>

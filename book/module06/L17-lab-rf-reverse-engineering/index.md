@@ -7,15 +7,13 @@ frame_view: true
 ::::{frame}
 :class: title-frame
 
-<div class="course-mark">ECE 448 · Spring 2027</div>
-
 <h1 class="frame-title">RF Reverse Engineering</h1>
 
 <div class="title-rule"></div>
 
 Reverse-engineer an unknown signal from capture to payload.
 
-L17 Lab · Module 6: Waveform Applications & RF Reverse Engineering · Dr. Neil Rogers
+Module 6: Waveform Applications & RF Reverse Engineering · L17 Lab
 ::::
 
 ::::{frame} Learning Objectives
@@ -152,7 +150,7 @@ The Writeup is Question 10, in three parts. Part (a) lists, step by step, the ob
 - <a class="doc-link" href="../../grc/L17-fan-tx-pluto.grc" download>L17-fan-tx-pluto.grc</a>: the lesson's Pluto encoder, for its TX attenuation slider. Transmit into the cable unless I say otherwise.
 ::::
 
-::::{frame} Looking Ahead
+::::{frame} What's Next
 :::{present}
 - Lesson 18 receives ADS-B from aircraft at 1090 MHz.
 - Its format is a public standard, so the work is the receiver.
