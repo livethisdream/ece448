@@ -25,6 +25,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Circle
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from svg_font_stack import apply_font_stack  # noqa: E402
@@ -44,6 +45,31 @@ def save(fig, name):
     plt.close(fig)
     (OUT / name).write_text(apply_font_stack(buf.getvalue()), encoding="utf-8")
     print("wrote", OUT / name)
+
+
+def l03():
+    """Lesson 3, signal space: 8-PSK received through noise. Each point has
+    become a cloud, the boundaries run between the clouds, and the few samples
+    that strayed into a neighbor's region stand out."""
+    rng = np.random.default_rng(3)
+    fig, ax = plt.subplots(figsize=(6.4, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    ang = np.pi / 4 * np.arange(8) + np.pi / 8
+    c = np.exp(1j * ang)
+    for a in ang + np.pi / 8:                      # the decision boundaries
+        ax.plot([0.12 * np.cos(a), 1.62 * np.cos(a)], [0.12 * np.sin(a), 1.62 * np.sin(a)],
+                color=TEAL, lw=2.0, alpha=0.6, solid_capstyle="round")
+    for p in c:                                    # a soft glow behind each cloud
+        for r in np.linspace(0.36, 0.08, 8):
+            ax.add_patch(Circle((p.real, p.imag), r, fc=BLUE, ec="none", alpha=0.045))
+    k = np.repeat(np.arange(8), 52)
+    z = c[k] + 0.155 * (rng.standard_normal(k.size) + 1j * rng.standard_normal(k.size))
+    wrong = np.argmin(np.abs(z[:, None] - c[None, :]), axis=1) != k
+    ax.scatter(z[~wrong].real, z[~wrong].imag, s=26, color=BLUE, alpha=0.62, lw=0)
+    ax.scatter(z[wrong].real, z[wrong].imag, s=62, color=PURPLE, lw=0, zorder=4)
+    ax.scatter(c.real, c.imag, s=210, color=BLUE, edgecolor="white", lw=2.2, zorder=5)
+    ax.set_xlim(-1.65, 1.65); ax.set_ylim(-1.65, 1.65)
+    save(fig, "L03-hero.svg")
 
 
 if __name__ == "__main__":
