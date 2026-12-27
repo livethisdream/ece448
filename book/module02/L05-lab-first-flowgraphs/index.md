@@ -160,6 +160,8 @@ The L5 Lab packet is one submission, turned in complete before Lesson 6:
 2. Part 2, Measure (in class, on your own laptop and PlutoSDR): the white Measured cells of the same tables, and Figures 1 to 3.
 3. Part 3, Analyze (individual, after the lab): three prompts, each answered from your own tables and figures.
 
+**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+
 - <a class="doc-link" href="../../labs/ECE448_Lab_L05_FirstFlowgraphs_blank.pdf" target="_blank" rel="noopener">L5 Lab packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L05-fm-spectrum.grc" download>L05-fm-spectrum.grc</a> and <a class="doc-link" href="../../grc/L05-psd.py" download>L05-psd.py</a>
 ::::

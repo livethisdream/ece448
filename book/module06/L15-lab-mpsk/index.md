@@ -152,6 +152,8 @@ The Writeup is Question 8, in three parts. Part (a) explains, in words, why the 
 ::::{frame} Lab Packet
 :class: read-only doc-links
 
+**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+
 - <a class="doc-link" href="../../labs/ECE448_Lab_L15_MPSK_blank.pdf" target="_blank" rel="noopener">L15 Lab packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L15-psk-link.grc" download>L15-psk-link.grc</a>: the whole mPSK text link with sliders for the noise amplitude, frequency offset, channel phase, and clock error, and a variable that turns differential coding on or off. No hardware needed.
 - <a class="doc-link" href="../../grc/L15-psk-pluto.grc" download>L15-psk-pluto.grc</a>: the link on one PlutoSDR, transmitting at 915 MHz into a cable from its TX port to its RX port through a 30 dB attenuator. Needs a PlutoSDR.

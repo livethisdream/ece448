@@ -274,9 +274,10 @@ extenuating circumstances.
 ### 4. Authorized resources
 
 The midterm and final project have their own resource policies
-described in their assignment packets. When electronic devices are authorized
-for viewing reference materials during any graded event, use of **internet,
-Teams, and generative AI tools is not allowed** unless explicitly permitted.
+described on their assignment pages. Section 8 gives the generative AI level for
+each kind of work. When electronic devices are authorized for viewing reference
+materials during an in-class graded event, use of **internet, Teams, and
+generative AI tools is not allowed** unless explicitly permitted.
 
 ### 5. Collaboration
 
@@ -294,8 +295,8 @@ thoroughly documented** per the Dean's documentation policy.
 In accordance with the Dean's policy for documentation, all ECE assignments
 must have a documentation statement. For team projects, you are not required
 to document collaboration within your own team. The statement should be
-clearly identified with the word **"Documentation."** If you did not
-collaborate, write **"Documentation: None."** Assignments without a
+clearly identified with the word **"Documentation."** If you had no
+help, from a person or an AI tool, write **"Documentation: None."** Assignments without a
 documentation statement are incomplete and may be returned for completion; a
 1-day-late penalty (up to 25%) may be assessed in lieu of returning the
 assignment.
@@ -307,14 +308,41 @@ not generally available — please book with me directly.
 
 ### 8. Generative AI
 
-I am **pro-AI**; however, I expect you to use generative AI platforms
-(ChatGPT, Copilot, Claude, etc.) as a **tool**, not as a replacement for your
-own learning. It will be very clear if you are using AI irresponsibly: these
-tools frequently generate incorrect solutions to the DSP and RF problems
-you'll encounter here, and often produce GNU Radio flowgraphs that don't quite
-work or don't align with our course conventions. **If you use generative AI on
-any assignment, include a documentation statement** as outlined in the
-Documentation policy.
+I am **pro-AI**. I highly encourage you to use generative AI (ChatGPT, Copilot,
+Claude, and others) to learn the material outside your graded work, for example
+to explain a topic or a block that is unclear. Check what it tells you against
+the lesson and your own flowgraph: these tools frequently produce incorrect
+solutions to the DSP and RF problems in this course, and often produce GNU Radio
+flowgraphs that don't quite work or don't follow our course conventions.
+
+On graded work, USAFA defines seven levels of generative AI use (Dean of
+Faculty guidance, July 2025). A higher level permits everything the levels
+below it permit. Spellcheck and grammar check do not count as generative AI.
+
+| Level | Use | What you may do |
+| :-: | :- | :- |
+| 0 | None | You create your own work without generative AI in any manner. |
+| 1 | Organize and explain | AI may summarize notes or readings and clarify content. It takes no part in the work you submit. |
+| 2 | Brainstorm | AI may help generate first ideas. The work you submit is your own. |
+| 3 | Feedback | You do the work yourself, then may ask AI for feedback on it. You make the revisions, and the work you submit contains nothing AI wrote. |
+| 4 | Co-create and revise | AI may draft or revise with you. You evaluate, revise, and own the content. |
+| 5 | Unrestricted, attributed | You may submit AI-generated content, with full attribution. |
+| 6 | Unrestricted, unattributed | You may use AI freely without attribution. |
+
+**Each assignment states its level in its instructions.** In this course:
+
+| Assignment | Level | What that means here |
+| :- | :-: | :- |
+| Lesson assignments | 3 | Do the work and write the answers yourself. You may then ask AI to check your work or help find a bug, and you make the fixes. |
+| Labs | 3 | Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask AI for feedback, such as help finding a bug, and you make the fixes. |
+| Midterm | 3 | Hunt the fox, identify each signal, build each receiver, and write each writeup yourself. You may then ask AI for feedback on your flowgraph or writeup. Do not give AI a recording, or ask it to identify or decode a signal for you. |
+| Final project | 4 | AI may help draft your code and your report. You test it, revise it, and own it. You must be able to explain every block and every line you submit. |
+
+**Document every use of AI on an assignment** in your Documentation statement
+(section 6). Name the tool, say what you gave it, what it gave back, and how
+you used the result. On the final project, also say which parts AI drafted and
+what you changed. Keep the transcript until final grades are in. You are
+responsible for the accuracy of anything you submit.
 
 ### 9. Submission standards
 

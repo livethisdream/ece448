@@ -131,6 +131,8 @@ The Writeup is three questions. The first compares the live station with the les
 ::::{frame} Lab Packet
 :class: read-only doc-links
 
+**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+
 - <a class="doc-link" href="../../labs/ECE448_Lab_L14_HDRadio_blank.pdf" target="_blank" rel="noopener">L14 Lab packet (PDF)</a>
 - `L14-lab-capture.sigmf-data` and `L14-lab-capture.sigmf-meta`, the lab's simulated capture for Question 4: I post them here before the lab.
 - The Lesson 14 page has `L14-hd-test-tx.grc`, which writes the lesson's test file, and `L14-hd-find.grc`, to check your meter against after Question 3.

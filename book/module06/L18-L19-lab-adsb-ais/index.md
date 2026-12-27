@@ -116,6 +116,8 @@ The Writeup is Question 9, in three parts. Part (a) compares your two receivers 
 ::::{frame} Lab Packet
 :class: read-only doc-links
 
+**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+
 - <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSBAIS_blank.pdf" target="_blank" rel="noopener">L18–L19 Lab packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L18-L19-lab-ais.sigmf-data" download>L18-L19-lab-ais.sigmf-data</a> and <a class="doc-link" href="../../grc/L18-L19-lab-ais.sigmf-meta" download>L18-L19-lab-ais.sigmf-meta</a>: the lab's simulated AIS recording for Questions 2 and 6 to 8, 7.7 MB. GRC 3.10 marks the SigMF Source (Minimal) and SigMF Sink (Minimal) blocks as deprecated and shows a warning when the flowgraph loads; the warning is expected and harmless, and both blocks work.
 - The Lesson 18 page has `L18-adsb-tx.grc`, `L18-adsb-tx-pluto.grc`, and `L18-adsb-rx.grc`, whose Aircraft Table you copy, and the Lesson 19 page has `L19-ais-rx.grc`, whose AIS Decoder you copy.

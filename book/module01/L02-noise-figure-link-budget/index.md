@@ -532,6 +532,8 @@ This assignment changes one thing in the example problem, the frequency. Use the
 4. **The check.** In the Link Budget Explorer, start from the drone preset and set the frequency and distance to yours. If its margin and yours differ by more than about 0.2 dB, find out why.
 
 Do the work by hand or in Python, and include a documentation statement.
+
+**Generative AI: Level 3** (syllabus, Generative AI). Work the budget and write the explanation yourself. You may then ask an AI tool to check your work or point out a mistake, and make your own fixes. Name the tool and what it did in your documentation statement.
 ::::
 
 ::::{frame} What's Next

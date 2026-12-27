@@ -28,7 +28,8 @@ Module 7: Final Project
 ::::{frame} Your Project
 :::{present}
 - An individual project that you choose, using your PlutoSDR.
-- GNU Radio is the recommended tool.
+- GNU Radio is recommended.
+- Generative AI: Level 4.
 - It is 40% of your final grade.
 - Five milestones build toward a final report and a live demonstration on the last lesson day.
 :::
@@ -187,6 +188,8 @@ The five milestones are also checkpoints, each assessed on the course's binary s
 | Final Report and Presentation | 7.4 | the demonstration shows the level you reached, and the report defends the result against your own levels |
 
 The project is individual. Document any outside help as usual (syllabus, Documentation).
+
+**Generative AI: Level 4** (syllabus, Generative AI). An AI tool may help draft your code and your report. You test what it gives you, revise it, and own it: at the demonstration, you must be able to explain any block or any line I point to.
 ::::
 
 ::::{frame} What to Turn In
@@ -194,7 +197,7 @@ The project is individual. Document any outside help as usual (syllabus, Documen
 
 - **Milestones 1 to 4:** each one as a section of your report, submitted on Gradescope by the date on the course schedule.
 - **Final report:** the full report on Gradescope, IEEE quality, typically 7 to 10 pages.
-- **Documentation:** every milestone and the final report carry a documentation statement (syllabus, Documentation).
+- **Documentation:** every milestone and the final report carry a documentation statement (syllabus, Documentation). For generative AI, name the tool, and say what you gave it, which parts it drafted, and what you changed. Keep the transcripts until final grades are in.
 - **Code:** your flowgraphs and scripts in a GitHub repository, linked from the report.
 - **Evidence:** screenshots and, where the project records or receives signals, the SigMF recordings (`.sigmf-data` and `.sigmf-meta`) the results come from.
 - **Presentation:** five minutes on the last lesson day, with a live demonstration on your Pluto.

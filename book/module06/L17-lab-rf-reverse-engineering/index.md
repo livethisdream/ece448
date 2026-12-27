@@ -141,6 +141,8 @@ The Writeup is Question 10, in three parts. Part (a) lists, step by step, the ob
 ::::{frame} Lab Packet
 :class: read-only doc-links
 
+**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+
 - <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">L17 Lab packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L17-sigmf-view.grc" download>L17-sigmf-view.grc</a>: the viewer for Questions 1 and 4. No hardware needed.
 - <a class="doc-link" href="../../grc/L17-chips.grc" download>L17-chips.grc</a>: the envelope, threshold, and Chip Reader for Questions 2, 5 to 9. No hardware needed.

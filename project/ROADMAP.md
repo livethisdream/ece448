@@ -429,6 +429,12 @@ lesson", holds the rules. The decisions specific to 448:
   `book/extras/notebooks/` that needs only NumPy and Matplotlib, since cadets
   bring their own Jupyter setup (Neil, 2026-12-27). Worked answers go in
   `ECE448-faculty/assignments/`, never here.
+- **Generative AI levels** (Neil, 2026-12-27), from the Dean of Faculty's
+  seven levels (July 2025), as in ECE 343: lesson assignments, labs, and the
+  midterm are Level 3; the final project is Level 4. Every assignment, lab
+  page, and packet states its level (`latex/ece448_genai.tex` for packets),
+  and `book/syllabus.md` section 8 holds the table. A new assignment states
+  its level in the same words.
 - **Math.** Every step of the math already in a lesson is shown; no derivation
   is added.
 - **Screenshots.** "Real GNURadio screenshots are important": they stay, in GNU
