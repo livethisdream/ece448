@@ -21,6 +21,8 @@
                              (ITU-R P.676, through the itur package)
     L02-margin.svg           received power, sensitivity, and noise floor
     L02-link-ledger.svg      the drone link with its numbers, for the reading
+    L02-assignment.svg       the drone link at 915 MHz, at 3 km and at an
+                             unknown distance R
     L02-snr-read.svg         the SNR on a spectrum display (simulated)
     L02-fft-size.svg         the same signal at two FFT sizes (simulated)
 
@@ -555,6 +557,37 @@ def link_ledger() -> None:
     save(fig, "L02-link-ledger.svg")
 
 
+# ------------------------------------------------------------ the assignment ---
+def _drone(ax, x, y, color):
+    """A quadcopter from the side."""
+    ax.add_patch(FancyBboxPatch((x - 0.26, y - 0.12), 0.52, 0.24, boxstyle="round,pad=0.03", fc=color, ec="none"))
+    ax.plot([x - 0.7, x + 0.7], [y + 0.12] * 2, color=color, lw=2.6, solid_capstyle="round")
+    for s in (-1, 1):
+        ax.plot([x + s * 0.7] * 2, [y + 0.12, y + 0.34], color=color, lw=2.2)
+        ax.plot([x + s * 0.7 - 0.36, x + s * 0.7 + 0.36], [y + 0.36] * 2, color=color, lw=2.6, solid_capstyle="round")
+        ax.plot([x + s * 0.2, x + s * 0.32], [y - 0.14, y - 0.42], color=color, lw=2.0)
+
+
+def assignment() -> None:
+    """The class link moved to 915 MHz; no answer appears on the figure."""
+    fig, ax = blank(6.2, 4.4, equal=True)
+    ax.set_xlim(-0.6, 8.2); ax.set_ylim(-2.3, 4.0)
+    antenna(ax, 0, 0, s=1.3, color=NAVY, lw=3)
+    near, far = 3.0, 7.0
+    for x, y, c in ((near, 0.95, NAVY), (far, 3.2, PURPLE)):
+        ax.plot([0.45, x - 0.95], [1.25, y], color=GRAY, lw=1.4, ls=(0, (5, 4)))
+        _drone(ax, x, y, c)
+        ax.plot([x, x], [y - 0.65, -1.95 if c == PURPLE else -0.95], color=RULE, lw=1.2)
+    ax.text(0.1, 3.4, "915 MHz", fontsize=17, color=INK, ha="left")
+    arrow(ax, (0, -0.75), (near, -0.75), color=NAVY, lw=1.8, style="<|-|>", ms=13)
+    ax.text(near / 2, -0.45, "3 km", fontsize=16, color=NAVY, ha="center")
+    arrow(ax, (0, -1.75), (far, -1.75), color=PURPLE, lw=1.8, style="<|-|>", ms=13)
+    ax.text(far / 2 + 0.2, -1.45, "R = ?", fontsize=17, color=PURPLE, ha="center", fontstyle="italic")
+    ax.text(far, 1.9, "10 dB of\nmargin", fontsize=15, color=PURPLE, ha="center", va="center",
+            linespacing=1.1, bbox=dict(fc="white", ec="none", pad=2))
+    save(fig, "L02-assignment.svg")
+
+
 # ------------------------------------------------ reading an SDR's spectrum ---
 def _station(nfft: int, frames: int = 300):
     """The averaged spectrum, in dB for each FFT bin, of one FM station about
@@ -609,7 +642,8 @@ def sdr_spectra() -> None:
 
 
 FIGS = [levels, ism_bands, friis, dbm_scale, path_loss, antenna_patterns, noise_figure, cascade,
-        cascade_panels, noise_floor, atmosphere, margin, link_ledger, sdr_spectra]
+        cascade_panels, noise_floor, atmosphere, margin, link_ledger, assignment,
+        sdr_spectra]
 
 if __name__ == "__main__":
     want = sys.argv[1:]

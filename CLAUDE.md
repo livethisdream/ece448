@@ -42,6 +42,7 @@ work.
 | `book/extras/slides/<slug>.md` | a reveal.js deck; `.html` wrapper from `scripts/make_deck_html.py` |
 | `book/extras/legacy/*.pdf` | the legacy Beamer slides, served at `/legacy/`; `refs/` holds third-party references |
 | `book/extras/grc/` | flowgraphs (`.grc`) and scripts a cadet downloads, served at `/grc/` |
+| `book/extras/notebooks/` | assignment notebooks a cadet downloads, served at `/notebooks/`; no answers, no saved outputs |
 | `book/extras/labs/*_blank.pdf` | lab packets, student copy only; answers come from `ECE448-faculty/lab-keys/src` through `\keysol`, and the KEY goes to `ECE448-faculty/lab-keys/` |
 | `latex/` | lab-packet sources and build scripts (444's harness); the retired practice sources stay, unlinked |
 | `scripts/grc/` | normalize a `.grc`, run one headless for screenshots, screenshot GRC itself |
@@ -101,7 +102,8 @@ lesson order.
 - **The old reveal.js decks** are listed on `book/materials.md` and come off a
   lesson's page when it converts (Neil, 2026-12-26).
 - **Assignments** (Neil, 2026-12-26): "every lesson will bring an assignment
-  associated with finishing what we started, or modifying it."
+  associated with finishing what we started, or modifying it." It is an
+  "Assignment: ..." step frame just before "What's Next"; see `project/ROADMAP.md`.
 - **Lab pages** take the shell, the title page, and the colors, and otherwise
   follow the lab rules below.
 

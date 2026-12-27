@@ -19,6 +19,8 @@
                        order, with the same pair of neighbors marked
   L03-imp-noise / -phase / -freq / -timing : what four receiver problems do to
                        a QPSK constellation
+  L03-assignment     : the first plot of the assignment notebook, drawn by the
+                       notebook's own cells
 
 Color, the same in every figure with samples: blue is a received sample, navy
 a transmitted point, teal the threshold or decision boundary, and purple a
@@ -39,6 +41,7 @@ script does not write there.
 from __future__ import annotations
 
 import io
+import json
 from pathlib import Path
 
 import matplotlib
@@ -451,6 +454,22 @@ def impairments(d) -> None:
         write(f"L03-imp-{key}", fig)
 
 
+
+def assignment() -> None:
+    """Run the notebook's setup, functions, and Part 1 cells as they ship."""
+    nb = json.loads((ROOT / "book/extras/notebooks/L03-constellation-noise.ipynb").read_text(encoding="utf-8"))
+    cells = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
+    ns: dict = {}
+    plt.rcParams["text.color"] = INK        # the dark palette swaps INK, not black
+    show, plt.show = plt.show, lambda: None
+    try:
+        for src in cells[:3]:
+            exec(src, ns)
+    finally:
+        plt.show = show
+    write("L03-assignment", plt.gcf())
+
+
 if __name__ == "__main__":
     data = draw_data()
     families()
@@ -464,3 +483,4 @@ if __name__ == "__main__":
     qpsk_noise(data)
     labels_8psk()
     impairments(data)
+    assignment()
