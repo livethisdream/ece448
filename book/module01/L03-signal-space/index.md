@@ -336,6 +336,7 @@ This lesson follows Dr. Rogers's 2025 slides, <a href="../../legacy/L03-signal-s
 Downloads:
 
 - <a class="doc-link" href="../../grc/L03-noise-constellation.grc" download>L03-noise-constellation.grc</a>: random QPSK symbols through noise onto a constellation sink, with SNR and phase-offset sliders. No hardware needed.
+- <a class="doc-link" href="../../notebooks/L03-constellation-noise.ipynb" download>L03-constellation-noise.ipynb</a>: the assignment notebook, BPSK and QPSK through noise in Python.
 ::::
 
 ::::{frame} Summary
@@ -353,6 +354,32 @@ A modulation is a set of points. Noise turns each point into a cloud, and a samp
 | Decision region | samples nearest each point | QPSK: the four quadrants |
 | Noise | spreads each point into a cloud | lower SNR, more samples in the wrong region |
 | Gray coding | neighbors differ in one bit | a slip costs one bit |
+::::
+
+::::{frame} Assignment: Draw BPSK and Add Noise
+:::{present}
+<img src="../../viz/img/L03-assignment.svg"
+     alt="The first plot the notebook draws: 1000 BPSK samples at 20 dB SNR, in two tight clouds at plus 1 and minus 1 on the I axis, with the boundary between them on the Q axis and none in the wrong region"
+     style="max-width: 400px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Run <a href="../../notebooks/L03-constellation-noise.ipynb" download>the notebook</a>. It draws BPSK at 20 dB.
+:::
+:::{step} Lower the SNR until the two clouds meet.
+:::
+:::{step} Add two points to make QPSK, at the same power and the same SNR.
+:::
+:::{step} Go back to BPSK and rotate it until the receiver cannot tell the points apart.
+:::
+:::{takeaway}
+Turn in the notebook with its three plots and a few sentences under each on what changed and why.
+:::
+
+This assignment makes the plots from class in Python. The notebook already draws BPSK, the antipodal pair we started with, and each part changes a line or two of a cell that works. There is nothing to decode.
+
+- <a class="doc-link" href="../../notebooks/L03-constellation-noise.ipynb" download>L03-constellation-noise.ipynb</a>: open it in your own Jupyter setup. It needs only NumPy and Matplotlib, and its first cell tells you if either one is missing.
+- <a href="https://colab.research.google.com/github/livethisdream/ece448/blob/main/book/extras/notebooks/L03-constellation-noise.ipynb" target="_blank" rel="noopener">Open it in Google Colab</a> if your setup is not working. Save a copy there before you close it.
+
+Run the cells from top to bottom. Leave each plot at the setting that answers the question, write your answer under it, and fill in the documentation statement at the end.
 ::::
 
 ::::{frame} What's Next

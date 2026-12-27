@@ -32,6 +32,8 @@ History
             page over it. Lab pages are not run through mech_check.sh, so
             this gates no build.
             448 lessons are still presented in class and keep BEATS.
+2026-12-27  L2 allowed 21: every lesson now closes with an Assignment frame
+            (Neil), and L2 was already at 20.
 """
 
 # Words a present frame may show (the LO frame is exempt).
@@ -49,7 +51,8 @@ LAB_BEATS = 10
 # an earlier budget is listed here until it is recut; delete its entry when it
 # is. Keys match the lesson directory name by prefix (e.g. "L18").
 BEAT_EXCEPTIONS = {
-    # ECE 448 has none yet. (The entries copied from ECE 444 named 444's own
+    "L02": (21, "the assignment frame (Neil, 2026-12-27) on a lesson already at 20"),
+    # (The entries copied from ECE 444 named 444's own
     # lessons and were removed on 2026-10-18; they had let 448's L05-L14 run
     # to 30 beats.)
 }

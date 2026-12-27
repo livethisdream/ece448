@@ -506,6 +506,34 @@ The hands-on step, reading SNR off a spectrum display, is a demo I run with the 
 | Margin | received $-$ sensitivity | design for about 10 dB |
 ::::
 
+::::{frame} Assignment: The Drone Link at 915 MHz
+:::{present}
+<img src="../../viz/img/L02-assignment.svg"
+     alt="A ground station antenna on the left and two drones to its right. The near drone is 3 kilometers away, the link from class. The far drone is at an unknown distance R, drawn in purple, where the margin is 10 dB. Both links are at 915 MHz"
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Move the class drone link to 915 MHz. Change nothing else, and find the margin at 3 km.
+:::
+:::{step} Find the distance $\class{q1}{R}$ where the margin falls to 10 dB.
+:::
+:::{step} Explain why the lower frequency changes the received power, even though the antenna gains are the same.
+:::
+:::{step} Set the Link Budget Explorer to your link and compare its margin with yours.
+:::
+:::{takeaway}
+Turn in your budget with one line per entry, your $R$, and your explanation.
+:::
+
+This assignment changes one thing in the example problem, the frequency. Use the same radios, antenna gains, and cable losses, and keep the 3 dB for the drone at the edge of its beam. Assume a clear line of sight at every distance.
+
+1. **The budget.** Write the budget at 915 MHz and 3 km in a table like the one in the solution above, with the work for each entry, and find the margin.
+2. **The distance.** Find the distance where the margin falls to 10 dB. The transmitter, the gains, and the losses do not change with distance, so only the path loss can use up the extra margin.
+3. **The reason.** In two or three sentences, explain why the received power changes with frequency when the gains stay the same. The Friis frame has what you need.
+4. **The check.** In the Link Budget Explorer, start from the drone preset and set the frequency and distance to yours. If its margin and yours differ by more than about 0.2 dB, find out why.
+
+Do the work by hand or in Python, and include a documentation statement.
+::::
+
 ::::{frame} What's Next
 :::{present}
 - Lesson 3 shows what a digital signal looks like as the SNR falls.

@@ -421,7 +421,14 @@ lesson", holds the rules. The decisions specific to 448:
 
 - **Assignments, not problems.** "There won't be many practice problems here -
   every lesson will bring an assignment associated with finishing what we
-  started, or modifying it." So 448 has no solution-release machinery.
+  started, or modifying it." So 448 has no solution-release machinery. The
+  assignment is a step frame just before "What's Next", titled "Assignment:
+  ...", and it asks only for what the cadets can do by that lesson: no
+  decoding a PSK signal in L3 ("that's like end of course stuff"), and no
+  GNU Radio or radioconda before L5. Python work is a Jupyter notebook under
+  `book/extras/notebooks/` that needs only NumPy and Matplotlib, since cadets
+  bring their own Jupyter setup (Neil, 2026-12-27). Worked answers go in
+  `ECE448-faculty/assignments/`, never here.
 - **Math.** Every step of the math already in a lesson is shown; no derivation
   is added.
 - **Screenshots.** "Real GNURadio screenshots are important": they stay, in GNU
