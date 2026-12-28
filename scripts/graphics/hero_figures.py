@@ -28,7 +28,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import to_rgba
 
 
-from matplotlib.patches import Circle
+from matplotlib.patches import Circle, FancyBboxPatch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from svg_font_stack import apply_font_stack  # noqa: E402
@@ -118,6 +118,35 @@ def l03():
     ax.scatter(c.real, c.imag, s=210, color=BLUE, edgecolor="white", lw=2.2, zorder=5)
     ax.set_xlim(-1.65, 1.65); ax.set_ylim(-1.65, 1.65)
     save(fig, "L03-hero.svg")
+
+
+def l04():
+    """Lesson 4, the SDR: one wave arrives at the antenna, passes through the
+    radio, and leaves it as two streams of samples, I and Q."""
+    fig, ax = plt.subplots(figsize=(7.4, 5.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    x0, y0 = 5.9, 3.0                              # the radio
+    # the wave, growing brighter as it reaches the antenna
+    x = np.linspace(0, 3.0, 181)
+    y = y0 + 0.95 * np.sin(2 * np.pi * x / 1.2)
+    for k in range(0, x.size - 1, 4):
+        ax.plot(x[k:k + 5], y[k:k + 5], color=to_rgba(BLUE, 0.2 + 0.8 * k / x.size), lw=6.5, solid_capstyle="butt")
+    ax.plot([3.45, 3.45], [y0 - 0.02, y0 + 2.6], color=BLUE, lw=8, solid_capstyle="round")
+    ax.plot([3.45, x0 - 1.3], [y0, y0], color=BLUE, lw=5, solid_capstyle="round")
+    ax.add_patch(FancyBboxPatch((x0 - 1.3, y0 - 1.5), 2.6, 3.0, boxstyle="round,pad=0,rounding_size=0.32",
+                                fc=to_rgba(BLUE, 0.16), ec=BLUE, lw=6))
+    for s in (-1, 1):
+        ax.plot([x0 - 0.5, x0 + 0.5], [y0 - 0.5 * s, y0 + 0.5 * s], color=BLUE, lw=6, solid_capstyle="round")
+    # the two sample streams, a quarter cycle apart
+    n = np.arange(15)
+    for yc, ph, col in ((4.35, 0.0, PURPLE), (1.65, np.pi / 2, TEAL)):
+        xs = x0 + 1.9 + 0.34 * n
+        v = 1.05 * np.cos(2 * np.pi * n / 9 - ph)
+        ax.plot([xs[0] - 0.2, xs[-1] + 0.2], [yc, yc], color=to_rgba(col, 0.55), lw=2)
+        ax.vlines(xs, yc, yc + v, color=col, lw=3)
+        ax.plot(xs, yc + v, "o", color=col, ms=11)
+    ax.set_xlim(-0.2, 12.9); ax.set_ylim(0.4, 5.8)
+    save(fig, "L04-hero.svg")
 
 
 if __name__ == "__main__":

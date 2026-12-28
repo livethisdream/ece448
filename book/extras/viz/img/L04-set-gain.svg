@@ -1,0 +1,109 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="247.14pt" height="162.432pt" viewBox="0 0 247.14 162.432" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-28T12:34:50.914722</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 162.432 
+L 247.14 162.432 
+L 247.14 0 
+L 0 0 
+L 0 162.432 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 3.6 158.832 
+L 243.54 158.832 
+L 243.54 3.6 
+L 3.6 3.6 
+L 3.6 158.832 
+z
+" style="fill: none"/>
+   </g>
+   <g id="FillBetweenPolyCollection_1">
+    <defs>
+     <path id="m5b8cc5ecbf" d="M 50.882294 -3.6 
+L 50.882294 -105.6096 
+L 69.230647 -105.6096 
+L 69.230647 -3.6 
+L 69.230647 -3.6 
+L 50.882294 -3.6 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p74e7bfa250)">
+     <use xlink:href="#m5b8cc5ecbf" x="0" y="162.432" style="fill: #8e3a80; fill-opacity: 0.85"/>
+    </g>
+   </g>
+   <g id="FillBetweenPolyCollection_2">
+    <defs>
+     <path id="me566987eca" d="M 121.452882 -3.6 
+L 121.452882 -39.0816 
+L 139.801235 -39.0816 
+L 139.801235 -3.6 
+L 139.801235 -3.6 
+L 121.452882 -3.6 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p74e7bfa250)">
+     <use xlink:href="#me566987eca" x="0" y="162.432" style="fill: #0067b9; fill-opacity: 0.85"/>
+    </g>
+   </g>
+   <g id="FillBetweenPolyCollection_3">
+    <defs>
+     <path id="m75aad4f416" d="M 177.909353 -3.6 
+L 177.909353 -52.3872 
+L 196.257706 -52.3872 
+L 196.257706 -3.6 
+L 196.257706 -3.6 
+L 177.909353 -3.6 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p74e7bfa250)">
+     <use xlink:href="#m75aad4f416" x="0" y="162.432" style="fill: #0067b9; fill-opacity: 0.85"/>
+    </g>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_1">
+    <path d="M 3.6 34.6464 
+L 243.54 34.6464 
+" clip-path="url(#p74e7bfa250)" style="fill: none; stroke: #0b6b7d; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 3.6 158.832 
+L 243.54 158.832 
+" style="fill: none; stroke: #5b6573; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #0b6b7d" x="243.54" y="27.014256" transform="rotate(-0 243.54 27.014256)">full scale</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #8e3a80" x="74.170588" y="74.54468" transform="rotate(-0 74.170588 74.54468)">strongest signal</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p74e7bfa250">
+   <rect x="3.6" y="3.6" width="239.94" height="155.232"/>
+  </clipPath>
+ </defs>
+<style>@media screen and (prefers-color-scheme: dark){[style*="fill: #15202b"]{fill:#e6edf4 !important}[style*="stroke: #15202b"]{stroke:#e6edf4 !important}[style*="fill: #004a85"]{fill:#a5d3f8 !important}[style*="stroke: #004a85"]{stroke:#a5d3f8 !important}[style*="fill: #0067b9"]{fill:#5aaef0 !important}[style*="stroke: #0067b9"]{stroke:#5aaef0 !important}[style*="fill: #8e3a80"]{fill:#dda0d4 !important}[style*="stroke: #8e3a80"]{stroke:#dda0d4 !important}[style*="fill: #0b6b7d"]{fill:#62c6d8 !important}[style*="stroke: #0b6b7d"]{stroke:#62c6d8 !important}[style*="fill: #5b6573"]{fill:#a9b6c4 !important}[style*="stroke: #5b6573"]{stroke:#a9b6c4 !important}[style*="fill: #b9c8d8"]{fill:#4d637b !important}[style*="stroke: #b9c8d8"]{stroke:#4d637b !important}[style*="fill: #e4eef7"]{fill:#1e3c5a !important}[style*="stroke: #e4eef7"]{stroke:#1e3c5a !important}[style*="fill: #e2f1f3"]{fill:#173f49 !important}[style*="stroke: #e2f1f3"]{stroke:#173f49 !important}[style*="fill: #f6eaf3"]{fill:#40294a !important}[style*="stroke: #f6eaf3"]{stroke:#40294a !important}[style*="fill: #ffffff"]{fill:#14253d !important}[style*="stroke: #ffffff"]{stroke:#14253d !important}}</style></svg>

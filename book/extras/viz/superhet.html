@@ -7,7 +7,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --purple:#8e3a80; --teal:#0b6b7d; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -18,7 +18,7 @@
   .seg button { font:inherit; font-size:11.5px; font-weight:600; color:var(--navy); background:#fff; border:1px solid var(--edge2); border-radius:14px; padding:3px 10px; cursor:pointer; }
   .seg button.on { background:var(--navy); color:#fff; border-color:var(--navy); }
   .chk { display:flex; align-items:center; gap:6px; font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink3); font-weight:700; white-space:nowrap; cursor:pointer; }
-  .chk input { margin:0; accent-color:var(--red); }
+  .chk input { margin:0; accent-color:var(--purple); }
   .readouts { display:grid; gap:6px; grid-template-columns:minmax(0,1fr) minmax(0,3fr); }
   @media (max-width:620px) { .readouts { grid-template-columns:1fr; } }
   .ro { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:5px 8px 6px; min-width:0;
@@ -28,8 +28,8 @@
   .ro.what { align-items:flex-start; }
   .ro.what .v { font-size:12.5px; font-weight:600; white-space:normal; line-height:1.3; min-height:2.6em; color:var(--ink); }
   @media (max-width:620px) { .ro.what .v { min-height:3.9em; } }
-  .ro.bad { border-color:#e3b5b7; background:#fbeeee; }
-  .ro.bad .v { color:var(--red); }
+  .ro.bad { border-color:#d9b6d3; background:#f8eef6; }
+  .ro.bad .v { color:var(--purple); }
 </style>
 </head>
 <body>
@@ -173,11 +173,13 @@ function buildTX(off) {
 }
 
 const SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', mid:'#0067b9', red:'#b01e24', amber:'#8a5a00', rule:'#cddce9', ink:'#15202b', ink3:'#5b6573',
+const C = { navy:'#004a85', mid:'#0067b9', purple:'#8e3a80', teal:'#0b6b7d', rule:'#cddce9', ink:'#15202b', ink3:'#5b6573',
             bg:'#eef4fa', edge2:'#b9d2e5' };
+// Purple marks what does not belong (the image, an unwanted product), and teal
+// marks the LO, the same as the lesson's mixer figures.
 const KIND = { want: { col: C.navy, role: 'wanted' }, adj: { col: '#5b8fbf', role: 'neighbor' },
-               img: { col: C.red, role: 'image' }, unw: { col: C.red, role: 'unwanted' },
-               sum: { col: '#8d97a3', role: 'sum' }, lo: { col: C.amber, role: 'LO leak' },
+               img: { col: C.purple, role: 'image' }, unw: { col: C.purple, role: 'unwanted' },
+               sum: { col: '#8d97a3', role: 'sum' }, lo: { col: C.teal, role: 'LO leak' },
                other: { col: '#8d97a3', role: 'copy' } };
 const LABELED = new Set(['w', 'a', 'i', 'w+', 'lo', 'c1']);
 const $ = id => document.getElementById(id);
@@ -264,10 +266,10 @@ function drawChain() {
   stages.forEach((st, k) => {
     const b = boxes[k], cur = k === stage, past = k < stage;
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(b.x, b.y, b.w, b.h, 6) : ctx.rect(b.x, b.y, b.w, b.h);
-    ctx.fillStyle = cur ? (st.dim ? C.red : C.navy) : past ? C.bg : '#fff'; ctx.fill();
+    ctx.fillStyle = cur ? (st.dim ? '#f1dced' : '#cfe3f5') : past ? C.bg : '#fff'; ctx.fill();
     ctx.setLineDash(st.dim && !cur ? [3, 3] : []);
-    ctx.strokeStyle = cur ? (st.dim ? C.red : C.navy) : st.dim ? C.red : C.edge2; ctx.lineWidth = 1.3; ctx.stroke(); ctx.setLineDash([]);
-    const col = cur ? '#fff' : st.dim ? C.red : C.navy, col2 = cur ? '#dbe8f4' : st.dim ? C.red : C.ink3;
+    ctx.strokeStyle = st.dim ? C.purple : cur ? C.navy : C.edge2; ctx.lineWidth = cur ? 2.4 : 1.3; ctx.stroke(); ctx.setLineDash([]);
+    const col = st.dim ? C.purple : C.navy, col2 = st.dim ? C.purple : cur ? C.ink : C.ink3;
     const px = fitPx(ctx, st.name, b.w - 6, 11.5, true);
     txt(ctx, st.name, b.x + b.w / 2, b.y + (st.sub ? 14 : bh / 2), px, col, 'center', true);
     if (st.sub) txt(ctx, st.sub, b.x + b.w / 2, b.y + 28, fitPx(ctx, st.sub, b.w - 6, 9.5), col2, 'center');
@@ -310,8 +312,8 @@ function drawSpec(S) {
   }
   if (S.lo1 && S.loA > 0.02 && S.lo1[0] > S.lo && S.lo1[0] < S.hi) {
     ctx.globalAlpha = S.loA; const x = X(S.lo1[0]);
-    ctx.setLineDash([3, 3]); ctx.strokeStyle = C.amber; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x, top + 14); ctx.lineTo(x, bot); ctx.stroke(); ctx.setLineDash([]);
-    txt(ctx, S.lo1[1], x + (x > w * 0.75 ? -4 : 4), top + 8, 10, C.amber, x > w * 0.75 ? 'right' : 'left', true);
+    ctx.setLineDash([3, 3]); ctx.strokeStyle = C.teal; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x, top + 14); ctx.lineTo(x, bot); ctx.stroke(); ctx.setLineDash([]);
+    txt(ctx, S.lo1[1], x + (x > w * 0.75 ? -4 : 4), top + 8, 10, C.teal, x > w * 0.75 ? 'right' : 'left', true);
     ctx.globalAlpha = 1;
   }
   // Signals, wanted last so it stays on top unless something sits on it.
@@ -348,7 +350,7 @@ function drawSpec(S) {
     txt(ctx, fmtTick(f), x, bot + 13, 10.5, C.ink3, 'center');
   }
   txt(ctx, 'MHz', w - mR, bot + 13, 10.5, C.ink3, 'right');
-  txt(ctx, 'Simulated', mL + 2, 14, 11, C.amber, 'left', true);
+  txt(ctx, 'Simulated', mL + 2, 14, 11, C.ink3, 'left', true);
   txt(ctx, 'spectrum ' + S.at, w - mR - 2, 14, 11, C.mid, 'right', true);
 }
 
