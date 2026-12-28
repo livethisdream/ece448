@@ -29,6 +29,7 @@ Module 5: Custom Blocks & Midterm
 - **Fox hunt:** find a hidden transmitter with your Pluto and the receiver below.
 - **CTF:** decode recordings of unknown signals to their flags.
 - Individual and take home. Turn in one PDF.
+- Generative AI: Level 3, feedback only.
 :::
 
 The midterm uses what you have built since Lesson 4. The fox hunt is a receive problem on the air: a hidden transmitter, a readout of its strength, and your feet. The capture-the-flag is the receive problem in a recording: unknown signals I release as recordings. Both parts are **individual** and **take home**. Work alone, keep your flowgraphs, and turn in one PDF on Gradescope by the date I announce, with the evidence each part asks for below.
@@ -165,7 +166,9 @@ A flag without its writeup does not count. Partial work on an unsolved challenge
 ::::{frame} Rules and Grading
 :class: read-only
 
-**Rules.** Work alone. You may use this course site, your own flowgraphs and notes, the GNU Radio wiki, and PySDR. You may not discuss the fox's location or any challenge with anyone but me until the midterm closes. Generative AI is not allowed (syllabus, Authorized resources). The hunt is receive only: never transmit at any time during the midterm.
+**Rules.** Work alone. You may use this course site, your own flowgraphs and notes, the GNU Radio wiki, and PySDR. You may not discuss the fox's location or any challenge with anyone but me until the midterm closes. The hunt is receive only: never transmit at any time during the midterm.
+
+**Generative AI: Level 3** (syllabus, Generative AI). Hunt the fox, identify each signal, build each receiver, and write each writeup yourself. You may then ask an AI tool for feedback on your flowgraph or your writeup, such as help finding a bug, and make your own fixes. Do not give it a recording, or ask it to identify or decode a signal for you. What you submit contains nothing AI wrote. Include a documentation statement that names any tool you used, what you gave it, what it gave back, and how you used it.
 
 | Part | What earns credit | Weight |
 | :-- | :-- | --: |

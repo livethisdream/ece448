@@ -46,6 +46,7 @@
 %% exam class customization
 \input{exam_config}
 \input{ece448_fonts}   % Barlow body text (needs lualatex)
+\input{ece448_genai}   % \genailab, the generative AI level
 \printselectedfalse      % full worked solutions in the key, not answers-only
 \CorrectChoiceEmphasis{\color{red}}
 \SolutionEmphasis{\color{red}}
@@ -132,6 +133,8 @@ the lab: explain what you saw and answer the analysis questions.
 the course's 1 / 0 scale, and you may revise it under course policy. Paste screenshots
 where a question asks for one.
 
+\genailab
+
 \textbf{Transmitting.} In class we transmit only into a cable, into a shielded
 enclosure, or at very low power in an ISM band, and only when the lesson says to.
 Questions 1 to 6 run on your laptop and transmit nothing. Question 7 transmits from a
@@ -169,7 +172,7 @@ with every slider at its default.
 
 	\part Type 50 into the frequency offset box, wait about 5 s, and paste a screenshot of
 	the running flowgraph's window.
-		\begin{solution}[1.6in]\keysol{sol2}\end{solution}
+		\begin{solution}[1.0in]\keysol{sol2}\end{solution}
 
 \end{parts}
 

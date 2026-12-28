@@ -172,6 +172,8 @@ The L11 Lab packet is one submission, turned in complete by the Gradescope date,
 2. Part 2, Measure (in class, on your own laptop): the white cells of Tables A and B, and Figures 1 to 4.
 3. Part 3, Analyze (individual, after the lab): three prompts, each answered from your own tables, code, and figures.
 
+**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+
 - <a class="doc-link" href="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" target="_blank" rel="noopener">L11 Lab packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L11-lab-remote.sigmf-data" download>L11-lab-remote.sigmf-data</a> and <a class="doc-link" href="../../grc/L11-lab-remote.sigmf-meta" download>L11-lab-remote.sigmf-meta</a>, the recording you decode
 - <a class="doc-link" href="../../grc/L11-lab-rx.grc" download>L11-lab-rx.grc</a>: the receiver, with the Key Decoder's `work()` empty

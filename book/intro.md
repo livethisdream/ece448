@@ -134,7 +134,7 @@ theory only when the flowgraph needs it.
     <p class="d-eyebrow">Ongoing</p>
     <h2>Engagement</h2>
     <p class="d-weight"><span class="d-w-num">20%</span> of course grade</p>
-    <p class="d-due">Quizzes, EI, peer review, and course improvement</p>
+    <p class="d-due">EI, peer review, and course improvement</p>
     <a class="d-link" href="syllabus.html#engagement-credits-ec">Ways to earn engagement →</a>
   </div>
   <div class="deliverable-card">

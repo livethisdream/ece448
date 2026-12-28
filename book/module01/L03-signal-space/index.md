@@ -380,6 +380,8 @@ This assignment makes the plots from class in Python. The notebook already draws
 - <a href="https://colab.research.google.com/github/livethisdream/ece448/blob/main/book/extras/notebooks/L03-constellation-noise.ipynb" target="_blank" rel="noopener">Open it in Google Colab</a> if your setup is not working. Save a copy there before you close it.
 
 Run the cells from top to bottom. Leave each plot at the setting that answers the question, write your answer under it, and fill in the documentation statement at the end.
+
+**Generative AI: Level 3** (syllabus, Generative AI). Change the code and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 ::::
 
 ::::{frame} What's Next

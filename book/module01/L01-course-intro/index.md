@@ -165,6 +165,20 @@ Seven modules and twenty lessons, culminating in a **self-defined final project*
 See the [syllabus](../../syllabus.md) for the full schedule, the midterm (a fox hunt and a capture-the-flag), and the final-project structure.
 ::::
 
+::::{frame} How You May Use Generative AI
+:::{present}
+| Work | USAFA level | What you may do |
+| :-- | :-: | :-- |
+| Studying | no limit | Ask AI to explain any topic |
+| Assignments, labs, midterm | 3 | Do the work yourself, then ask AI for feedback |
+| Final project | 4 | Draft with AI, then test, revise, and explain |
+:::
+
+I am pro-AI. I highly encourage you to use generative AI to learn the material outside your graded work, for example to explain a topic or a block that is unclear. Check what it tells you against the lesson and your own flowgraph, because these tools often get RF problems and GNU Radio flowgraphs wrong.
+
+On graded work, USAFA defines seven levels of use, from Level 0, no AI in any manner, to Level 6, unrestricted. Each assignment states its level in its instructions. At Level 3 you do the work yourself, then may ask AI for feedback on it and make your own corrections. At Level 4 AI may also help draft the work, and you must be able to explain every block and every line of it. Name any AI tool you used, and how you used it, in your Documentation statement. The [syllabus](../../syllabus.md) lists all seven levels.
+::::
+
 ::::{frame} Show & Tell: A Real SDR, Live
 
 _Bring in a PlutoSDR plus a broadband whip antenna. Fire up GNU Radio's FFT sink, sweep across a few bands, and identify signals in real time — broadcast FM, ADS-B at 1090 MHz, cellular, WiFi, LTE, an FRS handheld. Point out that we'll decode most of these ourselves by the end of the semester._
