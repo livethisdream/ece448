@@ -120,6 +120,9 @@ Every frame:
   and `\class{q2}{}` on the same term in the math. No amber, no red against
   blue, no green cards, no dark fills, no side stripes. A real GNU Radio
   screenshot keeps its own colors.
+- A letter subscript on $f$ is upright and set low, `$f^{}_{\mathrm{LO}}$`: the
+  plain `$f_{LO}$` sits almost on the baseline (Neil, 2026-12-28). The station
+  or signal we are after is "desired", not "wanted".
 - A non-trivial equation gets its own display line, and a derivation runs
   general to specific as one chain aligned on the equals signs.
 - The frame title is a directive argument, fences nest (`::::` frame, `:::`

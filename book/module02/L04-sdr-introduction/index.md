@@ -113,8 +113,8 @@ The **mixer** and **local oscillator** (LO) shift the band down so the converter
 :::{step} A **mixer** multiplies two cosines, the signal and the LO.
 $$\begin{aligned} \cos a \cos b &= \tfrac{1}{2}\cos(a - b) \\ &\quad + \tfrac{1}{2}\cos(a + b) \end{aligned}$$
 :::
-:::{step} With $a = 2\pi f_{RF} t$ and $b = 2\pi \class{q2}{f_{LO}} t$, the low-pass filter removes the sum and leaves the difference.
-$$f_{RF} - \class{q2}{f_{LO}}$$
+:::{step} With $a = 2\pi f^{}_{\mathrm{RF}} t$ and $b = 2\pi \class{q2}{f^{}_{\mathrm{LO}}} t$, the low-pass filter removes the sum and leaves the difference.
+$$f^{}_{\mathrm{RF}} - \class{q2}{f^{}_{\mathrm{LO}}}$$
 :::
 :::{step} A station above the LO moves down.
 $$100.3 - \class{q2}{100.0} = 0.3\ \text{MHz}$$
@@ -123,17 +123,17 @@ $$100.3 - \class{q2}{100.0} = 0.3\ \text{MHz}$$
 $$\class{q1}{98.6} - \class{q2}{100.0} = -1.4\ \text{MHz}$$
 :::
 :::{takeaway}
-When we set an SDR's center frequency, we set $f_{LO}$, and the band around it lands near 0 Hz.
+When we set an SDR's center frequency, we set $f^{}_{\mathrm{LO}},$ and the band around it lands near 0 Hz.
 :::
 
-A **mixer** multiplies the incoming signal by the LO, a sine wave at $f_{LO}$. The product of two cosines is a cosine at their difference frequency plus one at their sum:
+A **mixer** multiplies the incoming signal by the LO, a sine wave at $f^{}_{\mathrm{LO}}$. The product of two cosines is a cosine at their difference frequency plus one at their sum:
 
 $$\begin{aligned}
 \cos a \cos b &= \tfrac{1}{2}\cos(a - b) \\
 &\quad + \tfrac{1}{2}\cos(a + b)
 \end{aligned}$$
 
-with $a = 2\pi f_{RF} t$ for the signal and $b = 2\pi f_{LO} t$ for the LO. The low-pass filter after the mixer removes the sum. A station at 100.3 MHz mixed with an LO at 100.0 MHz comes out at 0.3 MHz, and the filter removes the 200.3 MHz sum. When we set an SDR's center frequency in GNU Radio, we are setting $f_{LO}$, and the band around it lands near 0 Hz.
+with $a = 2\pi f^{}_{\mathrm{RF}} t$ for the signal and $b = 2\pi f^{}_{\mathrm{LO}} t$ for the LO. The low-pass filter after the mixer removes the sum. A station at 100.3 MHz mixed with an LO at 100.0 MHz comes out at 0.3 MHz, and the filter removes the 200.3 MHz sum. When we set an SDR's center frequency in GNU Radio, we are setting $f^{}_{\mathrm{LO}}$, and the band around it lands near 0 Hz.
 
 The figure also shows the limit of one real mixer. A cosine cannot tell a positive frequency from a negative one, so the station at 98.6 MHz, 1.4 MHz below the LO, comes out at 1.4 MHz, on top of the 101.4 MHz station.
 ::::
@@ -157,16 +157,16 @@ The figure also shows the limit of one real mixer. A cosine cannot tell a positi
 Each complex sample $I + jQ$ is a point in the plane of Lesson 3.
 :::
 
-One mixer folds $f_{LO} + \Delta$ and $f_{LO} - \Delta$ onto the same $\Delta$, and a second mixer tells them apart. Look again at the second branch of the chain figure. The signal goes to two mixers, one driven by the LO and one by the LO shifted 90°, a quarter cycle. The first output is the **in-phase** component $I$ and the second is the **quadrature** component $Q$.
+One mixer folds $f^{}_{\mathrm{LO}} + \Delta$ and $f^{}_{\mathrm{LO}} - \Delta$ onto the same $\Delta$, and a second mixer tells them apart. Look again at the second branch of the chain figure. The signal goes to two mixers, one driven by the LO and one by the LO shifted 90°, a quarter cycle. The first output is the **in-phase** component $I$ and the second is the **quadrature** component $Q$.
 
 Together they form one complex sample, $I + jQ$, the point in the plane of Lesson 3. A signal above the LO makes that point rotate one way and a signal below makes it rotate the other way, so the 98.6 MHz station of the last figure comes out at $-1.4$ MHz, clear of the one at $+1.4$ MHz. Lesson 5 shows what this looks like on GNU Radio's plots, including the negative frequencies it makes possible.
 ::::
 
-::::{frame} A Superheterodyne Mixes Twice
+::::{frame} A Superhet Mixes Twice
 :class: viz-frame
 
 :::{depth}
-A **superheterodyne** receiver mixes twice: first to a fixed **intermediate frequency** (IF), then to 0 Hz. The widget follows a classic FM radio, which mixes every station to 10.7 MHz. The wanted station is at 100.3 MHz and the first LO at 111.0 MHz, so 111.0 − 100.3 = 10.7 MHz. A station at 111.0 + 10.7 = 121.7 MHz also comes out at 10.7 MHz; that is the **image**, drawn in purple. The LO is teal. Press Step and watch the spectrum after each block: the preselector knocks the image down, the LNA raises the signals and the noise floor together (the first amplifier sets the noise figure, from Lesson 2), the mixer moves everything by 111.0 MHz and adds sum products, the IF filter keeps one channel, and the second mixer brings it to 0 Hz for the ADC. Then check **Preselector off**: the 121.7 MHz station lands on 10.7 MHz on top of the wanted one, and no filter after the mixer can separate them. **Transmit** runs the chain backward: the band-pass removes the mixer's unwanted product at 121.7 MHz and the LO leakage before the PA raises the output. This is a broadcast station's chain; a course transmitter sends its test signal at 915 MHz.
+A **superheterodyne** (superhet) receiver mixes twice: first to a fixed **intermediate frequency** (IF), then to 0 Hz. The widget follows a classic FM radio, which mixes every station to 10.7 MHz. The desired station is at 100.3 MHz and the first LO at 111.0 MHz, so 111.0 − 100.3 = 10.7 MHz. A station at 111.0 + 10.7 = 121.7 MHz also comes out at 10.7 MHz; that is the **image**, drawn in purple. The LO is teal. Press Step and watch the spectrum after each block: the preselector knocks the image down, the LNA raises the signals and the noise floor together (the first amplifier sets the noise figure, from Lesson 2), the mixer moves everything by 111.0 MHz and adds sum products, the IF filter keeps one channel, and the second mixer brings it to 0 Hz for the ADC. Then check **Preselector off**: the 121.7 MHz station lands on 10.7 MHz on top of the desired one, and no filter after the mixer can separate them. **Transmit** runs the chain backward: the band-pass removes the mixer's unwanted product at 121.7 MHz and the LO leakage before the PA raises the output. This is a broadcast station's chain; a course transmitter sends its test signal at 915 MHz.
 :::
 
 :::{present}
@@ -174,7 +174,7 @@ A **superheterodyne** receiver mixes twice: first to a fixed **intermediate freq
         width="100%" height="468"
         style="border: 1px solid #cddce9; border-radius: 6px;"
         loading="lazy"
-        title="Superheterodyne: the simulated spectrum after each block of an FM superhet receiver or transmitter, stepping through the chain, with a switch that turns off the preselector so the image lands on the wanted station">
+        title="Superheterodyne: the simulated spectrum after each block of an FM superhet receiver or transmitter, stepping through the chain, with a switch that turns off the preselector so the image lands on the desired station">
 </iframe>
 :::
 ::::
@@ -207,8 +207,8 @@ A **direct-sampling** receiver has no analog mixer at all. A filter and an ampli
      alt="A band of seven signals with a shaded window of width fs, marked in purple, centered on fLO, in teal. The window runs from fLO minus fs over 2 to fLO plus fs over 2. The three signals inside it are blue, and the four outside are faded"
      style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} Complex samples at $\class{q1}{f_s}$ show a band $\class{q1}{f_s}$ wide, centered on $\class{q2}{f_{LO}}$.
-$$\class{q2}{f_{LO}} - \frac{\class{q1}{f_s}}{2} \ \text{ to }\ \class{q2}{f_{LO}} + \frac{\class{q1}{f_s}}{2}$$
+:::{step} Complex samples at $\class{q1}{f_s}$ show a band $\class{q1}{f_s}$ wide, centered on $\class{q2}{f^{}_{\mathrm{LO}}}$.
+$$\class{q2}{f^{}_{\mathrm{LO}}} - \frac{\class{q1}{f_s}}{2} \ \text{ to }\ \class{q2}{f^{}_{\mathrm{LO}}} + \frac{\class{q1}{f_s}}{2}$$
 :::
 :::{step} At 2.4 MS/s we see 2.4 MHz of the FM band, twelve 200 kHz channels.
 :::
@@ -221,7 +221,7 @@ $$\begin{aligned} 8 \class{q1}{f_s} &= 8 \times 2.4\ \text{MS/s} \\ &= 19.2\ \te
 We set the sample rate a little above the signal's bandwidth, not at the radio's maximum.
 :::
 
-The sample rate $f_s$ sets how much spectrum we see at once. With complex samples, the window is $f_s$ wide, from $f_{LO} - f_s/2$ to $f_{LO} + f_s/2$. Lesson 5 shows why and what happens to signals outside it. A PlutoSDR at 2.4 MS/s sees 2.4 MHz of the FM band, twelve 200 kHz channels. Seeing the whole 20 MHz band at once takes 20 MS/s, which the PlutoSDR delivers only in a short burst. Near the edges of the window the radio's own filters begin to roll off, so the usable bandwidth is somewhat less than $f_s$, and the stations at the very ends of the band sit in that roll-off.
+The sample rate $f_s$ sets how much spectrum we see at once. With complex samples, the window is $f_s$ wide, from $f^{}_{\mathrm{LO}} - f_s/2$ to $f^{}_{\mathrm{LO}} + f_s/2$. Lesson 5 shows why and what happens to signals outside it. A PlutoSDR at 2.4 MS/s sees 2.4 MHz of the FM band, twelve 200 kHz channels. Seeing the whole 20 MHz band at once takes 20 MS/s, which the PlutoSDR delivers only in a short burst. Near the edges of the window the radio's own filters begin to roll off, so the usable bandwidth is somewhat less than $f_s$, and the stations at the very ends of the band sit in that roll-off.
 
 A higher rate also means more data. Inside GNU Radio each complex sample is two 32-bit floats, 8 bytes, so a flowgraph handles
 
@@ -434,7 +434,7 @@ An SDR mixes a band to 0 Hz and digitizes $I$ and $Q$. The sample rate sets the 
 | :-- | :-- | :-- |
 | SDR | filtering, mixing, demodulation, and decoding in software | one radio, many signals |
 | PlutoSDR | the course radio: full duplex, 12 bits | 70–6000 MHz (extended mode), 4 MS/s streaming |
-| Mixer | $f_{LO} + \Delta$ comes out at $\Delta$ | center frequency = $f_{LO}$ |
+| Mixer | $f^{}_{\mathrm{LO}} + \Delta$ comes out at $\Delta$ | center frequency = $f^{}_{\mathrm{LO}}$ |
 | $I$ and $Q$ | two mixers 90° apart | tell $+\Delta$ from $-\Delta$ |
 | Architectures | superhet, zero-IF, direct sampling | the PlutoSDR is zero-IF; FM IF 10.7 MHz |
 | Sample rate | window $f_s$ wide | $8 f_s$ bytes per second in GNU Radio |
