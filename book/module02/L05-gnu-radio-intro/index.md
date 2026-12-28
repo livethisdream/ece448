@@ -5,26 +5,17 @@ frame_view: true
 # L5 - GNU Radio Introduction
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">GNU Radio Introduction</h1>
 
 <div class="title-rule"></div>
 
-Everything after the analog-to-digital converter is software, and in this course that software is a GNU Radio flowgraph.
+Today we install GNU Radio, build a first flowgraph, and use it to receive the FM band.
 
 Module 2: SDR & GNU Radio Foundations · Lesson 5
-::::
 
-::::{frame} Slides
-:class: read-only
-
-:::{admonition} Slides
-:class: slides
-<a href="../../slides/L05-gnu-radio-intro.html" target="_blank" rel="noopener">html slides</a>
-<a href="../../slides/L05-gnu-radio-intro.html?print-pdf" target="_blank" rel="noopener">pdf slides</a>
-<a href="../../slides/L05-gnu-radio-intro.md" target="_blank" rel="noopener">raw markdown slides</a>
-:::
+<div class="title-hero"><img src="../../viz/img/L05-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -36,14 +27,20 @@ Module 2: SDR & GNU Radio Foundations · Lesson 5
 ::::
 
 ::::{frame} The Radio Is a Flowgraph
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L05-grc-tone.png"
      alt="GNU Radio Companion with the L5 tone flowgraph open: an Options block, a samp_rate variable, a QT GUI Range for the tone frequency, and a Signal Source feeding a Throttle that feeds a QT GUI Time Sink and a QT GUI Frequency Sink"
-     style="max-width: 690px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 1000px; max-height: 44vh; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-- A **flowgraph** is blocks wired together: sources, processing, and sinks.
-- **GNU Radio Companion** (GRC) draws it and generates the Python that runs it.
+:::{step} A **source** makes the samples. Here it is the Signal Source, which makes a tone.
+:::
+:::{step} The samples pass through processing blocks. Here there is one, the Throttle.
+:::
+:::{step} A **sink** ends the flowgraph. Here it is two plots, one in time and one in frequency.
+:::
+:::{step} We press Run, and **GNU Radio Companion** (GRC) writes a Python program from the diagram and runs it.
 :::
 
 Lesson 4 followed a signal from the antenna through the SDR's front end to the analog-to-digital converter. Everything after that point is software, and in this course the software is **GNU Radio**. A GNU Radio program is a **flowgraph**: samples come out of a **source**, such as an SDR or a signal generator, pass through processing blocks, and end in a **sink**, such as a plot, a speaker, or a file. **GNU Radio Companion** (GRC) is the graphical editor we use to draw flowgraphs. When we press run, GRC writes a Python program from the diagram and runs it.
@@ -52,10 +49,20 @@ The figure is the first flowgraph of this lesson, opened in GRC: a signal source
 ::::
 
 ::::{frame} Install With Radioconda
+:class: figure-first
+
 :::{present}
-- **Radioconda** installs GNU Radio 3.10 and the PlutoSDR's drivers in one step.
-- It runs on Windows, macOS, and Linux.
-- Install it before the lab, and run the checks in the next frame.
+<img src="../../viz/img/L05-grc-window.png"
+     alt="The GNU Radio Companion window after File, New, QT GUI: a toolbar with a Run button, a canvas holding an Options block and a samp_rate variable, and the block library in a list on the right"
+     style="max-width: 960px; max-height: 40vh; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} **Radioconda** installs GNU Radio 3.10, GRC, and the PlutoSDR's drivers in one step, on Windows, macOS, or Linux.
+:::
+:::{step} On Windows, we also install Analog Devices' USB driver for the Pluto, once.
+:::
+:::{step} We open GRC. The canvas is on the left, and the block library is on the right.
+:::
+:::{step} We run the three checks in "Verify the Install" before the lab.
 :::
 
 The course standard is **radioconda**, a packaged installer built on the conda package manager that the GNU Radio project recommends for Windows and macOS. One installer brings GNU Radio 3.10, GNU Radio Companion, and the PlutoSDR's libraries (libiio and libad9361) and GNU Radio blocks, along with drivers for many other radios and SoapySDR, which lets one GNU Radio block talk to many kinds of hardware. Download the installer for your operating system from the <a href="https://github.com/ryanvolz/radioconda" target="_blank" rel="noopener">radioconda releases page</a> and accept the defaults.
@@ -77,27 +84,43 @@ Open the radioconda prompt (on Windows, "Radioconda Prompt" in the Start menu; o
 A Pluto that reports `[325000000 1 3800000000]` on the `iio_attr` line is still in its stock 325 MHz to 3.8 GHz mode; bring it to EI, where it takes a minute to switch. A command that reports no device usually means a USB driver problem or a cable that carries power but not data.
 ::::
 
-::::{frame} Your First Flowgraph
+::::{frame} Build Your First Flowgraph
 :::{present}
-- File, New: an **Options** block and a `samp_rate` variable.
-- Add a **Signal Source**, **Throttle**, and **QT GUI Time Sink**; wire and run.
-- **Throttle** paces a flowgraph with no hardware.
+<img src="../../viz/img/L05-grc-first.png"
+     alt="Top, the GRC canvas: an Options block and a samp_rate variable of 32k above a Signal Source wired to a Throttle wired to a QT GUI Time Sink. Bottom, its running window: I and Q of a 1 kHz tone against time, for 8 ms"
+     style="max-width: 540px; max-height: min(52vh, 92vw); width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} File, New, QT GUI starts a flowgraph with an **Options** block and a `samp_rate` variable.
+:::
+:::{step} We add a **Signal Source**, a **Throttle**, and a **QT GUI Time Sink**, and wire each output to the next input.
+:::
+:::{step} We press Run, and a window opens with the tone on a time plot.
+:::
+:::{takeaway}
+The Throttle limits a flowgraph with no hardware to `samp_rate` samples per second. With an SDR, the hardware sets the pace, so we leave it out.
 :::
 
-This follows the wiki's "Your First Flowgraph." Every flowgraph starts with an **Options** block, which sets the flowgraph's title, the name of the Python file GRC generates, and the kind of window it opens; "QT GUI" gives the windows with plots and sliders we use all semester. Add a Signal Source, a Throttle, and a QT GUI Time Sink, connect them in that order, and press run: a window opens with the tone on the time plot. Then add a **QT GUI Frequency Sink** off the same throttle output to see the tone in frequency too.
+This follows the wiki's "Your First Flowgraph." Every flowgraph starts with an **Options** block, which sets the flowgraph's title, the name of the Python file GRC generates, and the kind of window it opens; "QT GUI" gives the windows with plots and sliders we use all semester. Add a Signal Source, a Throttle, and a QT GUI Time Sink, connect them in that order by clicking an output port and then the input port it feeds, and press run: a window opens with the tone on the time plot. Then add a **QT GUI Frequency Sink** off the same throttle output to see the tone in frequency too.
 
 A flowgraph with real hardware runs at the rate the hardware delivers samples. A flowgraph with no hardware, like a signal source feeding a plot, has nothing to slow it down and would use a whole processor core computing samples as fast as it can. The **Throttle** block limits it to `samp_rate` samples per second. Use one only when no hardware block sets the pace; with an SDR in the flowgraph, a throttle is unnecessary and can cause dropped samples.
 ::::
 
-::::{frame} A Tone in Time and Frequency
+::::{frame} A Complex Tone Has One Spike
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L05-tone-1k.png"
-     alt="The L5 tone flowgraph running at 1 kHz: the time sink shows I as a cosine and Q as a sine a quarter cycle behind, eight cycles in 8 ms; the frequency sink shows a single spike at plus 1 kHz"
-     style="max-width: 820px; width: 100%; display: block; margin: 0 auto;">
+     alt="The L5 tone flowgraph running with the Tone frequency slider at 1000 Hz: the time sink shows I as a cosine and Q as a sine a quarter cycle behind, eight cycles in 8 ms; the frequency sink shows a single spike at plus 1 kHz"
+     style="max-width: 900px; max-height: 39vh; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-- I and Q are a cosine and a sine, a quarter cycle apart.
-- A complex tone has one spike, at $+1$ kHz.
+:::{step} The time sink plots $I$, a cosine, and $Q$, a sine a quarter cycle behind it.
+:::
+:::{step} The window is 8 ms long and holds eight cycles, as it should at 1 kHz.
+:::
+:::{step} The frequency sink shows one spike, at $+1$ kHz. A real cosine would show a second one at $-1$ kHz.
+:::
+:::{takeaway}
+With complex samples, an SDR can tell a signal above its tuned frequency from one below.
 :::
 
 The tone flowgraph runs at `samp_rate` = 32 kHz with `freq` at 1 kHz. The time sink plots the real and imaginary parts, $I$ and $Q$, as two traces: $I$ is a cosine and $Q$ is a sine, a quarter cycle behind it, which is the point $e^{j2\pi ft}$ going around the unit circle of Lesson 3. The 8 ms window holds eight cycles, as it should at 1 kHz.
@@ -105,11 +128,22 @@ The tone flowgraph runs at `samp_rate` = 32 kHz with `freq` at 1 kHz. The time s
 The frequency sink shows the same signal as a single spike at $+1$ kHz. There is no spike at $-1$ kHz. A real cosine would have one at each, but a complex tone is not a cosine: it rotates in one direction, and the sign of its frequency says which. That is why an SDR delivers complex samples: it can tell a signal 100 kHz above its tuned frequency from one 100 kHz below.
 ::::
 
-::::{frame} Variables and Sliders
+::::{frame} A Slider Changes a Variable While It Runs
 :::{present}
-- A **Variable** holds a number many blocks share, such as `samp_rate`.
-- A **QT GUI Range** is a variable with a slider, changed while the flowgraph runs.
-- Do: set the Signal Source's frequency to `freq`, then drag the slider.
+<img src="../../viz/img/L05-grc-range.png"
+     alt="The properties of two blocks in GRC. The QT GUI Range has ID freq, label Tone frequency (Hz), type float, default 1000, start minus 48000, stop 48000, and step 250. The Signal Source has output type complex, sample rate samp_rate, waveform Cosine, and frequency freq"
+     style="max-width: 540px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A **Variable** names a number that many blocks share. Every block here takes its sample rate from `samp_rate`.
+:::
+:::{step} A **QT GUI Range** is a variable with a slider. We give it the ID `freq` and set its start, stop, and step.
+:::
+:::{step} We type `freq` into the Signal Source's Frequency.
+:::
+:::{step} We press Run and drag the slider, and the tone moves on both plots.
+:::
+:::{takeaway}
+Any block parameter can be a Python expression, so a slider can control any setting we want to turn.
 :::
 
 This is the wiki's "Python Variables in GRC," "Variables in Flowgraphs," and "Runtime Updating Variables." Any block parameter can be a Python expression, and a **Variable** block gives a name to a value that several blocks share. The sample rate is the most important one, and by convention we call it `samp_rate`; change it in one place and every block that uses it follows. Try it: change `samp_rate` from its default 32000 to 64000, watch both sinks rescale, and set it back.
@@ -117,34 +151,63 @@ This is the wiki's "Python Variables in GRC," "Variables in Flowgraphs," and "Ru
 A **QT GUI Range** is a variable with a slider. Add one with ID `freq`, from $-48000$ to $48000$, type `freq` into the Signal Source's frequency, and run. Dragging the slider moves the tone while the flowgraph runs, which is how every flowgraph in this course exposes the settings we want to turn.
 ::::
 
-::::{frame} Data Types and Converting Them
+::::{frame} A Port's Color Shows Its Data Type
 :::{present}
 | Color | Type | Bytes/sample |
 | :-- | :-- | :-: |
-| <span style="display:inline-block;width:0.9em;height:0.9em;border-radius:2px;vertical-align:-0.1em;background:#0000ff"></span> blue | complex | 8 |
-| <span style="display:inline-block;width:0.9em;height:0.9em;border-radius:2px;vertical-align:-0.1em;background:#f37c00"></span> orange | float | 4 |
-| <span style="display:inline-block;width:0.9em;height:0.9em;border-radius:2px;vertical-align:-0.1em;background:#00a000"></span> green | int | 4 |
-| <span style="display:inline-block;width:0.9em;height:0.9em;border-radius:2px;vertical-align:-0.1em;background:#e6c800"></span> yellow | short | 2 |
-| <span style="display:inline-block;width:0.9em;height:0.9em;border-radius:2px;vertical-align:-0.1em;background:#9b30ff"></span> purple | byte | 1 |
+| <span style="display:inline-block;width:0.9em;height:0.9em;border-radius:2px;vertical-align:-0.1em;background:#2196f3"></span> blue | complex | 8 |
+| <span style="display:inline-block;width:0.9em;height:0.9em;border-radius:2px;vertical-align:-0.1em;background:#f57c00"></span> orange | float | 4 |
+| <span style="display:inline-block;width:0.9em;height:0.9em;border-radius:2px;vertical-align:-0.1em;background:#009688"></span> green | int | 4 |
+| <span style="display:inline-block;width:0.9em;height:0.9em;border-radius:2px;vertical-align:-0.1em;background:#ffeb3b"></span> yellow | short | 2 |
+| <span style="display:inline-block;width:0.9em;height:0.9em;border-radius:2px;vertical-align:-0.1em;background:#d500f9"></span> purple | byte | 1 |
 :::
-:::{present}
-- Mismatched ports draw a red arrow.
-- Do: **Complex to Float** into a float Time Sink with 2 inputs.
+:::{step} A **complex** sample is a pair of 32-bit floats, $I$ and $Q$, so it takes 8 bytes. An SDR produces these.
+:::
+:::{step} A **float** is one 32-bit value. Audio in GNU Radio is float.
+:::
+:::{step} The integer types carry bits and symbols in later lessons.
+:::
+:::{step} Most blocks have a type setting, and changing it changes the color of their ports.
 :::
 
-This is the wiki's "Signal Data Types" and "Converting Data Types." Each block port carries one data type, and GRC colors the port to show which. A **complex** sample is a pair of 32-bit floats, the $I$ and $Q$ of Lesson 3, so it takes 8 bytes; a **float** is one 32-bit value; and the integer types carry bits and symbols in later lessons; audio in GNU Radio is float. Two connected ports must have the same type. When they do not, GRC draws the connection in red and refuses to run, which is the most common error in a first flowgraph. Most blocks have a type setting that changes their port color, and conversion blocks sit between types when we need both. Try it on the tone flowgraph: add a second Time Sink with its type set to float and see the red arrow, then set that sink's Number of Inputs to 2, insert **Complex to Float**, and connect its two outputs to the two sink inputs. The plot shows $I$ and $Q$ as separate traces, the same two curves the complex sink drew. Packing bits, vectors, and hierarchical blocks, the next wiki tutorials, come back in later lessons.
+This is the wiki's "Signal Data Types." Each block port carries one data type, and GRC colors the port to show which. A **complex** sample is a pair of 32-bit floats, the $I$ and $Q$ of Lesson 3, so it takes 8 bytes; a **float** is one 32-bit value; and the integer types carry bits and symbols in later lessons; audio in GNU Radio is float.
+::::
+
+::::{frame} Two Connected Ports Must Have the Same Type
+:class: compare
+
+:::{step} A blue complex output feeds an orange float input. GRC draws the arrow in red and does not run.
+<img src="../../viz/img/L05-grc-mismatch.png"
+     alt="GRC canvas: the Throttle's blue complex output wired to a QT GUI Time Sink's orange float input. The arrow is red"
+     style="max-width: 700px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} **Complex to Float** splits $I$ and $Q$ into two float streams, and the sink takes one on each input.
+<img src="../../viz/img/L05-grc-convert.png"
+     alt="GRC canvas: the Throttle's blue output feeds a Complex To Float block, whose two orange outputs, re and im, feed the two inputs of a float QT GUI Time Sink. Every arrow is black"
+     style="max-width: 800px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{takeaway}
+A red arrow is the most common error in a first flowgraph. Change a block's type, or put a conversion block between the two.
+:::
+
+This is the wiki's "Converting Data Types." Two connected ports must have the same type. When they do not, GRC draws the connection in red and refuses to run, which is the most common error in a first flowgraph. Most blocks have a type setting that changes their port color, and conversion blocks sit between types when we need both. Try it on the tone flowgraph: add a second Time Sink with its type set to float and see the red arrow, then set that sink's Number of Inputs to 2, insert **Complex to Float**, and connect its two outputs to the two sink inputs. The plot shows $I$ and $Q$ as separate traces, the same two curves the complex sink drew. Packing bits, vectors, and hierarchical blocks, the next wiki tutorials, come back in later lessons.
 ::::
 
 ::::{frame} Complex Sampling and Aliasing
-:::{present}
-- Complex samples at $f_s$ represent $-f_s/2$ to $+f_s/2$.
-- A tone outside that window appears shifted by a multiple of $f_s$.
-- At $f_s = 32$ kHz, 20 kHz appears at $-12$ kHz.
-:::
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L05-tone-alias.png"
      alt="The same flowgraph with the slider at 20 kHz, beyond half the 32 kHz sample rate: the frequency sink shows the spike at minus 12 kHz"
-     style="max-width: 820px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 900px; max-height: 38vh; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Complex samples at rate $f_s$ represent $-f_s/2$ to $+f_s/2$. At 32 kHz that is $\pm16$ kHz, the width of this plot.
+:::
+:::{step} The slider asks for 20 kHz, outside the plot. The tone **aliases**: it moves by $f_s$ until it lands inside.
+$$20 - 32 = -12\ \text{kHz}$$
+:::
+:::{takeaway}
+A tone outside the window does not disappear. Its samples match those of a tone $f_s$ higher or lower, so it appears at that frequency.
 :::
 
 A complex sample stream at rate $f_s$ can represent any frequency from $-f_s/2$ to $+f_s/2$, a band $f_s$ wide. That is twice what real samples at the same rate can show, because real samples cannot tell positive from negative frequencies and so represent only 0 to $f_s/2$. Lesson 4's SDRs all sample complex for that reason: a PlutoSDR at 2.4 MS/s shows 2.4 MHz of spectrum at once.
@@ -156,7 +219,7 @@ A tone outside the window does not disappear. Its samples are identical to those
 :class: viz-frame
 
 :::{depth}
-The left panel plots the tone's last eight samples on the unit circle, one new sample about every half second, so we can watch which way it turns. The right panel marks where the tone appears on the frequency axis, with the band the samples can represent shaded. Start at 4 kHz: eight samples per cycle, turning counterclockwise, a spike at $+4$ kHz. Raise the frequency past 16 kHz, half the sample rate, and watch the wheel reverse: each sample has advanced more than half a turn, which looks the same as a smaller step backward, and the spike jumps to the negative side. Then switch to real samples. A real signal cannot turn in either direction, so it shows a spike and its mirror image, and a tone and its alias become indistinguishable.
+The left panel plots the tone's last eight samples on the unit circle, one new sample about every half second, so we can watch which way it turns. The right panel marks where the tone appears on the frequency axis, with the band the samples can represent shaded. Start at 4 kHz: eight samples per cycle, turning counterclockwise, a spike at $+4$ kHz. Raise the frequency past 16 kHz, half the sample rate, and watch the wheel reverse: each sample has advanced more than half a turn, which looks the same as a smaller step backward, and the spike jumps to the negative side. The dashed purple line stays at the frequency we asked for, and the teal spike marks where the tone appears. Then switch to real samples. A real signal cannot turn in either direction, so it shows a spike and its mirror image, and a tone and its alias become indistinguishable.
 :::
 
 :::{present}
@@ -171,14 +234,20 @@ The left panel plots the tone's last eight samples on the unit circle, one new s
 
 ::::{frame} Connect the PlutoSDR
 :::{present}
-- Antenna on the **RX** port; USB cable on the middle micro-USB port.
-- The course flowgraphs open it at `ip:192.168.2.1`; macOS needs one extra step.
-- Course Plutos tune 70 MHz to 6 GHz, so the FM band is in range.
-:::
-:::{present}
 <img src="../../viz/img/L05-pluto-ports.svg"
      alt="A line drawing of the PlutoSDR's two ends. SMA end: TX on the left, RX on the right, where the antenna goes. USB end: the data and power port, where the laptop's cable goes, and a power-only port."
-     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 480px; max-height: min(50vh, 74vw); width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} The antenna goes on the <span class="q1">RX</span> port.
+:::
+:::{step} The USB cable goes on the middle micro-USB port, which carries <span class="q2">data</span>. The one at the end carries only power.
+:::
+:::{step} The PlutoSDR Source opens the radio at `ip:192.168.2.1`. A Mac needs one extra step first.
+:::
+:::{step} Course Plutos tune 70 MHz to 6 GHz, so the FM band is in range.
+:::
+:::{takeaway}
+Only one flowgraph can stream from the Pluto at a time, so stop one before starting the next.
 :::
 
 The PlutoSDR has two SMA connectors, TX and RX, and two micro-USB ports: the middle one carries data and power, and the one at the end carries power only. Screw an antenna onto RX, the course's broadband whip if you have one; the two small antennas that ship with the Pluto are cut for the cellular bands and show only the strongest FM stations. Connect the data port to the laptop. The Pluto appears as a small USB network adapter, and every course flowgraph's PlutoSDR Source opens it at the URI `ip:192.168.2.1`. How that works depends on the laptop:
@@ -194,14 +263,21 @@ Out of the box a Pluto tunes 325 MHz to 3.8 GHz, which misses broadcast FM. The 
 ::::
 
 ::::{frame} A Real Signal in GRC
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L05-grc-fm.png"
      alt="GNU Radio Companion with the L5 FM flowgraph open: a PlutoSDR Source at 2.4 MS/s with manual gain, tuned by a center-frequency slider, feeding a QT GUI Sink, with a disabled SigMF Sink below and a DC tracking check box above"
-     style="max-width: 690px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 1000px; max-height: 37vh; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-- The **PlutoSDR Source** sets center frequency, sample rate, and gain.
-- The display spans $f_c \pm f_s/2$: 2.4 MHz of the FM band at once.
+:::{step} A **PlutoSDR Source** replaces the Signal Source and the Throttle. We set its center frequency, sample rate, and gain.
+:::
+:::{step} The display spans $f_c \pm f_s/2$, which is 2.4 MHz of the FM band at once.
+:::
+:::{step} The gray **SigMF Sink** is disabled. We enable it to record.
+:::
+:::{takeaway}
+An SDR hands us $f_s$ of spectrum centered on $f_c$, and everything we do to it is a block.
 :::
 
 The second flowgraph replaces the signal source with a PlutoSDR. The **PlutoSDR Source** block has three settings that matter today: the **LO frequency**, the center frequency $f_c$ the radio tunes to; the **sample rate** $f_s$ it digitizes at, 2.4 MS/s, well below the few MS/s its USB 2.0 link streams without dropping samples (<a href="https://pysdr.org/content/pluto.html" target="_blank" rel="noopener">PySDR, PlutoSDR</a>); and the **gain**, set to Manual so a slider controls it. Its output is the same complex stream as the tone flowgraph's, so the plots work unchanged. We give the **QT GUI Sink** the center frequency so its axis reads in real frequencies, from $f_c - f_s/2$ to $f_c + f_s/2$. At 2.4 MS/s centered on 100.1 MHz, the display spans 98.9 to 101.3 MHz, enough to see several FM stations at once; drag the center frequency slider through 88 to 108 MHz to find the tallest one.
@@ -213,28 +289,45 @@ We disabled the SigMF Sink below, so GRC draws it in gray. Enabling it records e
 :::{present}
 <img src="../../viz/img/L05-fm-band-sim.svg"
      alt="Simulated view of the FM band around 100.1 MHz: four stations at 99.3, 99.9, 100.3, and 100.9 MHz, each about 200 kHz wide, a narrow DC spike at the 100.1 MHz center, and a flat noise floor; below it a waterfall showing the stations as vertical bands that wander slightly over time"
-     style="max-width: 760px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-- Each FM station is about 200 kHz wide, on odd tenths of a MHz.
-- A spike at the center is the receiver's own DC offset, not a signal.
+:::{step} Each FM station is about 200 kHz wide and sits on an odd tenth of a megahertz.
+:::
+:::{step} The flat <span class="q2">noise floor</span> runs between the stations. Their heights differ by tens of dB, from distance and power.
+:::
+:::{step} The <span class="q1">DC spike</span> at the center is the receiver's own offset, not a signal.
+:::
+:::{step} The **waterfall** stacks the spectrum over time, newest at the top. A darker color is more power.
+:::
+:::{takeaway}
+DC tracking subtracts the offset, but it can also remove part of a signal at the center. Tune a little off the station.
 :::
 
 The figure is a simulation of what the flowgraph shows, so we know what to look for before the lab; the lab replaces it with the real band. The **frequency display** on top averages the spectrum. US broadcast FM stations sit on the odd tenths of a megahertz from 88.1 to 107.9 MHz, and each occupies about 200 kHz. Their heights differ by tens of dB because the stations are at different distances and powers, which is Lesson 2's link budget in action. The flat region between them is the noise floor.
 
-The **waterfall** below stacks the spectrum over time, newest at the top, with color for power. A steady carrier is a straight vertical line, a station's audio makes its band wander, and a burst transmitter, such as a key fob, appears as short dashes. The thin line exactly at the center frequency is the **DC spike**: a small offset in the receiver's own mixer and converter that looks like a signal at 0 Hz. Every zero-IF SDR makes one. The PlutoSDR's DC tracking, the flowgraph's **DC tracking** check box, subtracts its estimate of that offset, and the check box turns the tracking on and off. Tracking can also eat into a signal that sits right at 0 Hz, so either way tune a little off a signal of interest rather than directly onto it.
+The **waterfall** below stacks the spectrum over time, newest at the top, with color for power; the figure uses darker blue for more power, and GNU Radio uses its own color scale. A steady carrier is a straight vertical line, a station's audio makes its band wander, and a burst transmitter, such as a key fob, appears as short dashes. The thin line exactly at the center frequency is the **DC spike**: a small offset in the receiver's own mixer and converter that looks like a signal at 0 Hz. Every zero-IF SDR makes one. The PlutoSDR's DC tracking, the flowgraph's **DC tracking** check box, subtracts its estimate of that offset, and the check box turns the tracking on and off. Tracking can also eat into a signal that sits right at 0 Hz, so either way tune a little off a signal of interest rather than directly onto it.
 ::::
 
 ::::{frame} Setting the Gain
-:::{present}
-- Raise the gain until the noise floor lifts a few dB.
-- Stop before strong stations grow copies elsewhere: that is overload.
-- No single setting shows a strong local station and a weak distant one well.
+:class: compare
+
+:::{step} With too little gain, the weakest station barely clears the <span class="q2">converter floor</span>.
+<img src="../../viz/img/L05-gain-low.svg"
+     alt="Simulated FM band at too little gain: the noise floor lies on the converter floor and the weakest station barely shows above it"
+     style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-<img src="../../viz/img/L05-gain-three.svg"
-     alt="Simulated: the FM band around 100.1 MHz at three RF gains. Too little gain: only the strongest stations rise above the converter's own floor. About right: the floor sits a few dB above the converter floor and every station stands clear. Too much gain: the station tops flatten near 0 dBFS, the floor rises and turns uneven, and spurs appear between stations where nothing transmits."
-     style="max-width: 820px; width: 100%; display: block; margin: 0 auto;">
+:::{step} We raise the gain until the noise floor lifts a few dB, and stop there.
+<img src="../../viz/img/L05-gain-ok.svg"
+     alt="Simulated FM band at about the right gain: the noise floor is a few dB above the converter floor and all four stations stand clear"
+     style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} With too much gain, the converter clips, and <span class="q1">spurs</span> appear where nothing transmits.
+<img src="../../viz/img/L05-gain-high.svg"
+     alt="Simulated FM band at too much gain: the strongest station flattens near full scale, the floor rises and turns uneven, and spurs appear between the stations"
+     style="max-width: 420px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{takeaway}
+No single setting shows a strong local station and a weak distant one well.
 :::
 
 The RF gain sets how loud the signal is when it reaches the analog-to-digital converter, and both extremes hurt. Too little gain leaves weak signals below the converter's own noise, so they never appear. Too much drives strong signals past the top of the converter's range, and the clipping creates false signals, spurs and copies of strong stations at frequencies where nothing transmits. A useful procedure: start low, raise the gain until the noise floor on the display rises by a few dB, which means the antenna's noise now dominates the converter's, and stop there.
@@ -243,15 +336,22 @@ The PlutoSDR's 12-bit converter gives a wider span from its own noise to full sc
 ::::
 
 ::::{frame} Recording IQ
-:::{present}
-- A **SigMF Sink** writes raw complex samples, 8 bytes each.
-- Each second holds $8 f_s$ bytes: 8 MB at 1 MS/s.
-- A small meta file beside them holds the sample rate and center frequency.
-:::
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L05-iq-bytes.svg"
      alt="The byte layout of fm_capture.sigmf-data: I0, Q0, I1, Q1 and so on, each a 4-byte float, one sample 8 bytes, no header; beside it the fm_capture.sigmf-meta card listing datatype cf32_le, sample_rate, and frequency"
-     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} A SigMF Sink writes every complex sample as two 4-byte floats, $\class{q1}{I}$ then $\class{q2}{Q}$, with no header.
+:::
+:::{step} Each sample is 8 bytes, so each second of recording holds $8 f_s$ bytes.
+$$\begin{aligned} 8 f_s &= 8 \times 10^6 \\ &= 8\ \text{MB at 1 MS/s} \end{aligned}$$
+:::
+:::{step} A small meta file beside the samples holds the datatype, the sample rate, and the center frequency.
+:::
+:::{takeaway}
+The pair is **SigMF**, the format of every recording in this course. We can replay one through a receiver as often as we need.
 :::
 
 Enabling the SigMF Sink writes every complex sample to `fm_capture.sigmf-data` as two 32-bit floats, $I$ then $Q$, with no header. A recording therefore fills $8 f_s$ bytes every second: at 1 MS/s that is $10^6 \times 8 = 8$ MB per second, so a 10 s capture is 80 MB. Samples alone are useless without the sample rate and the center frequency used to capture them, so the sink also writes `fm_capture.sigmf-meta`, a short text file that names the datatype (`cf32_le`), the sample rate, and the center frequency. That pair is **SigMF**, the course's recording format: every recording you download or make in this course is one. The sink writes the meta file when the flowgraph starts, so set the center frequency before you press Run. GRC outlines the block in orange because GNU Radio 3.10 marks it deprecated, but the block records correctly.
@@ -259,18 +359,40 @@ Enabling the SigMF Sink writes every complex sample to `fm_capture.sigmf-data` a
 A recording turns a live signal into data we can replay. A **SigMF Source** block plays the pair back into any flowgraph, reading the datatype from the meta file, with a throttle to pace it when no audio or hardware block does, so we can develop a receiver against the same capture repeatedly instead of waiting for a transmitter. Most of the decoders in Module 6 start that way.
 ::::
 
-::::{frame} IQ in Python
+::::{frame} NumPy Reads a Recording in One Line
 :::{present}
+<img src="../../viz/img/L05-psd-sim.png"
+     alt="Simulated: L05-psd.py's plot of L07-fm-test.sigmf-data, power spectral density against frequency from 98.8 to 101.2 MHz, with a station at 99.5 MHz and a stronger one at 100.3 MHz over a flat floor"
+     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} One line reads the samples into a complex array.
 ```python
-x = np.fromfile("fm.cfile", dtype=np.complex64)
+x = np.fromfile(
+    "fm_capture.sigmf-data",
+    dtype=np.complex64)
+```
+:::
+:::{step} Their mean square is the average power, in dB relative to full scale.
+```python
+10*np.log10(np.mean(np.abs(x)**2))
+```
+:::
+:::{step} An FFT gives the spectrum, and `fftshift` puts 0 Hz in the middle.
+```python
+np.fft.fftshift(np.fft.fft(x[:2048]))
+```
+:::
+:::{takeaway}
+Nothing in the samples says $f_s$ or $f_c$. `L05-psd.py` takes both from the meta file, so the axis of its plot reads in MHz.
+:::
+
+```python
+x = np.fromfile("fm_capture.sigmf-data", dtype=np.complex64)
 power_dbfs = 10*np.log10(np.mean(np.abs(x)**2))
 X = np.fft.fftshift(np.fft.fft(x[:2048]))
 ```
 
-- One line reads the samples, but nothing in them says $f_s$ or $f_c$.
-:::
-
-Because the samples are plain 32-bit floats, NumPy reads a raw capture such as `fm.cfile` in one line as `complex64`. From there, the average power of the capture, in dB relative to full scale, is the mean of $\vert x\vert^2$, and the spectrum is an FFT with `fftshift` to put 0 Hz in the middle, which is what the frequency sink computes. The array carries no sample rate and no center frequency, though, so its FFT bins have no frequencies until someone supplies both. That is the meta file's job. The downloadable script below reads them from `fm_capture.sigmf-meta`, averages many FFTs with a window, labels the axis in real frequencies, and plots the result:
+Because the samples are plain 32-bit floats, NumPy reads a raw capture such as `fm_capture.sigmf-data` in one line as `complex64`. From there, the average power of the capture, in dB relative to full scale, is the mean of $\vert x\vert^2$, and the spectrum is an FFT with `fftshift` to put 0 Hz in the middle, which is what the frequency sink computes. The array carries no sample rate and no center frequency, though, so its FFT bins have no frequencies until someone supplies both. That is the meta file's job. The downloadable script below reads them from `fm_capture.sigmf-meta`, averages many FFTs with a window, labels the axis in real frequencies, and plots the result:
 
 ```
 python L05-psd.py fm_capture.sigmf-data
@@ -279,17 +401,6 @@ python L05-psd.py fm_capture.sigmf-data
 Hand it a raw file with no meta file and it stops and asks for `--fs` and `--fc`.
 
 Its plot should match the frequency sink: the same stations at the same frequencies, with the DC spike at the center. The figure is the script's plot of a simulated recording, the L7 test band centered on 100.0 MHz: the axis reads in real frequencies only because the meta file supplied $f_s$ and $f_c$.
-
-<img src="../../viz/img/L05-psd-sim.png"
-     alt="Simulated: L05-psd.py's plot of L07-fm-test.sigmf-data, power spectral density against frequency from 98.8 to 101.2 MHz, with a station at 99.5 MHz and a stronger one at 100.3 MHz over a flat floor"
-     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
-::::
-
-::::{frame} Key Point
-:::{present}
-:class: callout
-An SDR hands GNU Radio a stream of complex samples that shows $f_s$ of spectrum centered on $f_c$. A flowgraph is the receiver: everything we do to that stream is a block.
-:::
 ::::
 
 ::::{frame} Downloads and Sources
@@ -323,6 +434,8 @@ PySDR and the PlutoSDR:
 ::::{frame} Summary
 :class: read-only
 
+A flowgraph is the receiver. An SDR hands GNU Radio a stream of complex samples that shows $f_s$ of spectrum centered on $f_c$, and everything we do to that stream is a block.
+
 | Idea | What it is | Number to remember |
 | :-- | :-- | :-- |
 | Flowgraph | sources, blocks, and sinks wired together | GRC generates the Python |
@@ -350,6 +463,55 @@ Install radioconda and run the three checks in "Verify the Install" before the p
 
 - <a class="doc-link" href="../../labs/ECE448_Lab_L05_FirstFlowgraphs_blank.pdf" target="_blank" rel="noopener">L5 Lab packet (PDF)</a>
 - <a class="doc-link" href="../L05-lab-first-flowgraphs/index.html">L5 Lab page</a>
+::::
+
+::::{frame} Assignment: Add a Second Tone
+:::{present}
+<img src="../../viz/img/L05-grc-tone.png"
+     alt="The starting point on the GRC canvas, L05-tone.grc: a Signal Source feeding a Throttle that feeds a QT GUI Time Sink and a QT GUI Frequency Sink, with one QT GUI Range for the tone frequency"
+     style="max-width: 680px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} Finish the install and run its three checks. Then open <a href="../../grc/L05-tone.grc" download>L05-tone.grc</a> and save your own copy.
+:::
+:::{step} Add a second Signal Source, with one slider for its frequency and one for its amplitude.
+:::
+:::{step} Add the two tones with an **Add** block, ahead of the Throttle, and run it.
+:::
+:::{step} Move both new sliders and watch the two plots.
+:::
+:::{takeaway}
+Turn in your `.grc`, a screenshot that shows two tones, and a few sentences on what you see in time and in frequency.
+:::
+
+This assignment finishes the install and changes the flowgraph from class. It needs only your laptop, except for the two PlutoSDR checks. If a check in "Verify the Install" fails, bring your laptop and your Pluto to EI before the lab.
+
+1. **Open the flowgraph.** Open `L05-tone.grc` and use File, Save As to make your own copy. Run it once to see the single tone, then stop it.
+2. **Add two sliders.** Add two QT GUI Range blocks with these settings, and leave everything else at its default. They appear below the plots when you run the flowgraph.
+
+   | Setting | First new slider | Second new slider |
+   | :-- | :-- | :-- |
+   | ID | `freq2` | `amp2` |
+   | Label | Second tone frequency (Hz) | Second tone amplitude |
+   | Default Value | 5000 | 0.5 |
+   | Start | $-15000$ | 0 |
+   | Stop | 15000 | 1 |
+   | Step | 250 | 0.05 |
+
+3. **Add the source.** Add a second Signal Source: output type complex, sample rate `samp_rate`, waveform Cosine, frequency `freq2`, amplitude `amp2`.
+4. **Add the tones.** Add an Add block, from Math Operators in the block library, with IO Type complex and 2 inputs. Click the wire from the first Signal Source to the Throttle and press Delete. Connect each source to one input of the Add block, and the Add block to the Throttle. Every arrow should be black.
+5. **Make room on the time plot.** The sum of two tones can reach an amplitude of 2, so set the QT GUI Time Sink's Y min to $-2$ and Y max to 2.
+6. **Run it.** Leave the first tone at 1 kHz. Take one screenshot of the running window that shows both tones, with your sliders in view.
+7. **Turn the sliders.** Move the second tone's frequency to both sides of 0, then lower its amplitude toward 0 a step at a time.
+
+Then write a few sentences for each question:
+
+- What does the time plot look like with two tones in it, and what does each new slider change there?
+- What does the frequency plot show for each tone, and what does each new slider change there?
+- Which plot would you use to count the tones in an unknown signal, and why?
+
+Include a documentation statement.
+
+**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraph and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 ::::
 
 ::::{frame} What's Next

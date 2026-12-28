@@ -7,7 +7,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --purple:#8e3a80; --teal:#0b6b7d; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -28,7 +28,7 @@
         border:1px solid var(--edge2); border-radius:6px; background:#eef4fa; }
   .ro .k { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink3); white-space:nowrap; }
   .ro .v { font-size:14px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--navy); }
-  .ro.bad .v { color:var(--red); }
+  .ro.bad .v { color:var(--purple); }
 </style>
 </head>
 <body>
@@ -76,7 +76,7 @@ const BANDS = {
           { f: 2426, w: 1, h: -64, lab: 'BLE' }, { f: 2480, w: 1, h: -60, lab: 'BLE' } ] },
 };
 const SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', mid:'#0067b9', red:'#b01e24', amber:'#8a5a00', rule:'#cddce9', ink:'#15202b', ink3:'#5b6573', fill:'rgba(0,103,185,0.12)' };
+const C = { navy:'#004a85', mid:'#0067b9', purple:'#8e3a80', teal:'#0b6b7d', rule:'#cddce9', ink:'#15202b', ink3:'#5b6573', fill:'rgba(0,103,185,0.12)' };
 const $ = id => document.getElementById(id);
 let band = 'fm';
 const radio = 'pluto';
@@ -125,7 +125,7 @@ function draw(win) {
     const a = Math.max(win.lo, B.lo), b = Math.min(win.hi, B.hi);
     ctx.fillStyle = C.fill; ctx.fillRect(X(a), top - 6, Math.max(1, X(b) - X(a)), bot - top + 6);
     ctx.strokeStyle = C.mid; ctx.lineWidth = 1.5; ctx.strokeRect(X(a), top - 6, Math.max(1, X(b) - X(a)), bot - top + 6);
-    ctx.setLineDash([4, 4]); ctx.strokeStyle = C.amber; ctx.beginPath(); ctx.moveTo(X(win.fc), top - 6); ctx.lineTo(X(win.fc), bot); ctx.stroke(); ctx.setLineDash([]);
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = C.teal; ctx.beginPath(); ctx.moveTo(X(win.fc), top - 6); ctx.lineTo(X(win.fc), bot); ctx.stroke(); ctx.setLineDash([]);
   }
   ctx.strokeStyle = C.rule; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(mL, bot); ctx.lineTo(w - mR, bot); ctx.stroke();
   ctx.strokeStyle = C.navy; ctx.lineWidth = 1.5; ctx.beginPath();
@@ -136,8 +136,8 @@ function draw(win) {
   const span = B.hi - B.lo, stepT = span > 50 ? 20 : span > 15 ? 5 : 1;
   for (let f = Math.ceil(B.lo / stepT) * stepT; f <= B.hi; f += stepT) if (f - B.lo > 0.04 * span && B.hi - f > 0.08 * span) txt(ctx, String(f), X(f), bot + 12, 10.5, C.ink3, 'center');
   txt(ctx, 'MHz', w - mR, bot + 12, 10.5, C.ink3, 'right');
-  txt(ctx, 'Simulated band', mL + 2, 14, 11, C.amber, 'left', true);
-  if (!win) txt(ctx, RADIOS[radio].name + ' cannot tune here', w - mR - 2, 14, 11, C.red, 'right', true);
+  txt(ctx, 'Simulated band', mL + 2, 14, 11, C.ink3, 'left', true);
+  if (!win) txt(ctx, RADIOS[radio].name + ' cannot tune here', w - mR - 2, 14, 11, C.purple, 'right', true);
   else txt(ctx, 'what the radio sees', w - mR - 2, 14, 11, C.mid, 'right', true);
 }
 

@@ -28,7 +28,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import to_rgba
 
 
-from matplotlib.patches import Circle
+from matplotlib.patches import Circle, FancyBboxPatch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from svg_font_stack import apply_font_stack  # noqa: E402
@@ -118,6 +118,79 @@ def l03():
     ax.scatter(c.real, c.imag, s=210, color=BLUE, edgecolor="white", lw=2.2, zorder=5)
     ax.set_xlim(-1.65, 1.65); ax.set_ylim(-1.65, 1.65)
     save(fig, "L03-hero.svg")
+
+
+def l04():
+    """Lesson 4, the SDR: one wave arrives at the antenna, passes through the
+    radio, and leaves it as two streams of samples, I and Q."""
+    fig, ax = plt.subplots(figsize=(7.4, 5.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    x0, y0 = 5.9, 3.0                              # the radio
+    # the wave, growing brighter as it reaches the antenna
+    x = np.linspace(0, 3.0, 181)
+    y = y0 + 0.95 * np.sin(2 * np.pi * x / 1.2)
+    for k in range(0, x.size - 1, 4):
+        ax.plot(x[k:k + 5], y[k:k + 5], color=to_rgba(BLUE, 0.2 + 0.8 * k / x.size), lw=6.5, solid_capstyle="butt")
+    ax.plot([3.45, 3.45], [y0 - 0.02, y0 + 2.6], color=BLUE, lw=8, solid_capstyle="round")
+    ax.plot([3.45, x0 - 1.3], [y0, y0], color=BLUE, lw=5, solid_capstyle="round")
+    ax.add_patch(FancyBboxPatch((x0 - 1.3, y0 - 1.5), 2.6, 3.0, boxstyle="round,pad=0,rounding_size=0.32",
+                                fc=to_rgba(BLUE, 0.16), ec=BLUE, lw=6))
+    for s in (-1, 1):
+        ax.plot([x0 - 0.5, x0 + 0.5], [y0 - 0.5 * s, y0 + 0.5 * s], color=BLUE, lw=6, solid_capstyle="round")
+    # the two sample streams, a quarter cycle apart
+    n = np.arange(15)
+    for yc, ph, col in ((4.35, 0.0, PURPLE), (1.65, np.pi / 2, TEAL)):
+        xs = x0 + 1.9 + 0.34 * n
+        v = 1.05 * np.cos(2 * np.pi * n / 9 - ph)
+        ax.plot([xs[0] - 0.2, xs[-1] + 0.2], [yc, yc], color=to_rgba(col, 0.55), lw=2)
+        ax.vlines(xs, yc, yc + v, color=col, lw=3)
+        ax.plot(xs, yc + v, "o", color=col, ms=11)
+    ax.set_xlim(-0.2, 12.9); ax.set_ylim(0.4, 5.8)
+    save(fig, "L04-hero.svg")
+
+
+def l05():
+    """Lesson 5, the first flowgraph: a source block feeds a throttle, which
+    feeds two sinks, one showing the tone in time and one in frequency."""
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+    fig, ax = plt.subplots(figsize=(7.0, 5.8))
+    ax.set_aspect("equal"); ax.axis("off")
+
+    def block(x, y, w, h, col):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.22",
+                                    fc=to_rgba(col, 0.10), ec=col, lw=4))
+
+    def port(x, y):
+        ax.add_patch(Rectangle((x - 0.17, y - 0.17), 0.34, 0.34, fc=BLUE, ec="none", zorder=4))
+
+    def wire(a, b):
+        ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-", lw=4, color=BLUE, zorder=2,
+                                     connectionstyle="arc3,rad=0" if a[1] == b[1] else
+                                     f"angle3,angleA=0,angleB={70 if b[1] > a[1] else -70}"))
+
+    block(0, 3.0, 2.6, 2.2, BLUE)                  # the source: one rotating phasor
+    t = np.linspace(0, 2 * np.pi, 200)
+    ax.plot(1.3 + 0.75 * np.cos(t), 4.1 + 0.75 * np.sin(t), color=to_rgba(BLUE, 0.55), lw=2.4)
+    for k in range(8):
+        a = 0.75 - 0.42 * k
+        ax.plot(1.3 + 0.75 * np.cos(a), 4.1 + 0.75 * np.sin(a), "o", ms=11 if k == 0 else 7,
+                color=to_rgba(BLUE, 1 - 0.11 * k))
+    ax.plot([1.3, 1.3 + 0.75 * np.cos(0.75)], [4.1, 4.1 + 0.75 * np.sin(0.75)], color=BLUE, lw=3.6, solid_capstyle="round")
+    block(3.6, 3.4, 1.1, 1.4, BLUE)                # the throttle
+    for u in (3.95, 4.35):
+        ax.plot([u, u], [3.8, 4.4], color=BLUE, lw=5, solid_capstyle="round")
+    block(6.0, 4.7, 4.0, 3.0, BLUE)                # the time sink: I and Q
+    x = np.linspace(0, 1, 300)
+    for ph, col in ((0, PURPLE), (np.pi / 2, TEAL)):
+        ax.plot(6.45 + 3.1 * x, 6.2 + 0.95 * np.cos(4.6 * np.pi * x - ph), color=col, lw=5, solid_capstyle="round")
+    block(6.0, 0.5, 4.0, 3.0, BLUE)                # the frequency sink: one spike
+    ax.plot([6.45, 9.55], [1.05, 1.05], color=to_rgba(BLUE, 0.6), lw=3, solid_capstyle="round")
+    ax.plot([8.55, 8.55], [1.05, 3.0], color=BLUE, lw=8, solid_capstyle="round")
+    wire((2.6, 4.1), (3.6, 4.1)); wire((4.7, 4.1), (6.0, 6.2)); wire((4.7, 4.1), (6.0, 2.0))
+    for px, py in ((2.6, 4.1), (3.6, 4.1), (4.7, 4.1), (6.0, 6.2), (6.0, 2.0)):
+        port(px, py)
+    ax.set_xlim(-0.2, 10.2); ax.set_ylim(0.3, 7.9)
+    save(fig, "L05-hero.svg")
 
 
 if __name__ == "__main__":
