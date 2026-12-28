@@ -208,7 +208,6 @@ course policy:
 
 Engagement is earned in several ways:
 
-- **Weekly quizzes** on Gradescope, 1 EC each. Revisions are allowed.
 - **Extra Instruction (EI).** 1 EC for each session you schedule and attend.
 - **Peer review.** 1 EC for reviewing or revising a classmate's report.
 - **Course improvement.** Spotted a bug in a lab packet, an unclear slide, or
