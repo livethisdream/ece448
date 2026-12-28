@@ -178,7 +178,7 @@ blocks:
       \ SHIPS to sail your own.\n\nNever transmit this on 161.975 or 162.025 MHz:\
       \ they carry AIS, a\nsafety-of-life service, and transmitting there is illegal.\
       \ In this course it\ngoes to a SigMF file (L19-ais-tx.grc) or to a PlutoSDR\
-      \ at 915 MHz, into a\ncable through a 30 dB attenuator (L19-ais-tx-pluto.grc).\"\
+      \ at 915 MHz, into a\ncable (L19-ais-tx-pluto.grc).\"\
       \"\"\n\nimport numpy as np\nfrom gnuradio import gr\n\nSIX = '@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\
       \\]^_ !\"#$%&\\'()*+,-./0123456789:;<=>?'\nSLOT = 256\n\n# MMSI, name, callsign,\
       \ latitude, longitude, speed (kt), course (deg),\n# ship type, length (m), draught\

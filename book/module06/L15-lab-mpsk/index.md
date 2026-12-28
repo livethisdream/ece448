@@ -109,13 +109,13 @@ Close the flowgraph and run it again with the sliders at their defaults, where e
      style="max-width: 820px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{present}
-- You cable one Pluto's TX port to its RX port through a 30 dB attenuator, at 915 MHz.
+- You cable one Pluto's TX port to its RX port, at 915 MHz.
 - Connect the cable before the flowgraph runs, and never connect an antenna.
 :::
 
-`L15-psk-pluto.grc` is the Lesson 15 link with the Channel Model replaced by a PlutoSDR. The transmit half raises the 32 kHz stream to 1.024 MS/s and sends it from the Pluto's TX port at 915 MHz; the receive half takes it from the RX port, lowers it to 32 kHz, and runs the same matched filter, Symbol Sync, Costas Loop, and decoder. The received level depends on the cable, the attenuator, and the gain, and it is far weaker than in the simulated link, so an **AGC** after the resampler holds it near amplitude 1. The Pluto's transmitter and receiver share one reference oscillator, so the frequency offset is close to zero, but the carrier's phase at the receiver changes every time the flowgraph starts. We have run this flowgraph only in simulation, with a model of the cable in place of the radio, so your bench is its first run on hardware.
+`L15-psk-pluto.grc` is the Lesson 15 link with the Channel Model replaced by a PlutoSDR. The transmit half raises the 32 kHz stream to 1.024 MS/s and sends it from the Pluto's TX port at 915 MHz; the receive half takes it from the RX port, lowers it to 32 kHz, and runs the same matched filter, Symbol Sync, Costas Loop, and decoder. The received level depends on the cable, the TX attenuation, and the gain, and it is far weaker than in the simulated link, so an **AGC** after the resampler holds it near amplitude 1. The Pluto's transmitter and receiver share one reference oscillator, so the frequency offset is close to zero, but the carrier's phase at the receiver changes every time the flowgraph starts. We have run this flowgraph only in simulation, with a model of the cable in place of the radio, so your bench is its first run on hardware.
 
-In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. This question transmits only into the cable between the Pluto's own TX and RX ports, through an inline 30 dB SMA attenuator. The TX attenuation slider opens at 60 dB and cannot go below 30 dB. Never set TX attenuation below 30 dB or change the slider's range; the RX input is rated to only a few dBm, and the transmitter can put out more than that.
+In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. This question transmits only into the cable between the Pluto's own TX and RX ports. The TX attenuation slider opens at 60 dB and cannot go below 30 dB. Never set TX attenuation below 30 dB or change the slider's range; the RX input is rated to only a few dBm, and the transmitter can put out more than that.
 ::::
 
 ::::{frame} What Success Looks Like
@@ -131,7 +131,7 @@ The figure is the PlutoSDR flowgraph run in simulation, with the Pluto Sink and 
 ::::{frame} PlutoSDR Steps
 :class: read-only
 
-1. With the Pluto unplugged, connect its TX port to its RX port with a short SMA cable and an inline 30 dB SMA attenuator. Do not connect an antenna, and do not connect the cable without the attenuator.
+1. With the Pluto unplugged, connect its TX port to its RX port with a short SMA cable. Do not connect an antenna.
 2. Plug the Pluto into USB and run `iio_info -s` at the radioconda prompt; it should list a PlutoSDR context. The flowgraph uses the Pluto's default address, `ip:192.168.2.1`.
 3. Open and run `L15-psk-pluto.grc`. Within a few seconds the Costas Loop's output should show four clusters and lines should arrive. If the clusters do not form, raise the RX gain a few dB at a time. Never set TX attenuation below 30 dB or change the slider's range.
 4. Once lines arrive, screenshot the window for Question 7(a).
@@ -156,7 +156,7 @@ The Writeup is Question 8, in three parts. Part (a) explains, in words, why the 
 
 - <a class="doc-link" href="../../labs/ECE448_Lab_L15_MPSK_blank.pdf" target="_blank" rel="noopener">L15 Lab packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L15-psk-link.grc" download>L15-psk-link.grc</a>: the whole mPSK text link with sliders for the noise amplitude, frequency offset, channel phase, and clock error, and a variable that turns differential coding on or off. No hardware needed.
-- <a class="doc-link" href="../../grc/L15-psk-pluto.grc" download>L15-psk-pluto.grc</a>: the link on one PlutoSDR, transmitting at 915 MHz into a cable from its TX port to its RX port through a 30 dB attenuator. Needs a PlutoSDR.
+- <a class="doc-link" href="../../grc/L15-psk-pluto.grc" download>L15-psk-pluto.grc</a>: the link on one PlutoSDR, transmitting at 915 MHz into a cable from its TX port to its RX port. Needs a PlutoSDR.
 ::::
 
 ::::{frame} What's Next

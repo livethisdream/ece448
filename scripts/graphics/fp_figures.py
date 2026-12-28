@@ -3,7 +3,7 @@
 
   FP-levels : the worked success-level example, an ADS-B generator, as three
               setups that each end at gr-adsb: C from a SigMF recording, B
-              from the Pluto's TX port through a 30 dB attenuator and a cable
+              from the Pluto's TX port through a cable
               into its RX port at 915 MHz, and A over the air at 915 MHz at
               low power.
 
@@ -61,7 +61,7 @@ def levels():
     ax.set_ylim(-0.6, 3.6)
     ax.axis("off")
     rows = [(3.0, "C", GREEN, "SigMF recording", None, False),
-            (1.7, "B", AMBER, "Pluto TX", "30 dB pad, cable", False),
+            (1.7, "B", AMBER, "Pluto TX", "SMA cable", False),
             (0.4, "A", NAVY, "Pluto TX", "air, low power", True)]
     for y, lvl, color, src, link, air in rows:
         ax.text(-0.5, y, lvl, ha="center", va="center", color=color, fontsize=16, fontweight="bold")

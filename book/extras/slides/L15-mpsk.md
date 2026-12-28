@@ -238,7 +238,7 @@ Run the link with noise amplitude 0.8 and change only M. The clouds are the same
 
 ## mPSK on a Real Radio
 
-- The L15 Lab sends QPSK through one PlutoSDR, TX port to RX port, with a 30 dB attenuator.
+- The L15 Lab sends QPSK through one PlutoSDR, TX port to RX port, by cable.
 - The Pluto blocks and an AGC replace the Channel Model.
 - Nothing in L15 transmits over the air.
 

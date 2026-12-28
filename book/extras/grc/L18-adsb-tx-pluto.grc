@@ -7,7 +7,7 @@ options:
     comment: ''
     copyright: ''
     description: 'L18: the ADS-B Out generator of L18-adsb-tx.grc, sent from a PlutoSDR
-      at 915 MHz, never at 1090 MHz, into a cable through a 30 dB attenuator to a
+      at 915 MHz, never at 1090 MHz, into a cable to a
       PlutoSDR receiver running L18-adsb-rx.grc with fc = 915e6 (or over the air at
       915 MHz at low power, if I say so). It runs until you stop it. TX attenuation
       never goes below 30 dB.'
@@ -198,7 +198,7 @@ blocks:
       \ fly your own.\n\nNever transmit this on 1090 MHz: that frequency carries ATC\
       \ and\ncollision-avoidance traffic, and transmitting there is illegal. In this\n\
       course it goes to a SigMF file (L18-adsb-tx.grc) or to a PlutoSDR at\n915 MHz,\
-      \ into a cable through a 30 dB attenuator (L18-adsb-tx-pluto.grc).\"\"\"\n\n\
+      \ into a cable (L18-adsb-tx-pluto.grc).\"\"\"\n\n\
       import math\n\nimport numpy as np\nfrom gnuradio import gr\n\nCHARS = '#ABCDEFGHIJKLMNOPQRSTUVWXYZ#####\
       \ ###############0123456789######'\n\n# ICAO address, callsign, latitude, longitude,\
       \ altitude (ft), ground speed (kt),\n# track (deg), vertical rate (ft/min),\

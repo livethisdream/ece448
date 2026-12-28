@@ -274,7 +274,7 @@ The L10 Lab moves this link onto a PlutoSDR. The transmit half ends at a PlutoSD
 
 An **AGC** (automatic gain control) scales whatever arrives to a fixed level, so the constellation keeps its size whether the signal is strong or weak. Too weak a signal sinks toward the noise floor, and the AGC raises the noise with it; too strong a signal drives the Pluto's samples to their limit of ±1, where the tops flatten, which is **clipping**.
 
-A radio also adds something the simulation did not have: the carrier's phase at the receiver is unknown. A **Costas Loop**, which Lesson 15 explains, locks to it, but it can lock upside down, which inverts every bit, so the lab flowgraph has a polarity switch. In class we transmit only at 915 MHz, into a cable through the 30 dB attenuator, or at low power over the air when I say so. Nothing in this lesson transmits.
+A radio also adds something the simulation did not have: the carrier's phase at the receiver is unknown. A **Costas Loop**, which Lesson 15 explains, locks to it, but it can lock upside down, which inverts every bit, so the lab flowgraph has a polarity switch. In class we transmit only at 915 MHz, into a cable, or at low power over the air when I say so. Nothing in this lesson transmits.
 ::::
 
 ::::{frame} Carrier Recovery on the Constellation

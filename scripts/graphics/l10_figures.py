@@ -21,7 +21,7 @@
                    python3 scripts/graphics/l10_figures.py --carrier DIR, where
                    DIR holds c_same.png, c_flip.png, c_300.png, c_1100.png.
   L10-cabling    : the L10 Lab's two hookups: the PlutoSDR's TX port through an
-                   SMA cable and the inline 30 dB attenuator to its RX port, and
+                   SMA cable to its RX port, with TX attenuation at 30 dB or more, and
                    the over-the-air version with an antenna on each port.
   L10-big-picture: the running window of L10-pam-pluto.grc, the one flowgraph
                    every step of the L10 Lab runs, as a map of its controls and
@@ -196,11 +196,11 @@ def big_picture():
 
 
 def cabling():
-    """The PlutoSDR cabled TX to RX through the 30 dB attenuator, and with two antennas."""
+    """The PlutoSDR cabled TX to RX, and with two antennas."""
     from matplotlib.patches import FancyBboxPatch
     img = ROOT / "book/extras/viz/img"
     fig, axs = plt.subplots(1, 2, figsize=(10, 3.4))
-    for ax, title in zip(axs, ["Every lab day: cable and 30 dB attenuator", "Only when I say so: over the air"]):
+    for ax, title in zip(axs, ["Every lab day: cable", "Only when I say so: over the air"]):
         ax.set_xlim(0, 10); ax.set_ylim(0, 5); ax.axis("off")
         ax.set_title(title, color=INK, fontsize=12.5, fontweight="bold", loc="left")
         ax.add_patch(FancyBboxPatch((1.0, 0.4), 8.0, 1.6, boxstyle="round,pad=0.05,rounding_size=0.25",
@@ -210,12 +210,9 @@ def cabling():
             ax.add_patch(Rectangle((x - 0.3, 2.0), 0.6, 0.45, fc=GRAY, ec=INK, lw=1))
             ax.text(x, 1.65, lab, ha="center", va="center", color=INK, fontsize=12, fontweight="bold")
     ax = axs[0]
-    ax.plot([2.4, 2.4, 3.8], [2.45, 3.6, 3.6], color=INK, lw=2.4, solid_capstyle="round")
-    ax.add_patch(FancyBboxPatch((3.8, 3.0), 2.4, 1.2, boxstyle="round,pad=0.03,rounding_size=0.15",
-                                fc="#fff6e5", ec=AMBER, lw=1.8))
-    ax.text(5.0, 3.6, "30 dB\nattenuator", ha="center", va="center", color=AMBER, fontsize=11, fontweight="bold")
-    ax.plot([6.2, 7.6, 7.6], [3.6, 3.6, 2.45], color=INK, lw=2.4, solid_capstyle="round")
-    ax.text(2.25, 3.0, "SMA cable", ha="right", va="center", color=GRAY, fontsize=10.5)
+    ax.plot([2.4, 2.4, 7.6, 7.6], [2.45, 4.2, 4.2, 2.45], color=INK, lw=2.4, solid_capstyle="round")
+    ax.text(5.0, 4.5, "SMA cable", ha="center", va="center", color=GRAY, fontsize=10.5)
+    ax.text(5.0, 3.2, "TX attenuation\n30 dB or more", ha="center", va="center", color=AMBER, fontsize=11.5, fontweight="bold")
     ax = axs[1]
     for x in (2.4, 7.6):
         ax.plot([x, x], [2.45, 4.4], color=INK, lw=3.0, solid_capstyle="round")

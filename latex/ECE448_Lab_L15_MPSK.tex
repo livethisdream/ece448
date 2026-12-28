@@ -138,8 +138,8 @@ where a question asks for one.
 \textbf{Transmitting.} In class we transmit only into a cable, into a shielded
 enclosure, or at very low power in an ISM band, and only when the lesson says to.
 Questions 1 to 6 run on your laptop and transmit nothing. Question 7 transmits from a
-PlutoSDR's TX port, through a cable with an inline 30 dB SMA attenuator, to the same
-Pluto's RX port, at 915 MHz. Connect the cable and attenuator before you run the
+PlutoSDR's TX port, through a cable, to the same
+Pluto's RX port, at 915 MHz. Connect the cable before you run the
 flowgraph, and never connect an antenna in this lab. Never set TX attenuation below
 30 dB or change the slider's range; the RX input is rated to only a few dBm. We have
 run the PlutoSDR flowgraph only in simulation, so Question 7 is its first run on
@@ -364,8 +364,7 @@ the Lines count keeps rising.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 \question \textbf{QPSK on a PlutoSDR.} At a PlutoSDR station, with your team, follow the
-lab page's steps: connect the Pluto's TX port to its RX port through the 30 dB
-attenuator, check the Pluto with \texttt{iio\_info -s}, and run
+lab page's steps: connect the Pluto's TX port to its RX port with the cable, check the Pluto with \texttt{iio\_info -s}, and run
 \texttt{L15-psk-pluto.grc}. When you finish, stop the flowgraph and unplug the Pluto
 before you disconnect the cable.
 

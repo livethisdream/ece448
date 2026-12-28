@@ -292,7 +292,7 @@ The sync channel is the weak point. With the jammer on channel 7 from the start,
 
 ::::{frame} Frequency Hopping on a Real Radio
 :::{present}
-- The L16 Lab sends this link through one PlutoSDR, TX port to RX port, through a 30 dB attenuator.
+- The L16 Lab sends this link through one PlutoSDR, TX port to RX port, by cable.
 - All 8 channels fit in the Pluto's sample rate, so it never retunes.
 - Nothing in L16 transmits over the air.
 :::
@@ -301,7 +301,7 @@ The L16 Lab moves this link onto a PlutoSDR at 915 MHz. The transmit half ends a
 
 All eight channels lie within ±40 kHz, inside the 1.024 MS/s the Pluto samples, so the hopping happens in software and the Pluto's own synthesizer never changes frequency. A hopper whose channels span more than its sample rate, such as SINCGARS over 58 MHz, retunes its synthesizer at every hop, and the time the synthesizer takes to settle limits its hop rate.
 
-In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. Nothing in this lesson transmits; the L16 Lab transmits from the Pluto's TX port through an inline 30 dB attenuator into its own RX port. We have run the PlutoSDR flowgraph only in simulation, with a model of the cable in place of the radio, so the lab is its first run on hardware.
+In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. Nothing in this lesson transmits; the L16 Lab transmits from the Pluto's TX port through a cable into its own RX port. We have run the PlutoSDR flowgraph only in simulation, with a model of the cable in place of the radio, so the lab is its first run on hardware.
 ::::
 
 ::::{frame} Key Point

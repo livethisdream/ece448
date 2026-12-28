@@ -30,7 +30,7 @@ Module 4: Digital Modulation · L10 Lab
      style="max-width: 720px; width: 100%; display: block; margin: 0 auto;">
 :::
 
-Every step runs `L10-pam-pluto.grc`, the link from Lesson 10 on one PlutoSDR at 915 MHz, and the map shows which controls and displays of its window each block of steps uses. The radio connects through a cable and the 30 dB attenuator from its TX port to its RX port, or over the air at low power when I say so. Steps 1 to 4 send your own line and watch the constellation before and after carrier recovery. Steps 5 and 6 restart the link and note which Polarity setting delivers the line each time. Steps 7 to 9 switch on a TX oscillator error the flowgraph draws at random and does not show, find it on the spectrum, and retune the receiver. Steps 10 to 12 drop the signal toward the noise floor, then overload the receiver, and Step 13 disconnects the radio. Your Part 1 line goes into Step 2, your Part 1 predictions go with Steps 6 and 9, what you work out goes in Table B of the packet, and the screenshots go in Figures 1 to 4.
+Every step runs `L10-pam-pluto.grc`, the link from Lesson 10 on one PlutoSDR at 915 MHz, and the map shows which controls and displays of its window each block of steps uses. The radio connects through a cable from its TX port to its RX port, or over the air at low power when I say so. Steps 1 to 4 send your own line and watch the constellation before and after carrier recovery. Steps 5 and 6 restart the link and note which Polarity setting delivers the line each time. Steps 7 to 9 switch on a TX oscillator error the flowgraph draws at random and does not show, find it on the spectrum, and retune the receiver. Steps 10 to 12 drop the signal toward the noise floor, then overload the receiver, and Step 13 disconnects the radio. Your Part 1 line goes into Step 2, your Part 1 predictions go with Steps 6 and 9, what you work out goes in Table B of the packet, and the screenshots go in Figures 1 to 4.
 ::::
 
 ::::{frame} Predict First
@@ -52,20 +52,20 @@ Choose a run, read where its signal sits on the received spectrum, and set the M
 
 ::::{frame} Send Your Line
 :::{present}
-- Cable TX to RX through the 30 dB attenuator, or antennas if I say so.
+- Cable TX straight to RX, or antennas if I say so.
 - Put your Part 1 line in `msg` and run `L10-pam-pluto.grc`.
 - Check the spectrum and both constellations; get the line to arrive.
 :::
 :::{present}
 <img src="../../viz/img/L10-cabling.png"
-     alt="The two hookups: on every lab day, the PlutoSDR's TX port connects through an SMA cable and a 30 dB attenuator to its RX port; only when I say so, an antenna goes on each port instead, with TX attenuation at 60 dB or more"
+     alt="The two hookups: on every lab day, the PlutoSDR's TX port connects through an SMA cable to its RX port; only when I say so, an antenna goes on each port instead, with TX attenuation at 60 dB or more"
      style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
 :::
 
-1. **Connect the radio.** With the Pluto unplugged, connect its TX port to its RX port with a short SMA cable and the inline 30 dB attenuator. Never connect the cable without the attenuator: the RX input survives only a few dBm, and the transmitter can put out more than that. If I say we are going over the air today, put an antenna on each port instead and keep **Pluto TX attenuation (dB)** at 60 or more for the whole lab, so the 915 MHz signal stays at low power.
-2. **Send your line.** Plug in the Pluto, open `L10-pam-pluto.grc`, put your line from Part 1 Table A in `msg`, in quotes, and run it with **TX oscillator** on exact and **RX tuning (Hz)** at 0. **Pluto TX attenuation (dB)** starts at 60 and goes no lower than 30; never set it lower or change the slider's range, because the 30 dB floor and the attenuator together keep the RX input below its limit.
+1. **Connect the radio.** With the Pluto unplugged, connect its TX port to its RX port with a short SMA cable. The flowgraph keeps the transmitter turned down, because the RX input survives only a few dBm, and at low TX attenuation the transmitter can put out more than that. If I say we are going over the air today, put an antenna on each port instead and keep **Pluto TX attenuation (dB)** at 60 or more for the whole lab, so the 915 MHz signal stays at low power.
+2. **Send your line.** Plug in the Pluto, open `L10-pam-pluto.grc`, put your line from Part 1 Table A in `msg`, in quotes, and run it with **TX oscillator** on exact and **RX tuning (Hz)** at 0. **Pluto TX attenuation (dB)** starts at 60 and goes no lower than 30; never set it lower or change the slider's range, because the 30 dB floor keeps the RX input below its limit.
 3. **Check the picture.** The spectrum should show one signal about 5.4 kHz wide, $(1 + \alpha) \times 4$ kbaud as in Lesson 9, centered on 0, and the Received samples should stay inside ±1, the Pluto's limit, above which they clip. Compare the Before carrier recovery and After carrier recovery constellations with Lesson 10's "Carrier Recovery on the Constellation".
-4. **Get the line.** If no line arrives within 5 s, switch **Polarity**, because the Costas Loop may have locked upside down. Once your line shows in the Received label, paste a screenshot of the running window as Figure 1. If neither setting delivers it, check the spectrum: no signal at all points to the cable, the attenuator, or the Pluto's URI, and a signal with no line usually means `msg` holds more than one line, so put it on one line and run it again.
+4. **Get the line.** If no line arrives within 5 s, switch **Polarity**, because the Costas Loop may have locked upside down. Once your line shows in the Received label, paste a screenshot of the running window as Figure 1. If neither setting delivers it, check the spectrum: no signal at all points to the cable or the Pluto's URI, and a signal with no line usually means `msg` holds more than one line, so put it on one line and run it again.
 ::::
 
 ::::{frame} Which Way Up?

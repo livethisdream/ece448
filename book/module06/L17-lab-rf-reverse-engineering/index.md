@@ -98,19 +98,19 @@ Check the sample rate first: a wrong `samp_rate` makes every time on the envelop
 
 ::::{frame} Part 2: Transmit into a Cable
 :::{present}
-- You send your encoder at 915 MHz from one PlutoSDR through a 30 dB attenuator into a second PlutoSDR.
+- You send your encoder at 915 MHz from one PlutoSDR through a cable into a second PlutoSDR.
 - Connect the cable before the flowgraph runs; an antenna only if I say so.
 :::
 
 Save a copy of your encoder for the radio. Delete the Noise Source, the Add, and the Throttle, set `samp_rate` to 1000000 and `chip_len` to your chip length in samples at 1 MS/s, and rescale every Stream Mux length and the pause to 1 MS/s; writing them as multiples of `chip_len`, as `L17-fan-tx-pluto.grc` does, makes them follow it, and add a **PlutoSDR Sink** after a Multiply Const of 0.5, tuned to 915 MHz. A signal the course makes never goes out on the real device's frequency, so your encoder leaves the device's band for 915 MHz, in the 902 to 928 MHz ISM band; keep your carrier offset, so the carrier lands at 915 MHz plus the offset. Copy the `tx_atten` QT GUI Range from `L17-fan-tx-pluto.grc` unchanged, from 30 to 89 dB with a default of 60, and set it as the sink's attenuation. Put "Transmit into the cable unless told otherwise" in the flowgraph's description. A second PlutoSDR records what arrives with `L17-capture.grc`. Leave its variable `fc` at 915e6, its default, and set it before you run it if you changed it; the SigMF Sink writes the center frequency into the meta file when the flowgraph starts.
 
-In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. This device's band is an FCC Part 15 frequency, not a U.S. ISM band, which is why the encoder moves to 915 MHz. By default this question transmits only into the cable between the first Pluto's TX port and the second Pluto's RX port, through an inline 30 dB SMA attenuator, or, if I say so, over the air at 915 MHz at low power. Never set TX attenuation below 30 dB or change the slider's range; a Pluto's input is rated to only a few dBm. We have compiled the Pluto flowgraphs but not run them on a radio, so your bench is their first run on hardware.
+In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. This device's band is an FCC Part 15 frequency, not a U.S. ISM band, which is why the encoder moves to 915 MHz. By default this question transmits only into the cable between the first Pluto's TX port and the second Pluto's RX port, or, if I say so, over the air at 915 MHz at low power. Never set TX attenuation below 30 dB or change the slider's range; a Pluto's input is rated to only a few dBm. We have compiled the Pluto flowgraphs but not run them on a radio, so your bench is their first run on hardware.
 ::::
 
 ::::{frame} PlutoSDR Steps
 :class: read-only
 
-1. With both radios unplugged, connect the first Pluto's TX port to the second Pluto's RX port with a short SMA cable and an inline 30 dB SMA attenuator. Do not connect an antenna, and do not connect the cable without the attenuator.
+1. With both radios unplugged, connect the first Pluto's TX port to the second Pluto's RX port with a short SMA cable. Do not connect an antenna.
 2. Plug in both radios. Run `iio_info -s` at the radioconda prompt; it should list both PlutoSDRs, each with a `usb:` address such as `usb:1.5.5`. Every Pluto has the same default address, `ip:192.168.2.1`, so on one laptop copy each Pluto's `usb:` address into the `uri` of its flowgraph's PlutoSDR block, or run each Pluto from its own laptop.
 3. Run `L17-capture.grc` on the second Pluto, with `fc` already set, then run your Pluto encoder. Find your signal on the capture flowgraph's waterfall, and screenshot both windows for Question 8(a). If the signal is weak, raise the capture flowgraph's RX gain a few dB at a time. Never set TX attenuation below 30 dB.
 4. Close the capture flowgraph after about 5 s. Open `capture.sigmf-data` in `L17-chips.grc` with `samp_rate` 1000000, `fc` 915e6, and your chip length at 1 MS/s. Two Plutos' clocks can disagree by several kilohertz at 915 MHz, so read the bursts' offset off the capture flowgraph's spectrum and set the carrier offset to it. Raise the Envelope gain until the pulses reach about 1, and compare its chips with the original recording's for Question 8(b).

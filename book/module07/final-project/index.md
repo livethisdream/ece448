@@ -71,7 +71,7 @@ The proposal answers four questions. First, say what you want to build, and why 
 | A | It decodes them over the air at low power, with positions plotted. |
 
 <img src="../../viz/img/FP-levels.svg"
-     alt="Three rows, one per success level, each ending at gr-adsb. C: the ADS-B generator writes a SigMF recording that gr-adsb reads. B: the generator drives the Pluto's TX port, through a 30 dB pad and a cable into the Pluto's RX port, then gr-adsb. A: the same, with a dashed over-the-air link at low power in place of the cable. B and A run at 915 MHz."
+     alt="Three rows, one per success level, each ending at gr-adsb. C: the ADS-B generator writes a SigMF recording that gr-adsb reads. B: the generator drives the Pluto's TX port, through a cable into the Pluto's RX port, then gr-adsb. A: the same, with a dashed over-the-air link at low power in place of the cable. B and A run at 915 MHz."
      style="width:100%;max-width:720px;display:block;margin:0.5rem auto 0;">
 :::
 
@@ -140,11 +140,11 @@ Objective 7.4 asks you to **defend your trade-offs**. Every design gives somethi
 ::::{frame} Transmitting Safely
 :::{present}
 - Receive anything in the Pluto's range: 70 MHz to 6 GHz.
-- Transmit only at 915 MHz, by cable through a 30 dB attenuator or over the air at low power.
+- Transmit only at 915 MHz, by cable with TX attenuation at 30 dB or more, or over the air at low power.
 - Never transmit on a real service's frequency.
 :::
 
-Your Pluto can receive any real signal in its range, on its own frequency. Any signal your project generates, whatever it imitates, you transmit only at 915 MHz, either into a cable through the 30 dB attenuator, as in the L16 Lab, or over the air at low power where I approve it for your project. Never transmit on the frequency of a real service such as aircraft, ships, satellites, or a commercial broadcast band.
+Your Pluto can receive any real signal in its range, on its own frequency. Any signal your project generates, whatever it imitates, you transmit only at 915 MHz, either into a cable with TX attenuation at 30 dB or more, as in the L16 Lab, or over the air at low power where I approve it for your project. Never transmit on the frequency of a real service such as aircraft, ships, satellites, or a commercial broadcast band.
 ::::
 
 ::::{frame} Project Ideas

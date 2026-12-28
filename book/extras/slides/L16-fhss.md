@@ -231,7 +231,7 @@ Eight tones of amplitude 0.354, whose powers add up to one tone of amplitude 1, 
 
 ## Frequency Hopping on a Real Radio
 
-- L16 Lab: one PlutoSDR, TX port to RX port, 30 dB attenuator
+- L16 Lab: one PlutoSDR, TX port to RX port, by cable
 - All 8 channels fit in 1.024 MS/s, so the Pluto never retunes
 - Nothing in L16 transmits over the air
 

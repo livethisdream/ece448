@@ -207,8 +207,8 @@ Every lab page (VOICE.md 27-35):
 - Bold for control names, defined terms and step leads only; italics almost
   never.
 - The PlutoSDR is the radio; anything the course transmits goes out at
-  915 MHz, by cable through the 30 dB attenuator or at low power over the
-  air; recordings are SigMF; every flowgraph is normalized, compiled, and,
+  915 MHz, by cable with TX attenuation at 30 dB or more (no inline attenuator), or
+  at low power over the air; recordings are SigMF; every flowgraph is normalized, compiled, and,
   without hardware, run (CLAUDE.md, "Flowgraphs").
 
 Every lab packet and assessment (VOICE.md 41-43):

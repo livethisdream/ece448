@@ -203,7 +203,7 @@ Same noise, three filters: drag the CW filter slider live. A narrower filter pas
 
 ## CW on a Real Radio
 
-- L12 Lab: one PlutoSDR, TX port to RX port, 30 dB attenuator
+- L12 Lab: one PlutoSDR, TX port to RX port, by cable
 - An AGC restores the envelope level; check the threshold line
 - Nothing in L12 transmits over the air
 - L12-vor-pluto.grc: hear a VOR's Morse identifier in AM

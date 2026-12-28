@@ -7,8 +7,7 @@ options:
     comment: ''
     copyright: ''
     description: 'L19: the simulated AIS transmitter of L19-ais-tx.grc, sent from
-      a PlutoSDR at 915 MHz, never on 161.975 or 162.025 MHz, into a cable through
-      a 30 dB attenuator to a PlutoSDR receiver running L19-ais-rx.grc with fc = 915e6
+      a PlutoSDR at 915 MHz, never on 161.975 or 162.025 MHz, into a cable to a PlutoSDR receiver running L19-ais-rx.grc with fc = 915e6
       (or over the air at 915 MHz at low power, if I say so). The two channels sit
       at -25 and +25 kHz from 915 MHz, as they do from 162 MHz. A Rational Resampler
       raises 96 kS/s to the Pluto''s 576 kS/s. It runs until you stop it. TX attenuation
@@ -178,7 +177,7 @@ blocks:
       \ SHIPS to sail your own.\n\nNever transmit this on 161.975 or 162.025 MHz:\
       \ they carry AIS, a\nsafety-of-life service, and transmitting there is illegal.\
       \ In this course it\ngoes to a SigMF file (L19-ais-tx.grc) or to a PlutoSDR\
-      \ at 915 MHz, into a\ncable through a 30 dB attenuator (L19-ais-tx-pluto.grc).\"\
+      \ at 915 MHz, into a\ncable (L19-ais-tx-pluto.grc).\"\
       \"\"\n\nimport numpy as np\nfrom gnuradio import gr\n\nSIX = '@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\
       \\]^_ !\"#$%&\\'()*+,-./0123456789:;<=>?'\nSLOT = 256\n\n# MMSI, name, callsign,\
       \ latitude, longitude, speed (kt), course (deg),\n# ship type, length (m), draught\
