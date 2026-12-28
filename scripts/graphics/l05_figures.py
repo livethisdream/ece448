@@ -10,6 +10,8 @@
                     and too much RF gain. SIMULATED -- labeled so on each.
   L05-iq-bytes    : the byte layout of a cf32_le recording and its meta file.
   L05-pluto-ports : the PlutoSDR's two ends: TX and RX SMA, data and power USB.
+  L05-euler       : the spectrum of cos plus the spectrum of j sin is one spike:
+                    each is two half-height spikes, and the -f halves cancel.
   L05-big-picture : the L5 Lab's three runs (tone flowgraph, FM band, PSD of
                     the recording) as one strip; PNG, from the screenshots.
 
@@ -209,6 +211,29 @@ def pluto_ports():
     write("L05-pluto-ports", fig)
 
 
+def euler():
+    """cos + j sin = one complex tone, as three spectra; purple is +f, teal is -f."""
+    fig, axs = plt.subplots(1, 3, figsize=(11, 2.7))
+    rows = [("real part: cosine", 0.5, 0.5), ("imaginary part: j sine", 0.5, -0.5), ("complex tone", 1.0, 0.0)]
+    for ax, (title, up, dn) in zip(axs, rows):
+        ax.axhline(0, color=GRAY, lw=1.2)
+        for x, h, col in [(1, up, PURPLE), (-1, dn, TEAL)]:
+            if h:
+                ax.plot([x, x], [0, h], color=col, lw=5, solid_capstyle="butt")
+                ax.text(x, h + (0.07 if h > 0 else -0.07), {0.5: "\u00bd", -0.5: "\u2212\u00bd", 1.0: "1"}[h],
+                        color=col, fontsize=15, ha="center", va="bottom" if h > 0 else "top")
+        ax.set_xlim(-1.8, 1.8); ax.set_ylim(-0.85, 1.3); ax.set_yticks([])
+        ax.spines["left"].set_visible(False); ax.spines["bottom"].set_visible(False)
+        ax.set_xticks([-1, 0, 1], ["\u2212f", "0", "+f"], fontsize=14); ax.tick_params(length=0)
+        ax.set_title(title, color=INK, fontsize=15, fontweight="bold", pad=6)
+    axs[2].text(-1, 0.09, "cancels", color=TEAL, fontsize=13, ha="center", va="bottom")
+    fig.subplots_adjust(wspace=0.28)
+    for a, b, sign in [(0, 1, "+"), (1, 2, "=")]:
+        x = (axs[a].get_position().x1 + axs[b].get_position().x0) / 2
+        fig.text(x, 0.5, sign, color=INK, fontsize=24, ha="center", va="center")
+    write("L05-euler", fig)
+
+
 def psd_sim(recording):
     """L05-psd.py's own plot of the L7 simulated recording, in the figure's type size.
 
@@ -261,4 +286,5 @@ if __name__ == "__main__":
     gain_three()
     iq_bytes()
     pluto_ports()
+    euler()
     big_picture()
