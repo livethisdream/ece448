@@ -367,8 +367,9 @@ A recording turns a live signal into data we can replay. A **SigMF Source** bloc
 :::
 :::{step} One line reads the samples into a complex array.
 ```python
-x = np.fromfile("fm.cfile",
-                dtype=np.complex64)
+x = np.fromfile(
+    "fm_capture.sigmf-data",
+    dtype=np.complex64)
 ```
 :::
 :::{step} Their mean square is the average power, in dB relative to full scale.
@@ -386,12 +387,12 @@ Nothing in the samples says $f_s$ or $f_c$. `L05-psd.py` takes both from the met
 :::
 
 ```python
-x = np.fromfile("fm.cfile", dtype=np.complex64)
+x = np.fromfile("fm_capture.sigmf-data", dtype=np.complex64)
 power_dbfs = 10*np.log10(np.mean(np.abs(x)**2))
 X = np.fft.fftshift(np.fft.fft(x[:2048]))
 ```
 
-Because the samples are plain 32-bit floats, NumPy reads a raw capture such as `fm.cfile` in one line as `complex64`. From there, the average power of the capture, in dB relative to full scale, is the mean of $\vert x\vert^2$, and the spectrum is an FFT with `fftshift` to put 0 Hz in the middle, which is what the frequency sink computes. The array carries no sample rate and no center frequency, though, so its FFT bins have no frequencies until someone supplies both. That is the meta file's job. The downloadable script below reads them from `fm_capture.sigmf-meta`, averages many FFTs with a window, labels the axis in real frequencies, and plots the result:
+Because the samples are plain 32-bit floats, NumPy reads a raw capture such as `fm_capture.sigmf-data` in one line as `complex64`. From there, the average power of the capture, in dB relative to full scale, is the mean of $\vert x\vert^2$, and the spectrum is an FFT with `fftshift` to put 0 Hz in the middle, which is what the frequency sink computes. The array carries no sample rate and no center frequency, though, so its FFT bins have no frequencies until someone supplies both. That is the meta file's job. The downloadable script below reads them from `fm_capture.sigmf-meta`, averages many FFTs with a window, labels the axis in real frequencies, and plots the result:
 
 ```
 python L05-psd.py fm_capture.sigmf-data
