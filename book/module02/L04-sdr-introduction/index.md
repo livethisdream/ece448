@@ -296,7 +296,7 @@ The **ADC** block is an Embedded Python Block, about 15 lines of code saved insi
 
 :::{present}
 <img src="../../viz/img/L04-adc-8bit.png"
-     alt="The L4 flowgraph running with 8 bits and 0 dB gain: the spectrum shows the strong tone near minus 15 dB at plus 0.3 MHz above a ragged floor of quantization noise and spurs between about minus 100 and minus 75 dB, with no visible tone at minus 0.49 MHz; the time sink shows I and Q as sine waves of amplitude 0.5"
+     alt="The L4 flowgraph running with 8 bits and 0 dB gain: the spectrum shows the strong tone near minus 15 dB at plus 0.3 MHz above a ragged floor of quantization noise and spurs between about minus 100 and minus 75 dB, with the tone at minus 0.49 MHz lost among the spurs; the time sink shows I and Q as sine waves of amplitude 0.5"
      style="max-width: 1100px; max-height: 50vh; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} The ADC's rounding error fills the band with a ragged floor and spurs.
@@ -308,7 +308,7 @@ The **ADC** block is an Embedded Python Block, about 15 lines of code saved insi
 
 With 8 bits and 0 dB gain, the strong tone stands near $-15$ dB on the sink's scale, and the ADC's rounding error fills the rest of the band with a ragged floor between about $-100$ and $-75$ dB. Because the input is a pure tone, much of that error repeats with the tone and shows up as discrete spurs rather than smooth noise. The highest of them come within about 60 dB of the strong tone.
 
-The weak tone at $-0.49$ MHz is 64 dB below the strong one, below the spurs, and it is not visible, although nothing about the weak signal has changed. The time sink shows why the strong tone is safe: its peaks reach about 0.5, half of full scale.
+The weak tone at $-0.49$ MHz is 64 dB below the strong one, about level with the spurs, so we cannot tell it from them, although nothing about the weak signal has changed. The time sink shows why the strong tone is safe: its peaks reach about 0.5, half of full scale.
 ::::
 
 ::::{frame} At 12 Bits the Weak Tone Stands above the Floor
