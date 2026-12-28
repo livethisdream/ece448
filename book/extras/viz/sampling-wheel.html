@@ -7,7 +7,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --purple:#8e3a80; --teal:#0b6b7d; }  /* purple: the true tone outside the window; teal: its alias */
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   .plots { display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.3fr); gap:10px; }
@@ -28,7 +28,8 @@
         border:1px solid var(--edge2); border-radius:6px; background:#eef4fa; }
   .ro .k { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink3); white-space:nowrap; }
   .ro .v { font-size:14px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--navy); }
-  .ro.alias .v { color:var(--red); }
+  .ro.true .v { color:var(--purple); }
+  .ro.alias .v { color:var(--teal); }
 </style>
 </head>
 <body>
@@ -43,7 +44,7 @@
     <div class="seg" id="mode"><button data-m="complex" class="on">complex</button><button data-m="real">real</button></div>
   </div>
   <div class="readouts">
-    <div class="ro"><span class="k">true tone</span><span class="v" id="o-f">—</span></div>
+    <div class="ro" id="ro-f"><span class="k">true tone</span><span class="v" id="o-f">—</span></div>
     <div class="ro" id="ro-a"><span class="k">appears at</span><span class="v" id="o-a">—</span></div>
     <div class="ro"><span class="k">samples/cycle</span><span class="v" id="o-n">—</span></div>
   </div>
@@ -54,7 +55,7 @@
 // The sample rate is fixed at 32 kHz, the L5 tone flowgraph's. Every
 // frequency here is in kHz.
 const FS = 32, SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', mid:'#0067b9', red:'#b01e24', amber:'#8a5a00', rule:'#cddce9', ink:'#15202b', ink3:'#5b6573', grn:'#3f7d34' };
+const C = { navy:'#004a85', mid:'#0067b9', purple:'#8e3a80', teal:'#0b6b7d', rule:'#cddce9', ink:'#15202b', ink3:'#5b6573' };
 const fEl = document.getElementById('f');
 let mode = 'complex', n = 0, last = 0;
 document.querySelectorAll('#mode button').forEach(b => b.onclick = () => {
@@ -100,7 +101,7 @@ function drawWheel() {
   ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R*x, cy - R*y); ctx.stroke();
   const a = alias(f);
   const dir = mode === 'real' ? 'real: no direction' : (Math.abs(a) < 1e-9 ? 'standing still' : (a > 0 ? 'turns counterclockwise' : 'turns clockwise'));
-  txt(ctx, dir, 8, h - 10, 11.5, mode === 'complex' && Math.sign(a) !== Math.sign(f) && f !== 0 ? C.red : C.ink3, 'left', true);
+  txt(ctx, dir, 8, h - 10, 11.5, mode === 'complex' && Math.sign(a) !== Math.sign(f) && f !== 0 ? C.teal : C.ink3, 'left', true);
 }
 
 function drawSpec() {
@@ -127,11 +128,11 @@ function drawSpec() {
   }
   const outside = Math.abs(f) > FS/2;
   if (mode === 'complex') {
-    if (outside) spike(f, C.amber, true, 'true tone');
-    spike(a, outside ? C.red : C.navy, false, outside ? 'alias' : 'tone');
+    if (outside) spike(f, C.purple, true, 'true tone');
+    spike(a, outside ? C.teal : C.navy, false, outside ? 'alias' : 'tone');
   } else {
-    if (outside) { spike(f, C.amber, true, 'true'); spike(-f, C.amber, true, ''); }
-    spike(a, outside ? C.red : C.navy, false, 'tone'); spike(-a, outside ? C.red : C.navy, false, 'image');
+    if (outside) { spike(f, C.purple, true, 'true'); spike(-f, C.purple, true, ''); }
+    spike(a, outside ? C.teal : C.navy, false, 'tone'); spike(-a, outside ? C.teal : C.navy, false, 'image');
   }
 }
 
@@ -142,6 +143,7 @@ function update() {
   document.getElementById('o-a').textContent = mode === 'real' ? '±' + fmt(Math.abs(a)) : fmt(a);
   document.getElementById('o-n').textContent = f === 0 ? '∞' : (FS / Math.abs(f)).toFixed(1);
   document.getElementById('ro-a').className = 'ro' + (Math.abs(f) > FS/2 ? ' alias' : '');
+  document.getElementById('ro-f').className = 'ro' + (Math.abs(f) > FS/2 ? ' true' : '');
   drawWheel(); drawSpec();
 }
 
