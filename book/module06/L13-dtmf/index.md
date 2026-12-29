@@ -81,7 +81,7 @@ The frequencies are not round numbers on purpose: they are chosen so that no ton
 :::
 :::{step} The **Multiply Const** is 1 while we hold Press, and 0 when we let go.
 :::
-:::{step} The **Rational Resampler** raises 8&nbsp;kHz to 48&nbsp;kHz, a rate every sound card accepts.
+:::{step} The **Rational Resampler** raises 8&nbsp;kHz to 48&nbsp;kHz, a rate sound cards accept.
 :::
 
 `L13-dtmf-keypad.grc` builds one key from stock blocks. The Chooser sets `key` from 0 to 15, and two variables look up its frequencies: `row_f` is `[697, 770, 852, 941][key // 4]` and `col_f` is `[1209, 1336, 1477, 1633][key % 4]`. Two float Signal Sources make the tones at amplitude 0.3 each, an Add sums them, and a Multiply Const by `press` passes the sum only while you hold the Press button.
@@ -357,7 +357,7 @@ The spectra at 1 and 0&nbsp;dB look alike. One missed digit makes the whole numb
 
 `L13-dtmf-link.grc` puts the dialer, a noise source, and the decoder in one flowgraph, with sliders for the SNR, twist, tone and gap lengths, and frequency error, and it counts the numbers decoded correctly since a setting last changed. At 1 dB SNR the screenshot shows 15 of 27 correct. The screenshots show only the SNR slider, the Numbers label, and the spectrum.
 
-Lower the SNR and watch the spectrum fill with noise. Every number arrives down to about 2 dB, because each bin responds only to a narrow band around its tone and so sees only a small slice of the noise. Some numbers drop near 1 dB, and almost none arrive at 0 dB. Noise alone, run for ten minutes, produced no false digits. The frequency-error slider shows the same kind of edge with no noise: every key decodes at 1.5% off frequency, and none at 2%.
+Lower the SNR and watch the spectrum fill with noise. Every number arrives down to about 3 dB, because each bin responds only to a narrow band around its tone and so sees only a small slice of the noise. Some numbers drop near 1 dB, and almost none arrive at 0 dB. Noise alone, run for ten minutes, produced no false digits. The frequency-error slider shows the same kind of edge with no noise: every key decodes at 1.5% off frequency, and none at 2%.
 ::::
 
 ::::{frame} Receive DTMF from a Real Radio

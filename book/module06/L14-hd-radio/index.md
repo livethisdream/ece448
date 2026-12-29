@@ -96,7 +96,7 @@ Each part of the spectrum uses a different modulation. The host is analog FM, an
 $$\frac{1488375}{4096} = 363.4\ \text{Hz}$$
 :::
 :::{step} Subcarrier $k$ sits at $k \times 363.4$ Hz from the center.
-$$\begin{aligned}356 \times 363.4\ \text{Hz} &= 129.4\ \text{kHz}\\ 546 \times 363.4\ \text{Hz} &= 198.4\ \text{kHz}\end{aligned}$$
+$$\begin{aligned}356(363.4\ \text{Hz}) &= 129.4\ \text{kHz}\\ 546(363.4\ \text{Hz}) &= 198.4\ \text{kHz}\end{aligned}$$
 :::
 :::{step} A **partition** is one <span class="q1">reference</span> and 18 data subcarriers. Ten partitions and a closing reference make a sideband.
 $$10 \times 19 + 1 = 191$$
@@ -206,7 +206,7 @@ The sidebands carry random symbols, not NRSC-5 data, so nrsc5 cannot decode this
 :::{step} The top is flat because every subcarrier carries the same power.
 :::
 :::{step} The edges are sharp because the subcarriers stop at 356 and 546.
-$$\begin{aligned}100.3\ \text{MHz} + 129.4\ \text{kHz} &= 100.4294\ \text{MHz}\\ 100.3\ \text{MHz} + 198.4\ \text{kHz} &= 100.4984\ \text{MHz}\end{aligned}$$
+$$\begin{aligned}100.3 &+ 0.1294\\ &= 100.4294\ \text{MHz}\\ 100.3 &+ 0.1984\\ &= 100.4984\ \text{MHz}\end{aligned}$$
 :::
 :::{takeaway}
 On a live band, look for two straight, flat bands about 130 to 200 kHz either side of a station.
@@ -363,13 +363,13 @@ The third plot is the same match with the band-pass filter's taps set to `[1.0]`
 :::{step} The channel's phase $\theta$ is nearly the same in both symbols, so it cancels. A reference lands on $+1$ or $-1$.
 $$(\pm e^{j\theta})(\pm e^{j\theta})^{*} = \pm 1$$
 :::
-:::{step} A data subcarrier carries a new QPSK point every symbol, so its product falls at a random angle, and its score stays near 0.
+:::{step} A data subcarrier carries a new QPSK point every symbol, so its product keeps changing direction, and its score stays near 0.
 :::
 :::{takeaway}
 The 22 spikes are the references: 11 on each side, one at every 19th subcarrier from 356 to 546.
 :::
 
-The references carry BPSK with the same differential coding as Lesson 7's RDS, so the receiver needs only the change from one symbol to the next. NRSC-5 Subcarriers multiplies each FFT output by the conjugate of the same subcarrier one symbol earlier. The channel rotates a subcarrier by nearly the same phase in both symbols, so that phase cancels, and a reference subcarrier lands on $+1$ or $-1$. A data subcarrier carries a new QPSK point every symbol, so its product falls at a random angle. NRSC-5 Subcarriers averages how close each product stays to the real axis, and the **score** plot shows that average for subcarriers $-600$ to $600$: 22 spikes stand out, 11 on each side, at every 19th subcarrier from 356 to 546. The constellation shows the references' points. Most sit at $+1$, because the references carry slowly changing control data from the transmitter, so most of their bits repeat from one symbol to the next.
+The references carry BPSK with the same differential coding as Lesson 7's RDS, so the receiver needs only the change from one symbol to the next. NRSC-5 Subcarriers multiplies each FFT output by the conjugate of the same subcarrier one symbol earlier. The channel rotates a subcarrier by nearly the same phase in both symbols, so that phase cancels, and a reference subcarrier lands on $+1$ or $-1$. A data subcarrier carries a new QPSK point every symbol, so its product keeps changing direction. NRSC-5 Subcarriers averages how close each product stays to the real axis, and the **score** plot shows that average for subcarriers $-600$ to $600$: 22 spikes stand out, 11 on each side, at every 19th subcarrier from 356 to 546. The constellation shows the references' points. Most sit at $+1$, because the references carry slowly changing control data from the transmitter, so most of their bits repeat from one symbol to the next.
 
 A tuning error larger than half a subcarrier moves the whole spike pattern. The block searches 40 subcarriers either way for the pattern, shows the shift on the **Whole subcarriers off** readout, and corrects it, so the block still finds the references when the PlutoSDR's center sits 2.5 kHz, about 7 subcarriers, off the station. On the PlutoSDR, change Center by 0.0025 MHz and watch the readout move by about 7 while the plots stay the same.
 ::::
