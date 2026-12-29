@@ -389,6 +389,24 @@ def l14():
     save(fig, "L14-hero.svg")
 
 
+def l16():
+    """Lesson 16, frequency hopping: a transmitter (blue) steps from channel to
+    channel down a waterfall, a receiver (teal) stays on it, and a jammer
+    (purple) sits on one channel."""
+    seq = [7, 2, 0, 6, 4, 1, 3, 5, 7, 2]
+    fig, ax = plt.subplots(figsize=(7.2, 6.0)); ax.axis("off")
+    ax.plot([4, 4], [0.6, -9.6], color=to_rgba(PURPLE, 0.85), lw=16, solid_capstyle="round")
+    for a, b in zip(range(9), range(1, 10)):       # the path from one hop to the next
+        ax.plot([seq[a], seq[b]], [-a, -b], color=to_rgba(BLUE, 0.3), lw=2.5, zorder=0)
+    for h, c in enumerate(seq):
+        ax.add_patch(FancyBboxPatch((c - 0.46, -h - 0.36), 0.92, 0.72, boxstyle="round,pad=0,rounding_size=0.2",
+                                    fc="none", ec=TEAL, lw=4))
+        ax.add_patch(FancyBboxPatch((c - 0.3, -h - 0.18), 0.6, 0.36, boxstyle="round,pad=0,rounding_size=0.12",
+                                    fc=BLUE, ec="none", zorder=3))
+    ax.set_xlim(-0.7, 7.7); ax.set_ylim(-9.8, 0.8)
+    save(fig, "L16-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}

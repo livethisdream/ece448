@@ -6,7 +6,7 @@
 <title>FHSS Explorer — hop sequence, receiver sync, and a jammer</title>
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
-          --ink:#15202b; --ink3:#5b6573; --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --ink:#15202b; --ink3:#5b6573; --teal:#0b6b7d; --purple:#8e3a80; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -29,7 +29,7 @@
 </head>
 <body>
 <div class="app">
-  <canvas id="grid" aria-label="Sixteen hops on a grid of channel against hop number: the transmitter's channel on each hop as a filled cell, the receiver's channel as an outlined box, and the jammed channels as a red band; a delivered hop is filled navy and a lost hop gray"></canvas>
+  <canvas id="grid" aria-label="Sixteen hops on a grid of channel against hop number: the transmitter's channel on each hop as a filled cell, the receiver's channel as an outlined box, and the jammed channels as a purple band; a delivered hop is filled navy and a lost hop gray"></canvas>
   <div class="controls">
     <div class="ctl"><label for="nch">Channels</label><span class="val" id="nch-v"></span>
       <input type="range" id="nch" min="2" max="16" step="1" value="8"></div>
@@ -62,7 +62,7 @@
 // locks when the transmitter arrives there; a jammed sync channel keeps it
 // from ever locking.
 const SANS = 'Inter, system-ui, -apple-system, sans-serif', SHOW = 16;
-const C = { navy:'#004a85', gray:'#c3ccd6', rule:'#e3ebf2', ink3:'#5b6573', amber:'#8a5a00', red:'#b01e24' };
+const C = { navy:'#004a85', gray:'#c3ccd6', rule:'#e3ebf2', ink3:'#5b6573', teal:'#0b6b7d', purple:'#8e3a80' };
 const $ = id => document.getElementById(id);
 let acquire = false;
 
@@ -111,22 +111,22 @@ function draw(s, hs) {
   ctx.clearRect(0, 0, w, h);
   const mL = 30, mR = 8, top = 22, bot = h - 22, cw = (w - mL - mR) / SHOW, ch = (bot - top) / s.n;
   const Y = c => bot - (c + 1) * ch;
-  for (const c of s.jam) { ctx.fillStyle = 'rgba(176,30,36,0.16)'; ctx.fillRect(mL, Y(c), w - mL - mR, ch); }
+  for (const c of s.jam) { ctx.fillStyle = 'rgba(142,58,128,0.26)'; ctx.fillRect(mL, Y(c), w - mL - mR, ch); }
   ctx.strokeStyle = C.rule; ctx.lineWidth = 1;
   for (let c = 0; c <= s.n; c++) { ctx.beginPath(); ctx.moveTo(mL, bot - c * ch); ctx.lineTo(w - mR, bot - c * ch); ctx.stroke(); }
   for (let i = 0; i <= SHOW; i++) { ctx.beginPath(); ctx.moveTo(mL + i * cw, top); ctx.lineTo(mL + i * cw, bot); ctx.stroke(); }
   const lab = Math.max(1, Math.ceil(12 / ch));
-  for (let c = 0; c < s.n; c += lab) txt(ctx, String(c), mL - 5, Y(c) + ch / 2, 10, c === s.seq[0] ? C.amber : C.ink3, 'right', c === s.seq[0]);
+  for (let c = 0; c < s.n; c += lab) txt(ctx, String(c), mL - 5, Y(c) + ch / 2, 10, c === s.seq[0] ? C.teal : C.ink3, 'right', c === s.seq[0]);
   hs.forEach((p, i) => {
     const x = mL + i * cw;
     ctx.fillStyle = p.ok ? C.navy : C.gray; ctx.fillRect(x + 2, Y(p.tx) + 2, cw - 4, ch - 4);
-    ctx.strokeStyle = C.amber; ctx.lineWidth = 2; ctx.setLineDash(p.locked ? [] : [3, 2]);
+    ctx.strokeStyle = C.teal; ctx.lineWidth = 2; ctx.setLineDash(p.locked ? [] : [3, 2]);
     ctx.strokeRect(x + 1, Y(p.rx) + 1, cw - 2, ch - 2); ctx.setLineDash([]);
   });
   txt(ctx, 'channel', 4, 10, 10.5, C.ink3, 'left', true);
   txt(ctx, 'filled: transmitter (navy = delivered)   box: receiver', mL + 30, 10, 10.5, C.ink3, 'left');
   txt(ctx, 'hop →', w - mR, h - 10, 10.5, C.ink3, 'right');
-  txt(ctx, 'sync channel in amber', mL, h - 10, 10.5, C.amber, 'left');
+  txt(ctx, 'sync channel in teal     jammer in purple', mL, h - 10, 10.5, C.teal, 'left');
 }
 
 function update() {
