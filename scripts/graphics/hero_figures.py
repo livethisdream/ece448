@@ -324,6 +324,27 @@ def l11():
     save(fig, "L11-hero.svg")
 
 
+def l13():
+    """Lesson 13, DTMF: a row tone and a column tone cross at the one key they
+    name."""
+    fig, ax = plt.subplots(figsize=(7.4, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    for r in range(4):
+        for c in range(3):
+            on = (r, c) == (1, 1)
+            ax.add_patch(FancyBboxPatch((1.7 * c + 0.12, 1.7 * (3 - r) + 0.12), 1.46, 1.46,
+                                        boxstyle="round,pad=0,rounding_size=0.32", lw=8 if on else 4.5,
+                                        fc=to_rgba(BLUE, 0.22 if on else 0.05), ec=to_rgba(BLUE, 1 if on else 0.55)))
+    key = (2.55, 4.25)
+    u = np.linspace(-3.1, key[0], 900)             # the row tone, slower
+    ax.plot(u, key[1] + 0.42 * np.sin(2 * np.pi * 0.77 * (u - key[0])), color=PURPLE, lw=7, solid_capstyle="round")
+    v = np.linspace(key[1], 9.6, 900)              # the column tone, faster
+    ax.plot(key[0] + 0.42 * np.sin(2 * np.pi * 1.336 * (v - key[1])), v, color=TEAL, lw=7, solid_capstyle="round")
+    ax.plot(*key, "o", color=BLUE, ms=26)
+    ax.set_xlim(-3.2, 5.3); ax.set_ylim(-0.1, 9.7)
+    save(fig, "L13-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}
