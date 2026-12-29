@@ -533,7 +533,7 @@ Bring headphones: every receiver in the lab plays through the Audio Sink.
 :::{step} Raise $m$ past 1. Listen, and watch the time plots and the spectrum.
 :::
 :::{takeaway}
-Turn in your `.grc`, two screenshots, and a few sentences on what you hear and what the plots show.
+Upload your `.grc` to the autograder, then answer two questions about what you heard and saw.
 :::
 
 This assignment replaces the two-tone message in the class flowgraph with your own voice. It needs your laptop, a microphone, and headphones, and no radio.
@@ -555,20 +555,19 @@ The rate matters. The Wav File Source does not convert the file's sample rate, s
 8. In both QT GUI Time Sinks, set Number of Points to 4800, which shows 100 ms at a time, and set Y min to $-4$ and Y max to 4.
 9. In the DC Blocker, set Length to 256. At 32 it also weakens everything below about 500 Hz, which the class tones did not need and your voice does.
 
-Do not add a Throttle, because the Audio Sink still sets the pace. If you hear nothing, check the volume slider and the file's path.
+Do not add a Throttle, because the Audio Sink still sets the pace. Leave the IDs of the class blocks as they are, because the autograder turns the slider `m` by name. If you hear nothing, check the volume slider and the file's path.
 
 **Run it.**
 
 10. Put on headphones, start with the volume low, and run it at $m = 0.5$. The two traces on the "Detector output against the envelope" plot should lie on top of each other. Take one screenshot of the window while you are speaking in the recording.
 11. Raise $m$ slowly past 1, up to 3, and listen at each setting. Take a second screenshot at a setting where the two traces come apart. To hold a plot still, click it with the middle mouse button and choose Stop, or take a few screenshots and keep the best one.
 
-Then write a few sentences for each question:
+The assignment is two submissions on Gradescope:
 
-- At $m = 0.5$, how does the received voice compare with your recording, and which plot supports your answer?
-- At about what $m$ do you first hear a change? Describe what you hear, and what the "Detector output against the envelope" plot shows at the same setting.
-- Compare the transmitted spectrum of your voice with the two-tone spectrum from class. What is the same, what is different, and why?
-
-Include a documentation statement.
+1. **Build** (30 points). Save the flowgraph and upload the `.grc` file, without your recording. An autograder compiles it, plays a test recording through your Wav File Source, turns the $m$ slider, and tells you what it measured. Submit as many times as you like before the deadline.
+2. **Explain** (70 points). Answer each question in a few sentences, with what you heard and your two screenshots as evidence, and include a documentation statement that covers both submissions.
+   - Would you choose AM for a battery-powered radio? What would you give up either way?
+   - You raise $m$ to make the received audio louder. How would you decide where to stop for your voice, and would you stop at the same setting for a steady tone? Explain from what the envelope detector does.
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraph and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 ::::

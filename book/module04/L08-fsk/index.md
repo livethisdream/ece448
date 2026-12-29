@@ -473,7 +473,7 @@ Download the recording from the lab page before the period.
 :::{step} Raise the noise until one version still works and the other does not.
 :::
 :::{takeaway}
-Turn in both `.grc` files, your table, a screenshot of each version, and a few sentences on which one loses the text first and why.
+Upload both `.grc` files to the autograder, then answer two questions about what you saw.
 :::
 
 This assignment changes the link from class so it sends text twice as fast. It needs only your laptop.
@@ -493,15 +493,16 @@ This assignment changes the link from class so it sends text twice as fast. It n
 
 3. **Change the speed.** Save a second copy as `L08-2000.grc`. Decide which one Variable sets the speed, and change it. GRC works out every block's settings again and shows them on the canvas. Compare them with your table. Where they disagree, open the block, read the expression in that setting, and find out which one is right. The canvas does not show $h$ or $B$.
 4. **Get the text back.** Run it at a noise of 0.5. Every line should be correct. If the **Received** label says it is waiting for a packet, the transmitter and the receiver do not agree on the speed.
-5. **Raise the noise.** Run the two versions one at a time, each from a noise of 0.5. Raise the **Noise voltage** slider by 0.1, wait 20 s, and read the **Lines** label; it starts its count over each time the slider moves. Find a setting where one version still gets most of its lines right and the other gets most of them wrong. Take a screenshot of each version at that setting.
+5. **Raise the noise.** Run the two versions one at a time, each from a noise of 0.5. Raise the **Noise voltage** slider by 0.1, wait 20 s, and read the **Lines** label; it starts its count over each time the slider moves. Find a setting where one version still gets most of its lines right and the other gets most of them wrong. Take a screenshot of each version at that setting, with its **Lines** label showing.
 
-Then write a few sentences for each question:
+Leave the IDs of the class blocks and Variables as they are, because the autograder finds them by name.
 
-- Which settings had to change for 2000 baud, and what do they have in common?
-- Which version loses the text first, and at what noise setting did you see it?
-- Why? Use your table and your two screenshots: the spectrum, the filter, and the eye.
+The assignment is two submissions on Gradescope:
 
-Include a documentation statement.
+1. **Build** (30 points). Save both flowgraphs and upload `L08-1000.grc` and `L08-2000.grc` together. An autograder compiles and runs each one, and tells you the speed and tones it measured and how many lines of text came back correct. Submit as many times as you like before the deadline.
+2. **Explain** (70 points). Answer each question in a few sentences, with your table and your two screenshots as evidence, and include a documentation statement that covers both submissions.
+   - You double the speed again, to 4000 baud. What fails first, and what would you change?
+   - In the time it takes to send a line once at 1000 baud, you can send it twice at 2000 baud. At the noise setting in your screenshots, which would you choose? Would you choose the same at a lower noise setting?
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraph and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 ::::
