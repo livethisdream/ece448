@@ -121,7 +121,7 @@ Open the Low-pass Filter Taps block and show the four settings. The 2.5 kHz tone
 Push $m$ too far and the envelope goes negative; the detector folds it up.
 
 Note:
-Drag m slowly from 0.5 to 1.4 with the audio on and ask the class to call out when the traces split and when they hear it. m at or below 1 is safe for any message; this one never quite reaches minus 1, so it holds a little past 1. Overmodulation also spreads the spectrum into the neighboring channel.
+Drag m slowly from 0.5 to 1.4 with the audio on and ask the class to call out when the traces split and when they hear it. m at or below 1 is safe for any message; this one never quite reaches minus 1, so it holds a little past 1. Our spectrum keeps the same five lines, with taller sidebands. A real transmitter that clips at zero also spreads into the neighboring channel.
 
 ---
 

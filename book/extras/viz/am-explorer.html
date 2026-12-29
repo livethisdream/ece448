@@ -7,7 +7,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --purple:#8e3a80; --teal:#0b6b7d; }  /* purple: the envelope; teal: the message */
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   .plots { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:10px; }
@@ -27,12 +27,11 @@
   .seg button { font:inherit; font-size:11.5px; font-weight:600; color:var(--navy); background:#fff; border:1px solid var(--edge2); border-radius:14px; padding:3px 10px; cursor:pointer; }
   .seg button.on { background:var(--navy); color:#fff; border-color:var(--navy); }
   .readouts { display:grid; gap:6px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  @media (max-width:430px) { .readouts { grid-template-columns:minmax(0,0.8fr) minmax(0,0.85fr) minmax(0,1.35fr); } }
   .ro { display:flex; flex-direction:column; align-items:center; gap:2px; padding:5px 4px 6px; min-width:0;
         border:1px solid var(--edge2); border-radius:6px; background:#eef4fa; }
   .ro .k { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink3); white-space:nowrap; }
   .ro .v { font-size:14px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--navy); }
-  .ro.bad .v { color:var(--red); }
-  .ro.good .v { color:var(--grn); }
 </style>
 </head>
 <body>
@@ -50,7 +49,7 @@
   <div class="readouts">
     <div class="ro"><span class="k">bandwidth</span><span class="v" id="o-bw">—</span></div>
     <div class="ro"><span class="k">carrier line</span><span class="v" id="o-car">—</span></div>
-    <div class="ro" id="ro-env"><span class="k">envelope detector</span><span class="v" id="o-env">—</span></div>
+    <div class="ro"><span class="k">envelope detector</span><span class="v" id="o-env">—</span></div>
   </div>
 </div>
 
@@ -60,7 +59,7 @@
 // (1 kHz) or two (1 kHz at 0.6 and 2.5 kHz at 0.4, peak 1). Frequencies in kHz,
 // time in ms.
 const FC = 10, SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', mid:'#0067b9', red:'#b01e24', amber:'#8a5a00', rule:'#cddce9', ink:'#15202b', ink3:'#5b6573', grn:'#3f7d34' };
+const C = { navy:'#004a85', mid:'#0067b9', purple:'#8e3a80', teal:'#0b6b7d', rule:'#cddce9', ink:'#15202b', ink3:'#5b6573' };
 const MSG = { two: [[1, 0.6], [2.5, 0.4]], one: [[1, 1]] };
 const mEl = document.getElementById('m');
 let mode = 'am', msg = 'one';
@@ -88,7 +87,7 @@ function sig(t) {
 // One-sided spectral lines: [frequency, amplitude].
 function lines() {
   const m = +mEl.value, L = [];
-  if (mode === 'am') L.push([FC, 1, 'carrier']);
+  if (mode === 'am') L.push([FC, 1]);
   for (const [f, a] of MSG[msg]) {
     const k = mode === 'am' ? m*a/2 : mode === 'sc' ? a/2 : a;
     if (mode !== 'lsb') L.push([FC + f, k]);
@@ -122,11 +121,11 @@ function drawTime() {
     ctx.stroke(); ctx.setLineDash([]);
   }
   trace(t => sig(t).y, C.mid, 0.9);
-  trace(t => sig(t).env, C.red, 2);
-  trace(t => sig(t).ref, C.amber, 1.6, [5, 4]);
+  trace(t => sig(t).env, C.purple, 2);
+  trace(t => sig(t).ref, C.teal, 1.6, [6, 8]);
   txt(ctx, 'signal', mL + 2, 12, 11, C.mid, 'left', true);
-  txt(ctx, 'envelope', mL + 52, 12, 11, C.red, 'left', true);
-  txt(ctx, mode === 'am' ? '1 + m·x(t)' : 'x(t)', mL + 120, 12, 11, C.amber, 'left', true);
+  txt(ctx, 'envelope', mL + 52, 12, 11, C.purple, 'left', true);
+  txt(ctx, mode === 'am' ? '1 + m·x(t)' : 'x(t)', mL + 120, 12, 11, C.teal, 'left', true);
   txt(ctx, '0', X(0), h - 10, 11, C.ink3, 'left');
   txt(ctx, '2 ms', X(T), h - 10, 11, C.ink3, 'right');
 }
@@ -148,14 +147,15 @@ function drawSpec() {
   ctx.fillStyle = '#eef4fa'; ctx.fillRect(X(lo) - 3, top - 10, X(hi) - X(lo) + 6, y0 - top + 10);
   ctx.strokeStyle = C.rule; ctx.setLineDash([3, 3]);
   ctx.beginPath(); ctx.moveTo(X(FC), y0); ctx.lineTo(X(FC), top - 10); ctx.stroke(); ctx.setLineDash([]);
-  for (const [f, a, lab] of L) {
-    ctx.strokeStyle = lab ? C.amber : C.navy; ctx.lineWidth = 3;
+  for (const [f, a] of L) {
+    ctx.strokeStyle = C.navy; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(X(f), y0); ctx.lineTo(X(f), A(a)); ctx.stroke();
     ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.arc(X(f), A(a), 3, 0, 2*Math.PI); ctx.fill();
   }
   if (mode !== 'am') txt(ctx, 'no carrier', X(FC), top - 18, 11, C.ink3, 'center');
-  else txt(ctx, 'carrier', X(FC), A(1) - 10, 11, C.amber, 'center', true);
-  if (mode === 'usb' || mode === 'lsb') txt(ctx, mode === 'usb' ? 'upper sideband' : 'lower sideband', (X(lo) + X(hi))/2, y0 - 10, 10.5, C.ink3, 'center');
+  else txt(ctx, 'carrier', X(FC), A(1) - 10, 11, C.navy, 'center', true);
+  if (mode === 'usb') txt(ctx, 'upper sideband', X(FC) + 38, top - 18, 10.5, C.navy, 'left', true);
+  if (mode === 'lsb') txt(ctx, 'lower sideband', X(FC) - 38, top - 18, 10.5, C.navy, 'right', true);
 }
 
 function update() {
@@ -166,12 +166,11 @@ function update() {
   const ssb = mode === 'usb' || mode === 'lsb';
   document.getElementById('o-bw').textContent = (ssb ? W : 2*W).toFixed(1) + ' kHz';
   document.getElementById('o-car').textContent = mode === 'am' ? 'yes' : 'none';
-  let ok, say;
-  if (mode === 'am') { ok = m > 0 && 1 + m*xmin() >= -1e-9; say = m === 0 ? 'no message' : ok ? 'follows message' : 'overmodulated'; }
-  else if (mode === 'sc') { ok = false; say = 'sees |x(t)|'; }
-  else { ok = false; say = msg === 'one' ? 'constant' : 'not the message'; }
+  let say;
+  if (mode === 'am') say = m === 0 ? 'no message' : 1 + m*xmin() >= -1e-9 ? 'follows message' : 'overmodulated';
+  else if (mode === 'sc') say = 'sees |x(t)|';
+  else say = msg === 'one' ? 'constant' : 'not the message';
   document.getElementById('o-env').textContent = say;
-  document.getElementById('ro-env').className = 'ro ' + (ok ? 'good' : 'bad');
   drawTime(); drawSpec();
 }
 

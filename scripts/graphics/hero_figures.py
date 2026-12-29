@@ -193,6 +193,63 @@ def l05():
     save(fig, "L05-hero.svg")
 
 
+def l06():
+    """Lesson 6, AM: a carrier whose peaks trace the message, and the message
+    recovered from them below."""
+    fig, ax = plt.subplots(figsize=(7.2, 5.6))
+    ax.axis("off")
+    t = np.linspace(0, 2, 6001)
+    msg = 0.6 * np.cos(2 * np.pi * t - 0.9) + 0.4 * np.cos(2 * np.pi * 2.5 * t - 0.4)
+    env = 1 + 0.75 * msg
+    y = 2.1 + env * np.cos(2 * np.pi * 13 * t)
+    ax.fill_between(t, 2.1 - env, 2.1 + env, color=to_rgba(BLUE, 0.10), lw=0)
+    ax.plot(t, y, color=BLUE, lw=2.6, solid_joinstyle="round")
+    ax.plot(t, 2.1 + env, color=PURPLE, lw=7, solid_capstyle="round")
+    ax.plot(t, 2.1 - env, color=to_rgba(PURPLE, 0.4), lw=4, solid_capstyle="round")
+    ax.plot(t, -0.75 + 0.62 * msg, color=TEAL, lw=7, solid_capstyle="round")
+    ax.set_xlim(-0.03, 2.03); ax.set_ylim(-1.5, 4.0)
+    save(fig, "L06-hero.svg")
+
+
+def l07():
+    """Lesson 7, FM: a carrier whose frequency follows a message. The carrier
+    keeps its height; its cycles crowd together (purple) where the message is
+    high and spread apart (teal) where it is low."""
+    from matplotlib.collections import LineCollection
+    from matplotlib.colors import LinearSegmentedColormap
+    fig, ax = plt.subplots(figsize=(7.4, 5.4)); ax.axis("off")
+    t = np.linspace(0, 1, 1601)
+    x = -np.cos(2 * np.pi * 1.5 * t)
+    y = np.cos(2 * np.pi * np.cumsum(13 + 9 * x) / t.size)
+    cm = LinearSegmentedColormap.from_list("f", [TEAL, BLUE, PURPLE])
+    for amp, y0, vals, lw in ((0.62, 2.55, x, 9), (1.25, 0, y, 6.5)):
+        pts = np.column_stack([t * 7.4, y0 + amp * vals])[:, None, :]
+        lc = LineCollection(np.concatenate([pts[:-2:2], pts[2::2]], axis=1), cmap=cm, lw=lw, capstyle="round")
+        lc.set_array(x[:-2:2]); ax.add_collection(lc)
+    ax.set_xlim(-0.1, 7.5); ax.set_ylim(-1.5, 3.4)
+    save(fig, "L07-hero.svg")
+
+
+def l08():
+    """Lesson 8, FSK: a pattern of bits, and under it the wave that sends them,
+    which turns fast for each 1 and slowly for each 0."""
+    bits = [1, 0, 1, 1, 0, 0, 1]
+    fig, ax = plt.subplots(figsize=(7.4, 5.2))
+    ax.axis("off")
+    n = 240
+    for i, b in enumerate(bits):
+        col = PURPLE if b else TEAL
+        if i and b != bits[i - 1]:
+            ax.plot([i, i], [4.0, 5.6], color=to_rgba(BLUE, 0.45), lw=3)
+        ax.plot([i, i + 1], [5.6 if b else 4.0] * 2, color=col, lw=9, solid_capstyle="round")
+        x = np.linspace(0, 1, n)
+        ax.plot(i + x, 1.35 + 1.3 * np.sin(2 * np.pi * (4 if b else 2) * x), color=col, lw=6, solid_capstyle="round")
+        if i:
+            ax.plot([i, i], [2.9, 3.75], color=to_rgba(BLUE, 0.35), lw=2, ls=(0, (2, 2.5)))
+    ax.set_xlim(-0.15, 7.15); ax.set_ylim(-0.2, 5.9)
+    save(fig, "L08-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}
