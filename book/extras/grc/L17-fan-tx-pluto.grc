@@ -8,7 +8,7 @@ options:
     copyright: ''
     description: 'L17: the Simulated fan remote encoder on a PlutoSDR at 915.04 MHz,
       never on the remote''s own 350 MHz. Transmit into the cable: Pluto TX port,
-      inline 30 dB attenuator, a second PlutoSDR running L17-capture.grc at fc = 915e6.
+      SMA cable, a second PlutoSDR running L17-capture.grc at fc = 915e6.
       Or, if I say so, over the air at 915 MHz at low power. TX attenuation stays
       at 30 dB or more. Needs a PlutoSDR.'
     gen_cmake: 'On'

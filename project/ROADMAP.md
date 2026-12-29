@@ -112,8 +112,11 @@ the material. A lesson is a guided walkthrough, not a chapter.
     2026-10-29). A signal the course generates (ADS-B, AIS, FSK, PSK,
     CW, hopping, a simulated remote) is never sent on its real
     frequency: it is recorded as SigMF, or transmitted at 915 MHz, either
-    into a cable through the 30 dB attenuator or over the air at low
-    power, as Neil chooses for that lab. Live
+    into a cable or over the air at low power, as Neil chooses for that lab.
+    **No inline attenuator** (Neil, 2026-12-28: "We don't need those and I
+    don't have that many"): the cable goes straight from TX to RX, and every
+    transmitting flowgraph's TX attenuation starts at 60 dB and stops at
+    30 dB, which keeps the RX input below its few-dBm limit. Live
     reception of real signals on their own frequencies (FM, HD Radio,
     ADS-B aircraft) is unchanged.
 - **SDR Flex is an explore tool** (Neil, 2026-10-21; narrowed 2026-10-29
@@ -386,7 +389,7 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     (CLAUDE.md, "Public repo"). 444 differs: its packet sources live in its
     faculty repo, because each holds its solutions inline. Do not move 448's.
   - **448's own rules still hold**: the PlutoSDR only; 915 MHz, by cable
-    through the 30 dB attenuator or at low power over the air, for anything
+    with TX attenuation at 30 dB or more, or at low power over the air, for anything
     the course transmits; SigMF; the three flowgraph steps (normalize,
     compile, run); an applications course, with no Eb/N0, BER, or
     probability-of-error math; first person; never MATLAB.
@@ -558,11 +561,13 @@ since they follow this structure. Two changes:
   answers onto the lesson page. Keep both review passes.
 - **Lab rules from this batch:** every lab has a build-from-an-empty-canvas
   part; the lesson page never prints the numbers its lab asks cadets to
-  predict; any TX-to-RX cable carries an inline attenuator; anything only
+  predict; any TX-to-RX cable carries an inline attenuator (superseded 2026-12-28:
+  TX attenuation at 30 dB or more, no inline attenuator); anything only
   simulated says so.
 - **Bench checks for Neil** before the labs run: the L7 receivers on a live
   station, and the L10 PlutoSDR cable link across 30-89 dB TX attenuation,
-  including whether zero-IF DC tracking biases long runs of zeros.
+  with no inline attenuator, including whether zero-IF DC tracking biases
+  long runs of zeros.
 - **gr-rds** is in the session hook; L7's RDS flowgraphs need it.
 
 ## Lesson threads, third batch (2026-10-20)
@@ -576,7 +581,7 @@ since they follow this structure. Two changes:
 - **More rules:** a figure with more than a few thousand marks is rasterized
   (`rasterized=True`, about 150 dpi) and stays under about 100 KB; a
   downloadable script never prints a lab's answers; a PlutoSDR flowgraph
-  that runs through the 30 dB pad carries an AGC, as L10's and L12's do.
+  that runs through a cable carries an AGC, as L10's and L12's do.
 - **Lab keys and reference code** now live in `ECE448-faculty`:
   `lab-keys/` for the KEY PDFs and `lab-solutions/` for code a cadet writes
   (L11's Key Timer) or a full script whose public copy was trimmed (L13).
@@ -624,7 +629,7 @@ since they follow this structure. Two changes:
   161.975/162.025 MHz (AIS) carry safety-of-life traffic; their flowgraphs
   write files only, and their descriptions say never to connect a transmitter.
 - **Bench checks for Neil** (updated for the Pluto sweep, 2026-10-29):
-  L17's two-Pluto link at 915 MHz (cable, 30 dB pad) read in
+  L17's two-Pluto link at 915 MHz (cable only) read in
   `L17-chips.grc`, and `L17-explore-pluto.grc` live at 433.72 and
   314.8 MHz; L20's `L20-band-pluto.grc` bursts at 20 MS/s on Wi-Fi
   (2.437 GHz) and LTE (729-756 MHz); live ADS-B on a Pluto with gr-adsb.

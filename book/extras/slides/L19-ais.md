@@ -129,7 +129,7 @@ Pick Five 1s to see a stuffed 0. At BT 0.4 single bits already fall short of 2.4
 Levels, a Gaussian filter, and FM, as in the 2025 GMSK test plots.
 
 Note:
-AIS Frames is an Embedded Python Block: message, CRC, stuffing, flags, NRZI, for four ships. The Interpolating FIR Filter holds each level 10 samples and applies firdes.gaussian at BT 0.4; Frequency Mod gives plus or minus 2.4 kHz; a gate keys the carrier, and Signal Sources move the channels to minus and plus 25 kHz. It writes 4 s at 96 kS/s as SigMF, labeled Simulated. Nothing transmits. L19-ais-tx-pluto.grc sends the same ships from a Pluto at 915 MHz into a cable through the 30 dB attenuator, never on the AIS channels.
+AIS Frames is an Embedded Python Block: message, CRC, stuffing, flags, NRZI, for four ships. The Interpolating FIR Filter holds each level 10 samples and applies firdes.gaussian at BT 0.4; Frequency Mod gives plus or minus 2.4 kHz; a gate keys the carrier, and Signal Sources move the channels to minus and plus 25 kHz. It writes 4 s at 96 kS/s as SigMF, labeled Simulated. Nothing transmits. L19-ais-tx-pluto.grc sends the same ships from a Pluto at 915 MHz into a cable, never on the AIS channels.
 
 ---
 
@@ -221,7 +221,7 @@ Same job as ADS-B, different physical layer.
 - Never transmit on the AIS channels: they are for ships' safety.
 
 Note:
-The 915 MHz link goes from the Pluto's TX port through the 30 dB attenuator to an RX port, or over the air at 915 MHz at low power if I say so; TX attenuation never below 30 dB. Enable the AGC and start the squelch near -10 dB. Two Plutos on one laptop use usb: URIs; on one Pluto, start the transmitter first, since TX and RX share one sample-rate clock. For a recording, read the sample rate and center frequency from the .sigmf-meta file, choose decim for about 48 kS/s, and set the channel offsets to 161.975 and 162.025 MHz minus the center. The slides' last activity, sending AIS to someone, goes out at 915 MHz or into a file.
+The 915 MHz link goes from the Pluto's TX port to an RX port, or over the air at 915 MHz at low power if I say so; TX attenuation never below 30 dB. Enable the AGC and start the squelch near -10 dB. Two Plutos on one laptop use usb: URIs; on one Pluto, start the transmitter first, since TX and RX share one sample-rate clock. For a recording, read the sample rate and center frequency from the .sigmf-meta file, choose decim for about 48 kS/s, and set the channel offsets to 161.975 and 162.025 MHz minus the center. The slides' last activity, sending AIS to someone, goes out at 915 MHz or into a file.
 
 ---
 

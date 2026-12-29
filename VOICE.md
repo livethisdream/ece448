@@ -504,7 +504,7 @@ GNU Radio.
 is enough. A heading that states the obvious and a list that repeats the one
 above it both come out.
 
-In 448: the PlutoSDR, its antennas, the 30 dB attenuator and the SMA cable are the same in every lab that uses them. The opening procedure frame names what this lab needs once; no lab lists the laptop or radioconda again.
+In 448: the PlutoSDR, its antennas, and the SMA cable are the same in every lab that uses them. The opening procedure frame names what this lab needs once; no lab lists the laptop or radioconda again.
 
 ### 28. Never "bench"
 
@@ -558,7 +558,7 @@ The command first, then the mechanism and what it would do to the
 measurement, then the check and the fix. Nothing about how it went in a dry
 run unless the cadet needs that number.
 
-In 448: for example, "Run the flowgraph with the attenuator in line. Without it the Pluto's TX overdrives its own RX, and the constellation smears for a reason that has nothing to do with noise. If the Time Sink clips at ±1, lower the TX gain."
+In 448: for example, "Run the flowgraph with TX attenuation at 60 dB. Near 30 dB the Pluto's TX overdrives its own RX, and the constellation smears for a reason that has nothing to do with noise. If the Time Sink clips at ±1, lower the RX gain."
 
 ### 33. Steps run 1 to N, and the structure stays in sight
 

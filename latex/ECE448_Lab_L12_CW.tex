@@ -139,8 +139,8 @@ question asks for one.
 \textbf{Transmitting.} In class we transmit only into a cable, into a shielded
 enclosure, or at very low power in an ISM band, and only when the lesson says to.
 Questions 1 to 5 run on your laptop and transmit nothing. Question 6 transmits from a
-PlutoSDR's TX port, through a cable with an inline 30 dB SMA attenuator, to the same
-Pluto's RX port, at 915 MHz. Connect the cable and attenuator before you run the
+PlutoSDR's TX port, through a cable, to the same
+Pluto's RX port, at 915 MHz. Connect the cable before you run the
 flowgraph. Or, if I say so, Question 6 goes over the air at 915 MHz at
 low power, with an antenna on each port in place of the cable. Never set TX attenuation below
 30 dB or change the slider's range; the RX input is rated to only a few dBm. We have
@@ -352,8 +352,7 @@ amplitude at 1, the 200 Hz filter, and the threshold at 0.3.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 \question \textbf{CW on a PlutoSDR.} At a PlutoSDR station, with your team, follow the
-lab page's steps: connect the Pluto's TX port to its RX port through the 30 dB
-attenuator, check the Pluto with \texttt{iio\_info -s}, and run
+lab page's steps: connect the Pluto's TX port to its RX port with the cable, check the Pluto with \texttt{iio\_info -s}, and run
 \texttt{L12-cw-pluto.grc}. The transmitter and receiver share the Pluto's clock, so
 the carrier should arrive close to +5 kHz. When you finish, stop the flowgraph and
 unplug the Pluto before you disconnect the cable.

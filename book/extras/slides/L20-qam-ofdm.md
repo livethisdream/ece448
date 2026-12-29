@@ -250,4 +250,4 @@ This is the last lesson; the rest of Module 7 is the final project.
 - Today's flowgraphs are starting points for a QAM or OFDM project.
 
 Note:
-Ideas: send a file over the OFDM link through a PlutoSDR and a cable with an inline 30 dB attenuator and an AGC, add a 64-QAM payload with the qam64 object from L20-qam-noise.grc, or survey the Wi-Fi and LTE bands.
+Ideas: send a file over the OFDM link through a PlutoSDR and a cable, with TX attenuation at 30 dB or more and an AGC, add a 64-QAM payload with the qam64 object from L20-qam-noise.grc, or survey the Wi-Fi and LTE bands.

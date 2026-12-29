@@ -111,13 +111,13 @@ Close the flowgraph and run it again with the sliders at their defaults; the rec
      style="max-width: 820px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{present}
-- You cable one Pluto's TX port to its RX port through a 30 dB attenuator, at 915 MHz.
+- You cable one Pluto's TX port to its RX port, at 915 MHz.
 - Connect the cable before the flowgraph runs, and never connect an antenna.
 :::
 
 `L16-fhss-pluto.grc` is the Lesson 16 link with the simulated channel replaced by a PlutoSDR. The transmit half adds the jammer tone in software, scales the sum by 0.25 so that the signal and the largest jammer stay inside the radio's range, raises the 128 kHz stream to 1.024 MS/s, and sends it from the Pluto's TX port at 915 MHz. The hops span ±40 kHz around 915 MHz, so the Pluto never retunes. The receive half takes the signal from the RX port, lowers it to 128 kHz, and an **AGC** holds the band's level steady before Hop Sync. The delay through the radio is unknown, and Hop Sync finds the hop timing the same way it found the simulated path delay. We have run this flowgraph only in simulation, with a model of the cable in place of the radio, so your bench is its first run on hardware.
 
-In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. This question transmits only into the cable between the Pluto's own TX and RX ports, through an inline 30 dB SMA attenuator. The TX attenuation slider opens at 60 dB and cannot go below 30 dB. Never set TX attenuation below 30 dB or change the slider's range; the RX input is rated to only a few dBm, and the transmitter can put out more than that.
+In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. This question transmits only into the cable between the Pluto's own TX and RX ports. The TX attenuation slider opens at 60 dB and cannot go below 30 dB. Never set TX attenuation below 30 dB or change the slider's range; the RX input is rated to only a few dBm, and the transmitter can put out more than that.
 ::::
 
 ::::{frame} What Success Looks Like
@@ -133,7 +133,7 @@ The figure is the PlutoSDR flowgraph run in simulation, with the Pluto Sink and 
 ::::{frame} PlutoSDR Steps
 :class: read-only
 
-1. With the Pluto unplugged, connect its TX port to its RX port with a short SMA cable and an inline 30 dB SMA attenuator. Do not connect an antenna, and do not connect the cable without the attenuator.
+1. With the Pluto unplugged, connect its TX port to its RX port with a short SMA cable. Do not connect an antenna.
 2. Plug the Pluto into USB and run `iio_info -s` at the radioconda prompt; it should list a PlutoSDR context. The flowgraph uses the Pluto's default address, `ip:192.168.2.1`.
 3. Open and run `L16-fhss-pluto.grc`. Find the hopping dashes on the received-band waterfall and wait for the Receiver label to read "locked". If it stays at "searching", raise the RX gain a few dB at a time. Never set TX attenuation below 30 dB or change the slider's range.
 4. Once `USAFA ECE 448` decodes, screenshot the window for Question 6(a).
@@ -158,7 +158,7 @@ The Writeup is Question 7, in three parts. Part (a) describes what happened to t
 
 - <a class="doc-link" href="../../labs/ECE448_Lab_L16_FHSS_blank.pdf" target="_blank" rel="noopener">L16 Lab packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L16-fhss-link.grc" download>L16-fhss-link.grc</a>: the whole hopping link with sliders for the noise, the jammer, the path delay, and the receiver's hop offset and timing error. No hardware needed.
-- <a class="doc-link" href="../../grc/L16-fhss-pluto.grc" download>L16-fhss-pluto.grc</a>: the link on one PlutoSDR, transmitting at 915 MHz into a cable from its TX port to its RX port through a 30 dB attenuator. Needs a PlutoSDR.
+- <a class="doc-link" href="../../grc/L16-fhss-pluto.grc" download>L16-fhss-pluto.grc</a>: the link on one PlutoSDR, transmitting at 915 MHz into a cable from its TX port to its RX port. Needs a PlutoSDR.
 ::::
 
 ::::{frame} What's Next

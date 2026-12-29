@@ -147,9 +147,9 @@ enclosure, or at very low power in an ISM band, and only when the lesson says to
 This device's band is an FCC Part 15 frequency, not a U.S. ISM band, and a signal the
 course makes never goes out on the real device's frequency: your encoder transmits at
 915 MHz, in the 902 to 928 MHz ISM band. Questions 1 to 7 run on your laptop and transmit nothing. Question 8 transmits from a
-PlutoSDR's TX port, through a cable with an inline 30 dB SMA attenuator, to a second
+PlutoSDR's TX port, through a cable, to a second
 PlutoSDR's RX port, or, if I say so, over the air at 915 MHz at low
-power. Connect the cable and attenuator before you run the flowgraph, and connect an
+power. Connect the cable before you run the flowgraph, and connect an
 antenna only when I say so. Never set TX attenuation below 30 dB or change the
 slider's range; a Pluto's input is rated to only a few dBm. We have compiled the
 PlutoSDR flowgraphs but not run them on a radio, so Question 8 is their first run on
@@ -371,8 +371,7 @@ with your settings from Questions 4 to 6.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 \question \textbf{Step 5: transmit into a cable.} At a PlutoSDR station, with your team,
-follow the lab page's steps: connect the first Pluto's TX port to the second Pluto's RX port
-through the 30 dB attenuator, set \texttt{fc} to 915e6 and run \texttt{L17-capture.grc}
+follow the lab page's steps: connect the first Pluto's TX port to the second Pluto's RX port with the cable, set \texttt{fc} to 915e6 and run \texttt{L17-capture.grc}
 on the second Pluto, and run your Pluto encoder at 915 MHz. When you finish, stop both flowgraphs and unplug the radios before
 you disconnect the cable.
 
