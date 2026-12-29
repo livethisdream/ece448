@@ -250,6 +250,30 @@ def l08():
     save(fig, "L08-hero.svg")
 
 
+def l09():
+    """Lesson 9, PAM: an open eye. Many symbols drawn on top of each other all
+    pass through one of two levels at the instant the receiver samples."""
+    rng = np.random.default_rng(12)
+    fig, ax = plt.subplots(figsize=(7.4, 5.4)); ax.axis("off")
+    t = np.linspace(-1.5, 1.5, 361)
+    a = 0.35
+
+    def rc(u):
+        den = 1 - (2 * a * u) ** 2
+        den = np.where(np.abs(den) < 1e-6, 1e-6, den)
+        return np.sinc(u) * np.cos(np.pi * a * u) / den
+
+    for _ in range(64):
+        s = rng.choice([-1, 1], 17)
+        y = sum(v * rc(t - (k - 8)) for k, v in enumerate(s))
+        ax.plot(t, y, color=to_rgba(BLUE, 0.34), lw=2.6, solid_capstyle="round")
+    for lvl, col in ((1, PURPLE), (-1, TEAL)):
+        for u in (-1, 0, 1):
+            ax.plot(u, lvl, "o", color=col, ms=21, zorder=5)
+    ax.set_xlim(-1.53, 1.53); ax.set_ylim(-1.75, 1.75)
+    save(fig, "L09-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}

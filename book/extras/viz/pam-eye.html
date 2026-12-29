@@ -7,7 +7,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --purple:#8e3a80; }  /* purple: the sampling instant */
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   .plots { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
@@ -30,7 +30,6 @@
         border:1px solid var(--edge2); border-radius:6px; background:#eef4fa; }
   .ro .k { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink3); white-space:nowrap; }
   .ro .v { font-size:14px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--navy); }
-  .ro.bad .v { color:var(--red); }
 </style>
 </head>
 <body>
@@ -44,7 +43,7 @@
       <div class="seg" id="pulse"><button data-p="rect">rectangular</button><button data-p="rrc">RRC only</button><button data-p="mf" class="on">RRC + matched</button></div>
       <div class="seg" id="lev"><button data-m="2" class="on">2-PAM</button><button data-m="4">4-PAM</button></div>
     </div>
-    <div class="ctl"><label for="a">Roll-off α</label><span class="val" id="a-v"></span>
+    <div class="ctl"><label for="a">Roll-off <span style="text-transform:none">α</span></label><span class="val" id="a-v"></span>
       <input type="range" id="a" min="0.1" max="1" step="0.05" value="0.35"></div>
     <div class="ctl"><label for="snr">SNR</label><span class="val" id="snr-v"></span>
       <input type="range" id="snr" min="0" max="30" step="1" value="20"></div>
@@ -53,8 +52,8 @@
   </div>
   <div class="readouts">
     <div class="ro"><span class="k">bandwidth</span><span class="v" id="o-bw">—</span></div>
-    <div class="ro" id="ro-eye"><span class="k">eye opening</span><span class="v" id="o-eye">—</span></div>
-    <div class="ro" id="ro-ser"><span class="k">wrong decisions</span><span class="v" id="o-ser">—</span></div>
+    <div class="ro"><span class="k">eye opening</span><span class="v" id="o-eye">—</span></div>
+    <div class="ro"><span class="k">decided wrong</span><span class="v" id="o-ser">—</span></div>
   </div>
 </div>
 
@@ -64,7 +63,7 @@
 // SPS samples per symbol (16, twice the L9 flowgraphs' 8, for smoother traces);
 // the RRC pulse spans 2*SPAN = 12 symbols, close to the flowgraphs' 11*sps taps.
 const SPS = 16, SPAN = 6, NSYM = 1200, SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', mid:'#0067b9', red:'#b01e24', amber:'#8a5a00', rule:'#cddce9', ink:'#15202b', ink3:'#5b6573', gray:'#9aa5b1' };
+const C = { navy:'#004a85', mid:'#0067b9', purple:'#8e3a80', rule:'#cddce9', ink:'#15202b', ink3:'#5b6573', gray:'#9aa5b1' };
 const $ = id => document.getElementById(id);
 let pulse = 'mf', M = 2;
 document.querySelectorAll('#pulse button').forEach(b => b.onclick = () => {
@@ -150,9 +149,9 @@ function drawEye(sim, tau) {
     for (let n = -SPS; n <= SPS; n++) { const x = X(n / SPS), y = Y(sim.y[c + n]); n === -SPS ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
     ctx.stroke();
   }
-  ctx.strokeStyle = C.amber; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = C.purple; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
   ctx.beginPath(); ctx.moveTo(X(tau), top - 6); ctx.lineTo(X(tau), bot); ctx.stroke(); ctx.setLineDash([]);
-  txt(ctx, 'sample here', Math.min(Math.max(X(tau), mL + 34), w - mR - 34), top - 12 + 2, 11, C.amber, 'center', true);
+  txt(ctx, 'sample here', Math.min(Math.max(X(tau), mL + 34), w - mR - 34), top - 12 + 2, 11, C.purple, 'center', true);
 }
 
 // Averaged periodogram of the transmit waveform, in dB relative to its peak.
@@ -223,9 +222,7 @@ function update() {
   for (let i = 0; i + 1 < sim.L.length; i++) open = Math.min(open, (byLev[i + 1][0] - byLev[i][1]) / gap);
   $('o-bw').textContent = pulse === 'rect' ? 'sidelobes' : ((1 + alpha).toFixed(2) + ' Rs');
   $('o-eye').textContent = open <= 0 ? 'closed' : Math.round(100 * open) + '%';
-  $('ro-eye').className = 'ro' + (open < 0.5 ? ' bad' : '');
   $('o-ser').textContent = errs + ' / ' + cnt;
-  $('ro-ser').className = 'ro' + (errs > 0 ? ' bad' : '');
   drawEye(sim, tau); drawSpec(alpha);
 }
 
