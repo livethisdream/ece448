@@ -389,7 +389,7 @@ A 2-PAM symbol and its negative look alike to the loop, so it settles on whichev
      alt="Simulated results from L10-pam-sim.grc at Polarity normal, in two columns, with rows for the spectrum, the constellation before the Costas Loop, and the constellation after it. 300 Hz apart: the spectrum is centered 300 Hz above 0, a ring before the loop, two clusters on the I axis after it, and the line arrives. 1.1 kHz apart: the spectrum is centered 1.1 kHz above 0, a ring before and after the loop, and nothing arrives"
      style="max-width: 520px; max-height: min(66vh, 46vw); object-fit: contain; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} With the two ends 300 Hz apart, the line turns a little further every symbol and draws a ring.
+:::{step} With the two ends 300 Hz apart, the clusters turn a little further every symbol and draw a ring.
 $$360^\circ \times \tfrac{300}{4000} = 27^\circ$$
 :::
 :::{step} The loop follows 27° a symbol, so the clusters come back.
