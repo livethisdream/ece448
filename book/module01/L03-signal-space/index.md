@@ -379,10 +379,10 @@ This assignment makes the plots from class in Python. The notebook already draws
 - <a class="doc-link" href="../../notebooks/L03-constellation-noise.ipynb" download>L03-constellation-noise.ipynb</a>: open it in your own Jupyter setup. It needs only NumPy and Matplotlib, and its first cell tells you if either one is missing.
 - <a href="https://colab.research.google.com/github/livethisdream/ece448/blob/main/book/extras/notebooks/L03-constellation-noise.ipynb" target="_blank" rel="noopener">Open it in Google Colab</a> if your setup is not working. Save a copy there before you close it.
 
-Run the cells from top to bottom, and leave each part at the setting that answers its question. The assignment is two submissions on Gradescope:
+Run the cells from top to bottom, and leave each part at the setting that answers its question. The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
-1. **Build** (30 points). Save the notebook and upload the `.ipynb` file. An autograder checks the settings you left in each part and tells you which parts to look at again. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, with your own plots as evidence, and include a documentation statement that covers both submissions.
+1. **Build.** Save the notebook and upload the `.ipynb` file. An autograder checks the settings you left in each part and tells you which parts to look at again. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, with your own plots as evidence, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - At the same power and the same SNR, QPSK puts more samples in the wrong region than BPSK. Why would a radio use QPSK anyway, and when should it switch back to BPSK?
    - Your constellation spins slowly instead of sitting at one angle. What does that tell you about the two radios, and why does turning up the transmit power not fix it?
 

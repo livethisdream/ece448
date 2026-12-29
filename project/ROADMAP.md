@@ -166,8 +166,9 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
   three parts and one submission, which is one Gradescope assignment. The
   parts were Pre-Lab, Bench, and Writeup; from 2026-11-21 they are Predict,
   Measure, and Analyze (below).
-- **Grades use the 2025 weights**: Final Project 40%, Projects (labs) 25%,
-  Engagement 20%, Midterm 15%.
+- **Grades use the 2025 weights**: Final Project 40%, Labs and lesson
+  assignments 25%, Engagement 20%, Midterm 15%. Assignments are graded 1 or 0
+  and count with the labs (Neil, 2026-12-29).
 - **Objectives** are the two-level "I can…" list (module.N). Neil reviews
   them before anything is scaffolded.
 
@@ -435,9 +436,10 @@ lesson", holds the rules. The decisions specific to 448:
 - **Build and Explain** (Neil, 2026-12-28 and 29): "any assignment we send out
   as a Jupyter notebook ends up being a good candidate for autograder", GRC
   files too, "I would want to pair that with some critical thinking
-  questions." Each assignment is two Gradescope submissions. *Build*, 30
-  points: the cadet uploads the `.ipynb` or `.grc` and an autograder answers
-  at once, without giving away the target. *Explain*, 70 points: two critical
+  questions." Each assignment is two Gradescope submissions. Each is graded 1
+  or 0, with no point values on a page (Neil, 2026-12-29). *Build*: the cadet
+  uploads the `.ipynb` or `.grc` and an autograder answers
+  at once, without giving away the target. *Explain*: two critical
   thinking questions that the file cannot answer, graded by Neil, with the
   documentation statement. Autograders and their tests live in
   `ECE448-faculty/autograders/`, never here. Any name an autograder depends on

@@ -462,10 +462,10 @@ A repeater's owner turns it off by radio with a DTMF code, and a gate opens the 
 
 Keep the ID `dtmf_decoder` on the decoder, with the lock as its only output, and keep `number`, `snr_db`, `open_code`, and `close_code` as they are, because the autograder finds them by name. It reads your two codes from the variables and sets `number`, as you do when you type into Number.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
-1. **Build** (30 points). Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, dials numbers, and tells you whether the lock did the right thing after each one. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
+1. **Build.** Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, dials numbers, and tells you whether the lock did the right thing after each one. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - Your lock opens a gate over a radio channel that anyone can receive. Someone with this lesson's receiver is listening the next time you open it. What can they do with what they heard, and would a longer code stop them? Describe one change to your block that would, and say what it makes harder for you.
    - Noise drops one digit while you dial. Say what your lock does if that digit was in your open code, and if it was in your close code. Name something this lock could control where one of those two is dangerous, and describe a change that makes it safe.
 

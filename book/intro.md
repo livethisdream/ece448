@@ -124,10 +124,10 @@ theory only when the flowgraph needs it.
     <a class="d-link" href="syllabus.html#final-project">How it is graded →</a>
   </div>
   <div class="deliverable-card">
-    <p class="d-eyebrow">Per lab</p>
-    <h2>Labs</h2>
+    <p class="d-eyebrow">Each lesson</p>
+    <h2>Labs and Assignments</h2>
     <p class="d-weight"><span class="d-w-num">25%</span> of course grade</p>
-    <p class="d-due">One packet per lab: Predict, Measure, Analyze</p>
+    <p class="d-due">A packet for each lab, and a short assignment after most lessons</p>
     <a class="d-link" href="syllabus.html#labs">How labs work →</a>
   </div>
   <div class="deliverable-card">

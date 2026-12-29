@@ -576,10 +576,10 @@ This assignment changes the receiver from class so that it receives both station
 7. **Show both on one plot.** Open the QT GUI Frequency Sink named Audio after de-emphasis, set Number of Inputs to 2, and connect the second station's audio to its new input at the same point in the chain as the first.
 8. **Run it.** Start with the volume low. Listen to each ear alone, then to both. Swap the two frequencies in the Station boxes while it runs, and listen again.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
-1. **Build** (30 points). Save the flowgraph and upload the `.grc` file, without the recording. An autograder compiles it, plays a test recording of its own through your SigMF Source, changes the two stations, and tells you what it measured in each ear. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
+1. **Build.** Save the flowgraph and upload the `.grc` file, without the recording. An autograder compiles it, plays a test recording of its own through your SigMF Source, changes the two stations, and tells you what it measured in each ear. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - You want a third station at 101.5 MHz. Can your flowgraph receive it from this recording? Why or why not?
    - On your audio plot, the tone in one ear is taller than the tones in the other. Does that tell you which station is stronger? Explain from your plots and from what each block in the chain does.
 

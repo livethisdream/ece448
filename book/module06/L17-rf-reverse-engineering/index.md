@@ -537,10 +537,10 @@ In class we read the fan remote's chips by hand. You write the last step in Pyth
 
 Keep the block's name, Button Decoder, and its ID, `decoder`. Keep the function names `decode()` and `text()` and the IDs `rec` and `noise`. The autograder finds them by name.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
-1. **Build** (30 points). Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it on this recording and on others from the same remote, and hands `decode()` good frames and damaged ones. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
+1. **Build.** Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it on this recording and on others from the same remote, and hands `decode()` good frames and damaged ones. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - On a noisy day, all six frames of a press arrive, each with one group that is neither `110` nor `100`, in a different place each time. Your decoder ignores all six. Describe how it could work out the button from those same six frames. Then describe a case where your new version shows the wrong button, or none, and this one gets it right.
    - The house next door has the same model of remote, but it sends a different address. What does your decoder show when that remote sends High, and what does the check do about it? Describe how a real fan's receiver could learn which address to obey, and say what happens in your scheme if both houses end up with the same one.
 

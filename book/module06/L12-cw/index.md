@@ -490,10 +490,10 @@ GNU Radio hands `work()` the key in pieces, and a mark can start in one call and
 
 Keep the block's name, CW Decoder, and its ID, `epy_block_1`. Keep the function name `text()` and the IDs `msg`, `wpm`, `rx_wpm`, `noise`, and `thr`. The autograder finds them by name.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
-1. **Build** (30 points). Upload the `.grc` file. An autograder compiles it, runs it with other lines, at other speeds, and at the noise setting in step 8, always with the sender and the decoder set to the same speed, and reads `text()`. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
+1. **Build.** Upload the `.grc` file. An autograder compiles it, runs it with other lines, at other speeds, and at the noise setting in step 8, always with the sender and the decoder set to the same speed, and reads `text()`. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - At 20 WPM, the sender keys `ET`. Halfway through the gap between the two letters, a burst of noise turns the key on for 5 ms. What does a decoder without step 8 print? Now suppose the decoder leaves the short mark out of the letter, but still starts its count again at the burst. What does it print, and why is that still wrong?
    - Noise turns `USAFA` into `USAFS`, and your decoder prints it without a `#` or any other warning. Why can't the decoder tell that it is wrong? You may change what the sender keys and what your decoder does with it. Describe a change that would let the decoder know that a word arrived wrong, and say what the change costs.
 

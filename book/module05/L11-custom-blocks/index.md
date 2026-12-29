@@ -613,10 +613,10 @@ A fixed threshold works until the receiver's gain changes. Then the signal and t
 
 Keep the IDs `gain_db`, `noise`, `threshold`, and `hyst` on the four sliders and `epy_block_0` on the Energy Detector, and keep its two outputs in order, because the autograder finds them by name.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
-1. **Build** (30 points). Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, moves your gain slider, and tells you whether the key matched the sent keying. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
+1. **Build.** Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, moves your gain slider, and tells you whether the key matched the sent keying. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - Describe a signal that would fool your estimate of the noise floor. What would the key do, and what would you change in your block? Say what that change makes worse.
    - Your new detector is an Embedded Python Block, and the one in `gr-ece448` still has a fixed threshold. Would you leave yours where it is or build it into the module? Say what would change your mind, and what a unit test for it should check.
 

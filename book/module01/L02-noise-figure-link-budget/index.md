@@ -524,7 +524,7 @@ The hands-on step, reading SNR off a spectrum display, is a demo I run with the 
 Turn in your budget with one line per entry, your $R$, and your explanation.
 :::
 
-This assignment changes one thing in the example problem, the frequency. Use the same radios, antenna gains, and cable losses, and keep the 3 dB for the drone at the edge of its beam. Assume a clear line of sight at every distance.
+This assignment changes one thing in the example problem, the frequency. It is graded 1 or 0 like a lab, and you may revise it. Use the same radios, antenna gains, and cable losses, and keep the 3 dB for the drone at the edge of its beam. Assume a clear line of sight at every distance.
 
 1. **The budget.** Write the budget at 915 MHz and 3 km in a table like the one in the solution above, with the work for each entry, and find the margin.
 2. **The distance.** Find the distance where the margin falls to 10 dB. The transmitter, the gains, and the losses do not change with distance, so only the path loss can use up the extra margin.

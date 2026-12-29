@@ -467,10 +467,10 @@ This assignment repeats the bits and gain experiment from class in Python, with 
 - <a class="doc-link" href="../../notebooks/L04-adc-bits.ipynb" download>L04-adc-bits.ipynb</a>: open it in your own Jupyter setup. It needs only NumPy and Matplotlib, and its first cell tells you if either one is missing.
 - <a href="https://colab.research.google.com/github/livethisdream/ece448/blob/main/book/extras/notebooks/L04-adc-bits.ipynb" target="_blank" rel="noopener">Open it in Google Colab</a> if your setup is not working. Save a copy there before you close it.
 
-Run the cells from top to bottom, and leave each part at the setting that answers its question. The assignment is two submissions on Gradescope:
+Run the cells from top to bottom, and leave each part at the setting that answers its question. The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
-1. **Build** (30 points). Save the notebook and upload the `.ipynb` file. An autograder checks the settings you left in each part and tells you which parts to look at again. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, with your own plots as evidence, and include a documentation statement that covers both submissions.
+1. **Build.** Save the notebook and upload the `.ipynb` file. An autograder checks the settings you left in each part and tells you which parts to look at again. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, with your own plots as evidence, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - A tone shows up on your SDR. How would you prove it's real and not made by your own receiver?
    - A weak signal and a strong one are in the same window. You can have four more bits in the ADC, or a filter ahead of the ADC that removes the strong signal. Which would you choose, and what would make you change your mind?
 

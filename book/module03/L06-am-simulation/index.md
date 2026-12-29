@@ -562,10 +562,10 @@ Do not add a Throttle, because the Audio Sink still sets the pace. Leave the IDs
 10. Put on headphones, start with the volume low, and run it at $m = 0.5$. The two traces on the "Detector output against the envelope" plot should lie on top of each other. Take one screenshot of the window while you are speaking in the recording.
 11. Raise $m$ slowly past 1, up to 3, and listen at each setting. Take a second screenshot at a setting where the two traces come apart. To hold a plot still, click it with the middle mouse button and choose Stop, or take a few screenshots and keep the best one.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
-1. **Build** (30 points). Save the flowgraph and upload the `.grc` file, without your recording. An autograder compiles it, plays a test recording through your Wav File Source, turns the $m$ slider, and tells you what it measured. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, with what you heard and your two screenshots as evidence, and include a documentation statement that covers both submissions.
+1. **Build.** Save the flowgraph and upload the `.grc` file, without your recording. An autograder compiles it, plays a test recording through your Wav File Source, turns the $m$ slider, and tells you what it measured. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, with what you heard and your two screenshots as evidence, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - Would you choose AM for a battery-powered radio? What would you give up either way?
    - You raise $m$ to make the received audio louder. How would you decide where to stop for your voice, and would you stop at the same setting for a steady tone? Explain from what the envelope detector does.
 

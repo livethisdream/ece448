@@ -483,10 +483,10 @@ This assignment gives the link from class an access code that only your receiver
 4. **Lock yourself out.** Set the Access Code in the Correlate Access Code - Tag Stream block back to `digital.packet_utils.default_access_code`, and leave the transmitter alone. Run it for 20 s, and look at the two labels and the two plots.
 5. **Restore it and save.** Set the Access Code to `my_code` again, run it once more to check that your line arrives, and save. The autograder looks for `msg` and `my_code` by name, so type both exactly as shown.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
-1. **Build** (30 points). Upload the `.grc` file. An autograder compiles it, runs it, and tells you whether your line arrived behind your own access code. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
+1. **Build.** Upload the `.grc` file. An autograder compiles it, runs it, and tells you whether your line arrived behind your own access code. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - An access code of `10` repeated 32 times is easy to remember. What would this receiver do with it, and what would happen to your text? Use the figures in "One Bit Late Ruins the Text" in your answer.
    - Your receiver prints nothing at all. Name two different faults that would look the same in the **Received** label. Which plot tells them apart, and what would it show for each?
 

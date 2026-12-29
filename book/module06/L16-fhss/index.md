@@ -467,10 +467,10 @@ Bluetooth drops channels that stay busy, and today's link doesn't. This assignme
 
 Leave the other blocks and variables as they are. The autograder finds `seq`, `rx_seq`, `jam_ch`, `jam_amp`, `delay_ms`, and the blocks `hop_sync` and `text_sink` by name.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
-1. **Build** (30 points). Upload the `.grc` file. An autograder compiles it, runs it with your jammer on, makes the receiver lose sync, and tells you how many packets arrived. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
+1. **Build.** Upload the `.grc` file. An autograder compiles it, runs it with your jammer on, makes the receiver lose sync, and tells you how many packets arrived. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - You knew which channel was jammed, because you put the jammer there. A real receiver has to find out. What could your receiver count, hop by hop, to find the jammed channel? Name something other than a jammer that also makes packets go missing, and say how you would tell the two apart from that count.
    - In step 4 only the transmitter changed. Say what the Packets label showed, and use the two sequences to explain it. Now suppose the transmitter has to send its new sequence to the receiver over this same link, while the jammer is on. Describe how you would make the change so the two ends stay together, and say what your link does if the receiver never hears the news.
 

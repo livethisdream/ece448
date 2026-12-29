@@ -576,10 +576,10 @@ This assignment finishes the install and changes the flowgraph from class. It ne
 6. **Run it.** Leave the first tone at 1 kHz, and find both tones on the frequency plot.
 7. **Turn the sliders.** Move the second tone's frequency to both sides of 0, then lower its amplitude toward 0 a step at a time.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
-1. **Build** (30 points). Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, turns your sliders, and tells you which tones it measured. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
+1. **Build.** Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, turns your sliders, and tells you which tones it measured. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - You set a tone to +5 kHz, but the spike is at $-5$ kHz. What could cause that, and how would you check?
    - An unknown signal could hold one tone or several. Which of the two plots would you use to count them, and what could make that plot give you the wrong count?
 

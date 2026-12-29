@@ -490,10 +490,10 @@ This assignment turns the 2-PAM link from class into 4-PAM: twice the bits, at t
 
 Change only those two blocks. The autograder finds these by their IDs, so leave the IDs as they are: the sliders `noise` and `ppm`, and the blocks `analog_random_source_x_0`, `digital_chunks_to_symbols_xx_0`, and `digital_symbol_sync_xx_0`.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
-1. **Build** (30 points). Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, turns your sliders, and tells you which levels and what average power it measured. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
+1. **Build.** Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, turns your sliders, and tells you which levels and what average power it measured. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - Your two signals take the same bandwidth, and one carries twice the bits. Describe a link where you would still choose 2-PAM, and say what you would look for on the receiver's plots to make that choice.
    - A receiver starts out sampling at the center of the eye, but its clock runs slightly fast and nothing corrects it. What would you see happen to its samples over time, and would 2-PAM or 4-PAM make its first wrong decision sooner? Explain from the shapes of the two eyes.
 

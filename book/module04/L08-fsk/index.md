@@ -497,10 +497,10 @@ This assignment changes the link from class so it sends text twice as fast. It n
 
 Leave the IDs of the class blocks and Variables as they are, because the autograder finds them by name.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
-1. **Build** (30 points). Save both flowgraphs and upload `L08-1000.grc` and `L08-2000.grc` together. An autograder compiles and runs each one, and tells you the speed and tones it measured and how many lines of text came back correct. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, with your table and your two screenshots as evidence, and include a documentation statement that covers both submissions.
+1. **Build.** Save both flowgraphs and upload `L08-1000.grc` and `L08-2000.grc` together. An autograder compiles and runs each one, and tells you the speed and tones it measured and how many lines of text came back correct. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, with your table and your two screenshots as evidence, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - You double the speed again, to 4000 baud. What fails first, and what would you change?
    - In the time it takes to send a line once at 1000 baud, you can send it twice at 2000 baud. At the noise setting in your screenshots, which would you choose? Would you choose the same at a lower noise setting?
 

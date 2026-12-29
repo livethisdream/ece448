@@ -583,10 +583,10 @@ This assignment pulls one subcarrier out of the station we demodulated in class,
 
 The autograder finds `subcarrier`, `compare`, and `iq_file` by name, so type the first two exactly as shown and keep the third.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
-1. **Build** (30 points). Upload the `.grc` file, not the recording. An autograder compiles it, runs it on a station of its own, moves your slider, and tells you what it measured. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, with your screenshots, and include a documentation statement that covers both submissions.
+1. **Build.** Upload the `.grc` file, not the recording. An autograder compiles it, runs it on a station of its own, moves your slider, and tells you what it measured. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, with your screenshots, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - Suppose nobody told you which subcarriers are the references. What would you look for on your plot to tell a reference from a data subcarrier, and why do the two look different? Then describe something that could fool you, and how you would check.
    - Connect your Constellation Sink to the output of Keep M in N instead, and look again. What changed, and what causes it? The class receiver does not use your method on the data subcarriers; it divides them by the references. What does it learn that way that your plot doesn't explain?
 

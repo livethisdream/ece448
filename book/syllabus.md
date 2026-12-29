@@ -145,13 +145,14 @@ what you build: lab flowgraphs, the midterm, and the final project.
 | Component | Weight |
 | :- | :-: |
 | Final project | 40% |
-| Labs | 25% |
+| Labs and lesson assignments | 25% |
 | Engagement | 20% |
 | Midterm | 15% |
 
 ### Mastery-based assessment
 
-Labs, the midterm, and the final project checkpoints are assessed against the
+Labs, lesson assignments, the midterm, and the final project checkpoints are
+assessed against the
 learning objectives on a **binary scale**:
 
 - **1**: you have mastered the objective.
@@ -175,6 +176,19 @@ predictions need.
 - **Part 3, Analyze**: after the lab, two or three open questions about your
   own data, graded on your claim, your evidence, your reasoning, and your
   uncertainty.
+
+### Lesson assignments
+
+Most lessons end with an assignment that finishes or changes what we built in
+class. It counts with the labs and uses the same 1 or 0 scale. From Lesson 3 on,
+it has two submissions on Gradescope:
+
+- **Build**: you upload your notebook or flowgraph, and an autograder checks it.
+  You earn the 1 when every check passes, and you can resubmit as many times as
+  you like before the deadline.
+- **Explain**: you answer two critical thinking questions, and I grade them. You
+  earn the 1 when both answers show that you understand what you built, and you
+  may revise them after my feedback.
 
 ### Midterm
 

@@ -502,10 +502,10 @@ This assignment points the receiver from class at a signal somebody else sent. I
 
 Keep the IDs `M`, `msg`, and `diff` on those variables, and `epy_block_0` on the Text Sink, because the autograder finds them by name. Leave the blocks from the Decimating FIR Filter to the Text Sink as they are, and use only one SigMF Source.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
-1. **Build** (30 points). Upload the `.grc` file, without the recording. An autograder compiles it, checks the line you read, and plays another recording from the same transmitter through your receiver. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
+1. **Build.** Upload the `.grc` file, without the recording. An autograder compiles it, checks the line you read, and plays another recording from the same transmitter through your receiver. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - You play a different recording with `M` at 4. After the Costas Loop you see eight clusters, and no text arrives. Give two different causes, and describe a test that tells them apart.
    - You had to find only `M`. You already knew the symbol rate, the pulse shape, the Gray map, and the access code. Suppose a recording comes with none of these. Which one would you look for first? Say how you would find it from the recording, and what your plots would show if you had it wrong.
 
