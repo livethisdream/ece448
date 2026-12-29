@@ -599,45 +599,26 @@ blocks:
 - name: epy_block_1
   id: epy_block
   parameters:
-    _source_code: "\"\"\"CW Decoder: turns the keyed 0/1 stream from the threshold\
-      \ into text.\nIt measures each mark and space in units of 1.2/wpm seconds. A\
-      \ mark shorter\nthan 2 units is a dit and a longer one a dah; a space of 2 units\
-      \ ends a\ncharacter and a space of 5 ends a word. A change that lasts less than\
-      \ 0.3\nunit is noise, and the decoder ignores it. A Function Probe reads text().\"\
-      \"\"\n\nimport numpy as np\nfrom gnuradio import gr\n\nDECODE = {\n    '.-':\
-      \ 'A', '-...': 'B', '-.-.': 'C', '-..': 'D', '.': 'E', '..-.': 'F', '--.': 'G',\
-      \ '....': 'H',\n    '..': 'I', '.---': 'J', '-.-': 'K', '.-..': 'L', '--': 'M',\
-      \ '-.': 'N', '---': 'O', '.--.': 'P',\n    '--.-': 'Q', '.-.': 'R', '...': 'S',\
-      \ '-': 'T', '..-': 'U', '...-': 'V', '.--': 'W', '-..-': 'X',\n    '-.--': 'Y',\
-      \ '--..': 'Z', '-----': '0', '.----': '1', '..---': '2', '...--': '3', '....-':\
-      \ '4',\n    '.....': '5', '-....': '6', '--...': '7', '---..': '8', '----.':\
-      \ '9', '.-.-.-': '.', '--..--': ',',\n    '..--..': '?', '-..-.': '/', '-...-':\
-      \ '=', '-....-': '-',\n}\n\n\nclass blk(gr.sync_block):\n    def __init__(self,\
-      \ wpm=20.0, samp_rate=1000.0):\n        gr.sync_block.__init__(self, name='CW\
-      \ Decoder', in_sig=[np.float32], out_sig=None)\n        self.samp_rate = samp_rate\n\
-      \        self.wpm = wpm\n        self.level, self.run, self.pending = 0, 0,\
-      \ 0\n        self.sym, self.out, self.word_done = '', '', True\n\n    @property\n\
-      \    def wpm(self): return self._wpm\n    @wpm.setter\n    def wpm(self, v):\n\
-      \        self._wpm = v\n        self.spu = 1.2 / v * self.samp_rate        \
-      \ # samples per unit\n        self.glitch = max(1, int(0.3 * self.spu))\n\n\
-      \    def work(self, input_items, output_items):\n        for b in input_items[0]\
-      \ > 0.5:\n            if b == self.level:\n                self.run += 1\n \
-      \               self.pending = 0\n            else:\n                self.pending\
-      \ += 1\n                if self.pending < self.glitch:       # too short to\
-      \ be a real change\n                    self.run += 1\n                    continue\n\
-      \                if self.level:                       # a mark just ended\n\
-      \                    units = (self.run - self.pending + 1) / self.spu\n    \
-      \                self.sym += '.' if units < 2 else '-'\n                self.level,\
-      \ self.run, self.pending = int(b), self.pending, 0\n                self.word_done\
-      \ = self.word_done and not b\n            if not self.level and not self.word_done:\n\
-      \                units = self.run / self.spu\n                if units >= 2\
-      \ and self.sym:          # end of a character\n                    self.out\
-      \ += DECODE.get(self.sym, '#')\n                    self.sym = ''\n        \
-      \        if units >= 5:                       # end of a word\n            \
-      \        self.out += ' '\n                    self.word_done = True\n      \
-      \  self.out = self.out[-4000:]\n        return len(input_items[0])\n\n    def\
-      \ text(self):\n        return self.out[-60:] or '(listening)'\n\n    def all_text(self):\n\
-      \        return self.out\n"
+    _source_code: "\"\"\"CW Decoder: turns the key, 1 or 0, from the Threshold block\
+      \ into text.\nThe Received label reads text() through a Function Probe.\n\n\
+      work() is yours to write (L12 assignment). The block's two settings are\nself.wpm,\
+      \ the speed in words per minute, and self.samp_rate, the number of\nkey samples\
+      \ in one second.\"\"\"\n\nimport numpy as np\nfrom gnuradio import gr\n\nLETTERS\
+      \ = {\n    '.-': 'A', '-...': 'B', '-.-.': 'C', '-..': 'D', '.': 'E', '..-.':\
+      \ 'F', '--.': 'G', '....': 'H',\n    '..': 'I', '.---': 'J', '-.-': 'K', '.-..':\
+      \ 'L', '--': 'M', '-.': 'N', '---': 'O', '.--.': 'P',\n    '--.-': 'Q', '.-.':\
+      \ 'R', '...': 'S', '-': 'T', '..-': 'U', '...-': 'V', '.--': 'W', '-..-': 'X',\n\
+      \    '-.--': 'Y', '--..': 'Z', '-----': '0', '.----': '1', '..---': '2', '...--':\
+      \ '3', '....-': '4',\n    '.....': '5', '-....': '6', '--...': '7', '---..':\
+      \ '8', '----.': '9', '.-.-.-': '.', '--..--': ',',\n    '..--..': '?', '-..-.':\
+      \ '/', '-...-': '=', '-....-': '-',\n}\n\n\nclass blk(gr.sync_block):\n    def\
+      \ __init__(self, wpm=20.0, samp_rate=1000.0):\n        gr.sync_block.__init__(self,\
+      \ name='CW Decoder', in_sig=[np.float32], out_sig=None)\n        self.wpm =\
+      \ wpm\n        self.samp_rate = samp_rate\n        self.out = ''           \
+      \ # the text decoded so far\n\n    def work(self, input_items, output_items):\n\
+      \        key = input_items[0]\n        # Turn the key into text here, and add\
+      \ each letter to self.out.\n        return len(key)\n\n    def text(self):\n\
+      \        return self.out[-60:] or '(listening)'\n"
     affinity: ''
     alias: ''
     comment: ''

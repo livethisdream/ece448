@@ -324,6 +324,71 @@ def l11():
     save(fig, "L11-hero.svg")
 
 
+def l12():
+    """Lesson 12, CW: a band full of Morse stations on a waterfall, each one a
+    broken line at its own frequency, and two of them picked out."""
+    code = {"U": "..-", "S": "...", "A": ".-", "F": "..-.", "E": ".", "C": "-.-.", "4": "....-", "8": "---..",
+            "Q": "--.-", "D": "-..", "R": ".-.", "K": "-.-", "N": "-.", "T": "-", "O": "---"}
+    fig, ax = plt.subplots(figsize=(7.2, 5.6)); ax.axis("off")
+    rows = [("CQ DE", 3.0, 0.35), ("USAFA", 0.0, None), ("SKED", 1.6, 0.5), ("ECE 448", 2.2, None),
+            ("QRT", 0.6, 0.28), ("QSO", 4.0, 0.42)]
+    cols = {1: PURPLE, 3: TEAL}
+    for k, (msg, y0, fade) in enumerate(rows):
+        y = -y0
+        while y < 30:
+            for c in msg + " ":
+                if c == " ":
+                    y += 4
+                    continue
+                for s in code[c]:
+                    n = 1 if s == "." else 3
+                    if y >= 0 and y + n <= 30:
+                        ax.plot([k, k], [y + 0.48, y + n - 0.48], lw=13, solid_capstyle="round",
+                                color=cols.get(k) or to_rgba(BLUE, fade))
+                    y += n + 1
+                y += 2
+    ax.set_xlim(-0.4, 5.4); ax.set_ylim(-0.8, 30.6)
+    save(fig, "L12-hero.svg")
+
+
+def l13():
+    """Lesson 13, DTMF: a row tone and a column tone cross at the one key they
+    name."""
+    fig, ax = plt.subplots(figsize=(7.4, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    for r in range(4):
+        for c in range(3):
+            on = (r, c) == (1, 1)
+            ax.add_patch(FancyBboxPatch((1.7 * c + 0.12, 1.7 * (3 - r) + 0.12), 1.46, 1.46,
+                                        boxstyle="round,pad=0,rounding_size=0.32", lw=8 if on else 4.5,
+                                        fc=to_rgba(BLUE, 0.22 if on else 0.05), ec=to_rgba(BLUE, 1 if on else 0.55)))
+    key = (2.55, 4.25)
+    u = np.linspace(-3.1, key[0], 900)             # the row tone, slower
+    ax.plot(u, key[1] + 0.42 * np.sin(2 * np.pi * 0.77 * (u - key[0])), color=PURPLE, lw=7, solid_capstyle="round")
+    v = np.linspace(key[1], 9.6, 900)              # the column tone, faster
+    ax.plot(key[0] + 0.42 * np.sin(2 * np.pi * 1.336 * (v - key[1])), v, color=TEAL, lw=7, solid_capstyle="round")
+    ax.plot(*key, "o", color=BLUE, ms=26)
+    ax.set_xlim(-3.2, 5.3); ax.set_ylim(-0.1, 9.7)
+    save(fig, "L13-hero.svg")
+
+
+def l14():
+    """Lesson 14, HD Radio: an analog FM station (blue) with a digital sideband
+    on each side, many narrow subcarriers (teal) with a reference (purple)
+    every few."""
+    fig, ax = plt.subplots(figsize=(7.6, 5.2)); ax.axis("off")
+    x = np.linspace(-3.1, 3.1, 63)
+    for v, h in zip(x, 5.0 * np.exp(-(x / 1.25) ** 2)):
+        ax.plot([v, v], [0, h], color=to_rgba(BLUE, 0.8), lw=5.2, solid_capstyle="round")
+    for s in (-1, 1):
+        for i in range(19):
+            ref = i % 6 == 0
+            v = s * (3.55 + 0.155 * i)
+            ax.plot([v, v], [0, 2.35 if ref else 1.7], color=PURPLE if ref else TEAL, lw=5.4 if ref else 4.4, solid_capstyle="round")
+    ax.set_xlim(-6.6, 6.6); ax.set_ylim(-0.2, 5.3)
+    save(fig, "L14-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}

@@ -7,7 +7,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --purple:#8e3a80; --teal:#0b6b7d; }  /* purple: the row tone; teal: the column tone */
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   .plots { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:10px; }
@@ -30,7 +30,7 @@
         border:1px solid var(--edge2); border-radius:6px; background:#eef4fa; }
   .ro .k { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink3); white-space:nowrap; }
   .ro .v { font-size:14px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--navy); }
-  .ro.bad .v { color:var(--red); }
+  .ro.bad { background:#fff; border-style:dashed; }  /* no digit, or the wrong one */
   .ro button { font:inherit; font-size:12px; font-weight:600; color:var(--navy); background:#fff; border:1px solid var(--edge2); border-radius:14px; padding:2px 10px; cursor:pointer; }
 </style>
 </head>
@@ -69,8 +69,8 @@
 // The flowgraph also needs three blocks in a row to agree; this shows one.
 const FS = 8000, ROWS = [697, 770, 852, 941], COLS = [1209, 1336, 1477, 1633], KEYS = ['123A', '456B', '789C', '*0#D'];
 const SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', mid:'#0067b9', red:'#b01e24', amber:'#8a5a00', grn:'#3f7d34', rule:'#cddce9', ink:'#15202b', ink3:'#5b6573', band:'#eef4fa' };
-const LINE = ['#004a85', '#b01e24', '#3f7d34', '#15202b'];
+const C = { navy:'#004a85', purple:'#8e3a80', teal:'#0b6b7d', rule:'#cddce9', ink:'#15202b', ink3:'#5b6573', band:'#eef4fa' };
+const LINE = ['#004a85', '#6b9cc7', '#004a85', '#6b9cc7'];   // neighbors alternate dark and light blue
 const nEl = document.getElementById('n'), snrEl = document.getElementById('snr'), twEl = document.getElementById('tw'), offEl = document.getElementById('off');
 let key = 5, seed = 13;
 const pad = document.getElementById('pad');
@@ -118,7 +118,7 @@ function txt(ctx, s, x, y, px, col, align, bold){ ctx.fillStyle = col; ctx.font 
   ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
 
 function drawResp(N, b) {
-  const cv = document.getElementById('resp'), { ctx, w, h } = setup(cv, 0.52, 160);
+  const cv = document.getElementById('resp'), { ctx, w, h } = setup(cv, 0.52, 138);
   ctx.clearRect(0, 0, w, h);
   const mL = 30, mR = 8, top = 20, y0 = h - 26, f0 = 600, f1 = 1700, lo = -40, hi = 0;
   const X = f => mL + (f - f0) / (f1 - f0) * (w - mL - mR), Y = d => top + (hi - Math.max(lo, Math.min(hi, d))) / (hi - lo) * (y0 - top);
@@ -136,14 +136,14 @@ function drawResp(N, b) {
         if (!pen) { ctx.moveTo(mL + px, y); pen = true; } else ctx.lineTo(mL + px, y); }
       ctx.stroke(); }
     ctx.globalAlpha = 1; });
-  for (const f of [b.fr, b.fc]) { ctx.strokeStyle = C.amber; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
+  for (const [f, col] of [[b.fr, C.purple], [b.fc, C.teal]]) { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
     ctx.beginPath(); ctx.moveTo(X(f), top); ctx.lineTo(X(f), y0); ctx.stroke(); ctx.setLineDash([]); }
   txt(ctx, 'bin response, dB', 6, top - 10, 10, C.ink3);
-  txt(ctx, 'tones sent', w - mR, top - 10, 10, C.amber, 'right', true);
+  txt(ctx, 'row tone', w - mR - 74, top - 10, 10, C.purple, 'right', true); txt(ctx, 'column tone', w - mR, top - 10, 10, C.teal, 'right', true);
 }
 
 function drawBars(p, d) {
-  const cv = document.getElementById('bars'), { ctx, w, h } = setup(cv, 0.65, 160);
+  const cv = document.getElementById('bars'), { ctx, w, h } = setup(cv, 0.65, 138);
   ctx.clearRect(0, 0, w, h);
   const mL = 30, mR = 8, top = 20, y0 = h - 26, X = i => mL + (i + 0.5) / 8 * (w - mL - mR), bw = (w - mL - mR) / 8 * 0.6;
   const Y = v => top + (1 - Math.max(0, Math.min(1, v))) * (y0 - top);
@@ -151,7 +151,10 @@ function drawBars(p, d) {
   for (const v of [0, 0.5, 1]) { ctx.beginPath(); ctx.moveTo(mL, Y(v)); ctx.lineTo(w - mR, Y(v)); ctx.stroke(); txt(ctx, String(v), mL - 4, Y(v), 10, C.ink3, 'right'); }
   ctx.beginPath(); ctx.moveTo(X(3.5), top); ctx.lineTo(X(3.5), y0); ctx.stroke();
   p.forEach((v, i) => { const win = i === d.r || i === d.c + 4;
-    ctx.fillStyle = win ? (d.digit ? C.navy : C.red) : '#b9c3cf'; ctx.fillRect(X(i) - bw/2, Y(v), bw, y0 - Y(v));
+    // the decoder's choice: purple for the row, teal for the column, and hollow when a test fails
+    const col = win ? (i < 4 ? C.purple : C.teal) : '#b9c3cf'; ctx.fillStyle = ctx.strokeStyle = col; ctx.lineWidth = 2;
+    if (win && !d.digit) ctx.strokeRect(X(i) - bw/2 + 1, Y(v) + 1, bw - 2, Math.max(1, y0 - Y(v) - 2));
+    else ctx.fillRect(X(i) - bw/2, Y(v), bw, y0 - Y(v));
     txt(ctx, String(ROWS.concat(COLS)[i]), X(i), y0 + 12, 9.5, C.ink3, 'center'); });
   txt(ctx, 'share of block energy', 6, top - 10, 10, C.ink3);
   txt(ctx, 'rows', X(1.5), top + 8, 10, C.ink3, 'center', true); txt(ctx, 'columns', X(5.5), top + 8, 10, C.ink3, 'center', true);

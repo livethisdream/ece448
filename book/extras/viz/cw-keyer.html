@@ -6,7 +6,7 @@
 <title>CW Keyer Explorer — Morse timing, keying edges, and bandwidth</title>
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
-          --ink:#15202b; --ink3:#5b6573; --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --ink:#15202b; --ink3:#5b6573; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   .plots { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
@@ -65,7 +65,7 @@ const MORSE = { A:'.-', B:'-...', C:'-.-.', D:'-..', E:'.', F:'..-.', G:'--.', H
   Y:'-.--', Z:'--..', '0':'-----', '1':'.----', '2':'..---', '3':'...--', '4':'....-', '5':'.....', '6':'-....',
   '7':'--...', '8':'---..', '9':'----.', '.':'.-.-.-', ',':'--..--', '?':'..--..', '/':'-..-.', '=':'-...-', '-':'-....-' };
 const FS = 8000, NFFT = 2048, FMAX = 1000, SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', gray:'#9aa5b1', rule:'#cddce9', ink3:'#5b6573', amber:'#8a5a00' };
+const C = { navy:'#004a85', gray:'#9aa5b1', rule:'#cddce9', ink3:'#5b6573' };
 const $ = id => document.getElementById(id);
 
 function units(msg) {

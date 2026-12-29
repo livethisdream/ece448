@@ -30,19 +30,19 @@ Module 6: Waveform Applications & RF Reverse Engineering · L12 Lab
 - **Writeup:** explain the threshold, the filter width, and the speed limits.
 :::
 
-Lesson 12 keyed, received, and decoded CW in one flowgraph. Today you first build a keyer yourself from standard blocks and see its key clicks, then measure where the simulated link stops decoding, and then run the same link on a PlutoSDR. The lab packet has three parts, and you turn it in once, complete, before Lesson 13. **Part 1, the Pre-Lab**, is on your own before the period: run `L12-cw-link.grc`, watch what the noise slider does, and work out the timing and settings Part 2 uses. **Part 2** is your own measurements in class. **Part 3, the Writeup**, explains them.
+Lesson 12 keyed, received, and decoded CW in one flowgraph. Today you first build a keyer yourself from standard blocks and see its key clicks, then measure where the simulated link stops decoding, and then run the same link on a PlutoSDR. The lab packet has three parts, and you turn it in once, complete, before Lesson 13. **Part 1, the Pre-Lab**, is on your own before the period: run your `L12-cw-link.grc`, with the decoder you wrote for the Lesson 12 assignment, watch what the noise slider does, and work out the timing and settings Part 2 uses. **Part 2** is your own measurements in class. **Part 3, the Writeup**, explains them.
 
 Questions 1 to 5 run on your laptop and transmit nothing. Question 6 transmits at 915 MHz, into a cable unless I say otherwise, as the PlutoSDR frame below describes.
 ::::
 
 ::::{frame} Part 1: Before the Period
 :::{present}
-- `L12-cw-link.grc` runs and decodes `USAFA ECE 448`.
+- Your `L12-cw-link.grc`, with your decoder in it, decodes `USAFA ECE 448`.
 - Find the timing at 13 WPM and write your initials as units.
 - Turn up the noise and watch the envelope and the text; find the decoder's windows in ms.
 :::
 
-Do the Pre-Lab before you arrive. Question 1 checks that the link flowgraph opens and runs on your laptop: if GRC reports an error, the L5 lesson page lists the install checks, and EI before the lab is the place to fix it.
+Do the Pre-Lab before you arrive. Question 1 checks that your link flowgraph, with the decoder you wrote for the Lesson 12 assignment, runs and decodes on your laptop: if GRC reports an error, the L5 lesson page lists the install checks, and EI before the lab is the place to fix it. If your decoder doesn't work by the lab, ask me for one.
 
 Question 2 is the arithmetic and watching the bench builds on: the dit, dah, and gap lengths at 13 WPM; your initials in Morse code, written as one 0 or 1 per unit, which is the list you type into your keyer in Question 3; what you see on the envelope plot and in the Received label as you raise the noise slider; the decoder's 2-unit and 5-unit boundaries in milliseconds at 20 WPM; and how far you can mistune the receiver before the tone leaves a 200 Hz filter.
 ::::
@@ -79,7 +79,7 @@ These come straight from Lesson 12 and the block settings. Everything else you f
      alt="The L12 link flowgraph in GNU Radio Companion: the sliders for noise, CW filter width, threshold, tuning, and both speeds at the top; the Morse Keyer, carrier, and Noise Source; and the receiver from the Frequency Xlating FIR Filter through the BFO, the CW filter, Abs, the low-pass, and Threshold to the CW Decoder"
      style="max-width: 820px; width: 100%; display: block; margin: 0 auto 12px;">
 
-1. Open and run `L12-cw-link.grc` with every slider at its default. The Received label shows the last 60 characters, about four repeats of `USAFA ECE 448`.
+1. Open and run your `L12-cw-link.grc`, with your decoder in it, with every slider at its default. The Received label shows the last 60 characters, about four repeats of `USAFA ECE 448`.
 2. Set the noise amplitude to 4.5. On the envelope plot, read the level between marks (the space level) and the level during marks (the mark level). Set the threshold halfway between them.
 3. Wait for three new repeats of the message, about 23 s, and count the wrong, missing, and extra characters in the Received label. Record the levels, the threshold, and the count for Question 4(a).
 4. Repeat steps 2 and 3 at noise amplitudes of 5.5 and 6.5. Screenshot the window at 6.5 for Question 4(b).
@@ -101,6 +101,8 @@ These come straight from Lesson 12 and the block settings. Everything else you f
 :::{admonition} If the Received label stays at "(listening)" or shows only E and T
 :class: tip
 Close the flowgraph and run it again with the sliders at their defaults, where every repeat of the message should decode. If the key trace never rises, the threshold is above the mark level; if it chatters between marks, the threshold is too close to the space level. In your own keyer, check that the vector ends with seven 0s, so the pattern repeats with a word gap, and that the Repeat block's interpolation is `spu`, not `wpm`.
+
+If the key trace rises and falls cleanly but the label never leaves "(listening)", the CW Decoder is still empty or never adds to `self.out`: check that you opened the file with your code in it, and ask me for a decoder if yours still prints nothing.
 :::
 ::::
 
@@ -115,7 +117,7 @@ Close the flowgraph and run it again with the sliders at their defaults, where e
 - Connect the cable before the flowgraph runs; use antennas only on my word.
 :::
 
-`L12-cw-pluto.grc` is the Lesson 12 link with the simulated channel replaced by a PlutoSDR. The transmit half raises the 32 kHz stream to 1.024 MS/s and sends the keyed carrier from the Pluto's TX port at 915 MHz plus 5 kHz; the receive half takes it from the RX port, lowers it to 32 kHz, and runs the same receiver. The received level depends on the cable, the TX attenuation, and the gain, and it is far weaker than in the simulated link, so an **AGC** after the Xlating filter holds the tuned carrier near amplitude 1. The envelope's mark level should then sit near 0.6 at any attenuation, and the envelope plot shows the threshold as a red line instead of the key. The waterfall's color scale runs from $-120$ to $-40$ dB; if the carrier does not show, right-click the waterfall and choose Auto Scale. You type the message into the Message box. We have run this flowgraph only in simulation, with a model of the cable in place of the radio, so your bench is its first run on hardware.
+`L12-cw-pluto.grc` is the Lesson 12 link with the simulated channel replaced by a PlutoSDR. The transmit half raises the 32 kHz stream to 1.024 MS/s and sends the keyed carrier from the Pluto's TX port at 915 MHz plus 5 kHz; the receive half takes it from the RX port, lowers it to 32 kHz, and runs the same receiver, with your decoder pasted into its empty CW Decoder block. The received level depends on the cable, the TX attenuation, and the gain, and it is far weaker than in the simulated link, so an **AGC** after the Xlating filter holds the tuned carrier near amplitude 1. The envelope's mark level should then sit near 0.6 at any attenuation, and the envelope plot shows the threshold as a red line instead of the key. The waterfall's color scale runs from $-120$ to $-40$ dB; if the carrier does not show, right-click the waterfall and choose Auto Scale. You type the message into the Message box. We have run this flowgraph only in simulation, with a model of the cable in place of the radio, so your bench is its first run on hardware.
 
 In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. This question transmits into the cable between the Pluto's own TX and RX ports. Or, if I say so, it goes over the air at 915 MHz at low power, with an antenna on each port in place of the cable; the 30 dB floor on TX attenuation still holds. The TX attenuation slider opens at 60 dB and cannot go below 30 dB. Never set TX attenuation below 30 dB or change the slider's range; the RX input is rated to only a few dBm, and the transmitter can put out more than that.
 ::::
@@ -127,7 +129,7 @@ In class we transmit only into a cable, into a shielded enclosure, or at very lo
      alt="L12-cw-pluto.grc run in simulation, labeled SIMULATED on the figure, with a model of the cable and of the Pluto's estimated levels and noise in place of the PlutoSDR: at 60 dB TX attenuation and 40 dB RX gain the waterfall shows the keyed carrier at plus 5 kHz, the AGC holds the envelope near 0.64 during marks and near 0.01 between them, the red threshold line sits halfway at 0.33, and the Received label reads USAFA ECE 448 repeatedly"
      style="max-width: 820px; width: 100%; display: block; margin: 0 auto 12px;">
 
-The figure is the PlutoSDR flowgraph run in simulation, with the Pluto Sink and Source replaced by a model of the cable that uses our estimate of the Pluto's levels: about $-90$ dBm at the RX port and a carrier about $-50$ dB below full scale at 40 dB gain, with receiver noise. The real levels can differ, but the AGC should give the same picture. On the bench, look for the same three things: the keyed carrier on the waterfall at +5 kHz, the red threshold line halfway between the envelope's space and mark levels, and the message in the Received label.
+The figure is the PlutoSDR flowgraph run in simulation, with the Pluto Sink and Source replaced by a model of the cable that uses our estimate of the Pluto's levels: about $-90$ dBm at the RX port and a carrier about $-50$ dB below full scale at 40 dB gain, with receiver noise. The real levels can differ, but the AGC should give the same picture. On the bench, look for the same three things: the keyed carrier on the waterfall at +5 kHz, the red threshold line halfway between the envelope's space and mark levels, and, once your decoder is in the flowgraph, the message in the Received label.
 ::::
 
 ::::{frame} PlutoSDR Steps
@@ -135,7 +137,7 @@ The figure is the PlutoSDR flowgraph run in simulation, with the Pluto Sink and 
 
 1. With the Pluto unplugged, connect its TX port to its RX port with a short SMA cable. Connect antennas only if I say to run over the air.
 2. Plug the Pluto into USB and run `iio_info -s` at the radioconda prompt; it should list a PlutoSDR context. The flowgraph uses the Pluto's default address, `ip:192.168.2.1`.
-3. Open and run `L12-cw-pluto.grc`. Find the keyed carrier on the waterfall at +5 kHz. On the envelope plot, read the space and mark levels and set the threshold halfway between them; the default of 0.3 should be close. If no marks appear, raise the RX gain a few dB at a time. Never set TX attenuation below 30 dB or change the slider's range.
+3. Open `L12-cw-pluto.grc`. Its CW Decoder block is empty: open the CW Decoder in your `L12-cw-link.grc`, copy all of its code, and paste it over the code in this one. Save it, then run it. Find the keyed carrier on the waterfall at +5 kHz. On the envelope plot, read the space and mark levels and set the threshold halfway between them; the default of 0.3 should be close. If no marks appear, raise the RX gain a few dB at a time. Never set TX attenuation below 30 dB or change the slider's range.
 4. Once `USAFA ECE 448` decodes, screenshot the window for Question 6(a).
 5. Have a teammate type a short message of their own into the Message box, without telling you what it is, and press Enter. Decode it and record it for Question 6(b).
 6. Set the TX attenuation to 60, 70, 80, and 89 dB in turn. At each, read the mark and space levels, set the threshold halfway again, and record both levels and whether the text decodes for Question 6(c). Stop the flowgraph and unplug the Pluto before you disconnect the cable.
@@ -157,8 +159,8 @@ The Writeup is Question 7, in three parts. Part (a) describes what rising noise 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
 - <a class="doc-link" href="../../labs/ECE448_Lab_L12_CW_blank.pdf" target="_blank" rel="noopener">L12 Lab packet (PDF)</a>
-- <a class="doc-link" href="../../grc/L12-cw-link.grc" download>L12-cw-link.grc</a>: the whole CW link with sliders for the noise, filter, threshold, tuning, and both speeds. No hardware needed.
-- <a class="doc-link" href="../../grc/L12-cw-pluto.grc" download>L12-cw-pluto.grc</a>: the link on one PlutoSDR, transmitting at 915 MHz into a cable from its TX port to its RX port. Needs a PlutoSDR.
+- <a class="doc-link" href="../../grc/L12-cw-link.grc" download>L12-cw-link.grc</a>: the whole CW link with sliders for the noise, filter, threshold, tuning, and both speeds, and an empty CW Decoder. Use your own copy, with the decoder you wrote for the Lesson 12 assignment. No hardware needed.
+- <a class="doc-link" href="../../grc/L12-cw-pluto.grc" download>L12-cw-pluto.grc</a>: the link on one PlutoSDR, transmitting at 915 MHz into a cable from its TX port to its RX port. Paste your decoder into its empty CW Decoder block. Needs a PlutoSDR.
 
 Tutorials this lab follows:
 

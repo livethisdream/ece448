@@ -1,0 +1,237 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="410.21375pt" height="382.197344pt" viewBox="0 0 410.21375 382.197344" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-29T16:07:14.606943</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 382.197344 
+L 410.21375 382.197344 
+L 410.21375 0 
+L 0 0 
+L 0 382.197344 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 21.20375 88.765344 
+L 378.32375 88.765344 
+L 378.32375 22.237344 
+L 21.20375 22.237344 
+L 21.20375 88.765344 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m0df4310add" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5b6573; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m0df4310add" x="21.20375" y="88.765344" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="21.20375" y="107.921594" transform="rotate(-0 21.20375 107.921594)">−16</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m0df4310add" x="199.76375" y="88.765344" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="199.76375" y="107.921594" transform="rotate(-0 199.76375 107.921594)">0</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m0df4310add" x="255.56375" y="88.765344" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="255.56375" y="107.921594" transform="rotate(-0 255.56375 107.921594)">5</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m0df4310add" x="378.32375" y="88.765344" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="378.32375" y="107.922844" transform="rotate(-0 378.32375 107.922844)">16 kHz</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_5">
+    <path d="M 255.56375 88.765344 
+L 255.56375 42.883964 
+" clip-path="url(#pdd1e644cb2)" style="fill: none; stroke: #004a85; stroke-width: 4"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 21.20375 88.765344 
+L 378.32375 88.765344 
+" style="fill: none; stroke: #5b6573; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #004a85" x="262.25975" y="46.383017" transform="rotate(-0 262.25975 46.383017)">carrier</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #15202b" x="21.20375" y="17.237344" transform="rotate(-0 21.20375 17.237344)">the received band</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_4">
+    <path d="M 21.20375 221.821344 
+L 378.32375 221.821344 
+L 378.32375 155.293344 
+L 21.20375 155.293344 
+L 21.20375 221.821344 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_5">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m0df4310add" x="103.616058" y="221.821344" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="103.616058" y="240.977594" transform="rotate(-0 103.616058 240.977594)">0</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m0df4310add" x="295.911442" y="221.821344" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="295.911442" y="240.977594" transform="rotate(-0 295.911442 240.977594)">700 Hz</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4"/>
+   <g id="line2d_8">
+    <path d="M 103.616058 221.821344 
+L 103.616058 175.939964 
+" clip-path="url(#pbbe07758b6)" style="fill: none; stroke: #8e3a80; stroke-width: 4"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 114.604365 221.821344 
+L 114.604365 175.939964 
+" clip-path="url(#pbbe07758b6)" style="fill: none; stroke: #0b6b7d; stroke-width: 4"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 21.20375 221.821344 
+L 378.32375 221.821344 
+" style="fill: none; stroke: #5b6573; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #8e3a80" x="98.121904" y="179.439017" transform="rotate(-0 98.121904 179.439017)">tuned</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b6b7d" x="120.647935" y="179.439017" transform="rotate(-0 120.647935 179.439017)">tuned 40 Hz low</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #15202b" x="21.20375" y="150.293344" transform="rotate(-0 21.20375 150.293344)">after the Xlating filter</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_6">
+    <path d="M 21.20375 354.877344 
+L 378.32375 354.877344 
+L 378.32375 288.349344 
+L 21.20375 288.349344 
+L 21.20375 354.877344 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 268.440673 354.877344 
+L 323.382212 354.877344 
+L 323.382212 297.52562 
+L 268.440673 297.52562 
+z
+" clip-path="url(#p694744490b)" style="fill: #e4eef7; stroke: #b9c8d8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_7">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m0df4310add" x="103.616058" y="354.877344" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="103.616058" y="374.033594" transform="rotate(-0 103.616058 374.033594)">0</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m0df4310add" x="295.911442" y="354.877344" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="295.911442" y="374.033594" transform="rotate(-0 295.911442 374.033594)">700 Hz</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6"/>
+   <g id="line2d_12">
+    <path d="M 295.911442 354.877344 
+L 295.911442 308.995964 
+" clip-path="url(#p694744490b)" style="fill: none; stroke: #8e3a80; stroke-width: 4"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 306.89975 354.877344 
+L 306.89975 308.995964 
+" clip-path="url(#p694744490b)" style="fill: none; stroke: #0b6b7d; stroke-width: 4"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 21.20375 354.877344 
+L 378.32375 354.877344 
+" style="fill: none; stroke: #5b6573; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #15202b" x="264.320058" y="317.083154" transform="rotate(-0 264.320058 317.083154)">CW filter</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #15202b" x="21.20375" y="283.349344" transform="rotate(-0 21.20375 283.349344)">after the BFO, 700 Hz</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pdd1e644cb2">
+   <rect x="21.20375" y="22.237344" width="357.12" height="66.528"/>
+  </clipPath>
+  <clipPath id="pbbe07758b6">
+   <rect x="21.20375" y="155.293344" width="357.12" height="66.528"/>
+  </clipPath>
+  <clipPath id="p694744490b">
+   <rect x="21.20375" y="288.349344" width="357.12" height="66.528"/>
+  </clipPath>
+ </defs>
+<style>@media screen and (prefers-color-scheme: dark){[style*="fill: #15202b"]{fill:#e6edf4 !important}[style*="stroke: #15202b"]{stroke:#e6edf4 !important}[style*="fill: #004a85"]{fill:#a5d3f8 !important}[style*="stroke: #004a85"]{stroke:#a5d3f8 !important}[style*="fill: #0067b9"]{fill:#5aaef0 !important}[style*="stroke: #0067b9"]{stroke:#5aaef0 !important}[style*="fill: #8e3a80"]{fill:#dda0d4 !important}[style*="stroke: #8e3a80"]{stroke:#dda0d4 !important}[style*="fill: #0b6b7d"]{fill:#62c6d8 !important}[style*="stroke: #0b6b7d"]{stroke:#62c6d8 !important}[style*="fill: #5b6573"]{fill:#a9b6c4 !important}[style*="stroke: #5b6573"]{stroke:#a9b6c4 !important}[style*="fill: #b9c8d8"]{fill:#4d637b !important}[style*="stroke: #b9c8d8"]{stroke:#4d637b !important}[style*="fill: #e4eef7"]{fill:#1e3c5a !important}[style*="stroke: #e4eef7"]{stroke:#1e3c5a !important}[style*="fill: #ffffff"]{fill:#14253d !important}[style*="stroke: #ffffff"]{stroke:#14253d !important}}</style></svg>
