@@ -1,0 +1,136 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="354.6pt" height="296.928pt" viewBox="0 0 354.6 296.928" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-29T19:34:08.942933</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 296.928 
+L 354.6 296.928 
+L 354.6 -0 
+L 0 -0 
+L 0 296.928 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 19.8882 69.528 
+L 140.9742 69.528 
+Q 149.6232 69.528 149.6232 60.948 
+L 149.6232 23.196 
+Q 149.6232 14.616 140.9742 14.616 
+L 19.8882 14.616 
+Q 11.2392 14.616 11.2392 23.196 
+L 11.2392 60.948 
+Q 11.2392 69.528 19.8882 69.528 
+z
+" clip-path="url(#pd087023eb3)" style="fill: #e4eef7; stroke: #004a85; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 19.8882 179.352 
+L 140.9742 179.352 
+Q 149.6232 179.352 149.6232 170.772 
+L 149.6232 126.156 
+Q 149.6232 117.576 140.9742 117.576 
+L 19.8882 117.576 
+Q 11.2392 117.576 11.2392 126.156 
+L 11.2392 170.772 
+Q 11.2392 179.352 19.8882 179.352 
+z
+" clip-path="url(#pd087023eb3)" style="fill: #e4eef7; stroke: #8e3a80; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 213.6258 179.352 
+L 334.7118 179.352 
+Q 343.3608 179.352 343.3608 170.772 
+L 343.3608 126.156 
+Q 343.3608 117.576 334.7118 117.576 
+L 213.6258 117.576 
+Q 204.9768 117.576 204.9768 126.156 
+L 204.9768 170.772 
+Q 204.9768 179.352 213.6258 179.352 
+z
+" clip-path="url(#pd087023eb3)" style="fill: #e4eef7; stroke: #0b6b7d; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 213.6258 278.88 
+L 334.7118 278.88 
+Q 343.3608 278.88 343.3608 270.3 
+L 343.3608 232.548 
+Q 343.3608 223.968 334.7118 223.968 
+L 213.6258 223.968 
+Q 204.9768 223.968 204.9768 232.548 
+L 204.9768 270.3 
+Q 204.9768 278.88 213.6258 278.88 
+z
+" clip-path="url(#pd087023eb3)" style="fill: #e4eef7; stroke: #004a85; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 149.6232 148.464 
+L 204.9768 148.464 
+" clip-path="url(#pd087023eb3)" style="fill: none; stroke: #15202b; stroke-width: 5"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(45.818934 37.784813)">encoder</text>
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(38.042763 57.387938)">flowgraph</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(41.177138 144.176813)">PlutoSDR</text>
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(69.417059 165.286031)">TX</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(234.914738 144.176813)">PlutoSDR</text>
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(262.440128 165.286031)">RX</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(230.444269 245.489938)">SigMF file,</text>
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(213.234425 266.739938)">then the chips</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 80.4312 70.2144 
+Q 80.4312 93.2088 80.4312 114.218565 
+" style="fill: none; stroke: #5b6573; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 85.6812 105.218565 
+L 80.4312 114.218565 
+L 75.1812 105.218565 
+z
+" style="fill: #5b6573; stroke: #5b6573; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 274.1688 180.0384 
+Q 274.1688 201.3168 274.1688 220.610565 
+" style="fill: none; stroke: #5b6573; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 279.4188 211.610565 
+L 274.1688 220.610565 
+L 268.9188 211.610565 
+z
+" style="fill: #5b6573; stroke: #5b6573; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #15202b" x="177.3" y="132.368016" transform="rotate(-0 177.3 132.368016)">cable</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8e3a80" x="80.4312" y="202.564016" transform="rotate(-0 80.4312 202.564016)">915.04 MHz</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd087023eb3">
+   <rect x="4.32" y="4.32" width="345.96" height="288.288"/>
+  </clipPath>
+ </defs>
+<style>@media screen and (prefers-color-scheme: dark){[style*="fill: #15202b"]{fill:#e6edf4 !important}[style*="stroke: #15202b"]{stroke:#e6edf4 !important}[style*="fill: #004a85"]{fill:#a5d3f8 !important}[style*="stroke: #004a85"]{stroke:#a5d3f8 !important}[style*="fill: #0067b9"]{fill:#5aaef0 !important}[style*="stroke: #0067b9"]{stroke:#5aaef0 !important}[style*="fill: #8e3a80"]{fill:#dda0d4 !important}[style*="stroke: #8e3a80"]{stroke:#dda0d4 !important}[style*="fill: #0b6b7d"]{fill:#62c6d8 !important}[style*="stroke: #0b6b7d"]{stroke:#62c6d8 !important}[style*="fill: #5b6573"]{fill:#a9b6c4 !important}[style*="stroke: #5b6573"]{stroke:#a9b6c4 !important}[style*="fill: #b9c8d8"]{fill:#4d637b !important}[style*="stroke: #b9c8d8"]{stroke:#4d637b !important}[style*="fill: #e4eef7"]{fill:#1e3c5a !important}[style*="stroke: #e4eef7"]{stroke:#1e3c5a !important}[style*="fill: #ffffff"]{fill:#14253d !important}[style*="stroke: #ffffff"]{stroke:#14253d !important}}</style></svg>

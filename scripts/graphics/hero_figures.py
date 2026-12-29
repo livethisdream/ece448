@@ -425,6 +425,23 @@ def l16():
     save(fig, "L16-hero.svg")
 
 
+def l17():
+    """Lesson 17, reverse engineering: the five buttons of a remote, one frame
+    each. The address never changes; the command (purple) and its check (teal)
+    do."""
+    fig, ax = plt.subplots(figsize=(7.4, 5.6)); ax.axis("off")
+    for r in range(5):
+        cmd = r + 1
+        word = 0xA6 << 8 | cmd << 4 | (cmd ^ 0xF)
+        for i in range(16):
+            col = to_rgba(BLUE, 0.6) if i < 8 else PURPLE if i < 12 else TEAL
+            n = 2 if (word >> (15 - i)) & 1 else 1
+            ax.add_patch(FancyBboxPatch((3 * i + 0.12, -8.4 * r), n - 0.24 + 0.5, 5.2, boxstyle="round,pad=0,rounding_size=0.45",
+                                        fc=col, ec="none"))
+    ax.set_xlim(-0.5, 48); ax.set_ylim(-34.5, 6)
+    save(fig, "L17-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}
