@@ -432,6 +432,17 @@ lesson", holds the rules. The decisions specific to 448:
   `book/extras/notebooks/` that needs only NumPy and Matplotlib, since cadets
   bring their own Jupyter setup (Neil, 2026-12-27). Worked answers go in
   `ECE448-faculty/assignments/`, never here.
+- **Build and Explain** (Neil, 2026-12-28 and 29): "any assignment we send out
+  as a Jupyter notebook ends up being a good candidate for autograder", GRC
+  files too, "I would want to pair that with some critical thinking
+  questions." Each assignment is two Gradescope submissions. *Build*, 30
+  points: the cadet uploads the `.ipynb` or `.grc` and an autograder answers
+  at once, without giving away the target. *Explain*, 70 points: two critical
+  thinking questions that the file cannot answer, graded by Neil, with the
+  documentation statement. Autograders and their tests live in
+  `ECE448-faculty/autograders/`, never here. Any name an autograder depends on
+  (a cell, a block ID) is stated in the assignment. L3 and L5 are the pilot;
+  the other lessons follow once Neil has tried them in Gradescope.
 - **Generative AI levels** (Neil, 2026-12-27), from the Dean of Faculty's
   seven levels (July 2025), as in ECE 343: lesson assignments, labs, and the
   midterm are Level 3; the final project is Level 4. Every assignment, lab
