@@ -250,6 +250,80 @@ def l08():
     save(fig, "L08-hero.svg")
 
 
+def l09():
+    """Lesson 9, PAM: an open eye. Many symbols drawn on top of each other all
+    pass through one of two levels at the instant the receiver samples."""
+    rng = np.random.default_rng(12)
+    fig, ax = plt.subplots(figsize=(7.4, 5.4)); ax.axis("off")
+    t = np.linspace(-1.5, 1.5, 361)
+    a = 0.35
+
+    def rc(u):
+        den = 1 - (2 * a * u) ** 2
+        den = np.where(np.abs(den) < 1e-6, 1e-6, den)
+        return np.sinc(u) * np.cos(np.pi * a * u) / den
+
+    for _ in range(64):
+        s = rng.choice([-1, 1], 17)
+        y = sum(v * rc(t - (k - 8)) for k, v in enumerate(s))
+        ax.plot(t, y, color=to_rgba(BLUE, 0.34), lw=2.6, solid_capstyle="round")
+    for lvl, col in ((1, PURPLE), (-1, TEAL)):
+        for u in (-1, 0, 1):
+            ax.plot(u, lvl, "o", color=col, ms=21, zorder=5)
+    ax.set_xlim(-1.53, 1.53); ax.set_ylim(-1.75, 1.75)
+    save(fig, "L09-hero.svg")
+
+
+def l10():
+    """Lesson 10, ASCII over PAM: the shaped wave that carries a line of text,
+    sampled once a bit, and under it the bits as the text's bytes, one a row."""
+    fig, ax = plt.subplots(figsize=(7.4, 5.6)); ax.set_aspect("equal"); ax.axis("off")
+    text = b"USAFA"
+    bits = np.unpackbits(np.frombuffer(text, dtype=np.uint8)).astype(int)
+    a, n = 0.35, 16                                # a raised-cosine pulse, samples a bit
+    t = np.arange(-6 * n, 6 * n + 1) / n + 1e-9
+    h = np.sinc(t) * np.cos(np.pi * a * t) / (1 - (2 * a * t) ** 2)
+    x = np.zeros(24 * n); x[::n] = 2 * bits[:24] - 1
+    y = np.convolve(x, h, mode="same")
+    k = np.arange(4 * n, 20 * n + 1)
+    X = lambda i: (i / n - 4) * 0.62
+    ax.plot(X(k), 6.4 + 1.0 * y[k], color=BLUE, lw=6, solid_capstyle="round", solid_joinstyle="round")
+    for b in range(4, 21):
+        ax.plot(X(b * n), 6.4 + 1.0 * y[b * n], "o", ms=15, color=PURPLE if bits[b] else TEAL, mec="white", mew=2)
+    for c in range(8):
+        for r in range(len(text)):
+            v = bits[8 * r + c]
+            ax.add_patch(Circle((0.55 + c * 1.26, 4.1 - r * 0.98), 0.38, fc=PURPLE if v else to_rgba(TEAL, 0.14),
+                                ec=PURPLE if v else TEAL, lw=3))
+    ax.set_xlim(-0.35, 10.3); ax.set_ylim(-0.4, 8.0)
+    save(fig, "L10-hero.svg")
+
+
+def l11():
+    """Lesson 11, a block of our own: bursts of a keyed carrier go in, and a
+    clean on-off key comes out."""
+    fig, ax = plt.subplots(figsize=(7.6, 5.0))
+    ax.set_aspect("equal"); ax.axis("off")
+    bx, w, h, y0 = 5.0, 3.2, 3.6, 2.5
+    x = np.linspace(0, bx - 0.35, 1500)
+    on = (x < 0.75) | ((x > 1.45) & (x < 3.55)) | (x > 4.2)
+    rng = np.random.default_rng(11)
+    ax.plot(x, y0 + on * 1.35 * np.sin(2 * np.pi * 4.2 * x) + 0.05 * rng.normal(size=x.size),
+            color=BLUE, lw=4, solid_joinstyle="round")
+    ax.add_patch(FancyBboxPatch((bx, y0 - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.4",
+                                fc=to_rgba(PURPLE, 0.14), ec=PURPLE, lw=8))
+    # inside the block: a power trace that crosses one level
+    u = np.linspace(0, 1, 200)
+    ax.plot(bx + 0.5 + 2.2 * u, y0 - 1.0 + 2.1 / (1 + np.exp(-18 * (u - 0.5))), color=PURPLE, lw=7, solid_capstyle="round")
+    ax.plot([bx + 0.5, bx + w - 0.5], [y0 + 0.05] * 2, color=to_rgba(PURPLE, 0.55), lw=3.5, ls=(0, (2, 1.6)))
+    k0 = bx + w + 0.35                             # the key
+    kx = np.array([0, 0.75, 0.75, 1.45, 1.45, 3.55, 3.55, 4.2, 4.2, 4.7])
+    ky = np.array([1, 1, 0, 0, 1, 1, 0, 0, 1, 1])
+    ax.plot(k0 + kx, y0 - 1.1 + 2.2 * ky, color=TEAL, lw=8, solid_capstyle="round", solid_joinstyle="round")
+    ax.set_xlim(-0.1, k0 + 4.85); ax.set_ylim(0.3, 4.7)
+    save(fig, "L11-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}

@@ -6,7 +6,7 @@
 <title>Predict the RX tuning that recenters a PAM signal</title>
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
-          --ink:#15202b; --ink3:#5b6573; --amber:#8a5a00; --red:#b01e24; --band:#eaf2fa; }
+          --ink:#15202b; --ink3:#5b6573; --purple:#8e3a80; --band:#eaf2fa; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -18,8 +18,8 @@
   .ctl label, .ctl .lab { font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink3); font-weight:700; white-space:nowrap; }
   .ctl .val { color:var(--navy); font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
   .ctl input[type=range] { grid-column:1 / span 2; width:100%; margin:0; accent-color:var(--mid); }
-  .ctl.pred input[type=range] { accent-color:var(--amber); }
-  .ctl.pred .val { color:var(--amber); }
+  .ctl.pred input[type=range] { accent-color:var(--purple); }
+  .ctl.pred .val { color:var(--purple); }
   /* Before a guess the slider is faint, so its resting place does not suggest an answer. */
   .ctl.pred.open input[type=range] { opacity:0.35; }
   .seg { display:flex; gap:4px; justify-content:flex-end; flex-wrap:wrap; }
@@ -36,8 +36,7 @@
         border:1px solid var(--edge2); border-radius:6px; background:#eef4fa; }
   .ro .k { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink3); white-space:nowrap; overflow:hidden; max-width:100%; }
   .ro .v { font-size:14px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--navy); }
-  .ro.p .v { color:var(--amber); }
-  .ro.a .v { color:var(--red); }
+  .ro.p .v { color:var(--purple); }
   .ctl.full { grid-column:1 / -1; }
 </style>
 </head>
@@ -60,7 +59,7 @@
   <div class="readouts">
     <div class="ro"><span class="k">tuning needed</span><span class="v" id="r-n">?</span></div>
     <div class="ro p"><span class="k">my tuning</span><span class="v" id="r-m">?</span></div>
-    <div class="ro a"><span class="k">my guess</span><span class="v" id="r-o">?</span></div>
+    <div class="ro"><span class="k">my guess</span><span class="v" id="r-o">?</span></div>
   </div>
 </div>
 
@@ -76,9 +75,10 @@
 // is the matched filter's +-2.7 kHz (Lesson 9).
 //
 // Prediction first: the lower plot stays empty until the cadet moves the
-// prediction slider and presses Show. Any change hides it again.
+// prediction slider and presses Show. Any change hides it again. Purple is the
+// prediction.
 const SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', red:'#b01e24', amber:'#8a5a00', grid:'#e6eef6', axis:'#8a929c', ink:'#15202b', ink3:'#5b6573', band:'#eaf2fa' };
+const C = { navy:'#004a85', purple:'#8e3a80', grid:'#e6eef6', axis:'#8a929c', ink:'#15202b', ink3:'#5b6573', band:'#eaf2fa' };
 const RUNS = [1200, -1600, 700];
 const state = { run: 0, pred: 0, committed: false, shown: false };
 
@@ -118,7 +118,7 @@ function spectrum(y0, ph, title, center, show){
   ctx.fillStyle = '#fbfdff'; ctx.fillRect(mL, y0, pw, ph);
   ctx.fillStyle = C.band; ctx.fillRect(xv(-2700), y0, xv(2700) - xv(-2700), ph);
   [-8, -4, 0, 4, 8].forEach(k => {
-    ctx.strokeStyle = k === 0 ? C.amber : C.grid; ctx.lineWidth = k === 0 ? 1.4 : 1;
+    ctx.strokeStyle = k === 0 ? C.ink3 : C.grid; ctx.lineWidth = k === 0 ? 1.4 : 1;
     if (k === 0) ctx.setLineDash([4, 3]);
     ctx.beginPath(); ctx.moveTo(xv(1000*k), y0); ctx.lineTo(xv(1000*k), y0 + ph); ctx.stroke();
     ctx.setLineDash([]);

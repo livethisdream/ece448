@@ -289,7 +289,8 @@ kbd {
    the ceiling. shell.css already caps `figure svg`; a bare <img> in a frame
    needs the same or a wide figure pushes the frame past the viewport --
    measured 735px of content in a 672px budget on a laptop. */
-[data-mode="present"] .frame img { max-height: 58vh; width: auto; }
+[data-mode="present"] .frame img { max-height: 58vh; width: auto;
+  object-fit: contain; }   /* an inline width: 100% must not stretch a capped image */
 
 /* Widget frames do NOT scroll. A widget that needs a scrollbar to show its
    own controls has been laid out wrong: the fix is a shorter canvas or a
