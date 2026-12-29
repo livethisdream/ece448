@@ -7,7 +7,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --purple:#8e3a80; --teal:#0b6b7d; }  /* purple: the command, or a broken group; teal: the check */
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -29,7 +29,7 @@
         border:1px solid var(--edge2); border-radius:6px; background:#eef4fa; }
   .ro .k { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink3); white-space:nowrap; }
   .ro .v { font-size:14px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--navy); }
-  .ro.bad .v { color:var(--red); }
+  .ro.bad .v { color:var(--purple); }
 </style>
 </head>
 <body>
@@ -66,7 +66,7 @@
 // each chip cell of the chosen length, as the Chip Reader in L17-chips.grc does,
 // and compares it with the threshold, as its Add Const and Binary Slicer do.
 const FS = 200000, TRUE_CHIP = 80, ADDR = 0xA6, LEAD = 40, SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', amber:'#8a5a00', grn:'#3f7d34', red:'#b01e24', rule:'#cddce9', ink3:'#5b6573', ink:'#15202b' };
+const C = { navy:'#004a85', purple:'#8e3a80', teal:'#0b6b7d', rule:'#cddce9', ink3:'#5b6573', ink:'#15202b' };
 const $ = id => document.getElementById(id);
 let button = 1, seed = 5;
 document.querySelectorAll('#btn button').forEach(b => b.onclick = () => {
@@ -131,14 +131,17 @@ function drawEnv(S) {
   ctx.strokeStyle = C.navy; ctx.lineWidth = 1.2; ctx.beginPath();
   for (let i = 0; i < S.n; i++) { const xx = X(i), yy = Y(S.env[i]); i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
   ctx.stroke();
-  ctx.strokeStyle = C.amber; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.4; ctx.beginPath();
+  ctx.strokeStyle = C.ink3; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.4; ctx.beginPath();
   ctx.moveTo(x0, Y(S.thr)); ctx.lineTo(x1, Y(S.thr)); ctx.stroke(); ctx.setLineDash([]);
   const fs = Math.max(8, Math.min(11, (X(S.L) - X(0)) * 0.9));
   for (let k = 0, t = S.start; k < S.read.length; k++, t += S.L)
     txt(ctx, String(S.read[k]), X(t + S.L / 2), y0 - 8, fs, S.read[k] ? C.navy : C.ink3, 'center', true);
   txt(ctx, 'on', x0 - 4, Y(1), 10, C.ink3, 'right'); txt(ctx, 'off', x0 - 4, Y(0), 10, C.ink3, 'right');
-  txt(ctx, 'threshold', x1 - 2, Y(S.thr) - 7, 10, C.amber, 'right', true);
-  txt(ctx, 'Simulated', x1 - 2, y1 + 11, 10, C.red, 'right', true);
+  // on a phone the pulses run under the label, so it gets a white edge to stay readable
+  ctx.font = '700 10px ' + SANS; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeText('threshold', x1 - 2, Y(S.thr) - 9);
+  txt(ctx, 'threshold', x1 - 2, Y(S.thr) - 9, 10, C.ink3, 'right', true);
+  txt(ctx, 'Simulated', x1 - 2, y1 + 11, 10, C.ink3, 'right', true);
   txt(ctx, (S.n / FS * 1000).toFixed(1) + ' ms shown', x0, y1 + 11, 10, C.ink3, 'left');
 }
 
@@ -146,11 +149,11 @@ function drawBits(S) {
   const { ctx, w, h } = setup($('bits'), 0.11, 90);
   ctx.clearRect(0, 0, w, h);
   const nb = Math.max(16, S.bits.length), x0 = 8, cw = (w - 16) / nb;
-  const fields = [[0, 8, 'address', C.navy], [8, 12, 'command', C.amber], [12, 16, 'check', C.grn]];
+  const fields = [[0, 8, 'address', C.navy], [8, 12, 'command', C.purple], [12, 16, 'check', C.teal]];
   S.bits.forEach((b, i) => {
     const x = x0 + cw * (i + 0.5);
     txt(ctx, S.read.slice(3 * i, 3 * i + 3).join(''), x, h * 0.22, Math.min(11, cw * 0.42), C.ink3, 'center');
-    txt(ctx, b === null ? '?' : String(b), x, h * 0.5, Math.min(15, cw * 0.7), b === null ? C.red : C.ink, 'center', true);
+    txt(ctx, b === null ? '?' : String(b), x, h * 0.5, Math.min(15, cw * 0.7), b === null ? C.purple : C.ink, 'center', true);
   });
   if (S.bits.length === 16 && !S.bad) fields.forEach(([a, z, name, col]) => {
     const v = parseInt(S.bits.slice(a, z).join(''), 2), hex = '0x' + v.toString(16).toUpperCase();
