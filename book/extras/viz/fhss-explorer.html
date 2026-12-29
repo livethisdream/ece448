@@ -15,6 +15,7 @@
   @media (max-width:620px) { .controls { grid-template-columns:1fr 1fr; } }
   .ctl { display:grid; grid-template-columns:auto 1fr; column-gap:8px; row-gap:2px; align-items:center; min-width:0; }
   .ctl label { font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink3); font-weight:700; white-space:nowrap; }
+  @media (max-width:430px) { .ctl { column-gap:4px; } .ctl label { letter-spacing:0; } }
   .ctl .val { color:var(--navy); font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
   .ctl input[type=range]{ grid-column:1 / span 2; width:100%; margin:0; accent-color:var(--mid); }
   .ctl button { grid-column:1 / span 2; font:inherit; font-size:12px; font-weight:600; color:var(--navy); background:#fff;
@@ -35,7 +36,7 @@
       <input type="range" id="nch" min="2" max="16" step="1" value="8"></div>
     <div class="ctl"><label for="jw">Jammed channels</label><span class="val" id="jw-v"></span>
       <input type="range" id="jw" min="0" max="16" step="1" value="1"></div>
-    <div class="ctl"><label for="jc">Jammer position</label><span class="val" id="jc-v"></span>
+    <div class="ctl"><label for="jc">Jam position</label><span class="val" id="jc-v"></span>
       <input type="range" id="jc" min="0" max="15" step="1" value="2"></div>
     <div class="ctl"><label for="off">Receiver offset</label><span class="val" id="off-v"></span>
       <input type="range" id="off" min="-2" max="2" step="1" value="0"></div>

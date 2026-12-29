@@ -114,7 +114,7 @@ The bottom row is the hop synthesizer. The Vector Source lists the hop frequenci
 :::{step} A receiver that changes channel a few milliseconds early or late loses only guard bits.
 :::
 
-The packet and the hop are the same length, 240 bits, so no packet is ever split across two channels; Bluetooth does the same, one packet per slot. The payload is the 13 characters of `USAFA ECE 448` and a newline, 112 bits. The guard bits at each end, the pattern 01010101, carry no data. A receiver that changes channel a few milliseconds early or late loses only guard bits, and the Timing Error frame below shows how far that goes.
+The packet and the hop are the same length, 240 bits, so no packet is ever split across two channels; Bluetooth does the same, one packet per hop. The payload is the 13 characters of `USAFA ECE 448` and a newline, 112 bits. The guard bits at each end, the pattern 01010101, carry no data. A receiver that changes channel a few milliseconds early or late loses only guard bits, and the Timing Error frame below shows how far that goes.
 ::::
 
 ::::{frame} A Key Sets the Order
