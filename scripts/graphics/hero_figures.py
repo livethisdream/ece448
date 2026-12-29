@@ -372,6 +372,23 @@ def l13():
     save(fig, "L13-hero.svg")
 
 
+def l14():
+    """Lesson 14, HD Radio: an analog FM station (blue) with a digital sideband
+    on each side, many narrow subcarriers (teal) with a reference (purple)
+    every few."""
+    fig, ax = plt.subplots(figsize=(7.6, 5.2)); ax.axis("off")
+    x = np.linspace(-3.1, 3.1, 63)
+    for v, h in zip(x, 5.0 * np.exp(-(x / 1.25) ** 2)):
+        ax.plot([v, v], [0, h], color=to_rgba(BLUE, 0.8), lw=5.2, solid_capstyle="round")
+    for s in (-1, 1):
+        for i in range(19):
+            ref = i % 6 == 0
+            v = s * (3.55 + 0.155 * i)
+            ax.plot([v, v], [0, 2.35 if ref else 1.7], color=PURPLE if ref else TEAL, lw=5.4 if ref else 4.4, solid_capstyle="round")
+    ax.set_xlim(-6.6, 6.6); ax.set_ylim(-0.2, 5.3)
+    save(fig, "L14-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}
