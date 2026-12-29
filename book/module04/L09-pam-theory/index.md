@@ -26,7 +26,7 @@ Module 4: Digital Modulation · Lesson 9
 </ol>
 ::::
 
-::::{frame} Send Random Bits Through Noise and Recover Them
+::::{frame} Send Bits Through Noise
 :class: figure-first
 
 :::{present}
@@ -48,7 +48,7 @@ Lesson 10 sends text over a PAM link. Before that works, the link has to carry r
 We start with what a PAM symbol is, what noise does to it, and how its levels look on a constellation. The rest of the lesson builds the flowgraph one block at a time, and every block has a parameter we have to choose.
 ::::
 
-::::{frame} PAM Sends Bits as the Height of a Pulse
+::::{frame} PAM Sends Bits as Heights
 :::{present}
 <img src="../../viz/img/L09-pam-levels.svg"
      alt="Eight bits, 1 0 1 1 0 0 1 0, as 2-PAM: eight rectangular pulses at plus or minus 1. The same bits as Gray-coded 4-PAM: four pulses, each two bit periods long, at levels plus 3, plus 1, minus 3, and plus 3. The first symbol of each is purple: it carries the bit 1 in 2-PAM and the bits 10 in 4-PAM"
@@ -72,7 +72,7 @@ $$R_s = \frac{R_b}{\log_2 M}$$
 where $R_b$ is the bit rate. The figure sends the same eight bits both ways: 4-PAM takes half as many symbols, each twice as long. In GNU Radio, a **Chunks to Symbols** block makes this mapping: it reads a number from 0 to $M-1$ and outputs the matching level from a table, such as `[-1, 1]`.
 ::::
 
-::::{frame} More Levels Break at Less Noise
+::::{frame} More Levels Need Less Noise
 :class: compare
 
 :::{step} 2-PAM, a little noise. The samples stay in two bands, on their own sides of the <span class="q2">threshold</span>.
@@ -96,7 +96,7 @@ Each panel shows what the receiver gets, one sample per symbol, after the channe
 The third panel is 4-PAM at the same transmit power and the same little noise as the first, so its levels are scaled from $\pm 1, \pm 3$ to about $\pm 0.45, \pm 1.34$. Four levels in the same power sit closer together, so bands that were harmless for 2-PAM now cross the thresholds. The rest of the course keeps meeting this trade: more levels carry more bits per symbol, and they need a quieter channel. Every link in the course shows it on its displays: on a constellation sink, on an eye diagram, and in the text it delivers.
 ::::
 
-::::{frame} With a Gray Code, Neighbors Differ in One Bit
+::::{frame} Gray Code: One Bit Apart
 :class: figure-first
 
 :::{present}
@@ -116,7 +116,7 @@ A **constellation diagram** plots each symbol as a point on the I/Q plane, the v
 The labels show which bits each point carries. In a **Gray code**, each point differs from its neighbors in exactly one bit, so 4-PAM goes 00, 01, 11, 10 rather than counting 00, 01, 10, 11. Noise almost always pushes a sample to a neighboring point, not across the constellation, so with Gray coding a wrong decision usually costs one bit rather than two. Label the 8-PSK points with a Gray code before the next frame: each point must differ from both its neighbors in one bit, all the way around.
 ::::
 
-::::{frame} Sharp Edges Spread the Spectrum
+::::{frame} Sharp Edges Spread the Signal
 :::{present}
 <img src="../../viz/img/L09-rect-spectrum.svg"
      alt="Top, one rectangular pulse of length T, which is 1 over R s. Bottom, its spectrum in dB against frequency in multiples of the symbol rate: a main lobe between the nulls at minus 1 and plus 1, and beyond it purple sidelobes, the first 13 dB below the peak and the rest falling slowly"
@@ -133,12 +133,12 @@ $$T = \frac{1}{R_s}$$
 A channel has a fixed width. The sidelobes put power in the neighbors' channels, so we round off the pulse.
 :::
 
-The waveforms in "PAM Sends Bits as the Height of a Pulse" use **rectangular pulses**: each level holds for one symbol period $T = 1/R_s$ and then jumps, and those jumps spread the spectrum. The spectrum of a rectangular pulse is a sinc, with its first nulls at $\pm R_s$ and sidelobes that continue far beyond. The first sidelobe is only 13 dB below the peak, and the sidelobes decay slowly with frequency.
+The waveforms in "PAM Sends Bits as Heights" use **rectangular pulses**: each level holds for one symbol period $T = 1/R_s$ and then jumps, and those jumps spread the spectrum. The spectrum of a rectangular pulse is a sinc, with its first nulls at $\pm R_s$ and sidelobes that continue far beyond. The first sidelobe is only 13 dB below the peak, and the sidelobes decay slowly with frequency.
 
 A radio channel has a fixed width, set by a regulator or by the neighbors on either side. A rectangular-pulse transmitter puts power well outside its own channel, which interferes with other users and can exceed the emission mask its license sets. The fix is to round off the pulse so that its spectrum ends, and the shape we use for that is the raised cosine.
 ::::
 
-::::{frame} A Raised Cosine Stays Inside Its Channel
+::::{frame} A Raised Cosine Fits a Channel
 :::{present}
 <img src="../../viz/img/L09-rc-spectrum.svg"
      alt="Raised-cosine spectra against frequency in multiples of the symbol rate: alpha 0 is a rectangle from minus 0.5 to plus 0.5; alpha 0.35, in navy, is flat to 0.325 and rolls off to zero at 0.675, with its bandwidth marked in purple as 1.35 R s; alpha 1 is a cosine bump reaching zero at plus and minus 1"
@@ -166,7 +166,7 @@ $$B = (1+\alpha)R_s.$$
 At $\alpha = 0$ the bandwidth is the minimum possible, $R_s$, but that pulse is impractical: its spectrum has a brick-wall edge, so its pulse lasts forever. At $\alpha = 1$ the bandwidth doubles, but the pulse is short and forgiving of timing errors. Most real systems sit between 0.2 and 0.5; 0.35 is a common default and the value used throughout this lesson.
 ::::
 
-::::{frame} Example Problem: Fit a Symbol Rate to a Channel
+::::{frame} Example Problem: Symbol Rate
 :::{present}
 A link must fit a 12.96 kHz channel with $\alpha = 0.35.$
 
@@ -196,7 +196,7 @@ That number goes straight into the flowgraph. At a sample rate of 48 kHz, `sps` 
 :::
 ::::
 
-::::{frame} The Pulses Overlap, but Not Where We Sample
+::::{frame} Pulses Overlap Without Harm
 :class: figure-first
 
 :::{present}
@@ -219,7 +219,7 @@ A smooth pulse lasts longer than one symbol, so neighboring pulses overlap. Over
 That property holds only at the symbol instants. Between them, the pulses add to values that depend on the neighbors, so a receiver that samples at the wrong time sees interference. Symbol Sync, at the end of this lesson, finds the right time.
 ::::
 
-::::{frame} Each End Does Half of the Filtering
+::::{frame} Each End Does Half the Filter
 :class: compare
 
 :::{step} The transmitter shapes each symbol with a **root-raised-cosine** (RRC) filter.
@@ -243,10 +243,10 @@ Only the output of the receive filter has zero ISI. The transmitted signal alone
 
 In practice we split the raised cosine into two equal halves. The transmitter shapes each symbol with a **root-raised-cosine** (RRC) filter, whose spectrum is the square root of the raised cosine's, so the transmitted bandwidth is still $(1+\alpha)R_s$. The receiver applies the same RRC filter again, and the two in cascade multiply to one raised cosine, with its zero-ISI property, at the receiver's output.
 
-The split serves a second purpose. The receive filter passes the signal's band and rejects the noise everywhere else, and the same RRC is the filter that does this best, as "The Matched Filter Opens a Closed Eye" shows. A consequence is that the transmitted signal alone does not have zero ISI; only the output of the receive filter does.
+The split serves a second purpose. The receive filter passes the signal's band and rejects the noise everywhere else, and the same RRC is the filter that does this best, as "A Matched Filter Opens the Eye" shows. A consequence is that the transmitted signal alone does not have zero ISI; only the output of the receive filter does.
 ::::
 
-::::{frame} An Interpolating FIR Filter Shapes the Pulses
+::::{frame} Shape the Pulses
 :class: figure-first
 
 :::{present}
@@ -294,7 +294,7 @@ With the flowgraph running, the frequency sink shows what pulse shaping does. Th
 The eye sink shows the RRC signal before any receive filter. The traces cluster near $\pm 1$ but do not pass cleanly through them, because one RRC alone has some ISI. The matched filter at the receiver removes it.
 ::::
 
-::::{frame} Sample Where the Eye Is Widest Open
+::::{frame} Sample Where the Eye Is Open
 :::{present}
 <img src="../../viz/img/L09-eye-anatomy.svg"
      alt="A noiseless raised-cosine 2-PAM eye diagram two symbol periods wide: navy traces from many symbols overlaid, converging on plus 1 and minus 1 at time 0 and at plus and minus T, with a purple dashed sample-here line at time 0 and a teal arrow marking the eye opening between the two levels"
@@ -332,7 +332,7 @@ The left panel is the eye of the received signal and the right panel is the tran
 :::
 ::::
 
-::::{frame} The Matched Filter Opens a Closed Eye
+::::{frame} A Matched Filter Opens the Eye
 :class: compare
 
 :::{step} We turn the noise up to 0.6. Before the filter, the eye is closed.
@@ -356,7 +356,7 @@ The receiver's job at each symbol is to decide which level was sent, and the bes
 The two screenshots show the effect with the noise turned up. Before the filter, the noise is spread across the full 32 kHz the samples represent, and the eye is closed: the traces fill the space between the levels. The signal occupies only about $\pm 2.7$ kHz of that. The matched filter passes that band and blocks the noise everywhere else, so after it the traces converge near $\pm 1$ and the eye is open again, with the same noise slider. Lesson 10 switches the filter off in a running link and watches the text fall apart. In GNU Radio the matched filter is a **Decimating FIR Filter** with `rx_taps` from `firdes.root_raised_cosine` with the same parameters as the transmitter except a gain of 1. Its decimation is 1, so it keeps all 8 samples per symbol for the timing recovery that follows.
 ::::
 
-::::{frame} Symbol Sync Follows a Drifting Clock
+::::{frame} Symbol Sync Follows the Clock
 :::{present}
 <img src="../../viz/img/L09-timing.png"
      alt="The Symbols plot of the L9 matched-filter flowgraph with noise amplitude 0.3 and a 500 ppm clock error: Keep 1 in N samples, in blue, scatter between plus and minus 1, and Symbol Sync samples, in red, cluster tightly at plus and minus 1"
@@ -457,7 +457,7 @@ The RRC filter at the transmitter fixes the bandwidth at $(1+\alpha)R_s$. The sa
 | Symbol Sync | timing error detector, loop, interpolator | Gardner, loop bandwidth 0.045 |
 ::::
 
-::::{frame} Assignment: Send Two Bits at a Time
+::::{frame} Assignment: Two Bits at a Time
 :::{present}
 <img src="../../viz/img/L09-assignment-start.png"
      alt="The starting point, L09-matched-filter.grc. Top, the two blocks to change on the GRC canvas: a Random Source with Minimum 0 and Maximum 2, and Chunks to Symbols with Symbol Table -1, 1. Bottom, two plots of the flowgraph running as 2-PAM at noise amplitude 0.3: the matched filter eye with one opening, and the recovered symbols at plus and minus 1"

@@ -25,7 +25,7 @@ Module 4: Digital Modulation · Lesson 8
 </ol>
 ::::
 
-::::{frame} Each Bit Becomes One of Two Tones
+::::{frame} Each Bit Becomes a Tone
 :class: figure-first
 
 :::{present}
@@ -52,7 +52,7 @@ $$e^{\pm j\theta} = \cos\theta \pm j\sin\theta$$
 with the plus sign for a 1 and the minus sign for a 0. The cosine is the same in both, and only the sine changes sign.
 ::::
 
-::::{frame} FSK Is in Pagers, Key Fobs, and Bluetooth
+::::{frame} Where We Find FSK
 :class: compare
 
 :::{step} **FSK** steps straight from one tone to the other. Pagers, weather balloons, key fobs, and garage-door remotes use it.
@@ -70,7 +70,7 @@ The amplitude never changes, so the transmitter's power amplifier can run at ful
 FSK is everywhere because the receiver is simple and the amplitude never changes, so the transmitter's power amplifier can run at full output. POCSAG pagers, weather-balloon radiosondes, and amateur radio's APRS use it, and so do most key fobs and garage-door remotes at 315 and 433.92 MHz, which Lesson 17 reverse engineers. Bluetooth and many drone links use **Gaussian FSK** (GFSK), which smooths each frequency step so the signal takes less bandwidth; a GFSK receiver uses the same blocks as today's.
 ::::
 
-::::{frame} Build the Transmitter from Five Blocks
+::::{frame} Build the Transmitter
 :class: figure-first
 
 :::{present}
@@ -133,7 +133,7 @@ $$k = \frac{2\pi \Delta f}{f_s}$$
 A tone at $\Delta f$ turns $2\pi\Delta f$ radians each second and we take $f_s$ samples each second, so each sample advances the phase by their ratio, which is $2\pi \times 1000 / 32000 = 0.196$ rad here. The **modulation index** $h = 2\Delta f/R_s$ compares the tone spacing with the symbol rate; at $h = 2$ the two peaks are clearly separate.
 ::::
 
-::::{frame} Deviation and Symbol Rate Set the Bandwidth
+::::{frame} The Bandwidth of FSK
 :class: compare
 
 :::{step} Each tone sits $\Delta f$ from 0, and switching spreads it by about $R_s.$ **Carson's rule** adds them.
@@ -164,7 +164,7 @@ The first figure shows where each term comes from. The two tones sit at $\pm\Del
 At 1 kHz and 1000 baud that is 4 kHz, and at 3 kHz it is 8 kHz. We use the number for one thing: setting the receiver's first filter. A wider deviation makes the tones easier to tell apart, but the wider filter also lets in more noise.
 ::::
 
-::::{frame} The Channel Model Stands In for the Air
+::::{frame} The Channel Model
 :class: figure-first
 
 :::{present}
@@ -182,7 +182,7 @@ At 1 kHz and 1000 baud that is 4 kHz, and at 3 kHz it is 8 kHz. We use the numbe
 Close the transmitter and open `L08-fsk-link.grc`. Its top row is the transmitter you just ran. After the Throttle, a **Channel Model** block stands in for the air: it adds noise of a chosen voltage and shifts the signal by a chosen frequency offset. Run it and drag the noise slider: the tones on the spectrum stay put while the noise floor rises and falls. Set the noise to 0.3 and leave the offset at 0 while we go through the receiver.
 ::::
 
-::::{frame} The Receiver Works in Three Steps
+::::{frame} The Receiver Has Three Steps
 :class: figure-first
 
 :::{present}
@@ -201,7 +201,7 @@ $$\Delta f + R_s = 1 + 1 = 2$$
 The receiver works in three steps. A **Low Pass Filter** with a cutoff of $\Delta f + R_s = 2$ kHz passes the 4 kHz band from $-2$ to $+2$ kHz and removes the noise outside it. A **Quadrature Demod** turns the frequency of each sample into a number. The last three blocks find each bit's sampling instant and decide whether it is a 0 or a 1.
 ::::
 
-::::{frame} The Quadrature Demod Turns Tones into Levels
+::::{frame} Turn Tones into Levels
 :::{present}
 <img src="../../viz/img/L08-phase-step.svg"
      alt="Top, two circles on the I-Q plane, each with two neighboring samples. For the tone at plus delta f, in purple, the second sample is 0.196 radian counterclockwise of the first. For the tone at minus delta f, in teal, it is 0.196 radian clockwise. Bottom, the demodulator output for the bits 0 1 0 1 0 0 1 1: plus 1 for each 1 and minus 1 for each 0"
@@ -229,7 +229,7 @@ $$g = \frac{f_s}{2\pi \Delta f}$$
 which is $32000 / (2\pi \times 1000) = 5.09$ here, and the tone at $+\Delta f$ comes out as $+1$ and the tone at $-\Delta f$ as $-1$. The gain is the reciprocal of the transmitter's sensitivity: the demodulator undoes the modulator, and out comes the square wave of bits, with noise on it.
 ::::
 
-::::{frame} Save the Output and Look at It in Audacity
+::::{frame} Look at the Output in Audacity
 :class: figure-first
 
 :::{present}
@@ -252,7 +252,7 @@ Do this live. Drag a **File Sink** onto the canvas, set its type to float and it
 The file holds only samples, so whatever reads it has to be told the type and the rate. In GRC, a **File Source** with its type set to float plays it back; put a Throttle at 32000 after it, and connect a float QT GUI Time Sink.
 ::::
 
-::::{frame} Three Blocks Turn the Levels into Bits
+::::{frame} Turn Levels into Bits
 :::{present}
 <img src="../../viz/img/L08-find-bits.svg"
      alt="Three traces of the same eight bits. Top, the demodulator output, with ripple on each level. Middle, its moving average, a smooth trace with one sample marked at the middle of each bit. Bottom, the slicer's decisions, 0 1 0 1 0 0 1 1, with 1 in purple and 0 in teal"
@@ -273,7 +273,7 @@ A **Moving Average** over `sps` samples smooths each bit: the bit's level is the
 **Symbol Sync** picks one sample per bit, at the peak, and keeps adjusting its timing because the two clocks never quite match. The **Binary Slicer** decides: above 0 is a 1, below 0 is a 0. The threshold is Lesson 3's, halfway between the two levels.
 ::::
 
-::::{frame} An Open Eye Means Easy Decisions
+::::{frame} Read the Eye Diagram
 :::{present}
 <img src="../../viz/img/L08-link-eye.png"
      alt="The QT GUI Eye Sink of the L8 link at noise voltage 0.3: many two-bit stretches overlaid, with flat traces at plus 1 and minus 1 and slanted traces that cross at 0 near 0.55 and 1.55 ms. The gap between the levels is wide open near 1.05 ms"
@@ -294,7 +294,7 @@ The slicer decides at 0. A wide-open eye means every sample is far from 0, and a
 Now look at the **eye diagram** on the right of the running window, many two-bit stretches of the moving average overlaid. The traces cross at the bit edges; the gap between $+1$ and $-1$ is the **eye opening**. A wide-open eye means every decision is easy, and at this noise setting every line arrives intact.
 ::::
 
-::::{frame} An Access Code Marks Each Line of Text
+::::{frame} An Access Code Marks Each Line
 :class: figure-first
 
 :::{present}
@@ -316,7 +316,7 @@ The slicer's bits do not say where a byte starts, so the transmitter sends each 
 At the receiver, **Correlate Access Code - Tag Stream** watches for the access code, allowing up to 2 wrong bits, reads the length, and passes that many bytes on. **Repack Bits** packs them back into bytes, and the **Text Sink**, a small Python block, shows the latest line and counts how many matched since a slider last moved. Lesson 10 uses the same framing for ASCII over PAM.
 ::::
 
-::::{frame} More Noise Puts Errors in the Text
+::::{frame} Noise Puts Errors in the Text
 :class: compare
 
 :::{step} At a noise voltage of 0.3, the eye is wide open, and 25 of 25 lines arrive intact.
@@ -353,7 +353,7 @@ The explorer repeats the noise experiment with the receiver's output in view. Th
 :::
 ::::
 
-::::{frame} A Frequency Offset Moves the Whole Eye
+::::{frame} An Offset Moves the Eye
 :class: figure-first
 
 :::{present}
@@ -446,11 +446,11 @@ Part 1 of the L8 Lab packet is three predictions you work out before the lab per
 
 | Part 1 entry or lab step | Method on this page | Used in |
 | :-- | :-- | :-- |
-| Table B: where the tones and the eye's levels sit with an offset | "A Frequency Offset Moves the Whole Eye" | Step 15 |
-| Table B: the RX tuning that undoes the offset | "A Frequency Offset Moves the Whole Eye" and "Read an Unknown FSK Signal" | Step 16 |
+| Table B: where the tones and the eye's levels sit with an offset | "An Offset Moves the Eye" | Step 15 |
+| Table B: the RX tuning that undoes the offset | "An Offset Moves the Eye" and "Read an Unknown FSK Signal" | Step 16 |
 | The recording's tones and symbol rate | "Read an Unknown FSK Signal" | Steps 2 and 3 |
-| The receive filter's band | "Deviation and Symbol Rate Set the Bandwidth" and "The Receiver Works in Three Steps" | Step 5 |
-| The Quadrature Demod gain | "The Quadrature Demod Turns Tones into Levels" | Step 6 |
+| The receive filter's band | "The Bandwidth of FSK" and "The Receiver Has Three Steps" | Step 5 |
+| The Quadrature Demod gain | "Turn Tones into Levels" | Step 6 |
 
 Download the recording from the lab page before the period.
 

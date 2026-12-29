@@ -26,7 +26,7 @@ Module 2: SDR & GNU Radio Foundations · Lesson 4
 </ol>
 ::::
 
-::::{frame} One Radio Receives Many Signals
+::::{frame} One Radio, Many Signals
 :class: figure-first
 
 :::{present}
@@ -46,7 +46,7 @@ The PlutoSDR in your kit plugs into a USB port and receives broadcast FM at 100 
 A traditional analog radio, such as a classic FM receiver, builds each step as a circuit: its filters pass one channel width, its demodulator handles one modulation, and a different signal means a different radio. A **software defined radio** (SDR) is a radio in which some or all of the physical layer, the filtering, mixing, demodulation, and decoding, happens in software. It still needs an antenna, a filter, an amplifier, and a converter, but everything after the converter is a program, so the same box becomes an FM receiver, an ADS-B decoder, or a spectrum analyzer depending on which flowgraph runs. In this course that program is a GNU Radio flowgraph, which Lesson 5 introduces.
 ::::
 
-::::{frame} The PlutoSDR Is the Course Radio
+::::{frame} Our Radio Is the PlutoSDR
 :::{present}
 | Specification | PlutoSDR |
 | :-- | :-- |
@@ -82,7 +82,7 @@ Every number in the table above comes from Analog Devices' data:
 - <a class="doc-link" href="https://wiki.analog.com/university/tools/pluto/devs/specs" target="_blank" rel="noopener">Analog Devices wiki, ADALM-PLUTO specifications</a>: USB 2.0 streams up to 4 MSPS with no dropped samples.
 ::::
 
-::::{frame} An SDR Turns the Antenna Signal into Numbers
+::::{frame} From Antenna to Numbers
 :class: figure-first
 
 :::{present}
@@ -104,7 +104,7 @@ Follow the figure from left to right. The **RF front end** comes first: a filter
 The **mixer** and **local oscillator** (LO) shift the band down so the converter can sample it, the **low-pass filters** keep only the shifted band, and the two **analog-to-digital converters** (ADCs) turn it into a stream of numbers. A transmitter runs the same chain in reverse, with **digital-to-analog converters** (DACs) and a mixer that shifts the signal up. The samples travel over USB to the **host**, the laptop running GNU Radio.
 ::::
 
-::::{frame} The Mixer Moves the Band Down to 0 Hz
+::::{frame} The Mixer Moves the Band
 :::{present}
 <img src="../../viz/img/L04-mixer-shift.svg"
      alt="Two spectra, one above the other. Before the mixer, stations at 100.3 and 101.4 MHz sit above an LO at 100.0 MHz, drawn in teal, and a station at 98.6 MHz, in purple, sits below it. After one real mixer and a low-pass filter, the stations above the LO sit at 0.3 and 1.4 MHz, and the purple station has folded to 1.4 MHz, on top of the 101.4 MHz one"
@@ -138,7 +138,7 @@ with $a = 2\pi f^{}_{\mathrm{RF}} t$ for the signal and $b = 2\pi f^{}_{\mathrm{
 The figure also shows the limit of one real mixer. A cosine cannot tell a positive frequency from a negative one, so the station at 98.6 MHz, 1.4 MHz below the LO, comes out at 1.4 MHz, on top of the 101.4 MHz station.
 ::::
 
-::::{frame} A Second Mixer Separates the Two Sides of the LO
+::::{frame} A Second Mixer Separates Sides
 :class: compare
 
 :::{step} The second mixer runs from the LO shifted 90°. The two outputs are $I$ and $Q$.
@@ -201,7 +201,7 @@ The block diagram of our SDR goes from RF to 0 Hz in one step, which makes it a 
 A **direct-sampling** receiver has no analog mixer at all. A filter and an amplifier feed an ADC fast enough to digitize the RF band itself, and the mixing happens in software. That takes a very fast ADC and a filter that keeps out everything above half the sample rate, which would otherwise alias into the band (Lesson 5). Whatever the architecture, GNU Radio receives complex samples, so the flowgraph does not depend on how the radio produced them.
 ::::
 
-::::{frame} The Sample Rate Sets How Much Spectrum We See
+::::{frame} The Sample Rate Sets the Span
 :::{present}
 <img src="../../viz/img/L04-rate-window.svg"
      alt="A band of seven signals with a shaded window of width fs, marked in purple, centered on fLO, in teal. The window runs from fLO minus fs over 2 to fLO plus fs over 2. The three signals inside it are blue, and the four outside are faded"
@@ -247,7 +247,7 @@ The plot is a simulated band, and the shaded region is the part of it the chosen
 :::
 ::::
 
-::::{frame} An ADC Rounds Every Sample and Clips the Largest Ones
+::::{frame} An ADC Rounds and Clips
 :class: compare
 
 :::{step} An $N$-bit **ADC** rounds each sample to the nearest of $2^N$ levels. Here $N = 3$, so there are 8.
@@ -271,7 +271,7 @@ An ADC rounds each voltage to the nearest of $2^N$ levels between its negative a
 We measure signal levels against full scale in **dBFS**: 0 dBFS is full scale, and a signal at $-6$ dBFS has half the full-scale amplitude. The ADC cannot represent a signal above 0 dBFS, so it **clips** it, as in the third figure. The flowgraph below shows both limits on GNU Radio's plots.
 ::::
 
-::::{frame} A Flowgraph Shows Both Limits
+::::{frame} Both Limits in a Flowgraph
 :class: figure-first
 
 :::{present}
@@ -291,7 +291,7 @@ The flowgraph `L04-adc-bits.grc` builds the receiver's problem from two tones. A
 The **ADC** block is an Embedded Python Block, about 15 lines of code saved inside the `.grc` file. It clips $I$ and $Q$ to full scale, $\pm 1$, and rounds each to one of $2^N$ levels, with $N$ chosen from the bits menu: 12 for the PlutoSDR, and 8 and 16 for comparison. The frequency sink shows the spectrum after the ADC, and the time sink shows 64 output samples. The sink's 0 dB line is not full scale, so we read differences between levels on its plot, not absolute values.
 ::::
 
-::::{frame} At 8 Bits the Weak Tone Is Lost among the Spurs
+::::{frame} 8 Bits Lose the Weak Tone
 :class: figure-first
 
 :::{present}
@@ -311,7 +311,7 @@ With 8 bits and 0 dB gain, the strong tone stands near $-15$ dB on the sink's sc
 The weak tone at $-0.49$ MHz is 64 dB below the strong one, about level with the spurs, so we cannot tell it from them, although nothing about the weak signal has changed. The time sink shows why the strong tone is safe: its peaks reach about 0.5, half of full scale.
 ::::
 
-::::{frame} At 12 Bits the Weak Tone Stands above the Floor
+::::{frame} 12 Bits Show the Weak Tone
 :::{present}
 <div>
 <img src="../../viz/img/L04-adc-12bit.png"
@@ -328,7 +328,7 @@ Switching the menu to 12 bits, the PlutoSDR's resolution, changes nothing about 
 Lowering the weak-signal slider until the tone disappears shows how far below the strong tone a weak signal can sit on this radio. Switching to 16 bits lowers the floor again, but by less, because the Noise Source's noise now sits above the converter's own error and sets the floor. That is the situation a well-adjusted receiver aims for: the antenna's noise, amplified by the front end, should sit above the converter's own floor.
 ::::
 
-::::{frame} Too Much Gain Creates False Signals
+::::{frame} Too Much Gain Makes Spurs
 :class: figure-first
 
 :::{present}
@@ -348,7 +348,7 @@ Raising the gain is the usual way to lift a weak signal out of the converter's f
 The clipping distorts the waveform, and the distortion appears as new signals. The largest, near $-0.9$ MHz, is about 12 dB below the strong tone, and smaller spurs spread across the band. On a real SDR these false signals look exactly like transmissions, which is how an overloaded receiver shows stations at frequencies where nothing transmits. The gain setting is a balance: high enough to lift weak signals above the converter's floor, and low enough to keep the strongest signal below full scale.
 ::::
 
-::::{frame} Every Capture Starts with Three Settings
+::::{frame} Three Settings per Capture
 :class: compare
 
 :::{step} **Range**: the signal sits inside 70 MHz to 6 GHz.
@@ -372,7 +372,7 @@ Every capture in this course starts with the same three choices on the PlutoSDR.
 The gain comes last, set against the strongest signal in the window, not the one we want. A weak signal next to a strong one is where the PlutoSDR's 12 bits matter, and where an 8-bit radio needs a narrower window or a filter ahead of it to keep the strong signal out. Lesson 5 gives the procedure for setting the gain on a live PlutoSDR.
 ::::
 
-::::{frame} Demo: Explore a Band on the PlutoSDR
+::::{frame} Demo: Explore a Band
 :::{present}
 <img src="../../viz/img/L04-demo-band.svg"
      alt="Simulated view of the FM band from 96.8 to 99.2 MHz. The spectrum shows four stations over a flat floor, and the waterfall below it shows each station as a vertical stripe. A third plot, with too much gain, shows three false stations, in purple, between the real ones"
@@ -442,7 +442,7 @@ An SDR mixes a band to 0 Hz and digitizes $I$ and $Q$. The sample rate sets the 
 | Clipping | strongest signal above 0 dBFS | false signals across the band |
 ::::
 
-::::{frame} Assignment: Change the Bits and the Gain
+::::{frame} Assignment: Bits and Gain
 :class: figure-first
 
 :::{present}

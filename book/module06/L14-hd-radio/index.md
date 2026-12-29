@@ -25,7 +25,7 @@ Module 6: Waveform Applications & RF Reverse Engineering · Lesson 14
 </ol>
 ::::
 
-::::{frame} Find the Flat Bands Beside an FM Station
+::::{frame} Find the Digital Sidebands
 :::{present}
 <img src="../../viz/img/L14-scan.png"
      alt="The spectrum and waterfall of L14-hd-find.grc on the test file, labeled Simulated: a rounded station at 100.3 MHz with a flat shelf on each side, and a second rounded station at 99.9 MHz with none; on the waterfall the shelves are two straight orange bands of constant width beside the station"
@@ -53,7 +53,7 @@ Those bands are **HD Radio**, a digital broadcast that carries the station's pro
 The figure is the finder playing the lesson's test file rather than an antenna, so it carries a "Simulated" label: the station at 100.3 MHz has the two bands, and the one at 99.9 MHz has none. The rest of the lesson builds that test signal in GNU Radio, explains the finder, and measures the bands. Then we demodulate a recording of a real station one step at a time and play it with gr-hdradio, the course's HD Radio module for GNU Radio.
 ::::
 
-::::{frame} A Hybrid Station Adds a Digital Sideband on Each Side
+::::{frame} Digital on Both Sides of FM
 :class: figure-first
 
 :::{present}
@@ -86,7 +86,7 @@ Each part of the spectrum uses a different modulation. The host is analog FM, an
 :::
 ::::
 
-::::{frame} Each Sideband Is 191 Narrow Subcarriers
+::::{frame} A Sideband Is 191 Subcarriers
 :::{present}
 <img src="../../viz/img/L14-subcarriers.svg"
      alt="Above, the upper sideband as 191 thin lines from subcarrier 356, at 129.4 kHz, to 546, at 198.4 kHz, with 11 taller purple reference lines evenly spaced among the blue data lines. Below, its first partition enlarged: a purple reference at 356, 18 blue data subcarriers, and the next purple reference at 375"
@@ -114,11 +114,11 @@ The subcarriers come in **frequency partitions** of 19: 18 carry data, and one *
      alt="One frequency partition, subcarriers 356 to 375: a purple reference subcarrier at each edge and 18 blue data subcarriers between them; below, a gray curve of the channel's phase across the partition, purple dots where the two references measure it, and a teal dashed straight line between those dots that the data subcarriers' blue dots sit on, close to the gray curve"
      style="max-width: 760px; width: 100%; display: block; margin: 0 auto;">
 
-One partition, drawn to show the idea rather than measured: a reference at each edge and 18 data subcarriers between them. The channel's phase changes slowly from one subcarrier to the next, so a straight line between the two references' measurements stays close to it for every data subcarrier in between. The receiver uses that line later in the lesson, in "The References Correct the Data Subcarriers".
+One partition, drawn to show the idea rather than measured: a reference at each edge and 18 data subcarriers between them. The channel's phase changes slowly from one subcarrier to the next, so a straight line between the two references' measurements stays close to it for every data subcarrier in between. The receiver uses that line later in the lesson, in "References Correct the Data".
 :::
 ::::
 
-::::{frame} An Inverse FFT Builds One OFDM Symbol
+::::{frame} An Inverse FFT Builds a Symbol
 :class: figure-first
 
 :::{present}
@@ -164,7 +164,7 @@ The left panel shows the spectra of five neighboring subcarriers with the HD Rad
 :::
 ::::
 
-::::{frame} The Test Transmitter Builds Each Sideband with Seven Blocks
+::::{frame} The Test Transmitter
 :class: figure-first
 
 :::{present}
@@ -195,7 +195,7 @@ The figure shows the upper sideband's blocks, moved closer together. The whole f
 The sidebands carry random symbols, not NRSC-5 data, so nrsc5 cannot decode this file; it is a test signal for finding and measuring the sidebands. It writes the SigMF pair `L14-hd-test.sigmf-data` and `L14-hd-test.sigmf-meta`: unsigned 8-bit I and Q at 1,488,375 samples per second, nrsc5's default input format, which the meta file names as datatype `cu8`, with the center frequency, 100.3 MHz. GNU Radio's SigMF Sink takes no 8-bit samples, so a File Sink writes the data file and a **Python Snippet**, `write_meta`, writes the meta file when the flowgraph starts. nrsc5 reads any file without a `.cs16` or `.cf32` ending as `cu8`, so `nrsc5 -r L14-hd-test.sigmf-data 0` reads the data file as it is, though it finds nothing to decode. Nothing in it transmits: its last block is a File Sink.
 ::::
 
-::::{frame} A Sideband Has a Flat Top and Sharp Edges
+::::{frame} Flat Top, Sharp Edges
 :::{present}
 <img src="../../viz/img/L14-shelf.png"
      alt="The finder's spectrum on the test file, labeled Simulated, zoomed in on the upper sideband: a flat shelf near minus 58 dB that rises straight up from a floor near minus 78 dB at about 100.43 MHz and falls straight down at about 100.50 MHz"
@@ -229,7 +229,7 @@ The shelves sit about 25 dB under the top of the host on the display, but the me
 :::
 ::::
 
-::::{frame} A Sideband Meter Reads Power Relative to the Host
+::::{frame} Read the Sideband Meter
 :class: figure-first
 
 :::{present}
@@ -258,7 +258,7 @@ A band-power meter is a row of blocks we have used before. A **Frequency Xlating
 On the test file the meters read $-23.04$ and $-23.06$ dBc, the level the test transmitter sets, and the sides differ by 0.02 dB. The same flowgraph on the real station recorded in the nrsc5 project's sample file reads about $-24.3$ and $-23.8$ dBc, close to the test file. On a live station the two meters need not agree, and the lab compares them. The **Inner subcarrier** slider steps the meters' inner edge down one partition at a time, from 356 to 280, so the same meters work on an extended hybrid station: slide it down until the readings stop rising.
 ::::
 
-::::{frame} Noise Raises the Floor Under the Sidebands
+::::{frame} Noise Raises the Floor
 :class: compare
 
 :::{step} In the test file, the shelves stand about 20 dB above the floor. The meters read $-23.0$ dBc.
@@ -282,7 +282,7 @@ To watch noise at work, open `L14-hd-test-tx.grc`, change the Variable `noise_am
      style="max-width: 760px; width: 100%; display: block; margin: 0 auto;">
 ::::
 
-::::{frame} The Receiver Turns the Sidebands Back into QPSK Points
+::::{frame} The OFDM Receiver
 :class: figure-first
 
 :::{present}
@@ -313,7 +313,7 @@ The figure shows the receiver's own blocks, moved closer together. The whole flo
 Most of the chain uses stock blocks, and three of them are new. **Multiply Conjugate** multiplies its first input by the complex conjugate of its second, **Stream to Vector** groups a stream into vectors of a set length, and **QT GUI Number Sink** shows a value as a number and a bar. Two steps have no stock block, so they are **Embedded Python Blocks**, Lesson 11's tool for a block one flowgraph needs: **NRSC-5 Symbol Sync** cuts out each symbol, and **NRSC-5 Subcarriers** reads the subcarriers after the FFT. Double-click either one to read its code. The next four frames take the plots in order.
 ::::
 
-::::{frame} The Cyclic Prefix Marks Where Each Symbol Starts
+::::{frame} The Prefix Marks Each Symbol
 :class: compare
 
 :::{step} We multiply each sample by the conjugate of the one 4096 samples later. At the <span class="q2">prefix</span>, <span class="q1">the two are copies</span>.
@@ -350,7 +350,7 @@ The Delay lines each sample up with the one 4096 samples later. Only over the pr
 The third plot is the same match with the band-pass filter's taps set to `[1.0]`, which passes everything: the host's products swamp the prefix, and the tallest peak falls in the wrong place.
 ::::
 
-::::{frame} The References Show Up as 22 Spikes
+::::{frame} 22 Spikes Are the References
 :class: figure-first
 
 :::{present}
@@ -374,7 +374,7 @@ The references carry BPSK with the same differential coding as Lesson 7's RDS, s
 A tuning error larger than half a subcarrier moves the whole spike pattern. The block searches 40 subcarriers either way for the pattern, shows the shift on the **Whole subcarriers off** readout, and corrects it, so the block still finds the references when the PlutoSDR's center sits 2.5 kHz, about 7 subcarriers, off the station. On the PlutoSDR, change Center by 0.0025 MHz and watch the readout move by about 7 while the plots stay the same.
 ::::
 
-::::{frame} The References Correct the Data Subcarriers
+::::{frame} References Correct the Data
 :class: compare
 
 :::{step} Before, the channel's phase smears the data points around a ring.
@@ -399,7 +399,7 @@ This is **equalization**: undoing what the channel did, using the reference subc
 **Multipath**, echoes of the signal off buildings and terrain like the echo in the OFDM Explorer, and the leftover timing error change the channel's gain and phase from one subcarrier to the next, but slowly. The first plot shows the data subcarriers straight out of the FFT, smeared around a ring by that phase. The two references at the edges of each partition measure the channel well for the 18 data subcarriers between them, as the middle figure shows. The receiver knows each reference's value only up to its sign, because its BPSK bit is unknown, so NRSC-5 Subcarriers squares the two measurements, which removes the sign, interpolates between them across the partition, and takes the square root. It divides each data subcarrier by the result and rotates it by 45°, because dividing by a reference on the real axis leaves the data points on the axes, while NRSC-5's QPSK points sit at 45°. That is **equalization**: undoing what the channel did, using the reference subcarriers. Each symbol puts 360 points on the last plot, 180 from each sideband, and on the KUT capture they form four tight clusters.
 ::::
 
-::::{frame} More Noise Spreads the Clusters Until They Merge
+::::{frame} Noise Merges the Clusters
 :class: compare
 
 :::{step} With no added noise, the four clusters are tight.
@@ -472,7 +472,7 @@ gr-hdradio is not part of radioconda, and neither is nrsc5, which it needs. Inst
 The blocks appear under **[HD Radio]** in GRC's block list. If GRC reports that it cannot find libnrsc5, nrsc5 is not installed where Python looks for it; the README lists the places it searches.
 ::::
 
-::::{frame} Switch the Same Flowgraphs to the PlutoSDR
+::::{frame} Switch to the PlutoSDR
 :::{present}
 <img src="../../viz/img/L14-cv-switch.png"
      alt="The start of L14-hd-find.grc in GNU Radio Companion: a File Source, Throttle, UChar To Float, Add Const, Multiply Const, Deinterleave, and Float To Complex into a QT GUI Frequency Sink, and a disabled PlutoSDR Source, in gray, connected to the same sink"
@@ -492,7 +492,7 @@ To work live, disable the File Source and the six blocks after it, enable the Pl
 
 The finder sets the Pluto's gain by hand, from the Pluto RX gain slider, rather than with its automatic gain, so a reading at a given gain means the same thing every time. Start near 30 dB, and lower it if the floor rises or copies of strong stations appear, because the sidebands are far weaker than the host and an overloaded receiver hides them under its own distortion. Not every station carries HD Radio, so check the station list at hdradio.com, and then type its frequency into the finder.
 
-On a weak station the meters read high, as "Noise Raises the Floor Under the Sidebands" showed. As in Lesson 7, receiving is unrestricted and transmitting is not; nothing in this lesson transmits.
+On a weak station the meters read high, as "Noise Raises the Floor" showed. As in Lesson 7, receiving is unrestricted and transmitting is not; nothing in this lesson transmits.
 ::::
 
 ::::{frame} Downloads
@@ -544,7 +544,7 @@ Part 1 of the L14 Lab packet, the Pre-Lab, prepares you for the lab. Do it befor
 - <a class="doc-link" href="../../labs/ECE448_Lab_L14_HDRadio_blank.pdf" target="_blank" rel="noopener">L14 Lab packet (PDF)</a>
 ::::
 
-::::{frame} Assignment: Demodulate One Subcarrier
+::::{frame} Assignment: One Subcarrier
 :::{present}
 <img src="../../viz/img/L14-one-column.svg"
      alt="Five rows of boxes, one row for each symbol's FFT. The same box in every row, item 2048 plus k, is purple, and teal arrows join each purple box to the one in the row before it"
@@ -565,7 +565,7 @@ Upload your `.grc` to the autograder, then answer two questions about your two p
 This assignment pulls one subcarrier out of the station we demodulated in class, with a slider and five stock blocks. It needs only your laptop and the KUT capture from class, `L14-kut.sigmf-data`, in the same folder as the flowgraph.
 
 1. **Open the flowgraph.** Open `L14-hd-demod.grc` and use File, Save As to make your own copy in the same folder. Run it once to see the class plots, then stop it. Leave the blocks that are already there as they are.
-2. **Add a slider.** Add a QT GUI Range with the ID `subcarrier`, Label Subcarrier, Type int, Start $-546$, Stop 546, Step 1, and GUI Hint `4, 0, 1, 1`. Set its Default Value to a reference subcarrier. "Each Sideband Is 191 Narrow Subcarriers" tells you which numbers those are.
+2. **Add a slider.** Add a QT GUI Range with the ID `subcarrier`, Label Subcarrier, Type int, Start $-546$, Stop 546, Step 1, and GUI Hint `4, 0, 1, 1`. Set its Default Value to a reference subcarrier. "A Sideband Is 191 Subcarriers" tells you which numbers those are.
 3. **Add the five blocks** and set them like this. Leave everything else at its default.
 
    | Block | Settings | What it does |

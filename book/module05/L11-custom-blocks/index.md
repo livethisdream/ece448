@@ -26,7 +26,7 @@ Module 5: Custom Blocks & Midterm · Lesson 11
 </ol>
 ::::
 
-::::{frame} Turn a Keyed Carrier into a Key
+::::{frame} Turn a Carrier into a Key
 :::{present}
 <img src="../../viz/img/L11-keyed-clean.png"
      alt="The L11 keyed-carrier flowgraph running at noise amplitude 0.1, threshold minus 10 dB, and hysteresis 3 dB: the Power plot steps between 0 dB and about minus 20 dB in the pattern of Morse ECE, with the on level dashed at minus 10 dB and the off level at minus 13 dB; the Key plot shows the detected key, which follows the keying the flowgraph sent exactly"
@@ -47,7 +47,7 @@ The figure is today's flowgraph, `L11-keyed-carrier.grc`, running with its slide
 No single block in GNU Radio's library makes that key, so we write one: the **Energy Detector**. It is the first block in a module of our own, `gr-ece448`. Lesson 12 can reuse it to receive CW, and at the end of this lesson the same block keys on the bursts of a 433 MHz remote.
 ::::
 
-::::{frame} A Block Several Flowgraphs Need Goes in a Module
+::::{frame} Put a Shared Block in a Module
 :class: compare
 
 :::{step} An **Embedded Python Block** keeps its code inside one `.grc` file. To reuse it, we copy and paste.
@@ -75,7 +75,7 @@ Lesson 8's Text Sink is an **Embedded Python Block**: GRC saves its code inside 
 *Follows: GNU Radio wiki, [Embedded Python Block](https://wiki.gnuradio.org/index.php/Embedded_Python_Block).*
 ::::
 
-::::{frame} Make the Module with gr_modtool
+::::{frame} Make a Module with gr_modtool
 :class: chain
 
 :::{step} This makes an empty module in a new directory, `gr-ece448`.
@@ -110,7 +110,7 @@ hysteresis_db=3.0
 *Follows: GNU Radio wiki, [Creating Python OOT with gr-modtool](https://wiki.gnuradio.org/index.php/Creating_Python_OOT_with_gr-modtool).*
 ::::
 
-::::{frame} The Module Tree: Three Files Make a Block
+::::{frame} Three Files Make a Block
 :::{present}
 <img src="../../viz/img/L11-oot-tree.svg"
      alt="The gr-ece448 directory tree: CMakeLists.txt at the top; grc/ece448_energy_detector.block.yml; python/ece448/ with __init__.py, energy_detector.py, qa_energy_detector.py, and a CMakeLists.txt; include and lib; apps, docs, examples, and cmake. The three files of the block are bold and purple"
@@ -133,7 +133,7 @@ hysteresis_db=3.0
 On GNU Radio 3.10.9, Ubuntu 24.04's version, `gr_modtool` misses one edit: it does not add `energy_detector.py` to the `gr_python_install(FILES ...)` line in that `CMakeLists.txt`, so the module installs without its block. Radioconda's 3.10.12 makes the edit. On either version, check that the line reads `FILES __init__.py energy_detector.py` before building.
 ::::
 
-::::{frame} The Block Type Sets How Many Samples Come Out
+::::{frame} Block Types and Sample Counts
 :class: compare
 
 :::{step} A **sync** block makes one output for each input.
@@ -163,7 +163,7 @@ The Energy Detector makes one output per $N$ inputs: a decimator.
 GNU Radio's scheduler calls a block's `work()` function with a buffer of input samples and room for some output samples, and the block type tells it how the two counts relate. A **sync** block makes one output per input, like Multiply Const. A **decimator** makes one output per $N$ inputs, like a decimating filter, and an **interpolator** makes $N$ outputs per input, like Repeat. A **general** block reports how many inputs it used and how many outputs it made each time, which is the right type when the ratio changes, as in Correlate Access Code, which passes only the bits of a packet. Choosing the most specific type that fits lets GNU Radio manage the buffers, and the block's code stays short.
 ::::
 
-::::{frame} The Energy Detector Averages, Converts to dB, and Decides
+::::{frame} The Energy Detector
 :class: figure-first
 
 :::{present}
@@ -190,7 +190,7 @@ Each output covers $N$ samples, so the outputs are $N/f_s$ apart:
 $$\frac{N}{f_s} = \frac{32}{32000} = 1\ \text{ms}$$
 ::::
 
-::::{frame} The work() Function Makes One Output per Row
+::::{frame} The work() Function
 :::{present}
 <img src="../../viz/img/L11-reshape.svg"
      alt="A stream of 24 samples cut into three rows of eight, one color a row. An arrow marked average runs from each row to one output, so three rows give three outputs"
@@ -240,7 +240,7 @@ def work(self, input_items, output_items):
 GNU Radio hands `work()` room for `n` outputs on each output port, and because the block is a decimator, exactly `n * decim` inputs. The `reshape` lines the inputs up as `n` rows of `decim` samples, so NumPy averages each row in one call, and the small `1e-12` keeps the log finite when a run is all zeros. The loop runs once per output, not once per input, and `self.key` carries the key's state from one call to the next. The constructor, in the same file, calls `gr.decim_block.__init__` with `in_sig=[np.complex64]`, `out_sig=[np.float32, np.float32]`, and `decim=decim`, and stores the three arguments. Two short methods, `set_threshold_db` and `set_hysteresis_db`, let a slider change the levels while the flowgraph runs.
 ::::
 
-::::{frame} The Block's YAML File Tells GRC How to Draw It
+::::{frame} The YAML File Describes It
 :class: compare
 
 :::{step} The label and category put the block in the library.
@@ -294,7 +294,7 @@ templates:
 GRC never reads the Python file. It reads `grc/ece448_energy_detector.block.yml`, which names the block, puts it in an "ECE 448" category, and gives the line of Python that GRC writes into the flowgraph's generated script: the `make` template, with each `${...}` replaced by the value in the block's properties dialog. The `callbacks` let GRC call the setters when a slider moves. Below this, the file lists the three parameters with their labels, types, and defaults, the complex input, and the two float outputs, `power` and `key`. The template from `gr_modtool` has placeholders for each, and the download has the finished file.
 ::::
 
-::::{frame} Test the Block on Inputs We Know the Answer To
+::::{frame} Test the Block
 :::{present}
 <img src="../../viz/img/L11-hysteresis.svg"
      alt="Eight powers in dB, minus 30, minus 19, minus 21, minus 22, minus 24, minus 21, minus 19, and minus 25, against the on level at minus 20 in purple and the off level at minus 23 in teal. Below, the key: 0, 1, 1, 1, 0, 0, 1, 0"
@@ -334,7 +334,7 @@ def test_002_hysteresis(self):
 `qa_energy_detector.py` builds a small flowgraph, a Vector Source into the block and two Vector Sinks out of it, runs it, and compares the outputs with the expected values. In this test each output averages one sample, so the powers are the inputs in dB. The key turns on at $-19$ dB, above the $-20$ dB threshold, stays on through $-21$ and $-22$ dB, and turns off at $-24$ dB, below $-23$ dB. The file holds four tests: the block constructs, three amplitudes give 0, $-20$, and $-40$ dB, the hysteresis case above, and a keyed tone in noise 30 dB down that must give a key of exactly 50 outputs on and 50 off, five times.
 ::::
 
-::::{frame} Build, Test, and Install the Module
+::::{frame} Build and Install the Module
 :class: chain
 
 :::{step} We build in a folder of its own, so the module's own files stay as they are.
@@ -399,7 +399,7 @@ A Windows laptop without them has two other routes. The first is WSL2 with Ubunt
 Once installed, the Energy Detector is an ordinary block: you search for it in GRC's block library, drag it onto the canvas, and set its three parameters in its properties dialog, here with the sliders `threshold` and `hyst` as values. The rest of the flowgraph builds the test signal. A **Vector Source** holds the Morse pattern, one entry per 60 ms unit, and a **Repeat** holds each entry for 1920 samples; multiplying by a 1 kHz **Signal Source** keys the tone. A **Keep 1 in N** with $N = 32$ brings the sent keying down to the detector's 1 kHz output rate for the comparison plot. The figure leaves out the variables and sliders and moves the blocks closer together.
 ::::
 
-::::{frame} A Threshold on the Noise Floor Makes the Key Chatter
+::::{frame} A Low Threshold Makes Chatter
 :::{present}
 <img src="../../viz/img/L11-keyed-chatter.png"
      alt="The L11 flowgraph at noise amplitude 0.3, threshold minus 10 dB, and hysteresis 0: the noise floor of the Power plot sits right on the threshold line near minus 10 dB, and the detected key switches on and off rapidly through every gap in the keying"
@@ -418,7 +418,7 @@ Hysteresis alone does not fix a threshold in the wrong place. We move the thresh
 At a noise amplitude of 0.3, the Power plot shows the noise floor near $-10.5$ dB, right at the $-10$ dB threshold. With no hysteresis, every averaged output that crosses the line flips the key, so the key **chatters** through every gap, and a Morse decoder downstream would read each flip as a dit. Adding 3 dB of hysteresis with the threshold where it is makes things worse: the key turns on and then rarely falls below $-13$ dB, so it stays on nearly all the time, and the threshold must move up before hysteresis can help.
 ::::
 
-::::{frame} Setting the Levels Between the Floor and the Signal
+::::{frame} Set the Two Levels
 :::{present}
 <img src="../../viz/img/L11-keyed-fixed.png"
      alt="The L11 flowgraph at noise amplitude 0.3 with the threshold raised to minus 5 dB and hysteresis 3 dB: the on level at minus 5 dB and the off level at minus 8 dB both sit between the noise floor near minus 10.5 dB and the carrier near 0 dB, and the detected key follows the sent keying exactly"
@@ -437,7 +437,7 @@ With both levels inside the gap, the key follows the keying we sent.
 Read the two levels off the Power plot: with the carrier on, the power sits just above 0 dB, and with it off, near $-10.5$ dB. Raising the threshold to $-5$ dB puts the on level at $-5$ dB and the off level at $-8$ dB, both well inside that 11 dB gap, and the key follows the keying exactly. A good rule is to set the threshold about halfway between the floor and the signal on the plot, and the hysteresis a little larger than the floor's ragged up-and-down, so noise near the threshold cannot switch the key.
 ::::
 
-::::{frame} Timing the Key Tells a Dit from a Dah
+::::{frame} Key Length: Dit or Dah
 :class: figure-first
 
 :::{present}
@@ -504,7 +504,7 @@ The power of one noise sample jumps around a lot, so a single sample tells us li
 Averaging more samples takes more time: each output covers $N/f_s$ seconds, and an edge in the keying can land anywhere inside one output. At 32 kHz, $N = 32$ gives 1 ms outputs. A dit at 20 words per minute is 60 ms, so it spans 60 outputs, and even $N = 64$, 2 ms, leaves 30 outputs per dit. A faster signal needs a shorter average: the 433 MHz remotes below send pulses a few hundred microseconds long, so their flowgraph averages 4 samples at 128 kHz, about 31 $\mu$s per output.
 ::::
 
-::::{frame} The Same Block Keys on a 433 MHz Remote
+::::{frame} Key on a 433 MHz Remote
 :class: figure-first
 
 :::{present}
@@ -571,13 +571,13 @@ Part 1 of the L11 Lab packet is two entries in Table A, worked out before the la
 | Part 1 entry | Method | Used in |
 | :-- | :-- | :-- |
 | The first bit of every printable ASCII character | Lesson 10's "Text to Bits": ASCII runs from 0 to 127 | Step 4 |
-| What your block keeps in `self` between calls of `work()` | "The work() Function Makes One Output per Row" and "Timing the Key Tells a Dit from a Dah" | Step 6 |
+| What your block keeps in `self` between calls of `work()` | "The work() Function" and "Key Length: Dit or Dah" | Step 6 |
 
 - <a class="doc-link" href="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" target="_blank" rel="noopener">L11 Lab packet (PDF)</a>
 - <a class="doc-link" href="../L11-lab-custom-block/index.html">L11 Lab page</a>
 ::::
 
-::::{frame} Assignment: Make the Threshold Follow the Noise
+::::{frame} Assignment: Follow the Noise
 :::{present}
 <img src="../../viz/img/L11-gain-low.png"
      alt="The class flowgraph with a Receiver gain slider added, set to minus 20 dB. The Power plot shows the signal at minus 20 dB and the floor at minus 40 dB, both below the on level at minus 10 dB and the off level at minus 13 dB. The detected key stays at 0 while the sent key spells ECE"

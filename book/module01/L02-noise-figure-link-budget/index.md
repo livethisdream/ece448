@@ -81,7 +81,7 @@ In the United States the FCC (and the NTIA, for federal users) allocates the rad
 Two rules govern what we do with the SDRs. Receiving is unrestricted: we can tune anywhere the hardware reaches and look at whatever is there, which is most of this course. Transmitting is not: in class, cadets transmit at 915 MHz into a cable, or, if I say so, over the air at low power, and only when the lesson says to. The figure shows where the ISM bands fall against the PlutoSDR's tuning range. In the course's extended-frequency mode it covers all three of the common ISM bands and can transmit in them; as shipped it would miss 5.8 GHz.
 ::::
 
-::::{frame} The Friis Equation Gives the Received Power
+::::{frame} The Friis Equation
 :::{present}
 <img src="../../viz/img/L02-friis.svg"
      alt="A transmitting antenna with power Pt and gain Gt sends a wave to a receiving antenna with gain Gr and power Pr at a distance R. The wavefronts between them grow longer and fainter with distance, labeled the same power on a larger sphere. The receiving antenna has an area proportional to wavelength squared"
@@ -106,7 +106,7 @@ Every wireless link depends on the same few factors, and the first one to check 
 The **Friis transmission equation** puts them together. $P_r$ is the power the receiving antenna collects and $P_t$ the power the transmitter delivers to its antenna, both in watts. $G_t$ and $G_r$ are the antenna gains, $\lambda$ is the wavelength, and $R$ is the distance between the antennas. The $(4\pi R)^2$ is the power spreading over a growing sphere. The $\lambda^2$ appears because an antenna of fixed gain has an effective receiving area proportional to $\lambda^2$, so the same antenna collects less power at a higher frequency. That is spreading, not absorption: free space absorbs nothing.
 ::::
 
-::::{frame} Decibels Turn Products into Sums
+::::{frame} Products Become Sums in dB
 :::{present}
 <img src="../../viz/img/L02-dbm-scale.svg"
      alt="A scale of power in watts beside the same powers in dBm. 120 watts, a transmitter, is plus 50.8 dBm, 1 watt is plus 30, 1 milliwatt is 0, 1 microwatt is minus 30, 1 nanowatt is minus 60, and 1 picowatt, a receiver, is minus 90"
@@ -163,7 +163,7 @@ $$\begin{aligned} L_p = {} &20\log_{10} f_\text{Hz} \\ &+ 20\log_{10} R_\text{m}
 For the system in the table, at 3.7 GHz over 80 km, the path loss is $191.4 + 98.1 - 147.55 = 141.9$ dB. The received power is then $50.8 + 30.8 + 24.5 - 141.9 = -35.8$ dBm. Every link budget in this course is this sum, with more terms for the losses a real link adds.
 ::::
 
-::::{frame} Doubling the Distance Adds 6 dB of Path Loss
+::::{frame} Twice the Distance Costs 6 dB
 :::{present}
 <img src="../../viz/img/L02-path-loss.svg"
      alt="Free-space path loss against distance from 0.5 to 30 km for 915 MHz, 2.45 GHz, and 5.8 GHz: three parallel lines on a logarithmic distance axis. At 3 km they read 101.2, 109.8, and 117.3 dB. A step on the top line shows that doubling the distance adds 6 dB"
@@ -242,7 +242,7 @@ The **signal-to-noise ratio** (SNR) is the signal power over the noise power, an
 Every stage of a receiver adds a little noise of its own, so the SNR always gets worse on the way through. In the figure an amplifier raises the signal by its gain, but the noise rises by more, because the amplifier's own noise adds to the noise it amplified. The **noise figure** NF says by how much, in dB: it is the SNR at a stage's input over the SNR at its output. A perfect, noiseless stage has NF $= 0$ dB, and typical receivers fall between 2 and 8 dB. Two cases are worth knowing. A passive loss at room temperature, a cable or a filter, has a noise figure equal to its loss: 3 dB of coax lowers the SNR by 3 dB. A **low-noise amplifier (LNA)** is built to add as little noise as possible while it raises the signal, and a good one is near 1 dB. A general-purpose SDR front end trades noise performance for frequency coverage and usually lands at several dB.
 ::::
 
-::::{frame} The First Stage Sets the Noise Figure
+::::{frame} The First Stage Matters Most
 :class: figure-first
 
 :::{present}
@@ -310,7 +310,7 @@ The three panels show what that means in practice, with the noise factor of each
 The same three parts give a system noise figure of 1.4 dB with the LNA at the antenna, 4.2 dB with the cable ahead of the LNA, and 11.0 dB with no LNA at all. In the first two arrangements the gain ahead of the SDR is $100 \times 0.501 = 50.1$. Any loss in front of the first amplifier adds to the noise figure dB for dB, because nothing ahead of it divides it down, which is why the LNA belongs at the antenna.
 ::::
 
-::::{frame} Bandwidth and Noise Figure Raise the Noise Floor
+::::{frame} The Noise Floor of a Receiver
 :class: figure-first
 
 :::{present}
@@ -341,7 +341,7 @@ $$N_\text{floor} = -174 + 10\log_{10}B + \text{NF}$$
 For example, 1 MHz of bandwidth and a 7 dB noise figure put the floor at $-174 + 60 + 7 = -107.0$ dBm. Narrowing the bandwidth lowers the floor, 3 dB for every halving, which is one reason narrowband signals such as CW reach so far.
 ::::
 
-::::{frame} The Atmosphere Adds Little Below 10 GHz
+::::{frame} Loss in the Atmosphere
 :::{present}
 <img src="../../viz/img/L02-atmosphere.svg"
      alt="Sea-level attenuation from 1 to 350 GHz on log axes. Below 6 GHz, where the course SDRs work, oxygen and water vapor each absorb less than 0.01 dB per km. Water vapor peaks near 22 and 183 GHz, and oxygen peaks at 15 dB per km near 60 GHz"
@@ -506,7 +506,7 @@ The hands-on step, reading SNR off a spectrum display, is a demo I run with the 
 | Margin | received $-$ sensitivity | design for about 10 dB |
 ::::
 
-::::{frame} Assignment: The Drone Link at 915 MHz
+::::{frame} Assignment: 915 MHz Drone Link
 :::{present}
 <img src="../../viz/img/L02-assignment.svg"
      alt="A ground station antenna on the left and two drones to its right. The near drone is 3 kilometers away, the link from class. The far drone is at an unknown distance R, drawn in purple, where the margin is 10 dB. Both links are at 915 MHz"
