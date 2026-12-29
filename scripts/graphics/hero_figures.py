@@ -389,6 +389,24 @@ def l14():
     save(fig, "L14-hero.svg")
 
 
+def l15():
+    """Lesson 15, mPSK: four clusters of a QPSK constellation, each at the end
+    of the arc it was turning through before the loop stopped it."""
+    fig, ax = plt.subplots(figsize=(6.6, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    rng = np.random.default_rng(15)
+    for k, col in enumerate((BLUE, PURPLE, BLUE, TEAL)):
+        a = np.pi / 4 + k * np.pi / 2
+        t = np.linspace(a - 1.12, a - 0.1, 26)      # the arc, fading in
+        for i, v in enumerate(t):
+            u = i / (t.size - 1)
+            ax.plot(3 * np.cos(v), 3 * np.sin(v), "o", ms=5 + 15 * u, mew=0, color=to_rgba(col, 0.06 + 0.34 * u))
+        z = 0.27 * rng.normal(size=(90, 2))
+        ax.plot(3 * np.cos(a) + z[:, 0], 3 * np.sin(a) + z[:, 1], "o", ms=9.5, mew=0, color=to_rgba(col, 0.8))
+    ax.set_xlim(-3.7, 3.7); ax.set_ylim(-3.7, 3.7)
+    save(fig, "L15-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}

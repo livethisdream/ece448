@@ -6,7 +6,7 @@
 <title>Carrier Recovery Explorer — the Costas Loop on BPSK, QPSK, and 8PSK</title>
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
-          --ink:#15202b; --ink3:#5b6573; --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --ink:#15202b; --ink3:#5b6573; --purple:#8e3a80; --teal:#0b6b7d; }  /* purple: the ideal points; teal: the true offset */
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   .plots { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:10px; }
@@ -14,7 +14,7 @@
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
   .controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px 16px; align-items:center;
               padding:8px 12px; background:var(--bg); border:1px solid var(--edge); border-radius:6px; }
-  @media (max-width:620px) { .controls { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 10px; } }
+  @media (max-width:620px) { .controls { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 10px; } .wide { display:none; } }
   .ctl { display:grid; grid-template-columns:auto 1fr; column-gap:8px; row-gap:2px; align-items:center; min-width:0; }
   .ctl label, .ctl .lab { font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink3); font-weight:700; white-space:nowrap; }
   .ctl .val { color:var(--navy); font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
@@ -28,7 +28,7 @@
         border:1px solid var(--edge2); border-radius:6px; background:#eef4fa; }
   .ro .k { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink3); white-space:nowrap; }
   .ro .v { font-size:14px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--navy); }
-  .ro .v.bad { color:var(--red); } .ro .v.good { color:var(--grn); }
+  .ro.bad { background:#fff; border-style:dashed; }  /* not locked, or the data is wrong */
 </style>
 </head>
 <body>
@@ -42,7 +42,7 @@
       <div class="seg" id="m"><button data-v="2">BPSK</button><button data-v="4" class="on">QPSK</button><button data-v="8">8PSK</button></div></div>
     <div class="ctl"><label for="nz">Noise amplitude</label><span class="val" id="nz-v"></span>
       <input type="range" id="nz" min="0" max="1.5" step="0.05" value="0.5"></div>
-    <div class="ctl"><label for="f">Frequency offset</label><span class="val" id="f-v"></span>
+    <div class="ctl"><label for="f"><span class="wide">Frequency </span>offset</label><span class="val" id="f-v"></span>
       <input type="range" id="f" min="0" max="700" step="25" value="100"></div>
     <div class="ctl"><label for="ph">Channel phase</label><span class="val" id="ph-v"></span>
       <input type="range" id="ph" min="0" max="345" step="15" value="0"></div>
@@ -71,7 +71,7 @@
 // the loop starts at zero phase and zero frequency. Timing is ideal here, so
 // the numbers come close to the flowgraph's but do not match it exactly.
 const RS = 4000, N = 40000, BW = 0.04, ZETA = Math.SQRT1_2, SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', gray:'#9aa5b1', rule:'#cddce9', ink3:'#5b6573', amber:'#8a5a00', red:'#b01e24', grn:'#3f7d34' };
+const C = { navy:'#004a85', gray:'#9aa5b1', rule:'#cddce9', ink3:'#5b6573', purple:'#8e3a80', teal:'#0b6b7d' };
 const $ = id => document.getElementById(id);
 let M = 4, diff = 1, seed = 1;
 
@@ -153,7 +153,7 @@ function drawIQ(r, m) {
   ctx.beginPath(); ctx.moveTo(cx - 1.7 * sc, cy); ctx.lineTo(cx + 1.7 * sc, cy); ctx.moveTo(cx, cy - 1.7 * sc); ctx.lineTo(cx, cy + 1.7 * sc); ctx.stroke();
   ctx.fillStyle = C.navy;
   for (let n = N - 600; n < N; n++) ctx.fillRect(cx + r.outI[n] * sc - 1.5, cy - r.outQ[n] * sc - 1.5, 3, 3);
-  ctx.strokeStyle = C.amber; ctx.lineWidth = 2;
+  ctx.strokeStyle = C.purple; ctx.lineWidth = 2;
   for (let i = 0; i < m; i++) { const a = r.th0 + 2 * Math.PI * i / m;
     ctx.beginPath(); ctx.arc(cx + Math.cos(a) * sc, cy - Math.sin(a) * sc, 6, 0, 2 * Math.PI); ctx.stroke(); }
   txt(ctx, 'after the Costas Loop, last 600 symbols', 8, 10, 10.5, C.ink3, 'left', true);
@@ -169,14 +169,14 @@ function drawFreq(r, f) {
   ctx.strokeStyle = C.rule; ctx.lineWidth = 1;
   for (const v of [-400, 0, 400, 800]) { ctx.beginPath(); ctx.moveTo(mL, Y(v)); ctx.lineTo(w - mR, Y(v)); ctx.stroke(); txt(ctx, (v < 0 ? '−' : '') + Math.abs(v), mL - 4, Y(v), 10, C.ink3, 'right'); }
   for (let t = 0; t <= 8; t += 2) txt(ctx, String(t), X(t), bot + 10, 10, C.ink3, 'center');
-  ctx.strokeStyle = C.amber; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = C.teal; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
   ctx.beginPath(); ctx.moveTo(mL, Y(f)); ctx.lineTo(w - mR, Y(f)); ctx.stroke(); ctx.setLineDash([]);
   ctx.strokeStyle = C.navy; ctx.lineWidth = 1.6; ctx.beginPath();
   const step = Math.max(1, Math.floor(N / (2 * (w - mL - mR))));
   for (let n = 0; n < N; n += step) { const x = X(n / RS), y = Y(Math.max(FMIN, Math.min(FMAX, r.freq[n]))); n ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
   ctx.stroke();
   txt(ctx, 'loop frequency estimate (Hz)', mL, 10, 10.5, C.ink3, 'left', true);
-  txt(ctx, 'offset', w - mR, Y(f) - 9, 10, C.amber, 'right', true);
+  txt(ctx, 'offset', w - mR, Y(f) - 9, 10, C.teal, 'right', true);
   txt(ctx, 'time (s)', X(9), bot + 10, 10, C.ink3, 'center');
 }
 
@@ -186,10 +186,10 @@ function update() {
   const r = simulate(M, nz, f, ph, diff, seed);
   drawIQ(r, M); drawFreq(r, f);
   $('o-f').textContent = r.fEnd.toFixed(0) + ' Hz';
-  const t = $('o-t'); t.textContent = r.lockT === null ? 'not locked' : r.lockT.toFixed(1) + ' s'; t.className = 'v ' + (r.lockT === null ? 'bad' : '');
+  const t = $('o-t'); t.textContent = r.lockT === null ? 'not locked' : r.lockT.toFixed(1) + ' s'; t.parentNode.className = 'ro' + (r.lockT === null ? ' bad' : '');
   const ro = $('o-rot'); ro.textContent = r.lockT === null ? '—' : (r.rot > 180 ? '−' + (360 - r.rot).toFixed(0) : (r.rot ? '+' : '') + r.rot.toFixed(0)) + '°'; ro.className = 'v';
   const b = $('o-ber'); const ok = r.ber < 1e-3, bad = r.ber > 0.05;
-  b.textContent = ok ? 'correct' : bad ? 'wrong' : 'some errors'; b.className = 'v ' + (bad ? 'bad' : ok ? 'good' : '');
+  b.textContent = ok ? 'correct' : bad ? 'wrong' : 'some errors'; b.parentNode.className = 'ro' + (bad ? ' bad' : '');
 }
 
 function seg(id, set) { for (const btn of $(id).querySelectorAll('button')) btn.onclick = () => {
