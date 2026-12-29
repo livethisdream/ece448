@@ -26,7 +26,7 @@ Module 3: Analog Modulation · Lesson 6
 </ol>
 ::::
 
-::::{frame} Modulation Moves a Message Up to a Carrier
+::::{frame} Move a Message to a Carrier
 :class: figure-first
 
 :::{present}
@@ -49,7 +49,7 @@ Today we build this signal, DSB-AM, and two relatives. We receive each one and c
 Open `L06-dsb-am.grc` and run it; no hardware is needed. The figure is its frequency sink. The message is two tones, 1 kHz and 2.5 kHz, on a 10 kHz carrier. The tall line in the middle is the carrier, and each tone makes a pair of lines on either side of it. Today we build this signal and two relatives, receive each one, and check the output against the message.
 ::::
 
-::::{frame} The Envelope Carries the Message
+::::{frame} The Envelope Is the Message
 :::{present}
 <img src="../../viz/img/L06-dsbam.svg"
      alt="Three plots. The two-tone message over 2 ms, in teal. The DSB-AM signal, in blue, filling in under its envelope, 1 + m x(t) at m = 0.5, in purple; the envelope has the shape of the message and stays above zero. The spectrum: a carrier line at 10 kHz with short sideband lines at 9 and 11 kHz and at 7.5 and 12.5 kHz, spanning 5 kHz"
@@ -84,7 +84,7 @@ $$\begin{aligned}
 The constant 1 becomes the carrier line, and each message tone at $f$ becomes two lines, one at $f_c + f$ in the **upper sideband** and one at $f_c - f$ in the **lower sideband**. On the opening figure the sideband lines sit well below the carrier, and the louder 1 kHz tone makes the taller pair; raise $m$ and every sideband line grows while the carrier stays put. The signal occupies $f_c - W$ to $f_c + W$, where $W$ is the highest message frequency, so its **bandwidth** is $2W$, 5 kHz for our message. The FCC spaces US AM broadcast stations 10 kHz apart for the same reason: each carries about 5 kHz of audio.
 ::::
 
-::::{frame} Build the Transmitter and Receiver in One Flowgraph
+::::{frame} Build the AM Link
 :class: compare
 
 :::{step} **Transmitter**: the blocks follow the equation. Add makes $x(t)$, Multiply Const applies $m$, Add Const adds 1, and Multiply puts it on the carrier.
@@ -110,7 +110,7 @@ The top row of `L06-dsb-am.grc` is the transmitter, block for block from the equ
 The whole flowgraph runs at 48 kHz, a rate every laptop sound card supports. Lesson 5 said to use a Throttle only when no hardware sets the pace. The sound card is hardware: it takes exactly 48,000 samples per second, so the Audio Sink sets the pace and a Throttle would only cause audio dropouts.
 ::::
 
-::::{frame} Check the Detector Against the Envelope
+::::{frame} Check the Detector
 :class: compare
 
 :::{step} The carrier fills in under its envelope, $1 + m\ x(t)$, in red.
@@ -132,7 +132,7 @@ The left time sink shows 10 ms of the transmitted signal in blue, with the envel
 The right time sink compares the receiver's output, in red, with the envelope in blue. The two traces lie on top of each other, which is the check the objective asks for: the demodulated signal matches the source. The receiver's low-pass filter delays everything that passes through it by half its length, so the flowgraph's Delay block holds the envelope back the same 57 samples before the comparison.
 ::::
 
-::::{frame} Abs and a Low-pass Filter Recover the Envelope
+::::{frame} Recover the Envelope
 :::{present}
 <img src="../../viz/img/L06-detector.svg"
      alt="Three plots over 2 ms at m = 0.5. The received AM signal swings positive and negative. After Abs, every half-cycle is positive, and a dashed teal line marks the average of the rectified carrier, 2 over pi. After the low-pass filter and the multiply by pi over 2, only the envelope remains, in purple"
@@ -153,7 +153,7 @@ An AM receiver only has to recover the envelope; a diode and a capacitor do it i
 Averaging the rectified carrier leaves $2/\pi$ of its peak, so a Multiply Const of $\pi/2$ restores the envelope's original level. The DC Blocker then removes the constant 1, which carries no information, before the audio reaches the speaker.
 ::::
 
-::::{frame} Set the Filter by Its Cutoff and Transition
+::::{frame} Set the Low-pass Filter
 :::{present}
 <img src="../../viz/img/L06-lpf.svg"
      alt="The spectrum after Abs, from 0 to 24 kHz, with the filter response over it in purple. The filter passes the envelope's lines at 0, 1, and 2.5 kHz and falls to zero just past the 3 kHz cutoff, marked in teal. The copies near 8 and 20 kHz are outside it"
@@ -181,7 +181,7 @@ $$\begin{aligned}
 At 48,000 samples per second, 57 samples last 1.2 ms. The Delay block uses the expression `len(lpf_taps)//2`, so it follows the filter if we change it. Every receiver in this lesson uses these taps.
 ::::
 
-::::{frame} Past m = 1, the Detector Folds the Message
+::::{frame} Past m = 1, the Message Folds
 :class: compare
 
 :::{step} We set $m = 1.4$. The message's lowest point takes the bracket below zero.
@@ -244,7 +244,7 @@ Open and run `L06-dsb-sc.grc`: its transmitter is the DSB-AM one with the Multip
 Without the carrier, the envelope is $\vert x(t)\vert$, because the message itself goes negative. An envelope detector outputs that folded signal, the same as overmodulation, so DSB-SC needs a different receiver.
 ::::
 
-::::{frame} Multiply by the Carrier Again to Bring the Message Back
+::::{frame} Multiply by the Carrier Again
 :::{present}
 <img src="../../viz/img/L06-sc-mixer.png"
      alt="A frequency sink on the DSB-SC receiver's Multiply output: lines at 1 and 2.5 kHz, and a copy of the four sideband lines around 20 kHz, at 17.5, 19, 21, and 22.5 kHz"
@@ -280,7 +280,7 @@ The figure is a frequency sink on that Multiply's output: the message is back at
 The flowgraph builds both receivers side by side. On its time sink, above, the message is blue, the coherent receiver is red on top of it, and the envelope detector is green and does not match. Switch the Listen To menu between Coherent and Envelope and hear the difference.
 ::::
 
-::::{frame} An LO Phase Error Shrinks the Output
+::::{frame} Phase Error Shrinks the Output
 :::{present}
 <img src="../../viz/img/L06-sc-phase.png"
      alt="The DSB-SC flowgraph's phase slider and time sink at two settings. At 30 degrees the coherent receiver's red trace is slightly smaller than the message. At 90 degrees it is a flat line at zero"
@@ -335,7 +335,7 @@ The two sidebands are mirror images, so either one alone carries the whole messa
 Open and run `L06-ssb.grc` and switch its Sideband menu; the figures show both settings. With USB selected, the lines at 11 and 12.5 kHz remain and the lower pair sits far below the kept lines. With LSB selected, only the lines at 9 and 7.5 kHz remain. Note that the LSB reverses the message's spectrum: the higher tone is the line farther below the carrier.
 ::::
 
-::::{frame} A Complex Signal Has One Side to Shift
+::::{frame} A Complex Signal Has One Side
 :class: figure-first
 
 :::{present}
@@ -373,7 +373,7 @@ The Sideband menu just flips the source's frequency to $-f_c$ for LSB. The Hilbe
      style="max-width: 1000px; width: 100%; object-fit: contain; display: block; margin: 0 auto;">
 ::::
 
-::::{frame} A Tuning Error Shifts Every SSB Tone
+::::{frame} A Tuning Error Shifts SSB
 :::{present}
 <img src="../../viz/img/L06-ssb-mistuned.png"
      alt="The SSB flowgraph's time sink with a receiver tuning error of 200 Hz: the product detector's output no longer lies on the delayed message because each tone has shifted in frequency"
@@ -401,7 +401,7 @@ The 1 kHz tone comes out at 800 Hz, and the 2.5 kHz tone at 2300 Hz. On LSB the 
 Listen while you drag. The pitch shifts, but the audio never fades, and a voice stays intelligible out to about 100 Hz of error. That is why an SSB receiver needs no carrier recovery: the operator turns the tuning knob until the voice sounds natural.
 ::::
 
-::::{frame} Compare All Four in the AM Explorer
+::::{frame} AM Explorer
 :class: viz-frame
 
 :::{depth}
@@ -418,7 +418,7 @@ The left panel plots 2 ms of the signal, its envelope in purple, and the message
 :::
 ::::
 
-::::{frame} Two Questions Identify Each One
+::::{frame} Two Questions Tell Them Apart
 :class: figure-first
 
 :::{present}
@@ -444,7 +444,7 @@ The last row says what to build to receive each one.
 DSB-AM puts most of its power in a carrier so the receiver can be an envelope detector. DSB-SC and SSB drop the carrier, and the receiver has to supply its own.
 ::::
 
-::::{frame} On an SDR, the Envelope Is One Block
+::::{frame} One Block Finds the Envelope
 :class: figure-first
 
 :::{present}
@@ -507,10 +507,10 @@ Part 1 of the L6 Lab packet is your predictions, made before the lab period for 
 
 | Part 1 prediction | Method on this page | Checked in |
 | :-- | :-- | :-- |
-| Table A: the lines of DSB-AM | "The Envelope Carries the Message" | Step 9 |
+| Table A: the lines of DSB-AM | "The Envelope Is the Message" | Step 9 |
 | Table A: the lines of DSB-SC | "DSB-SC Drops the Carrier" | Step 12 |
 | Table A: the lines of LSB | "SSB Sends One Sideband" | Step 16 |
-| Table B: the coherent receiver's peak at an LO phase error | "An LO Phase Error Shrinks the Output" | Step 13 |
+| Table B: the coherent receiver's peak at an LO phase error | "Phase Error Shrinks the Output" | Step 13 |
 
 Bring headphones: every receiver in the lab plays through the Audio Sink.
 
@@ -518,7 +518,7 @@ Bring headphones: every receiver in the lab plays through the Audio Sink.
 - <a class="doc-link" href="../L06-lab-am-simulation/index.html">L6 Lab page</a>
 ::::
 
-::::{frame} Assignment: Put Your Voice on a Carrier
+::::{frame} Assignment: Voice on a Carrier
 :::{present}
 <img src="../../viz/img/L06-grc-voice.png"
      alt="Two pieces of the GRC canvas. In class: Signal Sources at 1 and 2.5 kHz into an Add, then the Multiply Const that applies m. In your copy: a Wav File Source set to voice.wav, with Repeat on, into a Decimating FIR Filter that uses lpf_taps, then the same Multiply Const"

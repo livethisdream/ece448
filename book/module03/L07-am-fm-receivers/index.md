@@ -26,7 +26,7 @@ Module 3: Analog Modulation · Lesson 7
 </ol>
 ::::
 
-::::{frame} Get Audio from One Station in a Capture
+::::{frame} Get Audio from One Station
 :class: figure-first
 
 :::{present}
@@ -57,7 +57,7 @@ The test file comes from `L07-fm-test-tx.grc`. It builds each station the way a 
 :::
 ::::
 
-::::{frame} In FM, the Message Moves the Frequency
+::::{frame} FM Moves the Frequency
 :::{present}
 <img src="../../viz/img/L07-fm-wave.svg"
      alt="Three traces against time. The message x of t. The carrier's frequency, the same shape as the message, swinging between f c minus delta f and f c plus delta f, with delta f in purple. The FM signal, whose height never changes and whose cycles crowd together where the message is high and spread apart where it is low"
@@ -85,7 +85,7 @@ $$\beta = \frac{\Delta f}{f_m}$$
 For broadcast FM at its top audio frequency it is 75/15 = 5.
 ::::
 
-::::{frame} An FM Station Is About 180 kHz Wide
+::::{frame} FM Is About 180 kHz Wide
 :::{present}
 <img src="../../viz/img/L07-carson.svg"
      alt="One FM station on a frequency axis measured from its carrier. Delta f, 75 kHz on each side, is in purple, and W, another 15 kHz on each side, is in teal, for 180 kHz in all. The next stations sit 200 kHz above and below with a small gap between. Below, an AM station with the same audio is 30 kHz wide"
@@ -126,7 +126,7 @@ The left panel shows the spectrum of a carrier frequency modulated by one tone, 
 :::
 ::::
 
-::::{frame} Six Blocks Turn the Capture into Audio
+::::{frame} The FM Receiver Has Six Blocks
 :class: figure-first
 
 :::{present}
@@ -159,7 +159,7 @@ The slide moves the blocks of the chain closer together. This is the file as it 
 :::
 ::::
 
-::::{frame} One Block Shifts, Filters, and Decimates
+::::{frame} One Block Does Three Jobs
 :class: compare
 
 :::{step} It shifts the <span class="q1">station</span> down by 300 kHz, to 0 Hz. That is $100.3 - 100.0$ MHz.
@@ -186,7 +186,7 @@ The station sits 300 kHz above the center of the capture, and everything else in
 Decimating by 10 leaves 240,000 samples per second, which show $-120$ to $+120$ kHz. That rate holds everything the filter passes, and it holds the whole demodulated signal of the next frames, which reaches 59.4 kHz. Its center frequency is the expression `(station_mhz - fc_mhz) * 1e6`, so typing 99.5 into Station tunes the other station.
 ::::
 
-::::{frame} The Angle Between Two Samples Is the Frequency
+::::{frame} Frequency Is a Change in Angle
 :::{present}
 <img src="../../viz/img/L07-quad-demod.svg"
      alt="Two unit circles, each with one sample and the next at 240 thousand samples per second. At 25 kHz the next sample is 37.5 degrees ahead of the first. At 75 kHz it is 112.5 degrees ahead. The angle, delta phi, is in purple"
@@ -231,7 +231,7 @@ $$\begin{aligned}
 Here $f_s$ is the sample rate at the block's input, after the decimation. With this gain, a carrier 75 kHz above center produces an output of exactly 1, so the output is the transmitted message at its original scale. The block ignores amplitude entirely, which is why an FM receiver needs no AGC, and why a weakening FM station keeps its volume until the noise gets strong enough to break it up, as a later frame shows.
 ::::
 
-::::{frame} An FM Station Sends More Than Audio
+::::{frame} FM Sends More Than Audio
 :class: figure-first
 
 :::{present}
@@ -263,7 +263,7 @@ The frequency sink above is the multiplex of the test station. It has the two me
 :::
 ::::
 
-::::{frame} De-emphasis Cuts Treble and Noise Together
+::::{frame} De-emphasis Cuts Noise
 :::{present}
 <img src="../../viz/img/L07-deemphasis.svg"
      alt="Gain in dB against audio frequency from 50 Hz to 15 kHz. The transmitter curve, in purple, is flat at low frequencies and rises above a corner at 2.1 kHz. The receiver curve, in teal, falls by the same amount. The two together are a flat navy line at 0 dB"
@@ -289,7 +289,7 @@ $$\frac{1}{2\pi\tau} = \frac{1}{2\pi \cdot 75\ \mu\text{s}} = 2.1\ \text{kHz}$$
 Because the noise rises with frequency, cutting the treble at the receiver removes noise where the noise is strongest. Europe uses 50 μs, so a European station received with the US setting sounds slightly dull but is otherwise correct.
 ::::
 
-::::{frame} Follow the Station from Radio to Audio
+::::{frame} From Radio to Audio
 :class: compare
 
 :::{step} The received band holds both stations. Station is set to 100.3 MHz.
@@ -322,7 +322,7 @@ The figures are the three plots of the receiver's window as it runs on the test 
 To use your own L5 capture, set the SigMF Source's file to `fm_capture.sigmf-data`, check that the sample rate in `fm_capture.sigmf-meta` is the flowgraph's `samp_rate`, 2.4 MS/s, and type the center frequency from the same file into SDR center, in megahertz. Then set Station to the station you centered. To receive live, disable the SigMF Source, enable the PlutoSDR Source, and run it again. A real station's audio sink will show music or speech rather than two lines.
 ::::
 
-::::{frame} RDS Sends the Station Name Two Letters at a Time
+::::{frame} RDS Sends the Station Name
 :::{present}
 <img src="../../viz/img/L07-rds-name.svg"
      alt="Four RDS groups. Each has a PI field and two characters of the station name, in purple: E C, E space, 4 4, and 8 space. An arrow leads to the eight boxes a car radio shows, ECE 448"
@@ -343,7 +343,7 @@ The **Radio Data System** (RDS, called RBDS in North America) adds a slow digita
 The data arrives in short **groups**, a fraction of a second each. The **PI** code is the station's identifier, the **PS** name is the eight characters a car radio displays, sent two per group, and the **radiotext** is up to 64 characters of free text.
 ::::
 
-::::{frame} Decode RDS and Read the Station Name
+::::{frame} Decode RDS
 :class: compare
 
 :::{step} We shift 57 kHz to 0 Hz, find the bit timing, and recover the carrier. BPSK becomes two tight clusters.
@@ -371,7 +371,7 @@ The panel swaps two of its labels: the PI code, 1093, appears under Program Type
 The panel shows "ECE 448" and the test transmitter's radiotext. It also shows the station's PI code, 1093 in hexadecimal, under "Program Type" and the program type under "PI": the panel swaps those two labels, so read them the other way around on a live station too. The RDS blocks come from **gr-rds**, which radioconda installs as `gnuradio-rds`.
 ::::
 
-::::{frame} An AM Receiver Uses the Same Front End
+::::{frame} The AM Receiver
 :class: compare
 
 :::{step} Aircraft voice uses AM, 118 to 137 MHz. We tune this test station the same way.
@@ -410,7 +410,7 @@ After the filter, the AM station is a complex signal with its carrier at 0 Hz, a
 :::
 ::::
 
-::::{frame} With a Strong Signal, FM Is Cleaner Than AM
+::::{frame} A Strong FM Signal Is Cleaner
 :::{present}
 <img src="../../viz/img/L07-win-same-noise.png"
      alt="Two plots from L07-am-vs-fm.grc at an Input SNR of 25 dB and 15 kHz of deviation. The Output SNR meters read 24.6 dB for AM and 40.0 dB for FM. The spectrum of the receiver outputs shows the 1 kHz tone, with the FM noise floor in red well under the AM noise floor in blue and rising toward 5 kHz"
@@ -441,7 +441,7 @@ FM uses a wider channel, and while the signal is strong it gives a cleaner outpu
 With this strong signal the FM output is clearly the cleaner one, even though the FM receiver's wider channel lets in more noise. The spectrum shows it: FM's noise floor sits well under AM's. Drag the deviation up and FM's meter climbs further; drag it down and most of the advantage goes away. FM's cleaner output comes from its bandwidth.
 ::::
 
-::::{frame} Turn Up the Noise and FM Breaks Up
+::::{frame} FM Breaks Up in Noise
 :class: compare
 
 :::{step} At an Input SNR of 25 dB, both tones are clean.
@@ -538,16 +538,16 @@ Part 1 of the L7 Lab packet is two settings you work out before the lab period. 
 
 | Part 1 entry | Method on this page | Used in |
 | :-- | :-- | :-- |
-| Table A: the Quadrature Demod gain for the lab's decimation | "The Angle Between Two Samples Is the Frequency" | Step 5 |
+| Table A: the Quadrature Demod gain for the lab's decimation | "Frequency Is a Change in Angle" | Step 5 |
 | Table A: the ATIS frequency of an airport you can receive | "Tune the SDR Off the Station" | Step 17 |
 
-Run `L07-fm-test-tx.grc` and `L07-am-test-tx.grc` once before the period too, as "Get Audio from One Station in a Capture" describes: Step 3 plays the FM test file, and the room's network may not let you download during class.
+Run `L07-fm-test-tx.grc` and `L07-am-test-tx.grc` once before the period too, as "Get Audio from One Station" describes: Step 3 plays the FM test file, and the room's network may not let you download during class.
 
 - <a class="doc-link" href="../../labs/ECE448_Lab_L07_AMFMReceivers_blank.pdf" target="_blank" rel="noopener">L7 Lab packet (PDF)</a>
 - <a class="doc-link" href="../L07-lab-am-fm-receivers/index.html">L7 Lab page</a>
 ::::
 
-::::{frame} Assignment: Hear Two Stations at Once
+::::{frame} Assignment: Hear Two Stations
 :::{present}
 <img src="../../viz/img/L07-assignment.svg"
      alt="The capture, labeled Simulated, with a station at 99.5 MHz in teal and one at 100.3 MHz in purple. Both go into a box labeled your flowgraph, and one signal comes out for each ear, marked with a question mark: Station for the left ear, Station 2 for the right"

@@ -25,7 +25,7 @@ Module 6: Waveform Applications & RF Reverse Engineering · Lesson 13
 </ol>
 ::::
 
-::::{frame} The Receiver Reads a Phone Number from Sound
+::::{frame} Read a Phone Number from Sound
 :::{present}
 <img src="../../viz/img/L13-rx-bins.png"
      alt="The L13 receiver flowgraph running on the synthetic capture L13-capture.wav, labeled Simulated capture in its corner. The Digits label reads 7195550148. Two time sinks show the Goertzel bin outputs over 3 s, row bins above and column bins below, with one row peak near 0.15 and one column peak near 0.12 for each of the ten digits in each of two dialings"
@@ -46,7 +46,7 @@ The figure is today's receiver, `L13-dtmf-rx.grc`, decoding a capture of the num
 This is **dual-tone multi-frequency** signaling, DTMF, the sound a telephone keypad makes. It still carries phone menus, voicemail codes, and door-entry systems, and two-way radios send it over FM to key repeaters and trigger remote equipment. Lesson 12 decoded one tone switched on and off; DTMF carries a digit in the frequencies of two tones. The capture is synthetic: `L13-dtmf-capture.grc` dialed it and added noise, as a later frame shows.
 ::::
 
-::::{frame} Each Key Sends One Row Tone and One Column Tone
+::::{frame} Each Key Sends Two Tones
 :::{present}
 <img src="../../viz/img/L13-keypad.svg"
      alt="The 4 by 4 DTMF keypad: rows at 697, 770, 852, and 941 Hz, columns at 1209, 1336, 1477, and 1633 Hz; the keys 1 2 3 A, 4 5 6 B, 7 8 9 C, and star 0 pound D; the fourth column, A to D, is drawn dashed. The 770 Hz row is outlined in purple and the 1336 Hz column in teal, and they cross at the key 5"
@@ -67,7 +67,7 @@ A key sends the tone of its row and the tone of its column together. The '5' key
 The frequencies are not round numbers on purpose: they are chosen so that no tone's harmonics land on another tone. The closest pair is 697 and 770 Hz, 73 Hz apart, and that spacing sets how sharp the receiver's filters must be.
 ::::
 
-::::{frame} Build a Key from Two Signal Sources
+::::{frame} Build a Key
 :class: figure-first
 
 :::{present}
@@ -91,7 +91,7 @@ Everything runs at 8 kHz, the telephone sample rate. Laptop sound cards do not a
 *Follows: GNU Radio wiki, [Signal Source](https://wiki.gnuradio.org/index.php/Signal_Source).*
 ::::
 
-::::{frame} Two Tones Are Easy to See in Frequency
+::::{frame} See the Two Tones
 :::{present}
 <img src="../../viz/img/L13-keypad-run.png"
      alt="The L13 keypad flowgraph running with key 5 pressed: the waveform plot shows 20 ms of a beating two-tone signal between about plus and minus 0.6, the sum of the two 0.3 amplitudes, and the spectrum below it shows two lines, at 770 Hz and 1336 Hz"
@@ -110,7 +110,7 @@ A DTMF receiver works in frequency. At each moment it asks which row tone and wh
 With '5' held, the spectrum shows two lines, one in each group. The waveform is hard to read: the two tones add, and the sum rises and falls as they move in and out of phase. In frequency the digit is obvious, so a DTMF receiver works in frequency, and its question for each moment is which row tone and which column tone are present. The Key chooser and the Press button are above these plots in the running window.
 ::::
 
-::::{frame} A Receiver Has 40 ms to Hear Each Key
+::::{frame} 40 ms to Hear Each Key
 :class: compare
 
 :::{step} A tone lasts 40&nbsp;ms or longer.
@@ -137,7 +137,7 @@ A DTMF sender holds each tone pair for at least 40 ms and leaves at least 20 ms 
 The two tones of a key do not always arrive at the same level. A telephone line loses more at high frequencies, so the column tone often arrives a few dB weaker than the row tone. The level difference is called **twist**, and the link flowgraph later in this lesson has a slider for it.
 ::::
 
-::::{frame} We Can Read the Number off the Spectrogram
+::::{frame} Read the Spectrogram
 :class: figure-first
 
 :::{present}
@@ -157,7 +157,7 @@ A phone recording would be ideal, but we made the capture instead, so every sett
 The spectrogram shows the result. Each digit is two short marks, one in the row band and one in the column band, and reading the grid by eye already gives 7195550148. The three 5s are three separate digits because a 50 ms gap separates them. The **SNR** setting says how strong the tones are compared with the noise; at 20 dB the noise is the light speckle behind the marks.
 ::::
 
-::::{frame} A Ready-Made Decoder Reads Our Capture
+::::{frame} Try a Ready-Made Decoder
 :class: chain
 
 :::{step} We install **multimon-ng**, here on Linux.
@@ -191,7 +191,7 @@ sox L13-capture.wav -t raw -e signed-integer -b 16 -r 22050 -c 1 - | multimon-ng
 ```
 ::::
 
-::::{frame} Eight Filters Show Which Two Tones Are Present
+::::{frame} Eight Filters Find the Tones
 :::{present}
 <img src="../../viz/img/L13-filter-bank.svg"
      alt="Above, eight band-pass filter shapes, one centered on each DTMF tone, with the two tones of a 5 drawn as dashed lines through the 770 Hz filter, in purple, and the 1336 Hz filter, in teal. Below, the energy out of each filter: only the 770 and 1336 Hz bars are tall"
@@ -212,7 +212,7 @@ The direct way to decode DTMF is a bank of eight band-pass filters, one per tone
 A narrow filter needs time: the closer two tones are, the longer the filter must listen before it can tell them apart. A 40 ms tone leaves room for a block of about 25 ms, with a margin for the tone's start and end, and practical receivers use that length.
 ::::
 
-::::{frame} The Goertzel Block Is That Filter
+::::{frame} The Goertzel Block
 :class: compare
 
 :::{step} **Goertzel** measures the energy at one frequency over a block of samples.
@@ -251,7 +251,7 @@ The classic setting is a length of 205 at 8 kHz. One block then lasts $205/8000 
 *Follows: GNU Radio wiki, [Goertzel](https://wiki.gnuradio.org/index.php/Goertzel).*
 ::::
 
-::::{frame} A Neighbor Tone Lands Far Down the Curve
+::::{frame} A Neighbor Tone Reads Low
 :class: figure-first
 
 :::{present}
@@ -271,7 +271,7 @@ Each Goertzel bin is a band-pass filter read once per block. The figure plots th
 A longer block narrows the bins but needs a longer tone. A shorter block responds faster, so it accepts shorter bursts, and its wider bins accept tones farther off frequency. The L13 Lab changes the block length and watches both.
 ::::
 
-::::{frame} Goertzel Blocks Show the Bins, and Our Block Decides
+::::{frame} Goertzel Blocks Find the Digit
 :class: figure-first
 
 :::{present}
@@ -293,7 +293,7 @@ The **DTMF Decoder** is an Embedded Python Block that runs the same eight Goertz
 *Follows: GNU Radio wiki, [Wav File Source](https://wiki.gnuradio.org/index.php/Wav_File_Source).*
 ::::
 
-::::{frame} Four Tests Decide Whether a Block Holds a Digit
+::::{frame} Four Tests for a Digit
 :::{present}
 <img src="../../viz/img/L13-decision.svg"
      alt="The share of one block of energy in each of the eight bins, from the first 5 of the capture: 770 Hz holds 63 percent, in purple, and 1336 Hz holds 36 percent, in teal; the other six are near zero. A dashed line in each group is 6 dB below its winner"

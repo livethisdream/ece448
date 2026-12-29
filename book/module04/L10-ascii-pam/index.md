@@ -75,7 +75,7 @@ Our line is 30 characters and a newline: 31 bytes, or 248 bits.
 **Unpack K Bits** with K = 8 splits each byte into 8 bits, most significant bit (MSB) first, and **Chunks to Symbols** maps each bit to a level, 0 to $-1$ and 1 to $+1$, as in Lesson 9. The same text goes out as 4-PAM with Unpack K Bits at K = 2 and a four-level table, two bits per symbol. Our message, `USAFA ECE 448: ASCII over PAM.`, is 30 characters, so with the newline it is 31 bytes, or 248 bits. At 4 kbaud that is 62 ms of signal.
 ::::
 
-::::{frame} One Bit Late, the Text Is Unreadable
+::::{frame} One Bit Late Ruins the Text
 :class: compare
 
 :::{step} Grouped from the first bit, the bytes are 'U', 'S', 'A'.
@@ -95,7 +95,7 @@ The receiver's slicer outputs one bit per symbol, but nothing in the bit stream 
 The same problem appears with any serial data, and the solution is also the same: the transmitter sends a known pattern before the data, and the receiver looks for that pattern. When it finds the pattern, it knows exactly where the first byte of the data starts.
 ::::
 
-::::{frame} An Access Code Starts Every Packet
+::::{frame} An Access Code Starts a Packet
 :class: figure-first
 
 :::{present}
@@ -122,7 +122,7 @@ We send each line of text as a **packet**, the same format the L8 link used. A p
 The header and access code add 96 bits to our 248, so one packet is 344 bits and takes 86 ms at 4 kbaud. The link sends 11.6 packets a second, and 72% of the bits it sends are text. A longer line spreads the same 96 bits over more text, and a 200-byte payload raises that share to 94%.
 ::::
 
-::::{frame} Build the Packet, Then Shape the Pulses
+::::{frame} Build the Packet
 :class: figure-first
 
 :::{present}
@@ -142,7 +142,7 @@ The packet blocks work on **tagged streams**: each run of bytes that belongs tog
 From Unpack K Bits on, the transmitter is Lesson 9's: 2-PAM levels, a Throttle at the 4 kbaud symbol rate, and an Interpolating FIR Filter with the same RRC taps, $\alpha = 0.35$, `sps` = 8, and 32 kHz sampling. The picture leaves out a second branch of `L10-pam-tx.grc`, which holds each bit for 8 samples, the rectangular pulse of Lesson 9, so the time sink can show the rectangular and the RRC waveform of the same bits together. Lesson 9's spectra of the two pulses show why the link sends the RRC one.
 ::::
 
-::::{frame} Read One Packet off the Time Sink
+::::{frame} Read One Packet
 :::{present}
 <img src="../../viz/img/L10-tx-packet.png"
      alt="The L10 transmitter's time sink, triggered on the packet_len tag, shows the first 28 ms of one packet, the held bits in red and the RRC-shaped signal in blue; the access code's pattern fills the first 16 ms, the header holds at minus 1 from about 15.5 to 18.75 ms, rises for 5 bits, holds low again from 20 to 22.75 ms, rises for 5 bits, and the payload begins at 24 ms with 0 1 0 1 0 1 0 1"
@@ -187,7 +187,7 @@ T &= \frac{344}{4000\text{ baud}} = 86 \text{ ms}.
 The share of text grows with the payload, but a longer packet also has more bits that can go wrong, and the line counts as correct only if every bit is right. A longer line therefore starts to break at a lower noise setting than a short one.
 ::::
 
-::::{frame} The Receiver Reuses Lessons 8 and 9
+::::{frame} The PAM Text Receiver
 :class: figure-first
 
 :::{present}
@@ -209,7 +209,7 @@ The channel is Lesson 9's: a **Fractional Resampler** with ratio $1 + \text{ppm}
 The rest comes from the L8 link. The **Binary Slicer** outputs a 1 for a sample above zero and a 0 below, the decision threshold of Lesson 9's Part 1. **Correlate Access Code - Tag Stream** finds each packet and passes on its payload bits. **Repack Bits** collects 8 bits at a time, MSB first, back into bytes, and the **Text Sink**, an Embedded Python Block from Lesson 8, displays each line and counts the correct ones.
 ::::
 
-::::{frame} The Receiver Searches for the Access Code
+::::{frame} Search for the Access Code
 :::{present}
 <img src="../../viz/img/L10-search.svg"
      alt="How many of 64 bits match the access code at each start position, over the bits of the class packets with no noise: the count stays between about 23 and 42 everywhere except at the packet's first bit, where it jumps to 64, above the dashed line at 62"
@@ -249,7 +249,7 @@ The explorer's SNR slider is in dB, so higher means less noise, the opposite dir
 :::
 ::::
 
-::::{frame} The Matched Filter Keeps the Text Alive
+::::{frame} The Matched Filter Saves Text
 :class: compare
 
 :::{step} Noise at 0.4, matched filter off: the eye is a tangle, the symbols scatter, and fewer than half the received lines are correct.
@@ -271,7 +271,7 @@ Watch the Lines label too. The correct count falls behind the received count, an
 Switch the matched filter back on at 0.4, and the eye opens, the symbols pull back into two bands at $\pm 1$, and every line arrives: at 0.4 the filter turns a link that loses most lines into one that loses none. The signal sits in a few kilohertz of the 32 kHz the samples represent, and the filter, matched to the transmitted pulse, keeps that band and throws the rest of the noise away.
 ::::
 
-::::{frame} Enough Noise Breaks the Text Again
+::::{frame} Enough Noise Breaks the Text
 :class: figure-first
 
 :::{present}
@@ -292,7 +292,7 @@ A line is correct only if all of its bits are, so whole lines fail soon after th
 Now set the noise to 1.0 and watch the same three displays. The eye fills in, the bands spread, and characters start to go wrong again: in the screenshot, at 1.0, 'r', 01110010, became 'v', 01110110, one wrong bit. A line counts only if every bit of its header and payload is right, and a wrong bit in the header, or more than two in the access code, loses the whole line, so once single bits start to go wrong, whole lines go wrong quickly, and soon no line arrives intact.
 ::::
 
-::::{frame} Symbol Sync Follows a Clock Error
+::::{frame} Symbol Sync Fixes Clock Error
 :class: compare
 
 :::{step} At a clock error of 500 ppm, the eye is open and the symbols sit at $\pm 1$.
@@ -312,7 +312,7 @@ The clock-error slider sets how far the receiver's sample clock is from the tran
 Measured over thousands of packets at a noise amplitude of 0.3, a link that starts cold loses fewer than 1 line in 100 up to 10,000 ppm and a few percent, up to about 10%, from 15,000 to 25,000 ppm; started at 30,000 ppm it often fails to lock, and at 40,000 ppm it never does. Raised a step at a time while the loop is locked, the same link follows the error to 40,000 ppm and beyond, a 4% error, and loses only a few percent of its lines. Two crystals accurate to 20 ppm each can differ by 40 ppm, 250 times smaller than 10,000 ppm, so with Symbol Sync in the receiver, clock error does not limit this link, and noise sets the limit instead.
 ::::
 
-::::{frame} Both Ends Must Agree on Every Setting
+::::{frame} Both Ends Must Agree
 :class: compare
 
 :::{step} **Polarity inverted.** Every bit flips, 0 of the 64 match, and nothing arrives.
@@ -340,7 +340,7 @@ Every setting at the transmitter has a partner at the receiver, and the link wor
 An inverted signal turns every 1 into a 0, so the access code never matches and nothing arrives; this happens on a real radio, where the carrier phase can flip the sign, and the L10 Lab handles it. Reading bytes LSB first finds every packet but reverses every byte, so 'U', 01010101, becomes 10101010, 0xAA. A wrong `sps` or access code stops the search entirely. Try the first two in the explorer above. The transmitter's levels must match too: send unipolar levels, `[0, 1]`, instead of $\pm 1$, and the 0 level sits on the slicer's threshold, so noise decides those bits at random and no packet is found.
 ::::
 
-::::{frame} A PlutoSDR Replaces the Simulated Channel
+::::{frame} Send It Through a PlutoSDR
 :class: figure-first
 
 :::{present}
@@ -363,7 +363,7 @@ An **AGC** (automatic gain control) scales whatever arrives to a fixed level, so
 A radio also adds something the simulation did not have: the carrier's phase at the receiver is unknown. A **Costas Loop**, which Lesson 15 explains, locks to it, but it can lock upside down, which inverts every bit, so the lab flowgraph has a polarity switch. In class we transmit only at 915 MHz, into a cable that runs straight from TX to RX, or at low power over the air when I say so. Nothing in this lesson transmits.
 ::::
 
-::::{frame} Carrier Recovery on the Constellation
+::::{frame} Carrier Recovery
 :class: compare
 
 :::{step} An unknown carrier phase tilts the two clusters. The loop turns them onto the axis, and the line arrives.
@@ -383,7 +383,7 @@ The figures come from running `L10-pam-sim.grc`, the lab's link with a simulated
 A 2-PAM symbol and its negative look alike to the loop, so it settles on whichever direction along the axis the start phase is nearer. The two runs differ only in that start phase: the constellations look the same, but the second run locked upside down and nothing arrives until the Polarity switch flips it. Each start draws a new phase, so about half of them come out upside down.
 ::::
 
-::::{frame} A Frequency Offset Spins the Constellation
+::::{frame} A Frequency Offset Spins It
 :::{present}
 <img src="../../viz/img/L10-carrier-offset.png"
      alt="Simulated results from L10-pam-sim.grc at Polarity normal, in two columns, with rows for the spectrum, the constellation before the Costas Loop, and the constellation after it. 300 Hz apart: the spectrum is centered 300 Hz above 0, a ring before the loop, two clusters on the I axis after it, and the line arrives. 1.1 kHz apart: the spectrum is centered 1.1 kHz above 0, a ring before and after the loop, and nothing arrives"
@@ -450,8 +450,8 @@ Part 1 of the L10 Lab packet is a line of text of your own and two predictions, 
 | Part 1 entry | Method on this page | Used in |
 | :-- | :-- | :-- |
 | Table A: your line, on one line | "Text to Bits" | Step 2 |
-| Table B: how many of four restarts need Polarity inverted | "Carrier Recovery on the Constellation" | Step 6 |
-| Table B: the RX tuning that brings the line back | "A Frequency Offset Spins the Constellation" | Step 9 |
+| Table B: how many of four restarts need Polarity inverted | "Carrier Recovery" | Step 6 |
+| Table B: the RX tuning that brings the line back | "A Frequency Offset Spins It" | Step 9 |
 
 - <a class="doc-link" href="../../labs/ECE448_Lab_L10_PAMLink_blank.pdf" target="_blank" rel="noopener">L10 Lab packet (PDF)</a>
 - <a class="doc-link" href="../L10-lab-pam-link/index.html">L10 Lab page</a>
@@ -487,7 +487,7 @@ The assignment is two submissions on Gradescope:
 
 1. **Build** (30 points). Upload the `.grc` file. An autograder compiles it, runs it, and tells you whether your line arrived behind your own access code. Submit as many times as you like before the deadline.
 2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
-   - An access code of `10` repeated 32 times is easy to remember. What would this receiver do with it, and what would happen to your text? Use the figures in "One Bit Late, the Text Is Unreadable" in your answer.
+   - An access code of `10` repeated 32 times is easy to remember. What would this receiver do with it, and what would happen to your text? Use the figures in "One Bit Late Ruins the Text" in your answer.
    - Your receiver prints nothing at all. Name two different faults that would look the same in the **Received** label. Which plot tells them apart, and what would it show for each?
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraph and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.

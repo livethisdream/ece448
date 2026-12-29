@@ -128,7 +128,7 @@ The tone flowgraph runs at `samp_rate` = 32 kHz with `freq` at 1 kHz. The time s
 The frequency sink shows the same signal as a single spike at $+1$ kHz. There is no spike at $-1$ kHz. A real cosine would have one at each, but a complex tone is not a cosine: it rotates in one direction, and the sign of its frequency says which. That is why an SDR delivers complex samples: it can tell a signal 100 kHz above its tuned frequency from one 100 kHz below.
 ::::
 
-::::{frame} Real Has Two Spikes, Complex Has One
+::::{frame} Real Has Two, Complex Has One
 :class: figure-first
 
 :::{present}
@@ -166,7 +166,7 @@ Divide each by 2 to get the cosine and the $j$ sine of the slide, which writes $
 A real signal always has this mirror image, because nothing in one number per sample says which way the tone turns. To see it in GRC, change the Signal Source's Output Type to Float, put a Float To Complex block after it, and run the flowgraph again: a second spike appears at $-1$ kHz.
 ::::
 
-::::{frame} A Slider Changes a Variable While It Runs
+::::{frame} A Slider Changes a Variable
 :::{present}
 <img src="../../viz/img/L05-grc-range.png"
      alt="The properties of two blocks in GRC. The QT GUI Range has ID freq, label Tone frequency (Hz), type float, default 1000, start minus 48000, stop 48000, and step 250. The Signal Source has output type complex, sample rate samp_rate, waveform Cosine, and frequency freq"
@@ -189,7 +189,7 @@ This is the wiki's "Python Variables in GRC," "Variables in Flowgraphs," and "Ru
 A **QT GUI Range** is a variable with a slider. Add one with ID `freq`, from $-48000$ to $48000$, type `freq` into the Signal Source's frequency, and run. Dragging the slider moves the tone while the flowgraph runs, which is how every flowgraph in this course exposes the settings we want to turn.
 ::::
 
-::::{frame} A Port's Color Shows Its Data Type
+::::{frame} Port Colors Show Data Types
 :::{present}
 | Color | Type | Bytes/sample |
 | :-- | :-- | :-: |
@@ -211,7 +211,7 @@ A **QT GUI Range** is a variable with a slider. Add one with ID `freq`, from $-4
 This is the wiki's "Signal Data Types." Each block port carries one data type, and GRC colors the port to show which. A **complex** sample is a pair of 32-bit floats, the $I$ and $Q$ of Lesson 3, so it takes 8 bytes; a **float** is one 32-bit value; and the integer types carry bits and symbols in later lessons; audio in GNU Radio is float.
 ::::
 
-::::{frame} Two Connected Ports Must Have the Same Type
+::::{frame} Connected Ports Must Match
 :class: compare
 
 :::{step} A blue complex output feeds an orange float input. GRC draws the arrow in red and does not run.
@@ -312,7 +312,7 @@ The PlutoSDR has two SMA connectors, TX and RX, and two micro-USB ports: the mid
 Out of the box a Pluto tunes 325 MHz to 3.8 GHz, which misses broadcast FM. The course Plutos are set to extended-frequency mode, which tunes 70 MHz to 6 GHz; the `iio_attr` line in the Verify table confirms it. Only one flowgraph can stream from the Pluto at a time, so stop one before starting the next.
 ::::
 
-::::{frame} Aside: A Second Receive and Transmit Port
+::::{frame} Aside: A Second Port Pair
 :class: read-only doc-links
 
 The Pluto's radio chip can run two receivers and two transmitters, but only one of each reaches the SMA connectors. On a Pluto marked Rev C or later, the second pair is inside the case, on small U.FL connectors. Two receivers that share one clock can compare the same signal at two antennas, which is how a radio finds a signal's direction.
@@ -349,7 +349,7 @@ The second flowgraph replaces the signal source with a PlutoSDR. The **PlutoSDR 
 We disabled the SigMF Sink below, so GRC draws it in gray. Enabling it records every sample to a pair of files, which the last part of this lesson reads in Python. There is no throttle here: the PlutoSDR delivers samples at exactly 2.4 MS/s, so the hardware sets the pace. An optional RTL-SDR also works in place of the Pluto, with the Soapy RTLSDR Source at the same 2.4 MS/s.
 ::::
 
-::::{frame} Reading the Spectrum and Waterfall
+::::{frame} Read the Spectrum Plots
 :::{present}
 <img src="../../viz/img/L05-fm-band-sim.svg"
      alt="Simulated view of the FM band around 100.1 MHz: four stations at 99.3, 99.9, 100.3, and 100.9 MHz, each about 200 kHz wide, a narrow DC spike at the 100.1 MHz center, and a flat noise floor; below it a waterfall showing the stations as vertical bands that wander slightly over time"
@@ -423,7 +423,7 @@ Enabling the SigMF Sink writes every complex sample to `fm_capture.sigmf-data` a
 A recording turns a live signal into data we can replay. A **SigMF Source** block plays the samples back into any flowgraph, so we can develop a receiver against the same capture repeatedly instead of waiting for a transmitter. Most of the decoders in Module 6 start that way.
 ::::
 
-::::{frame} NumPy Reads a Recording in One Line
+::::{frame} Read a Recording in NumPy
 :::{present}
 <img src="../../viz/img/L05-psd-sim.png"
      alt="Simulated: L05-psd.py's plot of L07-fm-test.sigmf-data, power spectral density against frequency from 98.8 to 101.2 MHz, with a station at 99.5 MHz and a stronger one at 100.3 MHz over a flat floor"

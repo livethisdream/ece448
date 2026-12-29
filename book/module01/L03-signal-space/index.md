@@ -25,7 +25,7 @@ Module 1: Foundations of Detection & Link Budgets · Lesson 3
 </ol>
 ::::
 
-::::{frame} Three Families Change Amplitude, Phase, or Frequency
+::::{frame} Three Families of Modulation
 :class: compare
 
 :::{step} **ASK** and **PAM** change the amplitude of the signal. We build PAM in Lessons 9 and 10.
@@ -55,7 +55,7 @@ A digital transmitter sends one **symbol** at a time, and each symbol is one of 
 With $M$ waveforms to choose from, we call a modulation **$M$-ary**, as in 4-PAM, 8-PSK, or 2-FSK, and each symbol carries $\log_2 M$ bits: two choices carry one bit, four carry two, eight carry three. The receiver's whole job is to decide, for each symbol, which of the $M$ waveforms was sent. Today we look at that decision the way the receiver does, as a picture, and watch what noise does to it. Each family gets its own flowgraph later in the course.
 ::::
 
-::::{frame} Binary PAM Turns Each Bit into One of Two Points
+::::{frame} Binary PAM Has Two Points
 :class: figure-first
 
 :::{present}
@@ -77,7 +77,7 @@ The simplest digital signal is **binary PAM**. Each bit becomes one pulse, $+A$ 
 The receiver takes one sample in the middle of each pulse. Without noise, every sample is exactly $+A$ or $-A$, and the right end of the figure shows all eight collapsing onto two points on a line. Deciding is then trivial: a sample above zero is a 1 and a sample below zero is a 0. Zero, halfway between the two points, is the **decision threshold**. Lesson 10 builds exactly this receiver, and GNU Radio's Binary Slicer block is this threshold.
 ::::
 
-::::{frame} Noise Pushes Samples Across the Threshold
+::::{frame} Noise Causes Wrong Bits
 :::{present}
 <img src="../../viz/img/L03-pam-noise.svg"
      alt="1500 received binary PAM samples at each of two SNRs, each drawn as a dot at its value. At an SNR of 14 dB the dots form two narrow bands at minus A and plus A and none crosses zero. At 4 dB the bands are wide and meet at zero, and the 21 samples that land on the wrong side are drawn in purple"
@@ -98,7 +98,7 @@ A real receiver adds noise to every sample, the noise floor of Lesson 2, so the 
 We will see this picture again on every display in the course. Nothing about the decision changes as the noise goes up; the threshold stays at zero. The samples just stray farther, and more of them stray across. Two things keep them on the right side: a higher SNR, which narrows the bands, and points that sit farther apart, which moves the threshold farther from each one.
 ::::
 
-::::{frame} Antipodal Points Sit Farther Apart Than Orthogonal Points
+::::{frame} Antipodal Beats Orthogonal
 :class: compare
 
 :::{step} **Antipodal** points, such as binary PAM, have opposite signs. They sit as far apart as the energy allows.
@@ -118,7 +118,7 @@ Binary PAM is not the only way to send one bit. Binary FSK sends one of two tone
 The figures send both through the same 6 dB of noise. The clouds are the same size in both figures, but the orthogonal pair has less room between its points and its boundary, so 17 of 600 samples cross against 1 for the antipodal pair. That is the reason PAM and PSK, which can use antipodal points, get more out of the same transmitter power than FSK does. FSK has other strengths, such as a simple receiver that ignores amplitude, and Lesson 8 builds one.
 ::::
 
-::::{frame} A Carrier Carries Two Independent Numbers
+::::{frame} A Carrier Holds Two Numbers
 :::{present}
 <img src="../../viz/img/L03-basis.svg"
      alt="A carrier drawn as a sum. The top trace is I times a cosine, in purple. The middle trace is minus Q times a sine at the same frequency, in teal. The bottom trace, s of t, is their sum: one sinusoid with its own amplitude and phase"
@@ -163,7 +163,7 @@ The figure draws the symbol of the last frame as a point: its cosine amount $I$ 
 What arrives in GNU Radio is already the pair for every sample, packed into one complex number, $I + jQ$. Plotting one sample per symbol on the I-Q plane gives the picture this lesson is named for.
 ::::
 
-::::{frame} More Points at the Same Energy Sit Closer Together
+::::{frame} More Points Sit Closer
 :class: figure-first
 
 :::{present}
@@ -183,7 +183,7 @@ A **constellation diagram** plots the points a modulation uses. **2-PAM** is the
 The figure draws all four at the same average energy, which is the same transmitter power, marked by the dashed circle, and the purple line in each panel joins two neighboring points. More points in the same power means the points sit closer together. QPSK and 4-PAM both carry two bits, but QPSK uses both axes and keeps its points farther apart, which is why radios use QPSK rather than 4-PAM on a carrier. 4-PAM still has its place: Lesson 9 shapes it as a baseband signal, where only one axis exists.
 ::::
 
-::::{frame} The Receiver Picks the Nearest Point
+::::{frame} Pick the Nearest Point
 :::{present}
 <img src="../../viz/img/L03-regions.svg"
      alt="One received QPSK sample with its distance drawn to each of the four points. The shortest distance, in purple, reaches the point in the upper right quadrant, and a tint marks that point's decision region. The two axes, in teal, are the boundaries"
@@ -201,7 +201,7 @@ The receiver decides each symbol the way it did for binary PAM: it picks the nea
 Every sample closer to one point than to any other falls in that point's **decision region**, and the boundaries sit halfway between neighbors. For QPSK the regions are the four quadrants, so the receiver needs only the signs of $I$ and $Q$. Binary PAM's threshold at zero is the same idea on a line.
 ::::
 
-::::{frame} Lower SNR Puts More Symbols in the Wrong Region
+::::{frame} Lower SNR, More Wrong Symbols
 :class: compare
 
 :::{step} At 20 dB the clouds are tight, and every symbol lands in its own quadrant.
@@ -260,7 +260,7 @@ The widget transmits random symbols, adds noise at the chosen SNR, and decides e
 :::
 ::::
 
-::::{frame} Example Problem: Label the Points of 8-PSK
+::::{frame} Example Problem: Label 8-PSK
 :::{present}
 Noise almost always pushes a sample into a neighbor's region.
 
@@ -277,7 +277,7 @@ Which bits go on which point is a design choice, and it matters. When noise push
 Try it before reading the next frame: label the eight points of 8-PSK, starting from 000 at 0°, so that every pair of neighbors, including the last and the first, differs in one bit.
 ::::
 
-::::{frame} With a Gray Code, a Slip to a Neighbor Changes One Bit
+::::{frame} A Gray Code Limits Bit Errors
 :class: compare
 
 :::{step} In natural binary order, 011 and 100 are neighbors, and a slip between them changes all three bits.
@@ -297,7 +297,7 @@ Every modulator we build in GNU Radio uses a Gray code, set in the table of its 
 With the natural binary order instead, 011 and 100 sit next to each other, and a slip between them corrupts all three bits. Every modulator we build in GNU Radio uses a Gray code, set in the table of its Chunks to Symbols or Constellation Object block.
 ::::
 
-::::{frame} Each Receiver Problem Leaves Its Own Shape
+::::{frame} Each Problem Has a Shape
 :class: compare
 
 :::{step} **Noise** spreads each point into a round cloud.
@@ -356,7 +356,7 @@ A modulation is a set of points. Noise turns each point into a cloud, and a samp
 | Gray coding | neighbors differ in one bit | a slip costs one bit |
 ::::
 
-::::{frame} Assignment: Draw BPSK and Add Noise
+::::{frame} Assignment: BPSK in Noise
 :::{present}
 <img src="../../viz/img/L03-assignment.svg"
      alt="The first plot the notebook draws: 1000 BPSK samples at 20 dB SNR, in two tight clouds at plus 1 and minus 1 on the I axis, with the boundary between them on the Q axis and none in the wrong region"
