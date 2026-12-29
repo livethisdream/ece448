@@ -250,6 +250,31 @@ def l08():
     save(fig, "L08-hero.svg")
 
 
+def l10():
+    """Lesson 10, ASCII over PAM: the shaped wave that carries a line of text,
+    sampled once a bit, and under it the bits as the text's bytes, one a row."""
+    fig, ax = plt.subplots(figsize=(7.4, 5.6)); ax.set_aspect("equal"); ax.axis("off")
+    text = b"USAFA"
+    bits = np.unpackbits(np.frombuffer(text, dtype=np.uint8)).astype(int)
+    a, n = 0.35, 16                                # a raised-cosine pulse, samples a bit
+    t = np.arange(-6 * n, 6 * n + 1) / n + 1e-9
+    h = np.sinc(t) * np.cos(np.pi * a * t) / (1 - (2 * a * t) ** 2)
+    x = np.zeros(24 * n); x[::n] = 2 * bits[:24] - 1
+    y = np.convolve(x, h, mode="same")
+    k = np.arange(4 * n, 20 * n + 1)
+    X = lambda i: (i / n - 4) * 0.62
+    ax.plot(X(k), 6.4 + 1.0 * y[k], color=BLUE, lw=6, solid_capstyle="round", solid_joinstyle="round")
+    for b in range(4, 21):
+        ax.plot(X(b * n), 6.4 + 1.0 * y[b * n], "o", ms=15, color=PURPLE if bits[b] else TEAL, mec="white", mew=2)
+    for c in range(8):
+        for r in range(len(text)):
+            v = bits[8 * r + c]
+            ax.add_patch(Circle((0.55 + c * 1.26, 4.1 - r * 0.98), 0.38, fc=PURPLE if v else to_rgba(TEAL, 0.14),
+                                ec=PURPLE if v else TEAL, lw=3))
+    ax.set_xlim(-0.35, 10.3); ax.set_ylim(-0.4, 8.0)
+    save(fig, "L10-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}
