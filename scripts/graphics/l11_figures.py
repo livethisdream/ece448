@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """L11 figures (out-of-tree modules and custom blocks), and the module zip.
 
+  L11-epy-copies, L11-oot-shared : the same block pasted into three flowgraphs
+                     as an Embedded Python Block, and once in a module that
+                     three flowgraphs use.
   L11-oot-tree     : the gr-ece448 tree that gr_modtool makes, with the three
-                     files a Python block lives in picked out, and the command
-                     that writes each one.
-  L11-block-types  : sync, decimator, interpolator, and general blocks as
+                     files a Python block lives in picked out.
+  L11-block-*      : sync, decimator, interpolator, and general blocks as
                      input and output samples: 1:1, N:1, 1:N, and any ratio.
-  L11-energy-steps : what the Energy Detector does to each run of N samples:
-                     average |x|^2, convert to dB, then key on above the
-                     threshold and off below the threshold minus the
-                     hysteresis.
-
+  L11-energy-steps : what the Energy Detector does to a keyed tone: average
+                     |x|^2 over each run of N samples, convert to dB, then key
+                     on above the on level and off below the off level.
+  L11-reshape      : how work() cuts the stream into n rows of N samples, one
+                     output per row.
+  L11-hysteresis   : the eight inputs of test_002_hysteresis, the two levels,
+                     and the key the test expects.
   L11-key-timing   : what the Key Timer counts on the Morse "ECE" key at 1000
                      samples per second: each mark's length in key samples,
                      the 120-sample boundary between a dit and a dah, and a
@@ -21,20 +25,33 @@
                      steps, and the link canvas (from scripts/graphics/lab_canvas.py),
                      with what the cadet records. Run with --big-picture.
 
+Color, the same in every figure: navy is the signal and the block's own output;
+purple is what the slide points at (our block and its files, the on level, a
+dah), and teal is the second thing to tell apart (the off level, a dit).
+
 It also writes book/extras/grc/L11-gr-ece448.zip from the module tree beside
 it, so the download and the tree on GitHub are the same files.
 
-The GNU Radio screenshots (L11-grc-*.png, L11-keyed-*.png) are not generated
-here: they are taken from the real flowgraphs in book/extras/grc/ running under
-Xvfb (see CLAUDE.md, "Flowgraphs").
+The GNU Radio screenshots (L11-grc-*.png, L11-keyed-*.png, L11-gain-low.png)
+are not generated here: they are GNU Radio's own windows under Xvfb at twice
+the usual pixel density (GDK_SCALE=2 for GRC, QT_SCALE_FACTOR=2 for a running
+flowgraph), with gr-ece448 installed, in GNU Radio's own colors. In
+L11-grc-keyed and L11-grc-ook the blocks are moved closer together and the
+variables are cropped off. L11-keyed-* are L11-keyed-carrier.grc in a narrow
+window with its sliders hidden and each plot 225 px tall, so the type reads
+from the back of a room. L11-gain-low is L11-keyed-carrier-epy.grc, sized the
+same way, with the assignment's gain_db slider added and set to -20 dB.
 
-    python3 scripts/graphics/l11_figures.py
+The retired deck keeps its own older copies in book/extras/slides/fig; this
+script does not write there.
+
+    python3 scripts/graphics/l11_figures.py             # the lesson, and the zip
+    python3 scripts/graphics/l11_figures.py --lab       # L11-lab-tree
 """
 
 from __future__ import annotations
 
 import io
-import re
 import zipfile
 from pathlib import Path
 
@@ -48,103 +65,177 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle  # noq
 from svg_font_stack import apply_font_stack  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTS = (ROOT / "book/extras/slides/fig", ROOT / "book/extras/viz/img")
+OUT = ROOT / "book/extras/viz/img"
 TREE = ROOT / "book/extras/grc/L11-gr-ece448"
 ZIP = ROOT / "book/extras/grc/L11-gr-ece448.zip"
-NAVY, AMBER, RED, GREEN, GRAY, INK, RULE = "#004a85", "#8a5a00", "#b01e24", "#3f7d34", "#5b6573", "#15202b", "#cddce9"
+NAVY, BLUE, PURPLE, TEAL = "#004a85", "#0067b9", "#8e3a80", "#0b6b7d"
+GRAY, INK, RULE, TINT = "#5b6573", "#15202b", "#b9c8d8", "#e4eef7"
 MONO = "DejaVu Sans Mono"
-plt.rcParams.update({"svg.fonttype": "none", "font.family": "sans-serif", "font.size": 11,
+plt.rcParams.update({"svg.fonttype": "none", "font.family": "sans-serif", "font.size": 14,
                      "axes.edgecolor": GRAY, "axes.labelcolor": INK, "xtick.color": GRAY, "ytick.color": GRAY,
                      "axes.spines.top": False, "axes.spines.right": False})
+
+# As in l08_figures.py: on the dark page each color takes its light partner.
+DARK = {INK: "#e6edf4", NAVY: "#a5d3f8", BLUE: "#5aaef0", PURPLE: "#dda0d4", TEAL: "#62c6d8",
+        GRAY: "#a9b6c4", RULE: "#4d637b", TINT: "#1e3c5a", "#ffffff": "#14253d"}
+DARK_CSS = "<style>@media screen and (prefers-color-scheme: dark){" + "".join(
+    f'[style*="{prop}: {a}"]{{{prop}:{b} !important}}' for a, b in DARK.items()
+    for prop in ("fill", "stroke")) + "}</style>"
 
 
 def write(name, fig):
     buf = io.StringIO()
     fig.savefig(buf, format="svg", transparent=True, bbox_inches="tight", pad_inches=0.06)
     plt.close(fig)
-    s = apply_font_stack(buf.getvalue()[buf.getvalue().index("<svg"):])
-    s = re.sub(r' d="([^"]*)"', lambda m: ' d="' + re.sub(r"(\d+\.\d)\d+", r"\1", m.group(1)) + '"', s)
-    for out in OUTS:
-        out.mkdir(parents=True, exist_ok=True)
-        (out / f"{name}.svg").write_text(s, encoding="utf-8")
+    s = buf.getvalue()
+    s = apply_font_stack(s[s.index("<svg"):]).replace("</svg>", DARK_CSS + "</svg>")
+    (OUT / f"{name}.svg").write_text(s, encoding="utf-8")
     print(f"wrote {name}.svg")
 
 
+def canvas(w, h):
+    """A drawing canvas in inches, with no axes."""
+    fig = plt.figure(figsize=(w, h))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, w); ax.set_ylim(0, h); ax.axis("off")
+    return fig, ax
+
+
+def box(ax, x, y, w, h, text="", col=NAVY, fc=TINT, fs=14, **kw):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.08", fc=fc, ec=col, lw=1.8))
+    if text:
+        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", color=col, fontsize=fs, **kw)
+
+
+def arrow(ax, a, b, col=GRAY):
+    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=16, color=col, lw=1.8, shrinkA=0, shrinkB=0))
+
+
+def where_code_lives():
+    """The same block in three flowgraphs: three pasted copies, or one module."""
+    fig, ax = canvas(5.6, 3.3)
+    for k in range(3):
+        x = 0.1 + 1.85 * k
+        box(ax, x, 0.7, 1.65, 2.1, col=NAVY, fc="#ffffff")
+        ax.text(x + 0.82, 2.45, f"flowgraph {k + 1}", ha="center", va="center", color=NAVY, fontsize=14)
+        box(ax, x + 0.22, 1.0, 1.2, 1.05, "block\ncode", PURPLE, fs=14)
+    ax.text(2.8, 0.3, "three copies to keep the same", ha="center", va="center", color=PURPLE, fontsize=15)
+    write("L11-epy-copies", fig)
+    fig, ax = canvas(5.6, 3.3)
+    box(ax, 1.6, 0.1, 2.4, 1.15, "", PURPLE)
+    ax.text(2.8, 0.88, "gr-ece448", ha="center", va="center", color=PURPLE, fontsize=15, family=MONO)
+    ax.text(2.8, 0.42, "one copy, one test", ha="center", va="center", color=PURPLE, fontsize=14)
+    for k in range(3):
+        x = 0.1 + 1.85 * k
+        box(ax, x, 2.35, 1.65, 0.8, f"flowgraph {k + 1}", NAVY, "#ffffff")
+        arrow(ax, (2.2 + 0.6 * k, 1.3), (x + 0.82, 2.3), PURPLE)
+    write("L11-oot-shared", fig)
+
+
 def oot_tree():
-    # (indent, name, color, note); the three files of the block are navy.
-    rows = [
-        (0, "gr-ece448/", INK, "gr_modtool newmod ece448"),
-        (1, "CMakeLists.txt", GRAY, "finds GNU Radio, sets the install paths"),
-        (1, "grc/", INK, ""),
-        (2, "ece448_energy_detector.block.yml", NAVY, "how GRC shows the block"),
-        (1, "python/ece448/", INK, ""),
-        (2, "__init__.py", GRAY, "imports the block into gnuradio.ece448"),
-        (2, "energy_detector.py", NAVY, "the block: __init__ and work()"),
-        (2, "qa_energy_detector.py", NAVY, "the unit test ctest runs"),
-        (2, "CMakeLists.txt", GRAY, "lists the files to install and test"),
-        (1, "include/, lib/, python/ece448/bindings/", GRAY, "C++ only; unused here"),
-        (1, "apps/, docs/, examples/, cmake/", GRAY, ""),
-    ]
-    fig, ax = plt.subplots(figsize=(8.4, 3.9))
-    n = len(rows)
-    ax.set_xlim(0, 10)
-    ax.set_ylim(-0.9, n)
-    ax.axis("off")
-    for k, (ind, name, col, note) in enumerate(rows):
-        y = n - 1 - k
-        x = 0.15 + 0.42 * ind
+    # (indent, name, color); the three files of the block are purple.
+    rows = [(0, "gr-ece448/", INK), (1, "CMakeLists.txt", GRAY),
+            (1, "grc/", INK), (2, "ece448_energy_detector.block.yml", PURPLE),
+            (1, "python/ece448/", INK), (2, "__init__.py", GRAY), (2, "energy_detector.py", PURPLE),
+            (2, "qa_energy_detector.py", PURPLE), (2, "CMakeLists.txt", GRAY),
+            (1, "include/  lib/", GRAY), (1, "apps/  docs/  examples/  cmake/", GRAY)]
+    fig, ax = canvas(6.0, 4.9)
+    for k, (ind, name, col) in enumerate(rows):
+        x, y = 0.12 + 0.48 * ind, 4.65 - 0.44 * k
         if ind:
-            ax.plot([x - 0.3, x - 0.3, x - 0.08], [y + 0.5, y, y], color=RULE, lw=1.2)
-        ax.text(x, y, name, ha="left", va="center", family=MONO, fontsize=10.5, color=col,
-                fontweight="bold" if col == NAVY else "normal")
-        if note:
-            ax.text(5.75, y, note, ha="left", va="center", fontsize=10, color=AMBER if k == 0 else GRAY)
-    ax.text(5.75, -0.75, "gr_modtool add writes the three navy files", ha="left", va="center",
-            fontsize=10, color=NAVY, fontweight="bold")
+            ax.plot([x - 0.32, x - 0.32, x - 0.08], [y + 0.22, y, y], color=RULE, lw=1.6)
+        ax.text(x, y, name, ha="left", va="center", family=MONO, fontsize=15, color=col,
+                fontweight="bold" if col == PURPLE else "normal")
     write("L11-oot-tree", fig)
 
 
 def block_types():
-    fig, axes = plt.subplots(1, 4, figsize=(8.6, 2.5))
-    specs = [("sync", "1 in : 1 out", 6, 6), ("decimator", "N in : 1 out", 8, 2),
-             ("interpolator", "1 in : N out", 2, 8), ("general", "any ratio", 6, 3)]
-    for ax, (name, ratio, nin, nout) in zip(axes, specs):
-        ax.set_xlim(0, 10)
-        ax.set_ylim(0, 10)
-        ax.axis("off")
-        ax.add_patch(FancyBboxPatch((2.3, 3.4), 5.4, 3.2, boxstyle="round,pad=0.1", fc="#eef4fa", ec=NAVY, lw=1.2))
-        ax.text(5, 5, name, ha="center", va="center", color=NAVY, fontsize=9.5, fontweight="bold")
-        for i in range(nin):
-            ax.plot(0.5, 1 + 8 * (i + 0.5) / nin, "o", ms=4.5, color=GRAY)
-        for i in range(nout):
-            ax.plot(9.5, 1 + 8 * (i + 0.5) / nout, "o", ms=4.5, color=AMBER)
-        ax.add_patch(FancyArrowPatch((0.9, 5), (2.2, 5), arrowstyle="-|>", mutation_scale=10, color=GRAY))
-        ax.add_patch(FancyArrowPatch((7.8, 5), (9.1, 5), arrowstyle="-|>", mutation_scale=10, color=GRAY))
-        ax.text(5, -0.4, ratio, ha="center", va="center", fontsize=10, color=INK)
-    write("L11-block-types", fig)
+    for name, nin, nout, lab_in, lab_out in (
+            ("sync", 6, 6, "6", "6"), ("decimator", 8, 2, "8", "2"),
+            ("interpolator", 2, 8, "2", "8"), ("general", 7, 3, "7", "3")):
+        fig, ax = canvas(3.4, 2.7)
+        box(ax, 0.95, 0.75, 1.5, 1.3, "work()", NAVY, fs=22, family=MONO)
+        for n, x, col, lab in ((nin, 0.25, NAVY, lab_in), (nout, 3.15, PURPLE, lab_out)):
+            ax.plot([x] * n, 1.4 + 0.27 * (np.arange(n) - (n - 1) / 2), "o", ms=8, color=col)
+            ax.text(x, 0.12, lab, ha="center", va="center", color=col, fontsize=20)
+        arrow(ax, (0.45, 1.4), (0.92, 1.4)); arrow(ax, (2.48, 1.4), (2.95, 1.4))
+        write(f"L11-block-{name}", fig)
 
 
 def energy_steps():
-    fig, ax = plt.subplots(figsize=(8.6, 2.2))
-    ax.set_xlim(0, 21)
-    ax.set_ylim(0, 4)
-    ax.axis("off")
-    steps = [("N complex\nsamples", GRAY), ("average\n|x|²", NAVY), ("10 log₁₀", NAVY),
-             ("compare with\nthe levels", NAVY), ("key\n0 or 1", AMBER)]
-    w, gap = 3.3, 1.0
-    for k, (s, col) in enumerate(steps):
-        x = 0.2 + k * (w + gap)
-        ax.add_patch(FancyBboxPatch((x, 1.2), w, 1.9, boxstyle="round,pad=0.08",
-                                    fc="#eef4fa" if col == NAVY else "#ffffff", ec=col, lw=1.2))
-        ax.text(x + w / 2, 2.15, s, ha="center", va="center", fontsize=9.5, color=col, fontweight="bold")
-        if k < len(steps) - 1:
-            ax.add_patch(FancyArrowPatch((x + w + 0.1, 2.15), (x + w + gap - 0.1, 2.15), arrowstyle="-|>",
-                                         mutation_scale=10, color=GRAY))
-    ax.text(0.2 + 2 * (w + gap) + w / 2, 0.55, "power output (dB)", ha="center", va="center", fontsize=10, color=NAVY)
-    ax.text(0.2 + 4 * (w + gap) + w / 2, 0.55, "key output", ha="center", va="center", fontsize=10, color=AMBER)
-    ax.add_patch(Rectangle((0.2 + w + gap - 0.15, 0.95), 2 * w + gap + 0.3, 2.4, fc="none", ec=RULE, lw=1, ls=(0, (3, 3))))
-    ax.text(0.2 + w + gap + w + gap / 2, 3.65, "one output per N inputs", ha="center", va="center", fontsize=10, color=GRAY)
+    """A keyed tone in noise through the block's three steps, N = 32."""
+    rng = np.random.default_rng(11)
+    n, gate = 32, np.repeat([0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0], 64)
+    x = gate * np.exp(2j * np.pi * 0.035 * np.arange(gate.size))
+    x = x + 0.17 / np.sqrt(2) * (rng.normal(size=x.size) + 1j * rng.normal(size=x.size))
+    p = np.mean(np.abs(x.reshape(-1, n)) ** 2, axis=1)
+    db, on, off = 10 * np.log10(p), -6, -10
+    key, state = [], 0
+    for v in db:
+        state = 1 if v > on else 0 if v < off else state
+        key.append(state)
+    t = np.arange(p.size + 1)
+    fig, axs = plt.subplots(1, 4, figsize=(13.2, 3.1))
+    axs[0].plot(np.arange(x.size) / n, x.real, color=NAVY, lw=1.1)
+    axs[0].axvspan(6, 7, color=PURPLE, alpha=0.25, lw=0)
+    axs[0].text(6.5, 1.42, "N samples", color=PURPLE, ha="center", va="bottom", fontsize=15)
+    axs[1].stairs(p, t, color=NAVY, lw=2.4, baseline=None)
+    axs[1].plot([6, 7], [p[6]] * 2, color=PURPLE, lw=5)
+    axs[1].text(6.5, 1.2, "one output", color=PURPLE, ha="center", va="bottom", fontsize=15)
+    axs[2].stairs(db, t, color=NAVY, lw=2.4, baseline=None)
+    axs[2].axhline(on, color=PURPLE, lw=2, ls=(0, (5, 3))); axs[2].axhline(off, color=TEAL, lw=2, ls=(0, (5, 3)))
+    axs[2].text(24.4, on, "on", color=PURPLE, va="center", fontsize=15)
+    axs[2].text(24.4, off, "off", color=TEAL, va="center", fontsize=15)
+    axs[3].stairs(key, t, color=NAVY, lw=3, baseline=None)
+    lims = [(-1.4, 1.8), (-0.08, 1.45), (-21, 4), (-0.15, 1.45)]
+    for ax, name, lim in zip(axs, ("samples in", "average power", "power (dB)", "key"), lims):
+        ax.set_xlim(0, 24); ax.set_ylim(*lim); ax.set_xticks([]); ax.set_yticks([])
+        ax.set_xlabel(name, fontsize=17)
+    axs[1].set_yticks([0, 1]); axs[2].set_yticks([0, -10, -20]); axs[3].set_yticks([0, 1])
+    fig.tight_layout(w_pad=1.6)
     write("L11-energy-steps", fig)
+
+
+def reshape_rows():
+    """The stream, the n rows of N samples reshape makes of it, and one output a row."""
+    fig, ax = canvas(6.2, 4.7)
+    c, x0, ncol = 0.36, 0.1, 8
+    shade = [PURPLE, TEAL, NAVY]
+    ax.text(x0, 4.5, "samples in", color=INK, fontsize=16, va="center")
+    s = 0.245
+    for i in range(24):
+        ax.add_patch(Rectangle((x0 + i * s, 3.9), s * 0.9, 0.3, fc=shade[i // ncol], ec="none"))
+    ax.text(x0 + 1.45, 2.95, "N samples a row", color=INK, fontsize=16, ha="center", va="center")
+    ax.text(5.0, 2.95, "one output a row", color=INK, fontsize=16, ha="center", va="center")
+    arrow(ax, (x0 + 1.45, 3.75), (x0 + 1.45, 3.25))
+    for r in range(3):
+        y = 2.2 - 0.72 * r
+        for i in range(ncol):
+            ax.add_patch(Rectangle((x0 + i * c, y), c * 0.88, 0.45, fc=shade[r], ec="none"))
+        arrow(ax, (x0 + ncol * c + 0.1, y + 0.225), (4.6, y + 0.225))
+        ax.text(3.8, y + 0.45, "average", color=GRAY, fontsize=14, ha="center", va="center")
+        ax.add_patch(Rectangle((4.72, y), 0.56, 0.45, fc=shade[r], ec="none"))
+    ax.text(x0, 0.28, "n rows", color=INK, fontsize=16, va="center")
+    ax.text(5.0, 0.28, "n outputs", color=INK, fontsize=16, ha="center", va="center")
+    write("L11-reshape", fig)
+
+
+def hysteresis_test():
+    p = np.array([-30, -19, -21, -22, -24, -21, -19, -25])
+    key = [0, 1, 1, 1, 0, 0, 1, 0]
+    fig, (a, b) = plt.subplots(2, 1, figsize=(6.2, 5.0), height_ratios=[2.6, 1], sharex=True)
+    for lvl, col, name in ((-20, PURPLE, "on"), (-23, TEAL, "off")):
+        a.axhline(lvl, color=col, lw=2, ls=(0, (5, 3)))
+        a.text(8.05, lvl, f"{name}\n{lvl}".replace("-", "\u2212"), color=col, va="center", fontsize=15)
+    a.plot(np.arange(8) + 0.35, p, "o", color=NAVY, ms=11)
+    for i, v in enumerate(p):
+        a.text(i + 0.49, v, str(v).replace("-", "\u2212"), color=NAVY, ha="left", va="center", fontsize=14)
+    a.set_ylim(-31.5, -16.5); a.set_yticks([]); a.set_ylabel("power (dB)", fontsize=16)
+    b.stairs(key, np.arange(9), color=NAVY, lw=3, baseline=None)
+    b.set_ylim(-0.2, 1.75); b.set_yticks([0, 1]); b.set_ylabel("key", fontsize=16)
+    b.set_xlim(0, 8); b.set_xticks([]); b.set_xlabel("output, 1 to 8", fontsize=16)
+    fig.tight_layout()
+    write("L11-hysteresis", fig)
 
 
 def module_zip():
@@ -163,27 +254,19 @@ def module_zip():
 def key_timing():
     pat = [1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0]
     key = np.repeat(pat, 60)
-    n = np.arange(key.size)
-    fig, ax = plt.subplots(figsize=(8.6, 2.9))
-    ax.step(n, key, where="post", color=NAVY, lw=1.8)
-    ax.set_ylim(-0.95, 1.85)
-    ax.set_xlim(-10, key.size + 10)
-    ax.set_yticks([0, 1])
-    ax.set_xlabel("key sample (1000 per second)")
-    ax.set_ylabel("key")
+    fig, ax = plt.subplots(figsize=(12.4, 3.5))
+    ax.stairs(key, np.arange(key.size + 1), color=NAVY, lw=2.6, baseline=None)
+    ax.set_ylim(-1.15, 1.95); ax.set_xlim(-10, key.size + 10)
+    ax.set_yticks([0, 1]); ax.set_xlabel("key sample (1000 per second)", fontsize=16); ax.set_ylabel("key", fontsize=16)
     edges = np.flatnonzero(np.diff(np.r_[0, key, 0]))
     for a, b in zip(edges[::2], edges[1::2]):
-        w = b - a
-        col = AMBER if w > 120 else GRAY
-        ax.annotate("", (a, 1.18), (b, 1.18), arrowprops=dict(arrowstyle="<->", color=col, lw=1))
-        ax.text((a + b) / 2, 1.34, f"{w}", ha="center", va="bottom", fontsize=10, color=col, fontweight="bold")
-    ax.text(key.size + 5, 1.62, "samples in each mark", ha="right", va="bottom", fontsize=9.5, color=GRAY)
-    ax.annotate("", (480, -0.45), (600, -0.45), arrowprops=dict(arrowstyle="|-|", color=RED, lw=1.2))
-    ax.text(615, -0.45, "boundary: 120 samples; shorter is a dit, longer a dah", ha="left", va="center",
-            fontsize=9.5, color=RED)
-    ax.axvline(330, color=GREEN, lw=1.2, ls=(0, (4, 3)))
-    ax.text(340, -0.78, "a call of work() ends here; self.run = 90 carries to the next call", ha="left",
-            va="center", fontsize=9.5, color=GREEN)
+        col = PURPLE if b - a > 120 else TEAL
+        ax.annotate("", (a, 1.2), (b, 1.2), arrowprops=dict(arrowstyle="<->", color=col, lw=1.8, shrinkA=0, shrinkB=0))
+        ax.text((a + b) / 2, 1.34, f"{b - a}", ha="center", va="bottom", fontsize=18, color=col)
+    ax.annotate("", (600, -0.42), (720, -0.42), arrowprops=dict(arrowstyle="|-|", color=INK, lw=1.8, shrinkA=0, shrinkB=0))
+    ax.text(740, -0.42, "boundary, 120", ha="left", va="center", fontsize=16, color=INK)
+    ax.plot([330, 330], [-0.75, 1.12], color=BLUE, lw=2, ls=(0, (4, 3)))
+    ax.text(330, -0.95, "one call of work() ends, self.run = 90", ha="center", va="center", fontsize=16, color=BLUE)
     write("L11-key-timing", fig)
 
 
@@ -195,7 +278,7 @@ def lab_tree():
         (1, "python/l11lab/", INK, ""),
         (2, "key_decoder.py", NAVY, "Step 10: your class, renamed key_decoder"),
         (2, "qa_key_decoder.py", NAVY, "Step 12: your unit test"),
-        (2, "CMakeLists.txt", AMBER, "Step 10: gr_python_install lists key_decoder.py"),
+        (2, "CMakeLists.txt", PURPLE, "Step 10: gr_python_install lists key_decoder.py"),
         (1, "build/", GRAY, "Step 13: cmake, ctest, install"),
     ]
     fig, ax = plt.subplots(figsize=(8.4, 2.9))
@@ -209,10 +292,10 @@ def lab_tree():
         if ind:
             ax.plot([x - 0.3, x - 0.3, x - 0.08], [y + 0.5, y, y], color=RULE, lw=1.2)
         ax.text(x, y, name, ha="left", va="center", family=MONO, fontsize=10.5, color=col,
-                fontweight="bold" if col in (NAVY, AMBER) else "normal")
+                fontweight="bold" if col in (NAVY, PURPLE) else "normal")
         if note:
-            ax.text(5.0, y, note, ha="left", va="center", fontsize=10, color=AMBER if col == AMBER else GRAY)
-    fig.savefig(ROOT / "book/extras/viz/img/L11-lab-tree.png", dpi=110, bbox_inches="tight", facecolor="white")
+            ax.text(5.0, y, note, ha="left", va="center", fontsize=10, color=PURPLE if col == PURPLE else GRAY)
+    fig.savefig(OUT / "L11-lab-tree.png", dpi=110, bbox_inches="tight", facecolor="white")
     write("L11-lab-tree", fig)
 
 
@@ -235,13 +318,11 @@ def big_picture():
 if __name__ == "__main__":
     import sys
     if "--lab" in sys.argv:
-        key_timing()
         lab_tree()
         raise SystemExit
     if "--big-picture" in sys.argv:
         big_picture()
         raise SystemExit
-    oot_tree()
-    block_types()
-    energy_steps()
-    module_zip()
+    for f in (where_code_lives, oot_tree, block_types, energy_steps, reshape_rows, hysteresis_test, key_timing,
+              module_zip):
+        f()
