@@ -193,6 +193,26 @@ def l05():
     save(fig, "L05-hero.svg")
 
 
+def l08():
+    """Lesson 8, FSK: a pattern of bits, and under it the wave that sends them,
+    which turns fast for each 1 and slowly for each 0."""
+    bits = [1, 0, 1, 1, 0, 0, 1]
+    fig, ax = plt.subplots(figsize=(7.4, 5.2))
+    ax.axis("off")
+    n = 240
+    for i, b in enumerate(bits):
+        col = PURPLE if b else TEAL
+        if i and b != bits[i - 1]:
+            ax.plot([i, i], [4.0, 5.6], color=to_rgba(BLUE, 0.45), lw=3)
+        ax.plot([i, i + 1], [5.6 if b else 4.0] * 2, color=col, lw=9, solid_capstyle="round")
+        x = np.linspace(0, 1, n)
+        ax.plot(i + x, 1.35 + 1.3 * np.sin(2 * np.pi * (4 if b else 2) * x), color=col, lw=6, solid_capstyle="round")
+        if i:
+            ax.plot([i, i], [2.9, 3.75], color=to_rgba(BLUE, 0.35), lw=2, ls=(0, (2, 2.5)))
+    ax.set_xlim(-0.15, 7.15); ax.set_ylim(-0.2, 5.9)
+    save(fig, "L08-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}
