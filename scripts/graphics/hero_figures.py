@@ -250,6 +250,31 @@ def l08():
     save(fig, "L08-hero.svg")
 
 
+def l11():
+    """Lesson 11, a block of our own: bursts of a keyed carrier go in, and a
+    clean on-off key comes out."""
+    fig, ax = plt.subplots(figsize=(7.6, 5.0))
+    ax.set_aspect("equal"); ax.axis("off")
+    bx, w, h, y0 = 5.0, 3.2, 3.6, 2.5
+    x = np.linspace(0, bx - 0.35, 1500)
+    on = (x < 0.75) | ((x > 1.45) & (x < 3.55)) | (x > 4.2)
+    rng = np.random.default_rng(11)
+    ax.plot(x, y0 + on * 1.35 * np.sin(2 * np.pi * 4.2 * x) + 0.05 * rng.normal(size=x.size),
+            color=BLUE, lw=4, solid_joinstyle="round")
+    ax.add_patch(FancyBboxPatch((bx, y0 - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.4",
+                                fc=to_rgba(PURPLE, 0.14), ec=PURPLE, lw=8))
+    # inside the block: a power trace that crosses one level
+    u = np.linspace(0, 1, 200)
+    ax.plot(bx + 0.5 + 2.2 * u, y0 - 1.0 + 2.1 / (1 + np.exp(-18 * (u - 0.5))), color=PURPLE, lw=7, solid_capstyle="round")
+    ax.plot([bx + 0.5, bx + w - 0.5], [y0 + 0.05] * 2, color=to_rgba(PURPLE, 0.55), lw=3.5, ls=(0, (2, 1.6)))
+    k0 = bx + w + 0.35                             # the key
+    kx = np.array([0, 0.75, 0.75, 1.45, 1.45, 3.55, 3.55, 4.2, 4.2, 4.7])
+    ky = np.array([1, 1, 0, 0, 1, 1, 0, 0, 1, 1])
+    ax.plot(k0 + kx, y0 - 1.1 + 2.2 * ky, color=TEAL, lw=8, solid_capstyle="round", solid_joinstyle="round")
+    ax.set_xlim(-0.1, k0 + 4.85); ax.set_ylim(0.3, 4.7)
+    save(fig, "L11-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}

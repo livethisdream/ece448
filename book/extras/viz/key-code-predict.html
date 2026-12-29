@@ -6,7 +6,7 @@
 <title>Predict where the bit is and which length is a 0</title>
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
-          --ink:#15202b; --ink3:#5b6573; --amber:#8a5a00; --red:#b01e24; }
+          --ink:#15202b; --ink3:#5b6573; --purple:#8e3a80; --teal:#0b6b7d; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -18,7 +18,7 @@
   .seg { display:flex; gap:4px; justify-content:flex-end; flex-wrap:wrap; }
   .seg button { font:inherit; font-size:11.5px; font-weight:600; color:var(--navy); background:#fff; border:1px solid var(--edge2); border-radius:14px; padding:3px 10px; cursor:pointer; }
   .seg button[aria-pressed="true"] { background:var(--navy); color:#fff; border-color:var(--navy); }
-  #part button[aria-pressed="true"], #guess button[aria-pressed="true"] { background:var(--amber); border-color:var(--amber); }
+  #part button[aria-pressed="true"], #guess button[aria-pressed="true"] { background:var(--purple); border-color:var(--purple); }
   .show { font:700 12px 'Inter',system-ui,sans-serif; text-transform:uppercase; letter-spacing:0.05em;
           height:30px; padding:0 14px; border-radius:5px; cursor:pointer;
           border:1px solid var(--navy); background:var(--navy); color:#fff; }
@@ -30,8 +30,8 @@
         border:1px solid var(--edge2); border-radius:6px; background:#eef4fa; }
   .ro .k { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink3); white-space:nowrap; overflow:hidden; max-width:100%; }
   .ro .v { font-size:14px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--navy); }
-  .ro.p .v { color:var(--amber); }
-  .ro.a .v { color:var(--red); }
+  .ro.p .v { color:var(--purple); }
+  .ro.a .v { color:var(--teal); }
 </style>
 </head>
 <body>
@@ -79,7 +79,7 @@
 // Prediction first: the bits stay hidden until the cadet makes both choices and
 // presses Show. Changing the key or either choice hides them again.
 const SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', red:'#b01e24', amber:'#8a5a00', grid:'#e6eef6', axis:'#8a929c', ink:'#15202b', ink3:'#5b6573', band:'#fbe9d0' };
+const C = { navy:'#004a85', teal:'#0b6b7d', grid:'#e6eef6', axis:'#8a929c', ink:'#15202b', ink3:'#5b6573', band:'#d9ecef' };
 const EX = [ { text:'Ok', part:'mark', zero:'long' }, { text:'Up', part:'space', zero:'short' },
              { text:'Go', part:'mark', zero:'short' }, { text:'Hi', part:'space', zero:'long' } ];
 const LONG = 2.4;
@@ -150,7 +150,7 @@ function draw(){
     bitAt.forEach(([m0, n], i) => {
       const cx = xu(m0 + n/2);
       if (i % 8 === 0){ ctx.fillStyle = C.band; ctx.fillRect(xu(m0) - 2, top - 2, xu(m0 + n) - xu(m0) + 4, by - top + 10); }
-      stext(b[i], cx, by, fs + 1, i % 8 === 0 ? C.red : C.ink, 'center', i % 8 === 0);
+      stext(b[i], cx, by, fs + 1, i % 8 === 0 ? C.teal : C.ink, 'center', i % 8 === 0);
     });
     for (let k = 0; k < bitAt.length/8; k++){
       const a = bitAt[8*k][0], z = bitAt[8*k + 7][0] + bitAt[8*k + 7][1];
