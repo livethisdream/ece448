@@ -6,7 +6,7 @@
 <title>Predict the FSK eye under a frequency offset</title>
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
-          --ink:#15202b; --ink3:#5b6573; --amber:#8a5a00; --red:#b01e24; --band:#eaf2fa; }
+          --ink:#15202b; --ink3:#5b6573; --purple:#8e3a80; --teal:#0b6b7d; --band:#eaf2fa; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -18,8 +18,8 @@
   .ctl label, .ctl .lab { font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink3); font-weight:700; white-space:nowrap; }
   .ctl .val { color:var(--navy); font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
   .ctl input[type=range] { grid-column:1 / span 2; width:100%; margin:0; accent-color:var(--mid); }
-  .ctl.pred input[type=range] { accent-color:var(--amber); }
-  .ctl.pred .val { color:var(--amber); }
+  .ctl.pred input[type=range] { accent-color:var(--purple); }
+  .ctl.pred .val { color:var(--purple); }
   /* Before a guess the slider is faint, so its resting place does not suggest an answer. */
   .ctl.pred.open input[type=range] { opacity:0.35; }
   .seg { display:flex; gap:4px; justify-content:flex-end; flex-wrap:wrap; }
@@ -36,8 +36,8 @@
         border:1px solid var(--edge2); border-radius:6px; background:#eef4fa; }
   .ro .k { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink3); white-space:nowrap; overflow:hidden; max-width:100%; }
   .ro .v { font-size:14px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--navy); }
-  .ro.p .v { color:var(--amber); }
-  .ro.a .v { color:var(--red); }
+  .ro.p .v { color:var(--purple); }
+  .ro.a .v { color:var(--teal); }
 </style>
 </head>
 <body>
@@ -80,9 +80,10 @@
 // 1.2 to 1.6 times the recording's deviation.
 //
 // Prediction first: the eye stays hidden until the cadet moves the prediction
-// slider and presses Show. Any change hides it again.
+// slider and presses Show. Any change hides it again. Purple is the prediction,
+// teal the eye with the offset, and the gray dashes the levels with none.
 const SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', red:'#b01e24', amber:'#8a5a00', grid:'#e6eef6', axis:'#8a929c', ink:'#15202b', ink3:'#5b6573' };
+const C = { navy:'#004a85', purple:'#8e3a80', teal:'#0b6b7d', grid:'#e6eef6', axis:'#8a929c', ink:'#15202b', ink3:'#5b6573' };
 const state = { dev: 1250, off: 350, pred: -1, committed: false, shown: false };
 const lower = () => -1 + state.off/state.dev;
 const m = '−', f2 = v => (v < -0.004 ? m : '') + Math.abs(v).toFixed(2);
@@ -133,17 +134,17 @@ function draw(){
   stext('bit end', xv(1), bot + 11, fs, C.ink3, 'center');
   stext('slicer threshold', mL + pw - 4, yv(0) - 8, fs, C.ink3, 'right');
   // The levels with no offset, for reference.
-  ctx.strokeStyle = C.navy; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
+  ctx.strokeStyle = C.axis; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
   [1, -1].forEach(v => { ctx.beginPath(); ctx.moveTo(mL, yv(v)); ctx.lineTo(mL + pw, yv(v)); ctx.stroke(); });
   ctx.setLineDash([]);
   if (state.committed){
-    ctx.strokeStyle = C.amber; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = C.purple; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
     ctx.beginPath(); ctx.moveTo(mL, yv(state.pred)); ctx.lineTo(mL + pw, yv(state.pred)); ctx.stroke();
     ctx.setLineDash([]);
   }
   if (state.shown){
     const s = state.off/state.dev;
-    ctx.strokeStyle = 'rgba(176,30,36,0.35)'; ctx.lineWidth = 1.3;
+    ctx.strokeStyle = 'rgba(11,107,125,0.4)'; ctx.lineWidth = 1.3;
     TRACES.forEach(tr => {
       ctx.beginPath();
       for (let i = 0; i <= 40; i++){
