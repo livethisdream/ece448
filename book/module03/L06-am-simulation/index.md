@@ -211,7 +211,9 @@ $$1 + 1.4(-0.91) = -0.27$$
 
 and Abs returns 0.27.
 
-Drag $m$ slowly from 0.5 to 1.4 with the audio on. Watch for the red trace to split from the envelope, listen for the tones to turn harsh, and watch new lines appear on the frequency sink, spreading into the neighboring channel. That is why AM transmitters keep $m$ below 1.
+Drag $m$ slowly from 0.5 to 1.4 with the audio on. Watch for the red trace to split from the envelope, and listen for the tones to turn harsh. The frequency sink still shows the same five lines, with taller sidebands, because our Multiply block can multiply by a negative number.
+
+Many real AM transmitters cannot. When the bracket goes negative, the carrier shuts off instead, and that clipping makes new lines that spread into the neighboring channel. That is why AM transmitters keep $m$ below 1.
 ::::
 
 ::::{frame} DSB-SC Drops the Carrier
