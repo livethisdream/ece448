@@ -183,7 +183,7 @@ A flag without its writeup does not count. Partial work on an unsolved challenge
 
 - <a class="doc-link" href="../../grc/MT-foxhunt.grc" download>MT-foxhunt.grc</a>: the fox-hunt receiver. It needs a PlutoSDR in extended-frequency mode, so it was compiled under GNU Radio 3.10 but not run here on a radio.
 - I release the CTF recordings when the midterm opens. GRC 3.10 marks the SigMF Source (Minimal) block as deprecated and warns when the flowgraph loads; the warning is harmless.
-- The L7 Lab page shows how to play a `.sigmf-data` file through a File Source; the SigMF Source (Minimal) does the same and reads the sample rate for you.
+- The L7 Lab page shows how to play a `.sigmf-data` file through a File Source; the SigMF Source (Minimal) does the same, and with either one you type in the sample rate from the `.sigmf-meta`.
 ::::
 
 ::::{frame} What's Next

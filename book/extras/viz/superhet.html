@@ -50,7 +50,7 @@
 <script>
 'use strict';
 // Frequencies in MHz, levels in dB on an arbitrary relative scale. The
-// numbers are the classic broadcast FM superhet: wanted station 100.3 MHz,
+// numbers are the classic broadcast FM superhet: desired station 100.3 MHz,
 // IF 10.7 MHz, high-side LO at 111.0 MHz, and so an image at 111.0 + 10.7 =
 // 121.7 MHz. The gains, losses, and filter shapes are illustrative, chosen
 // so each effect is visible; they are not any one radio's.
@@ -114,7 +114,7 @@ function buildRX(off) {
   const s8 = op.gain(s7, 0, -100);
   return [
     { name: 'Antenna', sub: '', view: RF, S: s0, at: 'at the antenna',
-      text: 'The antenna picks up every station at once: the wanted 100.3 MHz, a stronger neighbor at 100.7 MHz, and a strong station at 121.7 MHz.' },
+      text: 'The antenna picks up every station at once: the desired 100.3 MHz, a stronger neighbor at 100.7 MHz, and a strong station at 121.7 MHz.' },
     { name: 'Preselector', sub: off ? 'off' : '88–108 MHz', view: RF, S: s1, filt: off ? null : pre, dim: off, bad: off,
       text: off ? 'Preselector off: the 121.7 MHz station passes at full strength. Watch where it lands after the mixer.'
                 : 'The preselector passes the FM band and knocks the 121.7 MHz image station down before it reaches the mixer.' },
@@ -135,7 +135,7 @@ function buildRX(off) {
     { name: 'Low-pass', sub: 'one channel', view: [-1, 1], S: s7, filt: lp, bad: off,
       text: 'The low-pass filters keep the channel around 0 Hz and remove the −21.4 MHz sum product.' },
     { name: 'ADC', sub: 'to GNU Radio', view: [-1, 1], S: s8, bad: off,
-      text: off ? 'GNU Radio gets the wanted station and the image on top of each other, and nothing downstream can separate them.'
+      text: off ? 'GNU Radio gets the desired station and the image on top of each other, and nothing downstream can separate them.'
                 : 'The ADCs turn I and Q into samples for GNU Radio: one channel, centered at 0 Hz.' },
   ];
 }
@@ -177,7 +177,7 @@ const C = { navy:'#004a85', mid:'#0067b9', purple:'#8e3a80', teal:'#0b6b7d', rul
             bg:'#eef4fa', edge2:'#b9d2e5' };
 // Purple marks what does not belong (the image, an unwanted product), and teal
 // marks the LO, the same as the lesson's mixer figures.
-const KIND = { want: { col: C.navy, role: 'wanted' }, adj: { col: '#5b8fbf', role: 'neighbor' },
+const KIND = { want: { col: C.navy, role: 'desired' }, adj: { col: '#5b8fbf', role: 'neighbor' },
                img: { col: C.purple, role: 'image' }, unw: { col: C.purple, role: 'unwanted' },
                sum: { col: '#8d97a3', role: 'sum' }, lo: { col: C.teal, role: 'LO leak' },
                other: { col: '#8d97a3', role: 'copy' } };
@@ -316,7 +316,7 @@ function drawSpec(S) {
     txt(ctx, S.lo1[1], x + (x > w * 0.75 ? -4 : 4), top + 8, 10, C.teal, x > w * 0.75 ? 'right' : 'left', true);
     ctx.globalAlpha = 1;
   }
-  // Signals, wanted last so it stays on top unless something sits on it.
+  // Signals, desired last so it stays on top unless something sits on it.
   const order = { sum: 0, other: 0, lo: 1, adj: 2, want: 3, unw: 4, img: 4 };
   const vis = S.sigs.filter(s => shows(S, s))
                     .sort((a, b) => order[a.kind] - order[b.kind]);
