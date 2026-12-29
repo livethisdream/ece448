@@ -104,6 +104,8 @@ lesson order.
 - **Assignments** (Neil, 2026-12-26): "every lesson will bring an assignment
   associated with finishing what we started, or modifying it." It is an
   "Assignment: ..." step frame just before "What's Next"; see `project/ROADMAP.md`.
+  From the L3 and L5 pilot on, it is two Gradescope submissions: *Build*, a
+  file an autograder checks, and *Explain*, two critical thinking questions.
 - **Lab pages** take the shell, the title page, and the colors, and otherwise
   follow the lab rules below.
 

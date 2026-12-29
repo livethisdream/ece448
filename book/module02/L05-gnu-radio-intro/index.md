@@ -553,13 +553,13 @@ Install radioconda and run the three checks in "Verify the Install" before the p
 :::{step} Move both new sliders and watch the two plots.
 :::
 :::{takeaway}
-Turn in your `.grc`, a screenshot that shows two tones, and a few sentences on what you see in time and in frequency.
+Upload your `.grc` to the autograder, then answer two questions about what you saw.
 :::
 
 This assignment finishes the install and changes the flowgraph from class. It needs only your laptop, except for the two PlutoSDR checks. If a check in "Verify the Install" fails, bring your laptop and your Pluto to EI before the lab.
 
 1. **Open the flowgraph.** Open `L05-tone.grc` and use File, Save As to make your own copy. Run it once to see the single tone, then stop it.
-2. **Add two sliders.** Add two QT GUI Range blocks with these settings, and leave everything else at its default. They appear below the plots when you run the flowgraph.
+2. **Add two sliders.** Add two QT GUI Range blocks with these settings, and leave everything else at its default. They appear below the plots when you run the flowgraph. Type each ID exactly as shown, because the autograder turns your sliders by name.
 
    | Setting | First new slider | Second new slider |
    | :-- | :-- | :-- |
@@ -573,16 +573,15 @@ This assignment finishes the install and changes the flowgraph from class. It ne
 3. **Add the source.** Add a second Signal Source: output type complex, sample rate `samp_rate`, waveform Cosine, frequency `freq2`, amplitude `amp2`.
 4. **Add the tones.** Add an Add block, from Math Operators in the block library, with IO Type complex and 2 inputs. Click the wire from the first Signal Source to the Throttle and press Delete. Connect each source to one input of the Add block, and the Add block to the Throttle. Every arrow should be black.
 5. **Make room on the time plot.** The sum of two tones can reach an amplitude of 2, so set the QT GUI Time Sink's Y min to $-2$ and Y max to 2.
-6. **Run it.** Leave the first tone at 1 kHz. Take one screenshot of the running window that shows both tones, with your sliders in view.
+6. **Run it.** Leave the first tone at 1 kHz, and find both tones on the frequency plot.
 7. **Turn the sliders.** Move the second tone's frequency to both sides of 0, then lower its amplitude toward 0 a step at a time.
 
-Then write a few sentences for each question:
+The assignment is two submissions on Gradescope:
 
-- What does the time plot look like with two tones in it, and what does each new slider change there?
-- What does the frequency plot show for each tone, and what does each new slider change there?
-- Which plot would you use to count the tones in an unknown signal, and why?
-
-Include a documentation statement.
+1. **Build** (30 points). Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, turns your sliders, and tells you which tones it measured. Submit as many times as you like before the deadline.
+2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
+   - You set a tone to +5 kHz, but the spike is at $-5$ kHz. What could cause that, and how would you check?
+   - An unknown signal could hold one tone or several. Which of the two plots would you use to count them, and what could make that plot give you the wrong count?
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraph and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 ::::
