@@ -241,6 +241,14 @@ title may make the point the way the example deck's do: "yes, but in plain
 English"). It is a short sentence a person would say, with the fact in it
 and no flourish.
 
+Keep it short, about 30 characters or fewer (Neil, 2026-12-29, on L12: "Lots of
+titles in that lesson are too long"). If the point does not fit, name the subject
+and put the point in the takeaway.
+
+> **Before:** Noise Raises the Space Level, So We Raise the Threshold
+>
+> **After:** Raise the Threshold with Noise
+
 > **Before:** The Lumped-Element Section
 >
 > **After:** Four Elements Model One Short Section
