@@ -7,7 +7,7 @@
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
           --ink:#15202b; --ink3:#5b6573;
-          --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --purple:#8e3a80; --teal:#0b6b7d; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   .plots { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:10px; }
@@ -58,7 +58,7 @@
 // amplitudes J_n(beta), beta = deviation / fm. Frequencies are offsets from
 // the carrier, in kHz.
 const SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', mid:'#0067b9', red:'#b01e24', amber:'#8a5a00', rule:'#cddce9', ink:'#15202b', ink3:'#5b6573', grn:'#3f7d34', pale:'#eef4fa' };
+const C = { navy:'#004a85', mid:'#0067b9', teal:'#0b6b7d', purple:'#8e3a80', rule:'#cddce9', ink:'#15202b', ink3:'#5b6573', pale:'#eef4fa' };
 const devEl = document.getElementById('dev'), fmEl = document.getElementById('fm');
 devEl.oninput = fmEl.oninput = () => { document.querySelectorAll('#preset button').forEach(b => b.classList.remove('on')); update(); };
 document.querySelectorAll('#preset button').forEach(b => b.onclick = () => {
@@ -111,11 +111,11 @@ function drawSpec(s) {
   const lw = Math.max(1, Math.min(3, (w - mL - mR) / (2 * s.N + 1) * 0.6));
   for (let n = -s.N; n <= s.N; n++) {
     const a = Math.abs(s.J[Math.abs(n)]), f = n * s.fm;
-    ctx.strokeStyle = n === 0 ? C.amber : C.navy; ctx.lineWidth = n === 0 ? Math.max(lw, 2) : lw;
+    ctx.strokeStyle = n === 0 ? C.purple : C.navy; ctx.lineWidth = n === 0 ? Math.max(lw, 2) : lw;
     ctx.beginPath(); ctx.moveTo(X(f), y0); ctx.lineTo(X(f), A(a)); ctx.stroke();
   }
   txt(ctx, 'line amplitude', mL + 2, 10, 11, C.ink3, 'left', true);
-  txt(ctx, 'carrier', w - mR - 2, 10, 11, C.amber, 'right', true);
+  txt(ctx, 'carrier', w - mR - 2, 10, 11, C.purple, 'right', true);
 }
 
 function drawCum(s) {
@@ -131,9 +131,9 @@ function drawCum(s) {
   let p = s.J[0] * s.J[0]; ctx.moveTo(X(0), Y(p));
   for (let n = 1; n <= s.N; n++) { const b = 2 * n * s.fm; ctx.lineTo(X(b), Y(p)); p += 2 * s.J[n] * s.J[n]; ctx.lineTo(X(b), Y(p)); }
   ctx.lineTo(X(B), Y(p)); ctx.stroke();
-  ctx.strokeStyle = C.red; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.4;
+  ctx.strokeStyle = C.teal; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.4;
   ctx.beginPath(); ctx.moveTo(X(2 * s.carson), y0); ctx.lineTo(X(2 * s.carson), top - 6); ctx.stroke(); ctx.setLineDash([]);
-  txt(ctx, 'Carson', X(2 * s.carson) - 3, top - 8 + 4, 10.5, C.red, 'right', true);
+  txt(ctx, 'Carson', X(2 * s.carson) - 3, top - 8 + 4, 10.5, C.teal, 'right', true);
   ctx.strokeStyle = C.ink3; ctx.beginPath(); ctx.moveTo(mL, y0); ctx.lineTo(w - mR, y0); ctx.stroke();
   txt(ctx, '0', X(0), y0 + 13, 11, C.ink3, 'center');
   txt(ctx, (+B.toFixed(1)) + ' kHz', X(B), y0 + 13, 11, C.ink3, 'right');

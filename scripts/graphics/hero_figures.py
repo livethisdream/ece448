@@ -193,6 +193,25 @@ def l05():
     save(fig, "L05-hero.svg")
 
 
+def l07():
+    """Lesson 7, FM: a carrier whose frequency follows a message. The carrier
+    keeps its height; its cycles crowd together (purple) where the message is
+    high and spread apart (teal) where it is low."""
+    from matplotlib.collections import LineCollection
+    from matplotlib.colors import LinearSegmentedColormap
+    fig, ax = plt.subplots(figsize=(7.4, 5.4)); ax.axis("off")
+    t = np.linspace(0, 1, 1601)
+    x = -np.cos(2 * np.pi * 1.5 * t)
+    y = np.cos(2 * np.pi * np.cumsum(13 + 9 * x) / t.size)
+    cm = LinearSegmentedColormap.from_list("f", [TEAL, BLUE, PURPLE])
+    for amp, y0, vals, lw in ((0.62, 2.55, x, 9), (1.25, 0, y, 6.5)):
+        pts = np.column_stack([t * 7.4, y0 + amp * vals])[:, None, :]
+        lc = LineCollection(np.concatenate([pts[:-2:2], pts[2::2]], axis=1), cmap=cm, lw=lw, capstyle="round")
+        lc.set_array(x[:-2:2]); ax.add_collection(lc)
+    ax.set_xlim(-0.1, 7.5); ax.set_ylim(-1.5, 3.4)
+    save(fig, "L07-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}
