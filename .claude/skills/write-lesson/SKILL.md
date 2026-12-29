@@ -102,6 +102,10 @@ Every frame:
   takeaway. L2 and L3 are the worked examples.
 - Show every step of the math the lesson already has, and add no derivation
   (Neil, 2026-12-26).
+- A frame title is short, about 30 characters or fewer: "Raise the Threshold
+  with Noise", not "Noise Raises the Space Level, So We Raise the Threshold"
+  (Neil, 2026-12-29: "Lots of titles in that lesson are too long"). The rest
+  of the thought goes in a step or the takeaway.
 - The title frame holds the title, one sentence on what today is for, and the
   locator `Module N: Name · Lesson N`, with a hero figure on the right
   (`title-art`; `scripts/graphics/hero_figures.py`). No course number, no

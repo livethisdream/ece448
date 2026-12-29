@@ -25,7 +25,7 @@ Module 6: Waveform Applications & RF Reverse Engineering · Lesson 12
 </ol>
 ::::
 
-::::{frame} Send and Receive Morse Code in One Flowgraph
+::::{frame} Send and Receive Morse Code
 :::{present}
 <img src="../../viz/img/L12-link-clean.png"
      alt="Three parts of the L12 link flowgraph running at noise amplitude 1 with a 200 Hz CW filter and a threshold of 0.3: the waterfall shows the keyed carrier as a broken vertical line at plus 5 kHz; the envelope sits near 0.64 during each mark and near 0.04 between them, with the red key trace on top of it; and the Received label repeats USAFA ECE 448"
@@ -45,7 +45,7 @@ The figure is today's flowgraph, `L12-cw-link.grc`, running, with its sliders le
 Lesson 11 showed how to write a custom block. The keyer and the decoder in this flowgraph are two Embedded Python Blocks, and everything between them is standard GNU Radio.
 ::::
 
-::::{frame} CW Is AM with a Message of 0 and 1
+::::{frame} CW Is On-Off AM
 :class: figure-first
 
 :::{present}
@@ -124,7 +124,7 @@ At 20 WPM a dit lasts 60 ms, a dah 180 ms, and PARIS 3.0 s, which is 20 words in
 Our line, `USAFA ECE 448`, is 126 units long with its final word gap, so the link sends it once every 7.56 s at 20 WPM. A word of real text is not exactly 50 units, since E is 1 unit long and 0 is 19, but PARIS is close to the average word of English text.
 ::::
 
-::::{frame} A Morse Keyer Turns Text into 0s and 1s
+::::{frame} The Morse Keyer
 :class: figure-first
 
 :::{present}
@@ -186,7 +186,7 @@ The left panel shows the whole message as marks and spaces, and below it the fir
 :::
 ::::
 
-::::{frame} The Receiver Turns a Keyed Carrier Back into Text
+::::{frame} The CW Receiver
 :class: figure-first
 
 :::{present}
@@ -214,7 +214,7 @@ The rest of the receiver works at audio rates. The product detector makes the ca
 *Follows: GNU Radio wiki, [Frequency Shifting](https://wiki.gnuradio.org/index.php/Frequency_Shifting).*
 ::::
 
-::::{frame} The Product Detector Makes a Tone We Can Hear
+::::{frame} Turn the Carrier into a Tone
 :::{present}
 <img src="../../viz/img/L12-product-detector.svg"
      alt="Three frequency axes. In the received band the carrier is at 5 kHz. After the Xlating filter it is at 0 Hz, in purple, or at 40 Hz, in teal, if we tune 40 Hz low. After the BFO the two are at 700 and 740 Hz, both inside the shaded CW filter from 600 to 800 Hz"
@@ -239,7 +239,7 @@ After the Xlating filter the carrier sits at 0 Hz, which the ear cannot hear. Th
 A tuning error moves the tone. If the receiver tunes 40 Hz below the carrier, the carrier lands at +40 Hz after the Xlating filter and the tone comes out at 740 Hz. The CW filter is centered on 700 Hz, so the tone has to stay inside it, and a narrower filter leaves less room for a tuning error. The Xlating filter's ±600 Hz passband also matters here, because it removes a signal 1.4 kHz below the carrier that would otherwise come out at the same 700 Hz.
 ::::
 
-::::{frame} The Threshold Goes Halfway Between Two Levels
+::::{frame} Set the Threshold Halfway
 :::{present}
 <img src="../../viz/img/L12-threshold.svg"
      alt="The envelope at a noise amplitude of 1 for the last letters of USAFA, near 0.64 in each mark and near 0.04 in each space, with the on level dashed in purple at 0.36 and the off level dashed in teal at 0.24; below it, the key, 1 during each mark"
@@ -264,7 +264,7 @@ $$\frac{0.04 + 0.64}{2} = 0.34$$
 The **Threshold** block outputs 1 when the envelope rises above $1.2 \times$ `thr` and 0 when it falls below $0.8 \times$ `thr`. The gap between the two levels, called **hysteresis**, keeps a noisy envelope that hovers near the threshold from flipping the key back and forth. At a noise amplitude of 1, `thr` = 0.3 works, because both levels sit well inside the gap from 0.04 to 0.64.
 ::::
 
-::::{frame} The Decoder Sorts Marks and Spaces by Length
+::::{frame} The Decoder Measures Length
 :class: figure-first
 
 :::{present}
@@ -289,7 +289,7 @@ The **CW Decoder** measures how long the key stays at each level and converts th
 The windows are wide, so the decoder accepts the uneven timing of a human operator. They also let it copy a sender whose speed differs from its own setting, as long as every mark and space still falls in the right window. The L12 Lab measures how far the speed can drift.
 ::::
 
-::::{frame} Noise Hides the Carrier, but the Filter Still Finds It
+::::{frame} Noise Hides the Carrier
 :::{present}
 <img src="../../viz/img/L12-link-noisy.png"
      alt="The L12 link at noise amplitude 6 with a 200 Hz CW filter and the threshold at 0.47: noise fills the waterfall and hides the carrier, the envelope swings widely but stays higher during the marks, the key trace follows the marks with a few extra pulses, and the Received label reads CE 448 USAFA ECE 448 USAFS ECE 447 USAFA ECE 448 USAFA ECE 4, with two wrong characters"
@@ -308,7 +308,7 @@ Noise split the dah of an A into two dits, which spells S. It shortened a dah of
 The noise slider sets the amplitude of the complex noise the channel adds across the whole 32 kHz band. At 6, the noise reaches the top of the waterfall's color scale and hides the carrier there, but the CW filter still separates the carrier from most of the noise, and the envelope stays higher during marks than between them. With the threshold at 0.47, which the next frame explains, the receiver in the figure copies most of the message. Each wrong letter comes from a mark that noise splits, shortens, or invents: here a dah broke into two dits (A read as S) and another shrank to a dit (8 read as 7). Over a longer run, a wrong letter turns up every line or so.
 ::::
 
-::::{frame} Noise Raises the Space Level, So We Raise the Threshold
+::::{frame} Raise the Threshold with Noise
 :class: compare
 
 :::{step} At a noise amplitude of 6 the space level is about 0.26. A threshold of 0.3 is too close to it.
@@ -332,7 +332,7 @@ $$\frac{0.26 + 0.68}{2} = 0.47$$
 A real decoder tracks the two levels and moves its threshold automatically; in the lab you set it by eye from the envelope plot.
 ::::
 
-::::{frame} A Narrower Filter Passes Less Noise
+::::{frame} Narrow the Filter
 :class: compare
 
 :::{step} With a 1 kHz filter, the space level rises to about 0.57 and the marks are at 0.83. Much of the text breaks.
@@ -370,7 +370,7 @@ We ran the link headless, without the Throttle, on long runs of random five-lett
 Every column breaks the same way as the noise rises, and the narrower the filter, the later it breaks. That is Lesson 2's point: the noise that reaches the detector grows with the bandwidth. The threshold matters as much as the filter. Left at 0.3, the 200 Hz receiver garbled many letters at a noise amplitude of 5 and most of them at 6.
 ::::
 
-::::{frame} The L12 Lab Sends CW Through a PlutoSDR
+::::{frame} CW Through a PlutoSDR
 :class: figure-first
 
 :::{present}
@@ -392,7 +392,7 @@ In class we transmit only into a cable, into a shielded enclosure, or at very lo
 The figure shows only the blocks that replace the simulated channel, and moves them closer together. The rest of the flowgraph is the keyer and the receiver from class.
 ::::
 
-::::{frame} A VOR Sends Its Name in Morse Code
+::::{frame} A VOR Sends Morse Code
 :::{present}
 <img src="../../viz/img/L12-vor-waterfall.svg"
      alt="A simulated channel waterfall of a VOR: a steady carrier at the center, and the letters ECE as short dashes 1020 Hz either side of it. The figure is labeled Simulated"
