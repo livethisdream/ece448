@@ -324,6 +324,33 @@ def l11():
     save(fig, "L11-hero.svg")
 
 
+def l12():
+    """Lesson 12, CW: a band full of Morse stations on a waterfall, each one a
+    broken line at its own frequency, and two of them picked out."""
+    code = {"U": "..-", "S": "...", "A": ".-", "F": "..-.", "E": ".", "C": "-.-.", "4": "....-", "8": "---..",
+            "Q": "--.-", "D": "-..", "R": ".-.", "K": "-.-", "N": "-.", "T": "-", "O": "---"}
+    fig, ax = plt.subplots(figsize=(7.2, 5.6)); ax.axis("off")
+    rows = [("CQ DE", 3.0, 0.35), ("USAFA", 0.0, None), ("SKED", 1.6, 0.5), ("ECE 448", 2.2, None),
+            ("QRT", 0.6, 0.28), ("QSO", 4.0, 0.42)]
+    cols = {1: PURPLE, 3: TEAL}
+    for k, (msg, y0, fade) in enumerate(rows):
+        y = -y0
+        while y < 30:
+            for c in msg + " ":
+                if c == " ":
+                    y += 4
+                    continue
+                for s in code[c]:
+                    n = 1 if s == "." else 3
+                    if y >= 0 and y + n <= 30:
+                        ax.plot([k, k], [y + 0.48, y + n - 0.48], lw=13, solid_capstyle="round",
+                                color=cols.get(k) or to_rgba(BLUE, fade))
+                    y += n + 1
+                y += 2
+    ax.set_xlim(-0.4, 5.4); ax.set_ylim(-0.8, 30.6)
+    save(fig, "L12-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}

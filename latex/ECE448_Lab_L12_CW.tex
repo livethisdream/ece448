@@ -123,7 +123,7 @@ GNU Radio and decode a received CW stream.}
 \vspace{2pt}
 
 This packet is the L\labLesson\ Lab, in three parts, and you turn it in once, complete,
-before Lesson 13. Do \textbf{Part 1} on your own before the lab period: run the link
+before Lesson 13. Do \textbf{Part 1} on your own before the lab period: run your link
 flowgraph, watch what noise does to it, and work out the timing and settings the bench
 uses. \textbf{Part 2} is
 your own measurements, recorded in class: Questions 3 to 5 on your own laptop, and
@@ -148,7 +148,9 @@ run the PlutoSDR flowgraph only in simulation, so Question 6 is its first run on
 hardware.
 
 The flowgraphs are on the L12 lesson page, \texttt{L12-cw-tx.grc} and
-\texttt{L12-cw-link.grc}, and on the L12 Lab page, \texttt{L12-cw-pluto.grc}. Every
+\texttt{L12-cw-link.grc}, and on the L12 Lab page, \texttt{L12-cw-pluto.grc}. The CW
+Decoder in the last two is empty, and this lab uses the one you wrote for the
+Lesson 12 assignment. Every
 number below assumes their settings: the keyed carrier at 5 kHz in a 32 kHz band,
 a 700 Hz BFO, 5 ms edges, and the default message
 \texttt{USAFA ECE 448}.
@@ -158,7 +160,7 @@ a 700 Hz BFO, 5 ms edges, and the default message
 \fullwidth{\large\textbf{Part 1: Pre-Lab} \normalsize(individual, before the lab period)}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\question \textbf{Run the link.} Open \texttt{L12-cw-link.grc} in GRC and run it
+\question \textbf{Run the link.} Open your \texttt{L12-cw-link.grc}, with your decoder in it, in GRC and run it
 with every slider at its default.
 
 \begin{parts}
@@ -283,7 +285,7 @@ list from Question 2(b) in the Vector Source.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 \question \textbf{The receiver in noise.} Follow the lab page's steps for
-\texttt{L12-cw-link.grc}. At each setting, set the threshold halfway between the space
+your \texttt{L12-cw-link.grc}. At each setting, set the threshold halfway between the space
 and mark levels you read on the envelope plot, wait for three new repeats of the
 message, and count the wrong, missing, and extra characters among those 39.
 
@@ -352,8 +354,8 @@ amplitude at 1, the 200 Hz filter, and the threshold at 0.3.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 \question \textbf{CW on a PlutoSDR.} At a PlutoSDR station, with your team, follow the
-lab page's steps: connect the Pluto's TX port to its RX port with the cable, check the Pluto with \texttt{iio\_info -s}, and run
-\texttt{L12-cw-pluto.grc}. The transmitter and receiver share the Pluto's clock, so
+lab page's steps: connect the Pluto's TX port to its RX port with the cable, check the Pluto with \texttt{iio\_info -s}, paste your
+decoder into the CW Decoder block of \texttt{L12-cw-pluto.grc}, and run it. The transmitter and receiver share the Pluto's clock, so
 the carrier should arrive close to +5 kHz. When you finish, stop the flowgraph and
 unplug the Pluto before you disconnect the cable.
 
