@@ -562,27 +562,26 @@ Run `L07-fm-test-tx.grc` and `L07-am-test-tx.grc` once before the period too, as
 :::{step} Run it with headphones, and listen to one ear at a time.
 :::
 :::{takeaway}
-Turn in your `.grc`, a screenshot of your canvas and running window, and a few sentences on each question.
+Upload your `.grc` to the autograder, then answer two questions about what you heard and saw.
 :::
 
 This assignment changes the receiver from class so that it receives both stations of the test file at the same time, one in each ear. It needs your laptop and headphones, and no radio.
 
 1. **Make the recording.** Put `L07-fm-test-tx.grc` and `L07-wbfm-rx.grc` in one folder. Run `L07-fm-test-tx.grc` once if you have not already. It stops on its own and leaves `L07-fm-test.sigmf-data`, 76.8 MB, in that folder.
 2. **Copy the receiver.** Open `L07-wbfm-rx.grc` and use File, Save As to save your own copy in the same folder. Run it, check that you hear station 100.3 MHz, and stop it.
-3. **Add a second station setting.** Add a QT GUI Entry with ID `station2_mhz`, Type Float, Label Station 2 (MHz), and Default Value 99.5.
+3. **Add a second station setting.** Add a QT GUI Entry with ID `station2_mhz`, Type Float, Label Station 2 (MHz), and Default Value 99.5. Type the ID exactly as shown, and leave the ID `station_mhz` as it is, because the autograder sets both stations by name. If you copy the class box, clear its **GUI Hint**, because GRC refuses two controls in the same place.
 4. **Copy blocks.** Decide which blocks the second station needs one of its own, and which the two stations can share. To copy several blocks, drag a box around them on the canvas, press Ctrl+C, and press Ctrl+V. The copies keep the wires between them. They can land on top of other blocks, so drag them to open space before you click anything else.
 5. **Tune the second chain.** Connect the source to it, and change the one setting that decides which station it receives.
 6. **Send each station to its own ear.** Open the Audio Sink and set Num Inputs to 2. Connect the first station's audio to the top input, `in0`, which is the left ear, and the second station's to `in1`, which is the right ear.
 7. **Show both on one plot.** Open the QT GUI Frequency Sink named Audio after de-emphasis, set Number of Inputs to 2, and connect the second station's audio to its new input at the same point in the chain as the first.
 8. **Run it.** Start with the volume low. Listen to each ear alone, then to both. Swap the two frequencies in the Station boxes while it runs, and listen again.
 
-Take one screenshot that shows your canvas and one that shows the running window. Then write a few sentences for each question:
+The assignment is two submissions on Gradescope:
 
-- What does each ear hear, and how does the audio plot confirm it? What changed when you swapped the frequencies?
-- The file is one stream of samples. How do two different stations come out of it at the same time?
-- Which blocks did you copy, and which do the two stations share? For one block of each kind, say why.
-
-Include a documentation statement.
+1. **Build** (30 points). Save the flowgraph and upload the `.grc` file, without the recording. An autograder compiles it, plays a test recording of its own through your SigMF Source, changes the two stations, and tells you what it measured in each ear. Submit as many times as you like before the deadline.
+2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
+   - You want a third station at 101.5 MHz. Can your flowgraph receive it from this recording? Why or why not?
+   - On your audio plot, the tone in one ear is taller than the tones in the other. Does that tell you which station is stronger? Explain from your plots and from what each block in the chain does.
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraph and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 ::::

@@ -459,7 +459,7 @@ An SDR mixes a band to 0 Hz and digitizes $I$ and $Q$. The sample rate sets the 
 :::{step} Raise the gain until false tones appear.
 :::
 :::{takeaway}
-Turn in the notebook with its three plots and a few sentences under each on what changed and why.
+Upload the notebook to the autograder, then answer two questions about what you saw.
 :::
 
 This assignment repeats the bits and gain experiment from class in Python, with two different tones. You do not need GNU Radio or a PlutoSDR for it. The notebook already draws the spectrum and the ADC's output, and each part changes a line or two of a cell that works. There is nothing to derive.
@@ -467,7 +467,12 @@ This assignment repeats the bits and gain experiment from class in Python, with 
 - <a class="doc-link" href="../../notebooks/L04-adc-bits.ipynb" download>L04-adc-bits.ipynb</a>: open it in your own Jupyter setup. It needs only NumPy and Matplotlib, and its first cell tells you if either one is missing.
 - <a href="https://colab.research.google.com/github/livethisdream/ece448/blob/main/book/extras/notebooks/L04-adc-bits.ipynb" target="_blank" rel="noopener">Open it in Google Colab</a> if your setup is not working. Save a copy there before you close it.
 
-Run the cells from top to bottom. Leave each plot at the setting that answers the question, write your answer under it, and fill in the documentation statement at the end.
+Run the cells from top to bottom, and leave each part at the setting that answers its question. The assignment is two submissions on Gradescope:
+
+1. **Build** (30 points). Save the notebook and upload the `.ipynb` file. An autograder checks the settings you left in each part and tells you which parts to look at again. Submit as many times as you like before the deadline.
+2. **Explain** (70 points). Answer each question in a few sentences, with your own plots as evidence, and include a documentation statement that covers both submissions.
+   - A tone shows up on your SDR. How would you prove it's real and not made by your own receiver?
+   - A weak signal and a strong one are in the same window. You can have four more bits in the ADC, or a filter ahead of the ADC that removes the strong signal. Which would you choose, and what would make you change your mind?
 
 **Generative AI: Level 3** (syllabus, Generative AI). Change the code and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 ::::
