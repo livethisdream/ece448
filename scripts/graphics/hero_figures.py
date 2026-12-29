@@ -193,6 +193,24 @@ def l05():
     save(fig, "L05-hero.svg")
 
 
+def l06():
+    """Lesson 6, AM: a carrier whose peaks trace the message, and the message
+    recovered from them below."""
+    fig, ax = plt.subplots(figsize=(7.2, 5.6))
+    ax.axis("off")
+    t = np.linspace(0, 2, 6001)
+    msg = 0.6 * np.cos(2 * np.pi * t - 0.9) + 0.4 * np.cos(2 * np.pi * 2.5 * t - 0.4)
+    env = 1 + 0.75 * msg
+    y = 2.1 + env * np.cos(2 * np.pi * 13 * t)
+    ax.fill_between(t, 2.1 - env, 2.1 + env, color=to_rgba(BLUE, 0.10), lw=0)
+    ax.plot(t, y, color=BLUE, lw=2.6, solid_joinstyle="round")
+    ax.plot(t, 2.1 + env, color=PURPLE, lw=7, solid_capstyle="round")
+    ax.plot(t, 2.1 - env, color=to_rgba(PURPLE, 0.4), lw=4, solid_capstyle="round")
+    ax.plot(t, -0.75 + 0.62 * msg, color=TEAL, lw=7, solid_capstyle="round")
+    ax.set_xlim(-0.03, 2.03); ax.set_ylim(-1.5, 4.0)
+    save(fig, "L06-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}

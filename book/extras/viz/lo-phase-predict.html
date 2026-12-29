@@ -6,7 +6,7 @@
 <title>Predict the coherent receiver's output</title>
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
-          --ink:#15202b; --ink3:#5b6573; --amber:#8a5a00; --red:#b01e24; --band:#eaf2fa; }
+          --ink:#15202b; --ink3:#5b6573; --teal:#0b6b7d; --purple:#8e3a80; --band:#eaf2fa; }
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -18,8 +18,8 @@
   .ctl label, .ctl .lab { font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink3); font-weight:700; white-space:nowrap; }
   .ctl .val { color:var(--navy); font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
   .ctl input[type=range] { grid-column:1 / span 2; width:100%; margin:0; accent-color:var(--mid); }
-  .ctl.pred input[type=range] { accent-color:var(--amber); }
-  .ctl.pred .val { color:var(--amber); }
+  .ctl.pred input[type=range] { accent-color:var(--teal); }
+  .ctl.pred .val { color:var(--teal); }
   /* Before a guess the slider is faint, so its resting place does not suggest an answer. */
   .ctl.pred.open input[type=range] { opacity:0.35; }
   .seg { display:flex; gap:4px; justify-content:flex-end; flex-wrap:wrap; }
@@ -36,8 +36,8 @@
         border:1px solid var(--edge2); border-radius:6px; background:#eef4fa; }
   .ro .k { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink3); white-space:nowrap; overflow:hidden; max-width:100%; }
   .ro .v { font-size:14px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--navy); }
-  .ro.p .v { color:var(--amber); }
-  .ro.a .v { color:var(--red); }
+  .ro.p .v { color:var(--teal); }
+  .ro.a .v { color:var(--purple); }
 </style>
 </head>
 <body>
@@ -74,7 +74,7 @@
 // Prediction first: the output stays hidden until the cadet moves the
 // prediction slider and presses Show. Any change hides it again.
 const SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', red:'#b01e24', amber:'#8a5a00', grid:'#e6eef6', axis:'#8a929c', ink:'#15202b', ink3:'#5b6573' };
+const C = { navy:'#004a85', purple:'#8e3a80', teal:'#0b6b7d', grid:'#e6eef6', axis:'#8a929c', ink:'#15202b', ink3:'#5b6573' };
 const T = 2e-3;
 const state = { phi: 60, pred: 0.5, committed: false, shown: false };
 const out = () => Math.cos(state.phi*Math.PI/180);
@@ -115,11 +115,11 @@ function draw(){
   };
   trace(1, C.navy, 1.6, [4, 3]);
   if (state.committed){
-    ctx.strokeStyle = C.amber; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = C.teal; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
     [state.pred, -state.pred].forEach(v => { ctx.beginPath(); ctx.moveTo(mL, yv(v)); ctx.lineTo(mL + pw, yv(v)); ctx.stroke(); });
     ctx.setLineDash([]);
   }
-  if (state.shown) trace(out(), C.red, 2.4);
+  if (state.shown) trace(out(), C.purple, 2.4);
   if (!state.committed){
     const msg = 'Predict the output peak first', mpx = narrow ? 12 : 13.5;
     ctx.font = '700 ' + mpx + 'px ' + SANS;
