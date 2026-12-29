@@ -190,9 +190,9 @@ for a signal (gr-adsb in radioconda), use it. Every cadet is issued a Pluto,
 and lessons are written for it alone (no HackRF or PHASER); an RTL-SDR,
 SDR Flex, and GQRX are optional extras at most, and URH is out. A signal the course generates is
 recorded or sent at 915 MHz (cable or low-power over the air), never on its
-real frequency; the one exception is the L17 Lab, where a cadet's flowgraph turns
-the classroom fan's light on at the remote's own frequency, very low power, when
-Neil says so (Neil, 2026-11-28). See
+real frequency; the one exception is the real fan in the classroom, which cadets
+may operate on its remote's own frequency at very low power, and nowhere else
+(Neil, 2026-12-29). See
 `project/ROADMAP.md`, "How Neil teaches it".
 
 Recordings a cadet downloads or makes are **SigMF** (`.sigmf-data` plus

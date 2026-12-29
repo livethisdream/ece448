@@ -58,12 +58,12 @@ The two lines of the objective from 2025 set the plan: reverse engineer a simple
 :::
 :::{step} Step 4 uses what we found to build the same signal.
 :::
-:::{step} Step 5 sends it. You send into a cable, and I operate the real fan.
+:::{step} Step 5 sends it. You send into a cable, and then to our classroom's fan.
 :::
 
 The process comes from the 2025 slides. First we find the **carrier**, the frequency the transmitter uses. Next we identify the **modulation**, what the transmitter changes to send information. Then we identify the **encoding**: what the commands are, how the bits group into bytes or nibbles, and the bit rate and baud rate. With those three answers we build an **encoder** that produces the same signal, and last we transmit it.
 
-Steps 1 to 3 work entirely from a recording, so they need no radio. Step 5 transmits: a cadet's transmitter goes into a cable, or over the air at 915 MHz at low power only if I say so, and I close the lesson by operating the real fan over the air. Every step runs in GNU Radio: a capture flowgraph finds the carrier, as in 2025, and `L17-chips.grc` takes the bursts apart.
+Steps 1 to 3 work entirely from a recording, so they need no radio. Step 5 transmits: your transmitter goes into a cable, or over the air at 915 MHz at low power only if I say so. The one other place it goes is the real fan in our classroom. Every step runs in GNU Radio: a capture flowgraph finds the carrier, as in 2025, and `L17-chips.grc` takes the bursts apart.
 ::::
 
 ::::{frame} The Recording
@@ -446,17 +446,17 @@ That comparison is the test of the reverse engineering. If our encoder makes chi
 :::
 :::{step} We read that recording in `L17-chips.grc`. The chips should match the remote's.
 :::
-:::{step} My demo operates the real fan, over the air, at very low power.
+:::{step} In our classroom, you can also turn on the real fan's light, at very low power. Do this nowhere else.
 :::
 :::{takeaway}
 The fan answers a transmitter it has never seen, because a fixed code has no way to tell the two apart.
 :::
 
-The last step puts the encoder on a radio. `L17-fan-tx-pluto.grc` is the simulation flowgraph at 1 MS/s, so `chip_len` is 400 samples, with a **PlutoSDR Sink** tuned to 915 MHz in place of the noise and the waterfall; the 40 kHz tone puts the carrier at 915.04 MHz. A signal the course makes never goes out on the real device's frequency, so the encoder leaves the remote's 350 MHz for 915 MHz. A short SMA cable carries it to a second PlutoSDR running `L17-capture.grc`, with `fc` at its default of 915e6, which records what arrives at 1 MS/s as a SigMF pair. Open that recording in `L17-chips.grc` with `samp_rate` 1000000, `fc` 915e6, and a chip length of 400. Two Plutos' clocks can disagree by several kilohertz at 915 MHz, so read the bursts' offset off the capture's spectrum and set the carrier offset to it, not to 40 kHz, and raise the Envelope gain until the pulses reach about 1: the chips should match `L17-fan-remote.sigmf-data`.
+The last step puts the encoder on a radio. `L17-fan-tx-pluto.grc` is the simulation flowgraph at 1 MS/s, so `chip_len` is 400 samples, with a **PlutoSDR Sink** tuned to 915 MHz in place of the noise and the waterfall; the 40 kHz tone puts the carrier at 915.04 MHz. A signal the course makes stays off the real device's frequency, with our classroom's fan as the one exception, so the encoder leaves the remote's 350 MHz for 915 MHz. A short SMA cable carries it to a second PlutoSDR running `L17-capture.grc`, with `fc` at its default of 915e6, which records what arrives at 1 MS/s as a SigMF pair. Open that recording in `L17-chips.grc` with `samp_rate` 1000000, `fc` 915e6, and a chip length of 400. Two Plutos' clocks can disagree by several kilohertz at 915 MHz, so read the bursts' offset off the capture's spectrum and set the carrier offset to it, not to 40 kHz, and raise the Envelope gain until the pulses reach about 1: the chips should match `L17-fan-remote.sigmf-data`.
 
-Cadets transmit into a cable, or, if I say so, over the air at 915 MHz at low power, and only when the lesson says to. 915 MHz is in the U.S. 902 to 928 MHz ISM band; the remote's 350 MHz is an FCC Part 15 frequency, not an ISM band. The TX attenuation slider opens at 60 dB and cannot go below 30 dB; connect an antenna to this flowgraph only when I say so.
+You transmit into a cable, or, if I say so, over the air at 915 MHz at low power, and only when the lesson says to. The one exception is the real fan in our classroom: there you may transmit on the fan remote's own frequency. Don't transmit on it anywhere else, not in your room, at home, or at another fan. 915 MHz is in the U.S. 902 to 928 MHz ISM band; the remote's 350 MHz is an FCC Part 15 frequency, not an ISM band. The TX attenuation slider opens at 60 dB and cannot go below 30 dB; connect an antenna to this flowgraph only for the classroom fan, or when I say so.
 
-The 2025 class ended by operating the fan, and this one does too, as a demo: I record the classroom's Hunter fan remote, decode it with the same steps, and send its Light command from my own encoder flowgraph over the air, a few meters from the fan, at the lowest power that still works it. The fan answers a transmitter it has never seen, which is the point of the lesson: a fixed code has no way to tell the two apart. The cadet Pluto flowgraphs have been compiled but not run on a radio, so the L17 Lab is their first run on hardware.
+The 2025 class ended by operating the fan, and this one does too. I go first: I record the classroom's Hunter fan remote, decode it with the same steps, and send its Light command from my own encoder flowgraph over the air, a few meters from the fan, at the lowest power that still works it. Then you can do the same from yours. The Hunter remote is not our Simulated one, so put the carrier, chip length, and bits you read from its recording into your encoder. Start at 60 dB of attenuation, lower it a little at a time until the light responds, and stop the flowgraph as soon as it does. The fan answers a transmitter it has never seen, which is the point of the lesson: a fixed code has no way to tell the two apart. The cadet Pluto flowgraphs have been compiled but not run on a radio, so the L17 Lab is their first run on hardware.
 ::::
 
 ::::{frame} Downloads
@@ -472,7 +472,7 @@ The 2025 class ended by operating the fan, and this one does too, as a demo: I r
 - <a class="doc-link" href="../../grc/L17-sigid-a.sigmf-data" download>L17-sigid-a</a>, <a class="doc-link" href="../../grc/L17-sigid-b.sigmf-data" download>-b</a>, and <a class="doc-link" href="../../grc/L17-sigid-c.sigmf-data" download>-c</a> (.sigmf-data), with <a class="doc-link" href="../../grc/L17-sigid-a.sigmf-meta" download>a</a>, <a class="doc-link" href="../../grc/L17-sigid-b.sigmf-meta" download>b</a>, and <a class="doc-link" href="../../grc/L17-sigid-c.sigmf-meta" download>c</a> meta files: three Simulated unknown signals for SigID, 0.8 s each at 100 kS/s, 640 KB each. <a class="doc-link" href="../../grc/L17-sigid-gen.grc" download>L17-sigid-gen.grc</a> made them.
 - <a class="doc-link" href="../../grc/L17-explore-pluto.grc" download>L17-explore-pluto.grc</a>: a PlutoSDR Source at 2 MS/s with spectrum, waterfall, and envelope displays and a center frequency you change while it runs. Receive only; records nothing.
 - <a class="doc-link" href="../../grc/L17-capture.grc" download>L17-capture.grc</a>: a PlutoSDR Source at 1 MS/s with spectrum, waterfall, and envelope displays, recording to `capture.sigmf-data`. Receive only; needs a PlutoSDR. Set `fc` before you run it.
-- <a class="doc-link" href="../../grc/L17-fan-tx-pluto.grc" download>L17-fan-tx-pluto.grc</a>: the encoder on a PlutoSDR at 915.04 MHz. Transmit into the cable unless I say otherwise, to a second PlutoSDR.
+- <a class="doc-link" href="../../grc/L17-fan-tx-pluto.grc" download>L17-fan-tx-pluto.grc</a>: the encoder on a PlutoSDR at 915.04 MHz. Transmit into the cable, to a second PlutoSDR, unless I say otherwise or you are at our classroom's fan.
 - Optional: <a class="doc-link" href="../../grc/L17-capture-rtl.grc" download>L17-capture-rtl.grc</a> is `L17-capture.grc` with a Soapy RTL-SDR Source at 1.024 MS/s, if you own an RTL-SDR. Nothing in the lesson or lab needs it.
 - <a class="doc-link" href="https://wiki.gnuradio.org/index.php/Frequency_Shifting" target="_blank" rel="noopener">GNU Radio wiki: Frequency Shifting</a> and <a class="doc-link" href="https://wiki.gnuradio.org/index.php/Hier_Blocks_and_Parameters" target="_blank" rel="noopener">Hier Blocks and Parameters</a>: the tutorials behind Steps 1 and 4.
 - <a class="doc-link" href="https://pysdr.org/content/iq_files.html" target="_blank" rel="noopener">PySDR: IQ Files and SigMF</a>: the recording format.
