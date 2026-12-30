@@ -132,6 +132,11 @@ goal with checkpoints; predictions are reasoning, not numbers; impairments
 are puzzles to diagnose and fix, never sweeps to tabulate. This leads every
 lab rule below; details in `project/ROADMAP.md`, "Labs are puzzles".
 
+**Structure comes off in stages** (Neil, 2026-12-30: the old L17 Lab was
+"overstructured"): L5-L8 are guided, L10-L11 give a goal and checkpoints, and
+L12-L19 are a one-page brief and a report with the flowgraphs attached. The L17
+Lab is the model; the packet rules below are for the guided labs.
+
 **Labs follow ECE 444's lab rules, and there are no practice sets** (Neil,
 2026-11-21: "I don't really need practice sets. The labs are the main
 thing"). A lesson works every method its lab's Part 1 needs, at settings the

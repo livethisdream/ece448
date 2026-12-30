@@ -15,6 +15,7 @@
                      Reader reads it, with the groups it breaks.
   L17-transmit     : the encoder on one PlutoSDR, a cable, and a second
                      PlutoSDR that records it.
+  L17-lab-job      : the L17 Lab's job: capture, protocol, decoder, encoder.
   L17-sigid        : spectrograms of the three Simulated SigID recordings,
                      book/extras/grc/L17-sigid-{a,b,c}.sigmf-data, made by
                      L17-sigid-gen.grc (rasterized PNG).
@@ -272,6 +273,24 @@ def transmit():
     write("L17-transmit", fig)
 
 
+def lab_job():
+    fig, ax = plt.subplots(figsize=(11.5, 4.0))
+    ax.set_xlim(0, 18.4); ax.set_ylim(0.1, 6.5); ax.axis("off")
+    arrow = dict(arrowstyle="-|>,head_width=0.35,head_length=0.6", color=GRAY, lw=2, shrinkA=0, shrinkB=0)
+
+    def box(x, y, w, h, s, col):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.25", fc=TINT, ec=col, lw=2.2))
+        ax.text(x + w / 2, y + h / 2, s, ha="center", va="center", color=INK, fontsize=19, linespacing=1.25)
+    box(0.2, 2.4, 3.8, 1.8, "capture", NAVY)
+    box(5.4, 2.4, 3.8, 1.8, "protocol?", NAVY)
+    box(11.2, 4.3, 7.0, 1.8, "decoder:\nnames the button", TEAL)
+    box(11.2, 0.4, 7.0, 1.8, "encoder:\nsends the button", PURPLE)
+    for a, b in (((4.0, 3.3), (5.36, 3.3)), ((9.2, 3.7), (11.16, 5.2)), ((9.2, 2.9), (11.16, 1.3)), ((14.7, 2.2), (14.7, 4.26))):
+        ax.annotate("", xy=b, xytext=a, arrowprops=arrow)
+    ax.text(15.0, 3.2, "test", ha="left", va="center", color=INK, fontsize=18)
+    write("L17-lab-job", fig)
+
+
 def sigid():
     fig, axes = plt.subplots(1, 3, figsize=(13.4, 4.2), sharey=True, gridspec_kw=dict(wspace=0.08))
     cm = LinearSegmentedColormap.from_list("w", ["#ffffff", "#dbe8f3", "#5a9bd0", "#002b50"])
@@ -299,5 +318,5 @@ def sigid():
 
 
 if __name__ == "__main__":
-    for draw in (process, tune_low, modulations, encodings, frame, noise, transmit, sigid):
+    for draw in (process, tune_low, modulations, encodings, frame, noise, transmit, lab_job, sigid):
         draw()

@@ -177,6 +177,11 @@ predictions need.
   own data, graded on your claim, your evidence, your reasoning, and your
   uncertainty.
 
+Some later labs replace the packet with a one-page brief and a **report**. The
+brief gives you the goal, and you decide how to get there. The report describes
+your work, backs up what you found, and includes your flowgraphs. The L17 Lab is
+the first one.
+
 ### Lesson assignments
 
 Most lessons end with an assignment that finishes or changes what we built in

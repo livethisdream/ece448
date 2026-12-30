@@ -261,7 +261,7 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     | L14 HD Radio | Receiver | find a station's digital sidebands and decode them with gr-hdradio |
     | L15 mPSK | Both | a PSK link end to end, carrier and timing recovery included |
     | L16 FHSS | Receiver | follow the hops and recover the message |
-    | L17 Reverse engineering | Receiver, then transmitter | build a decoder that identifies which button of the fan remote was pushed, and a flowgraph that turns the light on, sent on the fan's own frequency at very low power, in the classroom and nowhere else: the one exception to the 915 MHz rule (Neil, 2026-12-29) |
+    | L17 Reverse engineering | Receiver, then transmitter | from a real capture of the classroom's Hunter remote, sort out the protocol and build a decoder that names the button and an encoder; bonus, turn the light on, sent on the fan's own frequency at very low power, in the classroom and nowhere else: the one exception to the 915 MHz rule (Neil, 2026-12-29) |
     | L18-L19 ADS-B/AIS | Transmitter, then receiver | send your own aircraft at 915 MHz so gr-adsb decodes it; decode the AIS recording |
   - **Guided steps toward the goal**, with checkpoints ("you should now see two
     clusters"), not a recipe of readings. Steps say what to build and what to
@@ -282,6 +282,17 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
   - **Departure from 444:** 444's packets are measurement-centered
     (predicted beside measured) because 444 is a measurement course. 448
     keeps the shape and the macros but not the measurement focus.
+  - **Structure comes off in stages** (Neil, 2026-12-30: the L17 Lab was
+    "overstructured. In the past, I said 'here's a capture, sort out the
+    protocol, create an encoder/decoder, turn on the light (maybe as a bonus).
+    Your deliverable is a report that describes your work and includes the
+    flowgraph'"; "stages sounds right"). L5-L8 stay guided. L10-L11 give a
+    goal and a few checkpoints, with no block-by-block steps. L12-L19 are a
+    one-page brief and a report, graded 1 or 0 against the brief's short list:
+    no Part 1, no tables, no steps, hints on the page under "If You're Stuck".
+    Safety rules for transmitting stay as steps. The L17 Lab is the model; the
+    others follow once Neil likes it. Where this conflicts with a lab rule
+    below, this wins for an open lab.
   - **Labs to bring in line:** L8's offset-limit steps become a diagnose-and-fix
     step; L10 becomes a puzzle (recover your line through the PlutoSDR, and
     work out why it sometimes arrives inverted); L5-L7 get a light pass; L11-L18

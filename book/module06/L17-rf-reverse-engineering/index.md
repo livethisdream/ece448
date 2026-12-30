@@ -162,7 +162,7 @@ SDR Flex is an optional quick look at the same band; nothing in this lesson need
 
 The 2025 class captured a real remote, and every step so far works the same on one. Take a key fob, a wireless doorbell, or a weather sensor that you own; in the U.S. most use 315 MHz or 433.92 MHz, FCC Part 15 frequencies. Find it first with `L17-explore-pluto.grc`, then run `L17-capture.grc` with the variable `fc` set about 200 kHz below the device's frequency, so the Pluto's DC spike stays off the signal. Set it before you start the flowgraph, because the SigMF Sink writes the center frequency into the meta file when the flowgraph starts. Press each button a few times, close the flowgraph, and rename `capture.sigmf-data` and `.sigmf-meta` for that button.
 
-In 2025 the class fine-tuned the carrier on a live spectrum: hold a button down and read the peak off `L17-explore-pluto.grc`'s spectrum. Then open the recordings in `L17-chips.grc` as in Step 3. Receiving is always allowed, and your Pluto only receives in this step. A car key fob usually sends a **rolling code**, which changes with every press, so its frames will not repeat from press to press; the L17 Lab asks why.
+In 2025 the class fine-tuned the carrier on a live spectrum: hold a button down and read the peak off `L17-explore-pluto.grc`'s spectrum. Then open the recordings in `L17-chips.grc` as in Step 3. Receiving is always allowed, and your Pluto only receives in this step. A car key fob usually sends a **rolling code**, which changes with every press, so its frames will not repeat from press to press.
 ::::
 
 ::::{frame} Step 2: Name the Modulation
@@ -456,7 +456,7 @@ The last step puts the encoder on a radio. `L17-fan-tx-pluto.grc` is the simulat
 
 You transmit into a cable, or, if I say so, over the air at 915 MHz at low power, and only when the lesson says to. The one exception is the real fan in our classroom: there you may transmit on the fan remote's own frequency. Don't transmit on it anywhere else, not in your room, at home, or at another fan. 915 MHz is in the U.S. 902 to 928 MHz ISM band; the remote's 350 MHz is an FCC Part 15 frequency, not an ISM band. The TX attenuation slider opens at 60 dB and cannot go below 30 dB; connect an antenna to this flowgraph only for the classroom fan, or when I say so.
 
-The 2025 class ended by operating the fan, and this one does too. I go first: I record the classroom's Hunter fan remote, decode it with the same steps, and send its Light command from my own encoder flowgraph over the air, a few meters from the fan, at the lowest power that still works it. Then you can do the same from yours. The Hunter remote is not our Simulated one, so put the carrier, chip length, and bits you read from its recording into your encoder. Start at 60 dB of attenuation, lower it a little at a time until the light responds, and stop the flowgraph as soon as it does. The fan answers a transmitter it has never seen, which is the point of the lesson: a fixed code has no way to tell the two apart. The cadet Pluto flowgraphs have been compiled but not run on a radio, so the L17 Lab is their first run on hardware.
+The 2025 class ended by operating the fan, and this one does too. I go first: I turn on the light from my own encoder, over the air, a few meters from the fan, at the lowest power that still works it. I won't show you its settings, because finding them is the L17 Lab. The Hunter remote is not our Simulated one, so it has its own carrier, chip length, and bits. In the lab you work them out from a capture and build your own decoder and encoder, and the bonus is turning on the light yourself. Start at 60 dB of attenuation, lower it a little at a time until the light responds, and stop the flowgraph as soon as it does. The fan answers a transmitter it has never seen, which is the point of the lesson: a fixed code has no way to tell the two apart. The cadet Pluto flowgraphs have been compiled but not run on a radio, so the L17 Lab is their first run on hardware.
 ::::
 
 ::::{frame} Downloads
@@ -500,9 +500,9 @@ Reverse engineering runs in five steps: find the carrier, identify the modulatio
 ::::{frame} Preparing for the Lab
 :class: read-only doc-links
 
-Part 1 of the L17 Lab packet, the Pre-Lab, prepares you for the lab. Do it before the lab period and bring it to class.
+The L17 Lab gives you a capture of our classroom's fan remote and a one-page brief, with no steps to follow. Read the brief before the lab period. Bring a laptop with `L17-chips.grc` working on this lesson's recording, so you know your tools are ready before you meet a signal you don't know.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">L17 Lab packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">L17 Lab brief (PDF)</a>
 ::::
 
 ::::{frame} Assignment: Name the Button

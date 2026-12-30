@@ -127,7 +127,7 @@ theory only when the flowgraph needs it.
     <p class="d-eyebrow">Each lesson</p>
     <h2>Labs and Assignments</h2>
     <p class="d-weight"><span class="d-w-num">25%</span> of course grade</p>
-    <p class="d-due">A packet for each lab, and a short assignment after most lessons</p>
+    <p class="d-due">A packet or report for each lab, and a short assignment after most lessons</p>
     <a class="d-link" href="syllabus.html#labs">How labs work →</a>
   </div>
   <div class="deliverable-card">

@@ -106,355 +106,52 @@
 USAF ACADEMY \\
 DEPARTMENT OF ELECTRICAL AND COMPUTER ENGINEERING \\
 LESSON \labLesson\ LAB - RF REVERSE ENGINEERING \\
-\textbf{Lab Packet} \\
+\textbf{Lab Brief} \\
 \thisterm \\[4mm]
 \end{center}
-
-\vspace{-4pt}
-\textbf{Name:} \rule[-2pt]{2.6in}{0.4pt} \hfill
-\textbf{Section:} \rule[-2pt]{0.9in}{0.4pt} \hfill
-\textbf{Date:} \rule[-2pt]{1.1in}{0.4pt}
-
-\vspace{4pt}
 
 \fullwidth{\textbf{Learning Objective 6.6: } I can perform RF reverse engineering on
 an unknown signal: identify its modulation, symbol rate, and payload structure.}
 
-\vspace{2pt}
+\textbf{Your job.} The capture \texttt{L17-hunter-remote.sigmf-data} is a real recording of the
+Hunter remote that works the ceiling fan in our classroom. Sort out its protocol. Build a decoder
+that names the button, and an encoder that sends one. The meta file gives the sample rate, the
+center frequency, and the order I pressed the buttons in. The rest is up to you.
 
-This packet is the L\labLesson\ Lab, in three parts, and you turn it in once, complete,
-before Lesson 18. Do \textbf{Part 1} on your own before the lab period: read the
-recording's meta file, check \texttt{L17-chips.grc} on the lesson's recording, and work out the chip settings.
-\textbf{Part 2} is what you find, build, and observe, recorded in class: Questions 4 to
-7 on your own laptop, Question 8 at a PlutoSDR station with your team, and Question 9
-with a real remote of your choice. Do
-\textbf{Part 3} on your own after the lab: explain, in words, the evidence for each
-answer.
+\textbf{What you turn in.} A short report, about three pages, before Lesson 18. Write it for an
+engineer who has never seen this remote and wants to build one that works the same fan.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \textbf{The protocol.} The carrier, the modulation, the chip length, how chips make a bit, and
+what each part of a frame does, with the evidence for each. If you are not sure of something, say
+so, and say what capture would settle it.
+\item \textbf{The decoder.} Show it naming every button in the capture, in order.
+\item \textbf{The encoder.} Show your decoder reading its signal, and its chips beside the capture's.
+\item \textbf{What didn't work.} At least one wrong turn, and how you found out.
+\item \textbf{The weakness.} Explain why a fan would obey a transmitter it has never met. Then propose
+a change to the remote and the fan that would stop you, and describe how you might attack your own
+design.
+\end{enumerate}
+Attach your \texttt{.grc} files, include a screenshot of each flowgraph, and end with a documentation
+statement.
 
-\textbf{Grading.} You submit the packet once, we grade it against Objective 6.6 on
-the course's 1 / 0 scale, and you may revise it under course policy. Paste screenshots
-where a question asks for one.
+\textbf{Grading.} 1 or 0. It earns the 1 when all five parts are there and your evidence supports
+what you say. You may revise it after my feedback.
 
-\genailab
+\textbf{Bonus: turn on the light.} Only in our classroom, with me in the room. Test your encoder
+through a cable at 915 MHz first. Then send your Light command to the fan on the remote's own
+frequency, starting at 60 dB of TX attenuation and never going below 30 dB. Stop as soon as the light
+responds. Don't transmit on that frequency anywhere else.
 
-\textbf{The device.} The recording \texttt{L17-lab-unknown.sigmf-data}, with its
-\texttt{.sigmf-meta} file, is on the L17 Lab page. It is a Simulated remote outlet
-switch with six buttons, pressed once each in the order the meta file lists. Nothing
-else about it is given: finding it out is the lab.
+\textbf{Stuck?} The L17 Lab page has hints. Try the problem first.
 
-\textbf{Transmitting.} In class we transmit only into a cable, into a shielded
-enclosure, or at very low power in an ISM band, and only when the lesson says to.
-The one exception is the real fan in our classroom: there you may operate it on its
-remote's own frequency, at very low power, and nowhere else.
-This device's band is an FCC Part 15 frequency, not a U.S. ISM band, so your encoder transmits at
-915 MHz, in the 902 to 928 MHz ISM band. Questions 1 to 7 run on your laptop and transmit nothing. Question 8 transmits from a
-PlutoSDR's TX port, through a cable, to a second
-PlutoSDR's RX port, or, if I say so, over the air at 915 MHz at low
-power. Connect the cable before you run the flowgraph, and connect an
-antenna only when I say so. Never set TX attenuation below 30 dB or change the
-slider's range; a Pluto's input is rated to only a few dBm. We have compiled the
-PlutoSDR flowgraphs but not run them on a radio, so Question 8 is their first run on
-hardware. Question 9 only receives, which is always allowed.
+\textbf{Generative AI:} Level 3. Build the flowgraphs, write the code, take the measurements, and write
+the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make
+your own fixes. Your report contains nothing AI wrote.
 
-\begin{questions}
-
-\fullwidth{\large\textbf{Part 1: Pre-Lab} \normalsize(individual, before the lab period)}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\question \textbf{The meta file.} Open \texttt{L17-lab-unknown.sigmf-meta} in a text
-editor.
-
-\begin{parts}
-
-	\part Record the recording's datatype, sample rate, and center frequency.
-
-	\begin{center}
-	\renewcommand{\arraystretch}{1.25}
-	\begin{tabular}{| l | K{1.3in} | K{1.3in} | K{1.5in} |}
-	\hline
-	& Datatype & Sample rate & Center frequency \\\hline
-	\texttt{L17-lab-unknown} & \kv{\keysol{kv1}} & \kv{\keysol{kv2}} & \kv{\keysol{kv3}} \\\hline
-	\end{tabular}
-	\end{center}
-
-	\part Give the values you set for \texttt{rec}, \texttt{samp\_rate}, and \texttt{fc}
-	in \texttt{L17-sigmf-view.grc}, and the Output Type of its SigMF Source.
-		\begin{solution}[0.9in]\keysol{sol1}\end{solution}
-
-	\part Paste a screenshot of the viewer running on this recording.
-		\begin{solution}[1.6in]\keysol{sol2}\end{solution}
-
-\end{parts}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ifkey
 \newpage
-\question \textbf{Reading chips in GNU Radio.} Open the lesson's recording,
-\texttt{L17-fan-remote.sigmf-data}, in \texttt{L17-chips.grc}, with \texttt{samp\_rate}
-200000, \texttt{fc} 350e6, and the carrier offset at 40000 Hz.
-
-\begin{parts}
-
-	\begin{minipage}[t]{0.58\linewidth}
-		\part Measure the shortest pulse on the envelope, and set the chip length to it.
-		Record the chip length in samples and in microseconds, and the first line of chips
-		the Chip Reader prints, with its pause.
-		\begin{solution}[0.9in]\keysol{sol3}\end{solution}
-	\end{minipage}\hfill%
-	\begin{minipage}[t]{0.37\linewidth}
-		\raggedleft \vspace{12pt}
-		\ansbox[1.4in]{\keysol{ans1}}
-	\end{minipage}
-
-	\part Paste a screenshot of \texttt{L17-chips.grc} running on the recording.
-		\begin{solution}[1.6in]\keysol{sol4}\end{solution}
-
-\end{parts}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\question \textbf{Samples per chip.} The Chip Reader's chip length and your encoder's
-\texttt{chip\_len} are both a chip's length in samples. Fill in the table for each chip
-length at this recording's sample rate, from Question 1(a), and at the PlutoSDR
-flowgraph's 1 MS/s.
-
-	\begin{center}
-	\renewcommand{\arraystretch}{1.25}
-	\begin{tabular}{| l | K{0.8in} | K{0.8in} | K{0.8in} | K{0.8in} |}
-	\hline
-	Chip length & 240 $\mu$s & 300 $\mu$s & 600 $\mu$s & 1 ms \\\hline
-	At the recording's rate & \kv{\keysol{kv4}} & \kv{\keysol{kv5}} & \kv{\keysol{kv6}} & \kv{\keysol{kv7}} \\\hline
-	At 1 MS/s & \kv{\keysol{kv8}} & \kv{\keysol{kv9}} & \kv{\keysol{kv10}} & \kv{\keysol{kv11}} \\\hline
-	\end{tabular}
-	\end{center}
-
-		\begin{solution}[0.7in]\keysol{sol5}\end{solution}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newpage
-\fullwidth{\large\textbf{Part 2: Measurements} \normalsize(in class)}
-
-\question \textbf{Step 1: the carrier.} Follow the lab page's steps for
-\texttt{L17-sigmf-view.grc}.
-
-\begin{parts}
-
-	\part List every signal on the waterfall, its frequency, and whether it bursts or
-	stays on. Say which one is the device, and why.
-		\begin{solution}[1.1in]\keysol{sol6}\end{solution}
-
-	\begin{minipage}[t]{0.58\linewidth}
-		\part Record the carrier offset: the center of the bursts on the Frequency Sink or
-		waterfall, checked as the midpoint of the half-height offsets on the envelope.
-		Paste a screenshot of the window at that offset.
-		\begin{solution}[1.6in]\keysol{sol7}\end{solution}
-	\end{minipage}\hfill%
-	\begin{minipage}[t]{0.37\linewidth}
-		\raggedleft \vspace{12pt}
-		\ansbox[1.3in]{\keysol{ans2}}
-	\end{minipage}
-
-	\begin{minipage}[t]{0.58\linewidth}
-		\part Record the device's carrier frequency.
-		\begin{solution}[0.6in]\keysol{sol8}\end{solution}
-	\end{minipage}\hfill%
-	\begin{minipage}[t]{0.37\linewidth}
-		\raggedleft \vspace{12pt}
-		\ansbox[1.3in]{\keysol{ans3}}
-	\end{minipage}
-
-\end{parts}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newpage
-\question \textbf{Steps 2 and 3: modulation and encoding.} Follow the lab page's steps in
-\texttt{L17-chips.grc}.
-
-\begin{parts}
-
-	\begin{minipage}[t]{0.58\linewidth}
-		\part Record the shortest pulse you measured on the envelope, in samples and in
-		microseconds, and the chip length you set.
-		\begin{solution}[0.7in]\keysol{sol9}\end{solution}
-	\end{minipage}\hfill%
-	\begin{minipage}[t]{0.37\linewidth}
-		\raggedleft \vspace{12pt}
-		\ansbox[1.3in]{\keysol{ans4}}
-	\end{minipage}
-
-	\part Record the shortest gap you measured, in samples and in microseconds. Say
-	whether it fits your chip length, and how you checked that the Chip Reader's lines
-	repeat from burst to burst.
-		\begin{solution}[1.2in]\keysol{sol10}\end{solution}
-
-	\part Name the modulation and the encoding. Give the evidence for each from the
-	envelope and the lines of chips, and describe any structure in each burst besides
-	the data bits, if there is any.
-		\begin{solution}[1.4in]\keysol{sol11}\end{solution}
-
-	\part Find the baud rate, in chips per second, and the bit rate, in data bits per
-	second.
-
-	\begin{center}
-	\renewcommand{\arraystretch}{1.25}
-	\begin{tabular}{| l | K{1.2in} | K{1.2in} |}
-	\hline
-	& Baud rate & Bit rate \\\hline
-	The device & \kv{\keysol{kv12}} & \kv{\keysol{kv13}} \\\hline
-	\end{tabular}
-	\end{center}
-
-		\begin{solution}[0.7in]\keysol{sol12}\end{solution}
-
-\end{parts}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newpage
-\question \textbf{Step 3: the fields.}
-
-\begin{parts}
-
-	\part Decode one burst of each button and write its data bits in hex.
-
-	\begin{center}
-	\renewcommand{\arraystretch}{1.25}
-	\begin{tabular}{| l | K{1.4in} || l | K{1.4in} |}
-	\hline
-	1 On & \kv{\keysol{kv14}} & 2 Off & \kv{\keysol{kv17}} \\\hline
-	1 Off & \kv{\keysol{kv15}} & 3 On & \kv{\keysol{kv18}} \\\hline
-	2 On & \kv{\keysol{kv16}} & 3 Off & \kv{\keysol{kv19}} \\\hline
-	\end{tabular}
-	\end{center}
-
-	\part Mark the fields: which bits never change, which change with the button, and
-	any field that follows neither. If you find such a field, give the rule it follows
-	and check it on two buttons.
-		\begin{solution}[1.6in]\keysol{sol13}\end{solution}
-
-	\begin{minipage}[t]{0.58\linewidth}
-		\part How many times does one press send its frame, and how long is the pause
-		between frames?
-		\begin{solution}[0.8in]\keysol{sol14}\end{solution}
-	\end{minipage}\hfill%
-	\begin{minipage}[t]{0.37\linewidth}
-		\raggedleft \vspace{12pt}
-		\ansbox[1.3in]{\keysol{ans5}}
-	\end{minipage}
-
-\end{parts}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newpage
-\question \textbf{Step 4: build the encoder.} Start GRC with an empty canvas. Do not
-open \texttt{L17-fan-tx-sim.grc}: build the encoder yourself as the lab page lists,
-with your settings from Questions 4 to 6.
-
-\begin{parts}
-
-	\part Paste a screenshot of your flowgraph's canvas, and the lines of chips
-	\texttt{L17-chips.grc} prints for \texttt{my-unknown.sigmf-data} and for the
-	original recording, for the same button.
-		\begin{solution}[1.8in]\keysol{sol15}\end{solution}
-
-	\part Do the same for a second button, and say whether every chip matches.
-		\begin{solution}[1.2in]\keysol{sol16}\end{solution}
-
-	\begin{minipage}[t]{0.58\linewidth}
-		\part Record the noise amplitude at which the Chip Reader's lines of chips from your
-		recording first stop matching the original, and describe what goes wrong first.
-		\begin{solution}[1.0in]\keysol{sol17}\end{solution}
-	\end{minipage}\hfill%
-	\begin{minipage}[t]{0.37\linewidth}
-		\raggedleft \vspace{12pt}
-		\ansbox[1.3in]{\keysol{ans6}}
-	\end{minipage}
-
-\end{parts}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newpage
-\question \textbf{Step 5: transmit into a cable.} At a PlutoSDR station, with your team,
-follow the lab page's steps: connect the first Pluto's TX port to the second Pluto's RX port with the cable, set \texttt{fc} to 915e6 and run \texttt{L17-capture.grc}
-on the second Pluto, and run your Pluto encoder at 915 MHz. When you finish, stop both flowgraphs and unplug the radios before
-you disconnect the cable.
-
-\begin{parts}
-
-	\part Paste a screenshot of both windows with your signal on the capture
-	flowgraph's waterfall.
-		\begin{solution}[1.5in]\keysol{sol18}\end{solution}
-
-	\part Open \texttt{capture.sigmf-data} in \texttt{L17-chips.grc} at the sample rate
-	and center frequency in its meta file, 1 MS/s and 915 MHz, and compare its lines of
-	chips with the original recording's for the same button.
-		\begin{solution}[1.0in]\keysol{sol19}\end{solution}
-
-	\part Record whether the chips still match at each TX attenuation, and explain in words,
-	from what you saw on the waterfall and in \texttt{L17-chips.grc}, what limits the link as the attenuation
-	rises.
-
-	\begin{center}
-	\renewcommand{\arraystretch}{1.25}
-	\begin{tabular}{| l | K{0.9in} | K{0.9in} | K{0.9in} | K{0.9in} |}
-	\hline
-	TX attenuation (dB) & 60 & 70 & 80 & 89 \\\hline
-	Chips match? & & & & \\\hline
-	\end{tabular}
-	\end{center}
-
-		\begin{solution}[1.0in]\keysol{sol20}\end{solution}
-
-\end{parts}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newpage
-\question \textbf{A real remote (receive only).} Follow the lab page's steps with a real
-key fob, doorbell, or sensor of your choice. Answers depend on the device.
-
-\begin{parts}
-
-	\part Name the device, and record its carrier frequency and how you found it:
-	the spectrum of \texttt{L17-explore-pluto.grc}. Paste a screenshot.
-		\begin{solution}[1.4in]\keysol{sol24}\end{solution}
-
-	\part Record the modulation, the chip length, and the encoding, with the evidence
-	from \texttt{L17-chips.grc} for each.
-		\begin{solution}[1.2in]\keysol{sol25}\end{solution}
-
-	\part Compare the recordings of two buttons, and of two presses of the same button.
-	Say which bits change, and whether a press repeats the same frame each time.
-		\begin{solution}[1.2in]\keysol{sol26}\end{solution}
-
-\end{parts}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newpage
-\fullwidth{\large\textbf{Part 3: Writeup} \normalsize(individual, after the lab)}
-
-\question \textbf{Analysis.}
-
-\begin{parts}
-
-	\part For each of the carrier, the modulation, the encoding, and each field, give
-	the observation that settled your answer: what you saw on the waterfall, the
-	envelope, or the lines of chips, and which comparison between buttons identified
-	each field.
-		\begin{solution}[1.8in]\keysol{sol21}\end{solution}
-
-	\part From your Question 6 table and your noise run in Question 7(c), explain how a
-	receiver of this device could tell a frame damaged by noise from a good one, and
-	what kinds of damage it could miss.
-		\begin{solution}[1.5in]\keysol{sol22}\end{solution}
-
-	\part Explain why your encoder from Question 7 would operate a device that matched
-	this recording, and
-	describe in words how a rolling code, as in a car key fob, would stop a recording of
-	one press from being reused.
-		\begin{solution}[1.5in]\keysol{sol23}\end{solution}
-
-\end{parts}
-
-\end{questions}
-
-\vspace{1.0em}
-\noindent\textbf{Documentation:} \rule[-2pt]{0.6\linewidth}{0.4pt}
+{\color{red}\keysol{grader}}
+\fi
 
 \end{document}
