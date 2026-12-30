@@ -442,6 +442,26 @@ def l17():
     save(fig, "L17-hero.svg")
 
 
+def l20():
+    """Lesson 20, QAM and OFDM: subcarriers side by side, each one zero at the
+    others' centers, and above three of them the 16-QAM point each carries."""
+    fig, ax = plt.subplots(figsize=(7.4, 6.4)); ax.axis("off")
+    x = np.linspace(-4.6, 4.6, 1200)
+    cols = {-2.5: BLUE, -0.0: PURPLE, 2.5: TEAL}
+    for k in np.arange(-3.75, 3.76, 1.25):
+        col = cols.get(k)
+        ax.plot(x, 2.5 * np.sinc((x - k) / 1.25), color=col or to_rgba(BLUE, 0.4), lw=5 if col else 2.4,
+                solid_capstyle="round", zorder=3 if col else 1)
+    for (c, col), pick in zip(cols.items(), ((3, 2), (0, 3), (2, 0))):
+        for i in range(4):
+            for j in range(4):
+                on = (i, j) == pick
+                ax.plot(c + 0.52 * (i - 1.5), 4.55 + 0.52 * (j - 1.5), "o", ms=19 if on else 10, mew=0,
+                        color=col if on else to_rgba(col, 0.32))
+    ax.set_xlim(-4.6, 4.6); ax.set_ylim(-0.9, 5.7)
+    save(fig, "L20-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}
