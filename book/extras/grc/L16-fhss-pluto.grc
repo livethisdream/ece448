@@ -975,7 +975,7 @@ blocks:
     frequency: int(fc)
     fstop: '0'
     gain1: '''manual'''
-    len_tag_key: packet_len
+    len_tag_key: ''
     manual_gain1: rx_gain
     maxoutbuf: '0'
     minoutbuf: '0'
