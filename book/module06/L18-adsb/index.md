@@ -406,21 +406,21 @@ ADS-B sends 112-bit messages on 1090 MHz as pulses: each bit is one 0.5 µs puls
 | Modules | gr-adsb, gr-air-modes | `gnuradio-adsb` in radioconda |
 ::::
 
-::::{frame} Preparing for Assignment 19
+::::{frame} Preparing for Assignment 18
 :class: read-only doc-links
 
-Part 1 of the Assignment 19 packet, the Prep, prepares you for Assignment 19. Do it before class and bring it to class.
+In Assignment 18 you build an ADS-B receiver on your PlutoSDR and list the aircraft overhead. The brief is one page, with no steps to follow. Read it before you start, and find a window or an open spot outside with a wide view of the sky.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSBAIS_blank.pdf" target="_blank" rel="noopener">Assignment 19 packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSB_blank.pdf" target="_blank" rel="noopener">Assignment 18 brief (PDF)</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
+- In Assignment 18 you build your own receiver and track real aircraft.
 - Lesson 19 decodes AIS, the ships' version of ADS-B.
-- Assignment 19 decodes live aircraft and a recording of ships.
 :::
 
-Today we built ADS-B messages as pulses, received them as power with a triggered plot, and decoded them with gr-adsb, whose blocks find the preamble, compare chip pairs, and check the parity. Lesson 19 turns to **AIS**, which does the same job for ships on VHF, with FM in place of pulses and a CRC in place of Mode S parity.
+Today we built ADS-B messages as pulses, received them as power with a triggered plot, and decoded them with gr-adsb, whose blocks find the preamble, compare chip pairs, and check the parity. In Assignment 18 you build the receiver yourself, run it on the sky, and check your aircraft against a public flight tracker.
 
-Assignment 19 follows Lesson 19. You build an ADS-B receiver on the PlutoSDR yourself with gr-adsb, decode the aircraft overhead and compare them with a public flight tracker, then build an AIS receiver and decode a recording of ships.
+Lesson 19 turns to **AIS**, which does the same job for ships on VHF, with FM in place of pulses and a CRC in place of Mode S parity.
 ::::

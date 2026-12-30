@@ -14,12 +14,14 @@
   L19-nmea       : the parts of one !AIVDM sentence.
   L19-fields     : the 168 bits of ECE TRAINER's position report.
   L19-cable      : two PlutoSDRs, a cable, and the receiver flowgraph.
+  L19-lab-job    : Assignment 19: a waterfall of its recording, the receiver, the ships.
 
 Color: navy and blue are the signal. A flag is purple and a stuffed 0 teal in
 L19-burst, -stuff, and -decode, as in viz/ais-bits.html. In L19-slots purple is
 one ship; in L19-tune the ships are purple and the Pluto's own spike teal; in
 L19-nmea and -fields the message ID is purple and the MMSI teal; in L19-cable
-purple transmits and teal receives.
+purple transmits and teal receives; in L19-lab-job the part the cadet builds is
+purple.
 
 The GNU Radio screenshots are not generated here. L19-ais-rx, L19-ais-burst,
 and L19-ais-noise-* are L19-ais-rx.grc's own plots and labels under Xvfb at twice
@@ -41,6 +43,7 @@ import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 from matplotlib.patches import FancyBboxPatch, Rectangle  # noqa: E402
 
 from svg_font_stack import apply_font_stack  # noqa: E402
@@ -296,6 +299,22 @@ def cable():
     write("L19-cable", fig)
 
 
+def lab_job():
+    x = np.fromfile(ROOT / "book/extras/grc/L19-lab-ais.sigmf-data", np.complex64)[:192000 * 2]
+    s = np.abs(np.fft.fftshift(np.fft.fft(x.reshape(-1, 1024) * np.hanning(1024), axis=1), axes=1)) ** 2
+    s = 10 * np.log10(s[: len(s) // 5 * 5].reshape(-1, 5, 128, 8).max(axis=(1, 3)) + 1e-12)
+    cm = LinearSegmentedColormap.from_list("w", ["#ffffff", "#dbe8f3", "#5a9bd0", "#002b50"])
+    fig, ax = plt.subplots(figsize=(11.0, 5.0)); ax.set_xlim(0, 15.4); ax.set_ylim(0.4, 7.4); ax.axis("off")
+    ax.imshow(s, cmap=cm, aspect="auto", extent=(0.2, 5.2, 1.9, 6.5), vmin=np.percentile(s, 40), vmax=s.max(), interpolation="nearest")
+    ax.add_patch(Rectangle((0.2, 1.9), 5.0, 4.6, fill=False, ec=NAVY, lw=2.2))
+    ax.text(2.7, 6.75, "the new recording", ha="center", va="bottom", color=INK, fontsize=21)
+    ax.text(2.7, 1.6, "Simulated", ha="center", va="top", color=GRAY, fontsize=18)
+    for x0, t, col in ((6.6, "your\nreceiver", PURPLE), (11.8, "every\nship?", NAVY)):
+        box(ax, x0, 3.1, 3.5, 2.2, t, col, fs=22)
+    arrow(ax, (5.25, 4.2), (6.56, 4.2)); arrow(ax, (10.1, 4.2), (11.76, 4.2))
+    write("L19-lab-job", fig)
+
+
 if __name__ == "__main__":
-    for f in (slots, tune, burst, stuff, nrzi_fig, gmsk, decode, nmea, fields, cable):
+    for f in (slots, tune, burst, stuff, nrzi_fig, gmsk, decode, nmea, fields, cable, lab_job):
         f()

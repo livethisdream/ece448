@@ -422,18 +422,18 @@ AIS sends HDLC frames at 9600 b/s on two VHF channels with GMSK. The receiver sh
 ::::{frame} Preparing for Assignment 19
 :class: read-only doc-links
 
-Part 1 of the Assignment 19 packet, the Prep, gets you ready for Assignment 19. Do it before class, and bring it with you.
+In Assignment 19 you build an AIS receiver for a new recording and list every ship in it. The brief is one page, with no steps to follow. Read it before you start, and download the recording from the assignment page.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSBAIS_blank.pdf" target="_blank" rel="noopener">Assignment 19 packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L19_AIS_blank.pdf" target="_blank" rel="noopener">Assignment 19 brief (PDF)</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- Assignment 19 decodes live aircraft and a recording of ships.
+- In Assignment 19 you find the ships in a recording from another harbor.
 - Lesson 20 turns to QAM and OFDM.
 :::
 
-In Assignment 19 you build both lessons' receivers yourself. You build an ADS-B front end and decode the aircraft overhead, and then build an AIS receiver from an empty canvas and decode a recording of ships whose sample rate and center frequency differ from today's, so the settings are yours to work out.
+In Assignment 19 you build an AIS receiver from an empty canvas. The recording has a different sample rate and center frequency from today's, so the settings are yours to work out.
 
 Lesson 20 closes the course's signals with QAM and OFDM, which carry more bits per symbol than anything we have decoded so far.
 ::::
