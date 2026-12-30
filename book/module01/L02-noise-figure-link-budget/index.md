@@ -237,7 +237,7 @@ $$\text{NF} = 10\log_{10}\frac{\class{q1}{\text{SNR}_\text{in}}}{\class{q2}{\tex
 A perfect, noiseless stage has a noise figure of 0 dB. Typical receivers fall between 2 and 8 dB.
 :::
 
-The **signal-to-noise ratio** (SNR) is the signal power over the noise power, and it is the one noise number this course uses. It decides whether a receiver can decode: Lesson 3 shows what a digital signal looks like as the SNR falls, and every lab after that turns a noise slider and watches.
+The **signal-to-noise ratio** (SNR) is the signal power over the noise power, and it is the one noise number this course uses. It decides whether a receiver can decode: Lesson 3 shows what a digital signal looks like as the SNR falls, and every assignment after that turns a noise slider and watches.
 
 Every stage of a receiver adds a little noise of its own, so the SNR always gets worse on the way through. In the figure an amplifier raises the signal by its gain, but the noise rises by more, because the amplifier's own noise adds to the noise it amplified. The **noise figure** NF says by how much, in dB: it is the SNR at a stage's input over the SNR at its output. A perfect, noiseless stage has NF $= 0$ dB, and typical receivers fall between 2 and 8 dB. Two cases are worth knowing. A passive loss at room temperature, a cable or a filter, has a noise figure equal to its loss: 3 dB of coax lowers the SNR by 3 dB. A **low-noise amplifier (LNA)** is built to add as little noise as possible while it raises the signal, and a good one is near 1 dB. A general-purpose SDR front end trades noise performance for frequency coverage and usually lands at several dB.
 ::::
@@ -506,7 +506,7 @@ The hands-on step, reading SNR off a spectrum display, is a demo I run with the 
 | Margin | received $-$ sensitivity | design for about 10 dB |
 ::::
 
-::::{frame} Assignment: 915 MHz Drone Link
+::::{frame} Assignment 2: 915 MHz Drone Link
 :::{present}
 <img src="../../viz/img/L02-assignment.svg"
      alt="A ground station antenna on the left and two drones to its right. The near drone is 3 kilometers away, the link from class. The far drone is at an unknown distance R, drawn in purple, where the margin is 10 dB. Both links are at 915 MHz"
@@ -524,7 +524,7 @@ The hands-on step, reading SNR off a spectrum display, is a demo I run with the 
 Turn in your budget with one line per entry, your $R$, and your explanation.
 :::
 
-This assignment changes one thing in the example problem, the frequency. Use the same radios, antenna gains, and cable losses, and keep the 3 dB for the drone at the edge of its beam. Assume a clear line of sight at every distance.
+This assignment changes one thing in the example problem, the frequency. It is graded 1 or 0, and you may revise it. Use the same radios, antenna gains, and cable losses, and keep the 3 dB for the drone at the edge of its beam. Assume a clear line of sight at every distance.
 
 1. **The budget.** Write the budget at 915 MHz and 3 km in a table like the one in the solution above, with the work for each entry, and find the margin.
 2. **The distance.** Find the distance where the margin falls to 10 dB. The transmitter, the gains, and the losses do not change with distance, so only the path loss can use up the extra margin.
@@ -544,5 +544,5 @@ Do the work by hand or in Python, and include a documentation statement.
 
 Today we took the receiver's sensitivity from its datasheet, the $-93$ dBm in the drone example, and that number rests on the SNR the receiver needs. Lesson 3 shows what that SNR protects. A digital modulation places its symbols at points, and the noise floor we computed today spreads each received symbol into a cloud around its point. Turn the noise up and the clouds grow until samples land in a neighbor's region; the SNR a radio needs is whatever keeps that from happening too often.
 
-Lesson 4 then opens the SDRs themselves: the RF front end, the mixer and filters, and the analog-to-digital converter, which together set the noise figure, the bandwidth, and the dynamic range we used in today's budget. Before the next lesson, be able to compute a free-space path loss and a noise floor to within a dB, since every lab in this course starts by checking that the signal is there on the display.
+Lesson 4 then opens the SDRs themselves: the RF front end, the mixer and filters, and the analog-to-digital converter, which together set the noise figure, the bandwidth, and the dynamic range we used in today's budget. Before the next lesson, be able to compute a free-space path loss and a noise floor to within a dB, since every assignment in this course starts by checking that the signal is there on the display.
 ::::

@@ -166,8 +166,9 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
   three parts and one submission, which is one Gradescope assignment. The
   parts were Pre-Lab, Bench, and Writeup; from 2026-11-21 they are Predict,
   Measure, and Analyze (below).
-- **Grades use the 2025 weights**: Final Project 40%, Projects (labs) 25%,
-  Engagement 20%, Midterm 15%.
+- **Grades use the 2025 weights**: Final Project 40%, Assignments
+  25%, Engagement 20%, Midterm 15%. Assignments are graded 1 or 0
+  and count with the labs (Neil, 2026-12-29).
 - **Objectives** are the two-level "I can…" list (module.N). Neil reviews
   them before anything is scaffolded.
 
@@ -260,7 +261,7 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     | L14 HD Radio | Receiver | find a station's digital sidebands and decode them with gr-hdradio |
     | L15 mPSK | Both | a PSK link end to end, carrier and timing recovery included |
     | L16 FHSS | Receiver | follow the hops and recover the message |
-    | L17 Reverse engineering | Receiver, then transmitter | build a decoder that identifies which button of the fan remote was pushed, and a flowgraph that turns the light on, sent on the fan's own frequency at very low power when Neil says so: the one exception to the 915 MHz rule (Neil, 2026-11-28) |
+    | L17 Reverse engineering | Transmitter | the class decodes a real capture of the classroom's Hunter remote together; the lab builds its encoder and transmits it to a second Pluto (Neil, 2026-12-30: "The idea is not to decode, but to encode and transmit. We'll do the decode in class"); bonus, turn the light on, sent on the fan's own frequency at very low power, in the classroom and nowhere else: the one exception to the 915 MHz rule (Neil, 2026-12-29) |
     | L18-L19 ADS-B/AIS | Transmitter, then receiver | send your own aircraft at 915 MHz so gr-adsb decodes it; decode the AIS recording |
   - **Guided steps toward the goal**, with checkpoints ("you should now see two
     clusters"), not a recipe of readings. Steps say what to build and what to
@@ -281,6 +282,24 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
   - **Departure from 444:** 444's packets are measurement-centered
     (predicted beside measured) because 444 is a measurement course. 448
     keeps the shape and the macros but not the measurement focus.
+  - **Everything is an assignment** (Neil, 2026-12-30: "Labs and assignments
+    are kind of the same thing for this class"; "Let's just call everything an
+    assignment"). A cadet never reads "lab". Names: Assignment 12A in the
+    lesson and Assignment 12B for the former lab; one number alone when a
+    lesson has one; the L18-L19 lab is Assignment 19. Each counts once in the
+    25%, and an A earns its 1 when both Build and Explain do. File names and
+    URLs keep "lab".
+  - **Structure comes off in stages** (Neil, 2026-12-30: the L17 Lab was
+    "overstructured. In the past, I said 'here's a capture, sort out the
+    protocol, create an encoder/decoder, turn on the light (maybe as a bonus).
+    Your deliverable is a report that describes your work and includes the
+    flowgraph'"; "stages sounds right"). L5-L8 stay guided. L10-L11 give a
+    goal and a few checkpoints, with no block-by-block steps. L12-L19 are a
+    one-page brief and a report, graded 1 or 0 against the brief's short list:
+    no Part 1, no tables, no steps, hints on the page under "If You're Stuck".
+    Safety rules for transmitting stay as steps. The L17 Lab is the model; the
+    others follow once Neil likes it. Where this conflicts with a lab rule
+    below, this wins for an open lab.
   - **Labs to bring in line:** L8's offset-limit steps become a diagnose-and-fix
     step; L10 becomes a puzzle (recover your line through the PlutoSDR, and
     work out why it sometimes arrives inverted); L5-L7 get a light pass; L11-L18
@@ -435,9 +454,10 @@ lesson", holds the rules. The decisions specific to 448:
 - **Build and Explain** (Neil, 2026-12-28 and 29): "any assignment we send out
   as a Jupyter notebook ends up being a good candidate for autograder", GRC
   files too, "I would want to pair that with some critical thinking
-  questions." Each assignment is two Gradescope submissions. *Build*, 30
-  points: the cadet uploads the `.ipynb` or `.grc` and an autograder answers
-  at once, without giving away the target. *Explain*, 70 points: two critical
+  questions." Each assignment is two Gradescope submissions. Each is graded 1
+  or 0, with no point values on a page (Neil, 2026-12-29). *Build*: the cadet
+  uploads the `.ipynb` or `.grc` and an autograder answers
+  at once, without giving away the target. *Explain*: two critical
   thinking questions that the file cannot answer, graded by Neil, with the
   documentation statement. Autograders and their tests live in
   `ECE448-faculty/autograders/`, never here. Any name an autograder depends on
@@ -647,10 +667,11 @@ since they follow this structure. Two changes:
 - **L17 over-the-air fan demo** (Neil, 2026-10-29): L17 closes with a
   demo by Neil that operates the classroom's Hunter fan over the air, at
   very low power and a few meters away, from Neil's own encoder flowgraph
-  (`ECE448-faculty/L20_Remotes`). **The L17 Lab is the one exception to the
-  915 MHz rule** (Neil, 2026-11-28): each cadet's own flowgraph turns the
+  (`ECE448-faculty/L20_Remotes`). **The classroom fan is the one exception to
+  the 915 MHz rule** (Neil, 2026-12-29: "they can transmit on the actual fan
+  in the classroom, but nowhere else"): a cadet's own flowgraph may turn the
   fan's light on, transmitting on the fan remote's own frequency, at very
-  low power, a few meters away, and only when Neil says so. Every other
+  low power and a few meters away. Every other
   course-generated signal, in L17 too, stays at 915 MHz.
 - **Open for Neil:** whether to publish the third-party AIS recording
   ("bebau") from the faculty repo for L19.

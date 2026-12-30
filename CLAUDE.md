@@ -132,6 +132,17 @@ goal with checkpoints; predictions are reasoning, not numbers; impairments
 are puzzles to diagnose and fix, never sweeps to tabulate. This leads every
 lab rule below; details in `project/ROADMAP.md`, "Labs are puzzles".
 
+**Everything is an assignment** (Neil, 2026-12-30: "Let's just call everything
+an assignment"). A cadet never reads "lab". The assignment in a lesson is A and
+the former lab is B when a lesson has both (Assignment 12A, Assignment 12B);
+with one, it is just Assignment 9. Each counts once in the 25%, graded 1 or 0. "Lab"
+stays in file names, URLs, scripts, and these notes, where it means a B assignment.
+
+**Structure comes off in stages** (Neil, 2026-12-30: the old L17 Lab was
+"overstructured"): L5-L8 are guided, L10-L11 give a goal and checkpoints, and
+L12-L19 are a one-page brief and a report with the flowgraphs attached. The L17
+Lab is the model; the packet rules below are for the guided labs.
+
 **Labs follow ECE 444's lab rules, and there are no practice sets** (Neil,
 2026-11-21: "I don't really need practice sets. The labs are the main
 thing"). A lesson works every method its lab's Part 1 needs, at settings the
@@ -190,9 +201,9 @@ for a signal (gr-adsb in radioconda), use it. Every cadet is issued a Pluto,
 and lessons are written for it alone (no HackRF or PHASER); an RTL-SDR,
 SDR Flex, and GQRX are optional extras at most, and URH is out. A signal the course generates is
 recorded or sent at 915 MHz (cable or low-power over the air), never on its
-real frequency; the one exception is the L17 Lab, where a cadet's flowgraph turns
-the classroom fan's light on at the remote's own frequency, very low power, when
-Neil says so (Neil, 2026-11-28). See
+real frequency; the one exception is the real fan in the classroom, which cadets
+may operate on its remote's own frequency at very low power, and nowhere else
+(Neil, 2026-12-29). See
 `project/ROADMAP.md`, "How Neil teaches it".
 
 Recordings a cadet downloads or makes are **SigMF** (`.sigmf-data` plus

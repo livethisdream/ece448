@@ -62,7 +62,7 @@ The figure is the first flowgraph of this lesson, opened in GRC: a signal source
 :::
 :::{step} We open GRC. The canvas is on the left, and the block library is on the right.
 :::
-:::{step} We run the three checks in "Verify the Install" before the lab.
+:::{step} We run the three checks in "Verify the Install" before Assignment 5B.
 :::
 
 The course standard is **radioconda**, a packaged installer built on the conda package manager that the GNU Radio project recommends for Windows and macOS. One installer brings GNU Radio 3.10, GNU Radio Companion, and the PlutoSDR's libraries (libiio and libad9361) and GNU Radio blocks, along with drivers for many other radios and SoapySDR, which lets one GNU Radio block talk to many kinds of hardware. Download the installer for your operating system from the <a href="https://github.com/ryanvolz/radioconda" target="_blank" rel="noopener">radioconda releases page</a> and accept the defaults.
@@ -367,7 +367,7 @@ We disabled the SigMF Sink below, so GRC draws it in gray. Enabling it records e
 DC tracking subtracts the offset, but it can also remove part of a signal at the center. Tune a little off the station.
 :::
 
-The figure is a simulation of what the flowgraph shows, so we know what to look for before the lab; the lab replaces it with the real band. The **frequency display** on top averages the spectrum. US broadcast FM stations sit on the odd tenths of a megahertz from 88.1 to 107.9 MHz, and each occupies about 200 kHz. Their heights differ by tens of dB because the stations are at different distances and powers, which is Lesson 2's link budget in action. The flat region between them is the noise floor.
+The figure is a simulation of what the flowgraph shows, so we know what to look for before Assignment 5B; Assignment 5B replaces it with the real band. The **frequency display** on top averages the spectrum. US broadcast FM stations sit on the odd tenths of a megahertz from 88.1 to 107.9 MHz, and each occupies about 200 kHz. Their heights differ by tens of dB because the stations are at different distances and powers, which is Lesson 2's link budget in action. The flat region between them is the noise floor.
 
 The **waterfall** below stacks the spectrum over time, newest at the top, with color for power; the figure uses darker blue for more power, and GNU Radio uses its own color scale. A steady carrier is a straight vertical line, a station's audio makes its band wander, and a burst transmitter, such as a key fob, appears as short dashes. The thin line exactly at the center frequency is the **DC spike**: a small offset in the receiver's own mixer and converter that looks like a signal at 0 Hz. Every zero-IF SDR makes one. The PlutoSDR's DC tracking, the flowgraph's **DC tracking** check box, subtracts its estimate of that offset, and the check box turns the tracking on and off. Tracking can also eat into a signal that sits right at 0 Hz, so either way tune a little off a signal of interest rather than directly onto it.
 ::::
@@ -521,10 +521,10 @@ A flowgraph is the receiver. An SDR hands GNU Radio a stream of complex samples 
 | IQ file size | $8 f_s$ bytes per second | 8 MB/s at 1 MS/s |
 ::::
 
-::::{frame} Preparing for the Lab
+::::{frame} Preparing for Assignment 5B
 :class: read-only doc-links
 
-Part 1 of the L5 Lab packet is your predictions, made before the lab period. A step of the lab checks each one:
+Part 1 of the Assignment 5B packet is your predictions, made before class. A step of Assignment 5B checks each one:
 
 | Part 1 prediction | Method on this page | Checked in |
 | :-- | :-- | :-- |
@@ -534,11 +534,11 @@ Part 1 of the L5 Lab packet is your predictions, made before the lab period. A s
 
 Install radioconda and run the three checks in "Verify the Install" before the period too: Step 1 needs GRC, and Step 8 needs the PlutoSDR in extended-frequency mode.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L05_FirstFlowgraphs_blank.pdf" target="_blank" rel="noopener">L5 Lab packet (PDF)</a>
-- <a class="doc-link" href="../L05-lab-first-flowgraphs/index.html">L5 Lab page</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L05_FirstFlowgraphs_blank.pdf" target="_blank" rel="noopener">Assignment 5B packet (PDF)</a>
+- <a class="doc-link" href="../L05-lab-first-flowgraphs/index.html">Assignment 5B page</a>
 ::::
 
-::::{frame} Assignment: Add a Second Tone
+::::{frame} Assignment 5A: Add a Second Tone
 :::{present}
 <img src="../../viz/img/L05-grc-tone.png"
      alt="The starting point on the GRC canvas, L05-tone.grc: a Signal Source feeding a Throttle that feeds a QT GUI Time Sink and a QT GUI Frequency Sink, with one QT GUI Range for the tone frequency"
@@ -556,7 +556,7 @@ Install radioconda and run the three checks in "Verify the Install" before the p
 Upload your `.grc` to the autograder, then answer two questions about what you saw.
 :::
 
-This assignment finishes the install and changes the flowgraph from class. It needs only your laptop, except for the two PlutoSDR checks. If a check in "Verify the Install" fails, bring your laptop and your Pluto to EI before the lab.
+This assignment finishes the install and changes the flowgraph from class. It needs only your laptop, except for the two PlutoSDR checks. If a check in "Verify the Install" fails, bring your laptop and your Pluto to EI before Assignment 5B.
 
 1. **Open the flowgraph.** Open `L05-tone.grc` and use File, Save As to make your own copy. Run it once to see the single tone, then stop it.
 2. **Add two sliders.** Add two QT GUI Range blocks with these settings, and leave everything else at its default. They appear below the plots when you run the flowgraph. Type each ID exactly as shown, because the autograder turns your sliders by name.
@@ -576,10 +576,10 @@ This assignment finishes the install and changes the flowgraph from class. It ne
 6. **Run it.** Leave the first tone at 1 kHz, and find both tones on the frequency plot.
 7. **Turn the sliders.** Move the second tone's frequency to both sides of 0, then lower its amplitude toward 0 a step at a time.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0:
 
-1. **Build** (30 points). Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, turns your sliders, and tells you which tones it measured. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
+1. **Build.** Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, turns your sliders, and tells you which tones it measured. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - You set a tone to +5 kHz, but the spike is at $-5$ kHz. What could cause that, and how would you check?
    - An unknown signal could hold one tone or several. Which of the two plots would you use to count them, and what could make that plot give you the wrong count?
 
@@ -588,12 +588,12 @@ The assignment is two submissions on Gradescope:
 
 ::::{frame} What's Next
 :::{present}
-- The L5 Lab builds both flowgraphs and records the FM band.
+- Assignment 5B builds both flowgraphs and records the FM band.
 - Lesson 6 modulates and demodulates AM in a flowgraph.
 - Lesson 7 turns today's FM spectrum into audio.
 :::
 
-Today we built a flowgraph from a signal source and from a real SDR, and saw what complex sampling, aliasing, the DC spike, and the gain setting look like on GNU Radio's plots. The L5 Lab is the hands-on version: predict first, then build the tone flowgraph from an empty canvas, read where its tones appear, and receive, record, and plot the FM band with a PlutoSDR.
+Today we built a flowgraph from a signal source and from a real SDR, and saw what complex sampling, aliasing, the DC spike, and the gain setting look like on GNU Radio's plots. Assignment 5B is the hands-on version: predict first, then build the tone flowgraph from an empty canvas, read where its tones appear, and receive, record, and plot the FM band with a PlutoSDR.
 
 Lesson 6 adds the first processing blocks between source and sink to modulate and demodulate AM, and Lesson 7 returns to today's FM band to demodulate a station into audio and decode its RDS data. Before the next lesson, have radioconda installed and `gnuradio-companion` opening on your laptop.
 ::::

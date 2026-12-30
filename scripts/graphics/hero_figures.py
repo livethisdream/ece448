@@ -389,6 +389,59 @@ def l14():
     save(fig, "L14-hero.svg")
 
 
+def l15():
+    """Lesson 15, mPSK: four clusters of a QPSK constellation, each at the end
+    of the arc it was turning through before the loop stopped it."""
+    fig, ax = plt.subplots(figsize=(6.6, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    rng = np.random.default_rng(15)
+    for k, col in enumerate((BLUE, PURPLE, BLUE, TEAL)):
+        a = np.pi / 4 + k * np.pi / 2
+        t = np.linspace(a - 1.12, a - 0.1, 26)      # the arc, fading in
+        for i, v in enumerate(t):
+            u = i / (t.size - 1)
+            ax.plot(3 * np.cos(v), 3 * np.sin(v), "o", ms=5 + 15 * u, mew=0, color=to_rgba(col, 0.06 + 0.34 * u))
+        z = 0.27 * rng.normal(size=(90, 2))
+        ax.plot(3 * np.cos(a) + z[:, 0], 3 * np.sin(a) + z[:, 1], "o", ms=9.5, mew=0, color=to_rgba(col, 0.8))
+    ax.set_xlim(-3.7, 3.7); ax.set_ylim(-3.7, 3.7)
+    save(fig, "L15-hero.svg")
+
+
+def l16():
+    """Lesson 16, frequency hopping: a transmitter (blue) steps from channel to
+    channel down a waterfall, a receiver (teal) stays on it, and a jammer
+    (purple) sits on one channel."""
+    seq = [7, 2, 0, 6, 4, 1, 3, 5, 7, 2]
+    fig, ax = plt.subplots(figsize=(7.2, 6.0)); ax.axis("off")
+    ax.plot([4, 4], [0.6, -9.6], color=to_rgba(PURPLE, 0.85), lw=16, solid_capstyle="round")
+    for a, b in zip(range(9), range(1, 10)):       # the path from one hop to the next
+        ax.plot([seq[a], seq[b]], [-a, -b], color=to_rgba(BLUE, 0.3), lw=2.5, zorder=0)
+    for h, c in enumerate(seq):
+        ax.add_patch(FancyBboxPatch((c - 0.46, -h - 0.36), 0.92, 0.72, boxstyle="round,pad=0,rounding_size=0.2",
+                                    fc="none", ec=TEAL, lw=4))
+        ax.add_patch(FancyBboxPatch((c - 0.3, -h - 0.18), 0.6, 0.36, boxstyle="round,pad=0,rounding_size=0.12",
+                                    fc=BLUE, ec="none", zorder=3))
+    ax.set_xlim(-0.7, 7.7); ax.set_ylim(-9.8, 0.8)
+    save(fig, "L16-hero.svg")
+
+
+def l17():
+    """Lesson 17, reverse engineering: the five buttons of a remote, one frame
+    each. The address never changes; the command (purple) and its check (teal)
+    do."""
+    fig, ax = plt.subplots(figsize=(7.4, 5.6)); ax.axis("off")
+    for r in range(5):
+        cmd = r + 1
+        word = 0xA6 << 8 | cmd << 4 | (cmd ^ 0xF)
+        for i in range(16):
+            col = to_rgba(BLUE, 0.6) if i < 8 else PURPLE if i < 12 else TEAL
+            n = 2 if (word >> (15 - i)) & 1 else 1
+            ax.add_patch(FancyBboxPatch((3 * i + 0.12, -8.4 * r), n - 0.24 + 0.5, 5.2, boxstyle="round,pad=0,rounding_size=0.45",
+                                        fc=col, ec="none"))
+    ax.set_xlim(-0.5, 48); ax.set_ylim(-34.5, 6)
+    save(fig, "L17-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}

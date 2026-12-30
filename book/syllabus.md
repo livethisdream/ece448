@@ -138,21 +138,21 @@ mastery-based portion of the grade.
 ## Grading
 
 Grades are based on **mastery** of the learning objectives, demonstrated by
-what you build: lab flowgraphs, the midterm, and the final project.
+what you build: your assignments, the midterm, and the final project.
 
 ### Final grade
 
 | Component | Weight |
 | :- | :-: |
 | Final project | 40% |
-| Labs | 25% |
+| Assignments | 25% |
 | Engagement | 20% |
 | Midterm | 15% |
 
 ### Mastery-based assessment
 
-Labs, the midterm, and the final project checkpoints are assessed against the
-learning objectives on a **binary scale**:
+Assignments, the midterm, and the final project checkpoints are assessed against
+the learning objectives on a **binary scale**:
 
 - **1**: you have mastered the objective.
 - **0**: you have not *yet* mastered the objective.
@@ -163,18 +163,37 @@ effort is evident (the work is blank, incomplete, or significantly late).
 The bar is simple: I want you to *learn this material*, and I would rather you
 learn it late than not at all.
 
-### Labs
+### Assignments
 
-Each lab is **one packet, one submission**, and one Gradescope assignment,
-hung off the lesson it follows. That lesson works every method the
-predictions need.
+Every assignment is graded **1 or 0**, and every one counts the same. They come
+in two kinds. When a lesson has both, they share its number, like Assignment 12A
+and Assignment 12B.
 
-- **Part 1, Predict**: individual, before the period. You predict what Part 2
-  will measure.
-- **Part 2, Measure**: in class, on your own PlutoSDR, beside each prediction.
-- **Part 3, Analyze**: after the lab, two or three open questions about your
-  own data, graded on your claim, your evidence, your reasoning, and your
+**Finish what we started in class.** You complete or change the flowgraph from
+the lesson on your own laptop. From Lesson 3 on, there are two submissions on
+Gradescope, and the assignment earns its 1 when both do:
+
+- **Build**: you upload your notebook or flowgraph, and an autograder checks it.
+  It earns the 1 when every check passes, and you can resubmit as many times as
+  you like before the deadline.
+- **Explain**: you answer two critical thinking questions, and I grade them. It
+  earns the 1 when both answers show that you understand what you built, and you
+  may revise them after my feedback.
+
+**Build a radio.** These are longer, and we start them together in class. The
+early ones are guided by a packet with three parts:
+
+- **Part 1, Predict**: on your own, before class. You predict what Part 2 will
+  show.
+- **Part 2, Measure**: in class, beside each prediction.
+- **Part 3, Analyze**: after class, two or three open questions about your own
+  data, graded on your claim, your evidence, your reasoning, and your
   uncertainty.
+
+Some later ones replace the packet with a one-page brief and a **report**. The
+brief gives you the goal, and you decide how to get there. The report describes
+your work, backs up what you found, and includes your flowgraphs. Assignment 17B
+is the first one.
 
 ### Midterm
 
@@ -210,7 +229,7 @@ Engagement is earned in several ways:
 
 - **Extra Instruction (EI).** 1 EC for each session you schedule and attend.
 - **Peer review.** 1 EC for reviewing or revising a classmate's report.
-- **Course improvement.** Spotted a bug in a lab packet, an unclear slide, or
+- **Course improvement.** Spotted a bug in an assignment, an unclear slide, or
   a broken link on this site? Tell me and it counts.
 
 Request EC for EI and peer review through the running Gradescope assignment.
@@ -332,8 +351,7 @@ below it permit. Spellcheck and grammar check do not count as generative AI.
 
 | Assignment | Level | What that means here |
 | :- | :-: | :- |
-| Lesson assignments | 3 | Do the work and write the answers yourself. You may then ask AI to check your work or help find a bug, and you make the fixes. |
-| Labs | 3 | Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask AI for feedback, such as help finding a bug, and you make the fixes. |
+| Assignments | 3 | Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask AI for feedback, such as help finding a bug, and you make the fixes. |
 | Midterm | 3 | Hunt the fox, identify each signal, build each receiver, and write each writeup yourself. You may then ask AI for feedback on your flowgraph or writeup. Do not give AI a recording, or ask it to identify or decode a signal for you. |
 | Final project | 4 | AI may help draft your code and your report. You test it, revise it, and own it. You must be able to explain every block and every line you submit. |
 
@@ -357,7 +375,7 @@ responsible for the accuracy of anything you submit.
 ## Course schedule
 
 Lessons are topics, not class periods: a lesson takes as many periods as it
-needs, and its lab follows in class. Dates will follow the Spring 2027
+needs, and its assignments follow. Dates will follow the Spring 2027
 academic calendar.
 
 ### Module 1 — Foundations of Detection & Link Budgets
@@ -374,33 +392,33 @@ academic calendar.
 | :-: | :- | :- |
 | L4 | [SDR Introduction](module02/L04-sdr-introduction/index.md) | 2.1, 2.2 |
 | L5 | [GNU Radio Introduction](module02/L05-gnu-radio-intro/index.md) | 2.3, 2.4 |
-| L5 Lab | [First Flowgraphs](module02/L05-lab-first-flowgraphs/index.md) | 2.3, 2.4 |
+| Assignment 5B | [First Flowgraphs](module02/L05-lab-first-flowgraphs/index.md) | 2.3, 2.4 |
 
 ### Module 3 — Analog Modulation
 
 | Lesson | Topic | Objectives |
 | :-: | :- | :- |
 | L6 | [AM Simulation](module03/L06-am-simulation/index.md) | 3.1, 3.2 |
-| L6 Lab | [AM Simulation](module03/L06-lab-am-simulation/index.md) | 3.1, 3.2 |
+| Assignment 6B | [AM Simulation](module03/L06-lab-am-simulation/index.md) | 3.1, 3.2 |
 | L7 | [AM and FM Receivers](module03/L07-am-fm-receivers/index.md) | 3.3, 3.4 |
-| L7 Lab | [AM and FM Receivers](module03/L07-lab-am-fm-receivers/index.md) | 3.3, 3.4 |
+| Assignment 7B | [AM and FM Receivers](module03/L07-lab-am-fm-receivers/index.md) | 3.3, 3.4 |
 
 ### Module 4 — Digital Modulation
 
 | Lesson | Topic | Objectives |
 | :-: | :- | :- |
 | L8 | [FSK](module04/L08-fsk/index.md) | 4.1 |
-| L8 Lab | [FSK](module04/L08-lab-fsk/index.md) | 4.1 |
+| Assignment 8B | [FSK](module04/L08-lab-fsk/index.md) | 4.1 |
 | L9 | [PAM Theory](module04/L09-pam-theory/index.md) | 4.2, 4.3 |
 | L10 | [ASCII over PAM](module04/L10-ascii-pam/index.md) | 4.4 |
-| L10 Lab | [PAM Link](module04/L10-lab-pam-link/index.md) | 4.4 |
+| Assignment 10B | [PAM Link](module04/L10-lab-pam-link/index.md) | 4.4 |
 
 ### Module 5 — Custom Blocks & Midterm
 
 | Lesson | Topic | Objectives |
 | :-: | :- | :- |
 | L11 | [Out-of-Tree Modules and Custom Blocks](module05/L11-custom-blocks/index.md) | 5.1, 5.2 |
-| L11 Lab | [Custom Block](module05/L11-lab-custom-block/index.md) | 5.1, 5.2 |
+| Assignment 11B | [Custom Block](module05/L11-lab-custom-block/index.md) | 5.1, 5.2 |
 |  | [Midterm — Fox Hunt and CTF](module05/midterm/index.md) | 5.3, 5.4 |
 
 ### Module 6 — Waveform Applications & RF Reverse Engineering
@@ -408,20 +426,20 @@ academic calendar.
 | Lesson | Topic | Objectives |
 | :-: | :- | :- |
 | L12 | [CW](module06/L12-cw/index.md) | 6.1 |
-| L12 Lab | [CW](module06/L12-lab-cw/index.md) | 6.1 |
+| Assignment 12B | [CW](module06/L12-lab-cw/index.md) | 6.1 |
 | L13 | [DTMF](module06/L13-dtmf/index.md) | 6.2 |
-| L13 Lab | [DTMF](module06/L13-lab-dtmf/index.md) | 6.2 |
+| Assignment 13B | [DTMF](module06/L13-lab-dtmf/index.md) | 6.2 |
 | L14 | [HD Radio](module06/L14-hd-radio/index.md) | 6.3 |
-| L14 Lab | [HD Radio](module06/L14-lab-hd-radio/index.md) | 6.3 |
+| Assignment 14B | [HD Radio](module06/L14-lab-hd-radio/index.md) | 6.3 |
 | L15 | [mPSK](module06/L15-mpsk/index.md) | 6.4 |
-| L15 Lab | [mPSK](module06/L15-lab-mpsk/index.md) | 6.4 |
+| Assignment 15B | [mPSK](module06/L15-lab-mpsk/index.md) | 6.4 |
 | L16 | [Frequency Hopping](module06/L16-fhss/index.md) | 6.5 |
-| L16 Lab | [Frequency Hopping](module06/L16-lab-fhss/index.md) | 6.5 |
+| Assignment 16B | [Frequency Hopping](module06/L16-lab-fhss/index.md) | 6.5 |
 | L17 | [RF Reverse Engineering](module06/L17-rf-reverse-engineering/index.md) | 6.6 |
-| L17 Lab | [RF Reverse Engineering](module06/L17-lab-rf-reverse-engineering/index.md) | 6.6 |
+| Assignment 17B | [RF Reverse Engineering](module06/L17-lab-rf-reverse-engineering/index.md) | 6.6 |
 | L18 | [ADS-B](module06/L18-adsb/index.md) | 6.7 |
 | L19 | [AIS](module06/L19-ais/index.md) | 6.8 |
-| L18–L19 Lab | [ADS-B and AIS](module06/L18-L19-lab-adsb-ais/index.md) | 6.7, 6.8 |
+| Assignment 19 | [ADS-B and AIS](module06/L18-L19-lab-adsb-ais/index.md) | 6.7, 6.8 |
 
 ### Module 7 — Final Project
 

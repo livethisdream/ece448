@@ -457,7 +457,7 @@ The RRC filter at the transmitter fixes the bandwidth at $(1+\alpha)R_s$. The sa
 | Symbol Sync | timing error detector, loop, interpolator | Gardner, loop bandwidth 0.045 |
 ::::
 
-::::{frame} Assignment: Two Bits at a Time
+::::{frame} Assignment 9: Two Bits at a Time
 :::{present}
 <img src="../../viz/img/L09-assignment-start.png"
      alt="The starting point, L09-matched-filter.grc. Top, the two blocks to change on the GRC canvas: a Random Source with Minimum 0 and Maximum 2, and Chunks to Symbols with Symbol Table -1, 1. Bottom, two plots of the flowgraph running as 2-PAM at noise amplitude 0.3: the matched filter eye with one opening, and the recovered symbols at plus and minus 1"
@@ -490,10 +490,10 @@ This assignment turns the 2-PAM link from class into 4-PAM: twice the bits, at t
 
 Change only those two blocks. The autograder finds these by their IDs, so leave the IDs as they are: the sliders `noise` and `ppm`, and the blocks `analog_random_source_x_0`, `digital_chunks_to_symbols_xx_0`, and `digital_symbol_sync_xx_0`.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0:
 
-1. **Build** (30 points). Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, turns your sliders, and tells you which levels and what average power it measured. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
+1. **Build.** Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, turns your sliders, and tells you which levels and what average power it measured. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - Your two signals take the same bandwidth, and one carries twice the bits. Describe a link where you would still choose 2-PAM, and say what you would look for on the receiver's plots to make that choice.
    - A receiver starts out sampling at the center of the eye, but its clock runs slightly fast and nothing corrects it. What would you see happen to its samples over time, and would 2-PAM or 4-PAM make its first wrong decision sooner? Explain from the shapes of the two eyes.
 
@@ -504,10 +504,10 @@ The assignment is two submissions on Gradescope:
 :::{present}
 - Lesson 10 sends ASCII text over this PAM link.
 - It adds bytes to bits, a frame marker, and a slicer back to bits.
-- The L10 Lab runs the link over real radios.
+- Assignment 10B runs the link over real radios.
 :::
 
 Today's receiver ends with one clean sample per symbol, and we decide the nearest level. Lesson 10 builds the rest of a working link around today's flowgraph. Text becomes bytes and bytes become bits before the Chunks to Symbols block; after Symbol Sync, a **Binary Slicer** turns each sample back into a bit; and because a receiver that starts listening mid-message cannot tell where one byte ends and the next begins, the transmitter adds a known marker that the receiver searches for.
 
-The L10 Lab then moves the link from simulation to radios, where the noise and the clock error come from real hardware. Before Lesson 10, run both L9 flowgraphs, and be able to find the symbol rate that fits a given channel and the `sps` that a sample rate gives.
+Assignment 10B then moves the link from simulation to radios, where the noise and the clock error come from real hardware. Before Lesson 10, run both L9 flowgraphs, and be able to find the symbol rate that fits a given channel and the `sps` that a sample rate gives.
 ::::

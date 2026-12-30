@@ -56,7 +56,7 @@ A traditional analog radio, such as a classic FM receiver, builds each step as a
 | Bits | 12 |
 | Transmit | full duplex |
 :::
-:::{step} I issue each of you a **PlutoSDR**, and every lesson and lab uses it.
+:::{step} I issue each of you a **PlutoSDR**, and every lesson and assignment uses it.
 :::
 :::{step} We set it to **extended-frequency mode**, which adds broadcast FM and AIS at the low end.
 :::
@@ -67,7 +67,7 @@ A traditional analog radio, such as a classic FM receiver, builds each step as a
 :::{step} It is **full duplex**: it can transmit and receive at the same time.
 :::
 
-The **PlutoSDR** (Analog Devices ADALM-PLUTO) is the course radio: every cadet is issued one, and every lesson and lab uses it. It has 12-bit converters and one transmitter and one receiver, which can run at the same time (full duplex). Out of the box it tunes 325 MHz to 3.8 GHz; the course Plutos are set to extended-frequency mode, which treats the chip as an AD9364 and tunes 70 MHz to 6 GHz with up to 56 MHz of bandwidth.
+The **PlutoSDR** (Analog Devices ADALM-PLUTO) is the course radio: every cadet is issued one, and every lesson and assignment uses it. It has 12-bit converters and one transmitter and one receiver, which can run at the same time (full duplex). Out of the box it tunes 325 MHz to 3.8 GHz; the course Plutos are set to extended-frequency mode, which treats the chip as an AD9364 and tunes 70 MHz to 6 GHz with up to 56 MHz of bandwidth.
 
 Its converters sample at up to 61.44 MS/s, but its USB 2.0 link streams only about 4 MS/s without dropped samples, so we keep live flowgraphs at 2 to 4 MS/s and capture anything wider in short bursts. An RTL-SDR, if you own one, also works as a receive-only 8-bit radio from 0.5 MHz to 1.766 GHz; no lesson needs it. The Sources frame below links the manufacturer's numbers.
 ::::
@@ -389,13 +389,13 @@ The gain comes last, set against the strongest signal in the window, not the one
 
 Before building a receiver for a signal, we find it with a flowgraph that only looks. This is a demo I run with the Lesson 5 flowgraph, which cadets run themselves once GNU Radio is installed. A PlutoSDR Source at 2.4 MS/s feeds a spectrum and a waterfall, with sliders for the center frequency and the gain.
 
-The figure simulates what the display shows. The top plot is the spectrum, 2.4 MHz wide around the center frequency, and the waterfall below it scrolls the same spectrum through time, so a station that stays on the air draws a steady vertical stripe. Each FM station is a stripe about 200 kHz wide. Drag the center frequency slider and the stripes slide across the display. Now raise the gain slider in steps and watch the noise floor and the strongest stations. At first the weak stations rise above the floor; past some setting, new stripes appear where nothing transmits, the clipping of the last flowgraph, now on a real radio. Back the gain off until they disappear. Lesson 7 adds the demodulator that plays a station, and the same look-first steps find a signal before every lab.
+The figure simulates what the display shows. The top plot is the spectrum, 2.4 MHz wide around the center frequency, and the waterfall below it scrolls the same spectrum through time, so a station that stays on the air draws a steady vertical stripe. Each FM station is a stripe about 200 kHz wide. Drag the center frequency slider and the stripes slide across the display. Now raise the gain slider in steps and watch the noise floor and the strongest stations. At first the weak stations rise above the floor; past some setting, new stripes appear where nothing transmits, the clipping of the last flowgraph, now on a real radio. Back the gain off until they disappear. Lesson 7 adds the demodulator that plays a station, and the same look-first steps find a signal before every assignment.
 ::::
 
 ::::{frame} Other SDR Software
 :class: read-only
 
-GNU Radio is the course's tool, and every lab step is a GNU Radio flowgraph. Standalone receivers are optional extras for a quick look on your own time; no lab depends on them.
+GNU Radio is the course's tool, and every assignment step is a GNU Radio flowgraph. Standalone receivers are optional extras for a quick look on your own time; no assignment depends on them.
 
 | Program | What it is for |
 | :-- | :-- |
@@ -442,7 +442,7 @@ An SDR mixes a band to 0 Hz and digitizes $I$ and $Q$. The sample rate sets the 
 | Clipping | strongest signal above 0 dBFS | false signals across the band |
 ::::
 
-::::{frame} Assignment: Bits and Gain
+::::{frame} Assignment 4: Bits and Gain
 :class: figure-first
 
 :::{present}
@@ -467,10 +467,10 @@ This assignment repeats the bits and gain experiment from class in Python, with 
 - <a class="doc-link" href="../../notebooks/L04-adc-bits.ipynb" download>L04-adc-bits.ipynb</a>: open it in your own Jupyter setup. It needs only NumPy and Matplotlib, and its first cell tells you if either one is missing.
 - <a href="https://colab.research.google.com/github/livethisdream/ece448/blob/main/book/extras/notebooks/L04-adc-bits.ipynb" target="_blank" rel="noopener">Open it in Google Colab</a> if your setup is not working. Save a copy there before you close it.
 
-Run the cells from top to bottom, and leave each part at the setting that answers its question. The assignment is two submissions on Gradescope:
+Run the cells from top to bottom, and leave each part at the setting that answers its question. The assignment is two submissions on Gradescope, each graded 1 or 0:
 
-1. **Build** (30 points). Save the notebook and upload the `.ipynb` file. An autograder checks the settings you left in each part and tells you which parts to look at again. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, with your own plots as evidence, and include a documentation statement that covers both submissions.
+1. **Build.** Save the notebook and upload the `.ipynb` file. An autograder checks the settings you left in each part and tells you which parts to look at again. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, with your own plots as evidence, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - A tone shows up on your SDR. How would you prove it's real and not made by your own receiver?
    - A weak signal and a strong one are in the same window. You can have four more bits in the ADC, or a filter ahead of the ADC that removes the strong signal. Which would you choose, and what would make you change your mind?
 
@@ -483,7 +483,7 @@ Run the cells from top to bottom, and leave each part at the setting that answer
 - It shows complex sampling, aliasing, and gain on a live PlutoSDR.
 :::
 
-Today we followed a signal from the antenna through the front end, the mixer and LO, and the ADCs to the host, and we saw how the sample rate and the ADC's bits limit what a capture can show. Checking the PlutoSDR's tuning range, sample rate, and gain against the signal is the first step of every lab.
+Today we followed a signal from the antenna through the front end, the mixer and LO, and the ADCs to the host, and we saw how the sample rate and the ADC's bits limit what a capture can show. Checking the PlutoSDR's tuning range, sample rate, and gain against the signal is the first step of every assignment.
 
 Lesson 5 picks up where the ADC leaves off. It installs radioconda, builds a flowgraph from a signal source and then from a real PlutoSDR, and shows complex sampling, aliasing, the DC spike, and the gain setting on GNU Radio's plots. Before Lesson 5, download `L04-adc-bits.grc` so it is ready to open once you install GNU Radio.
 ::::

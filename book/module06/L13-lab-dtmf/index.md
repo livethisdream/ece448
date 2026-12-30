@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# L13 Lab — DTMF
+# Assignment 13B — DTMF
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Build a DTMF keypad, decode a capture whose number you do not know, find where the decoder fails, and decode a real phone.
 
-Module 6: Waveform Applications & RF Reverse Engineering · L13 Lab
+Module 6: Waveform Applications & RF Reverse Engineering · Assignment 13B
 ::::
 
 ::::{frame} Learning Objectives
@@ -25,14 +25,14 @@ Module 6: Waveform Applications & RF Reverse Engineering · L13 Lab
 
 ::::{frame} From Lesson to Bench
 :::{present}
-- **Pre-Lab:** run the receiver, work out block settings, and add noise.
+- **Prep:** run the receiver, work out block settings, and add noise.
 - **Bench:** build the keypad and bins, decode a capture, find the limits, and decode a phone.
 - **Writeup:** explain where the decoder misses digits, and why.
 :::
 
-Lesson 13 decoded a synthetic capture of a phone number. Today you build the keypad and the receiver's eight Goertzel bins from an empty canvas, decode a second capture whose number you do not know, and measure where the decoder stops working as the twist, the tone length, and the block length change. Then you decode a real signal: a phone's keypad through your laptop's microphone. The lab packet has three parts, and you turn it in once, complete, before Lesson 14. You do **Part 1, the Pre-Lab**, on your own before the period, record **Part 2**'s measurements in class, and explain them in **Part 3, the Writeup**.
+Lesson 13 decoded a synthetic capture of a phone number. Today you build the keypad and the receiver's eight Goertzel bins from an empty canvas, decode a second capture whose number you do not know, and measure where the decoder stops working as the twist, the tone length, and the block length change. Then you decode a real signal: a phone's keypad through your laptop's microphone. The packet has three parts, and you turn it in once, complete, before Lesson 14. You do **Part 1, the Prep**, on your own before the period, record **Part 2**'s measurements in class, and explain them in **Part 3, the Writeup**.
 
-Nothing in this lab transmits. Bring a phone whose keypad plays tones, and headphones if you want to listen without disturbing the room.
+Nothing in this assignment transmits. Bring a phone whose keypad plays tones, and headphones if you want to listen without disturbing the room.
 ::::
 
 ::::{frame} Part 1: Before the Period
@@ -43,7 +43,7 @@ Nothing in this lab transmits. Bring a phone whose keypad plays tones, and headp
 - Run `L13-dtmf-link.grc` and lower the SNR until digits drop.
 :::
 
-Do the Pre-Lab before you arrive. Put every file from the Lesson 13 and L13 Lab pages in one folder. Question 1 checks that the receiver opens, runs, and reads 7195550148 from `L13-capture.wav`; if GRC reports an error, the L5 lesson page lists the install checks.
+Do the Prep before you arrive. Put every file from the Lesson 13 and Assignment 13B pages in one folder. Question 1 checks that the receiver opens, runs, and reads 7195550148 from `L13-capture.wav`; if GRC reports an error, the L5 lesson page lists the install checks.
 
 Question 2 sets up the bench. Look up the two tones of each key in a number you choose, and work out the block time $N/f_s$ and the bin spacing $f_s/N$ at the two other block lengths Part 2 uses. Then open `L13-dtmf-link.grc`, lower the SNR slider a step at a time, and record where the Numbers label first shows a number missed or wrong.
 ::::
@@ -58,7 +58,7 @@ Question 2 sets up the bench. Look up the two tones of each key in a number you 
 | Repeated digits | each one counts |
 :::
 
-The receiver should decode every repetition of the lesson's capture with no wrong digits. Your keypad should put two lines on the spectrum exactly at the grid's frequencies, within the frequency sink's resolution. The lab capture is harder than the lesson's, with more noise, more twist, and shorter tones, but the decoder should still read every repetition the same way.
+The receiver should decode every repetition of the lesson's capture with no wrong digits. Your keypad should put two lines on the spectrum exactly at the grid's frequencies, within the frequency sink's resolution. The assignment capture is harder than the lesson's, with more noise, more twist, and shorter tones, but the decoder should still read every repetition the same way.
 ::::
 
 ::::{frame} Part 2: Keypad Build
@@ -84,7 +84,7 @@ The receiver should decode every repetition of the lesson's capture with no wron
 5. Press each key of your Question 2(a) number in turn. Each key appears in the Digits label about 0.2 s after you release it. Record the keys the decoder reports for Question 3(d).
 ::::
 
-::::{frame} Part 2: The Lab Capture
+::::{frame} Part 2: The Capture
 :class: read-only
 
 1. Open `L13-dtmf-rx.grc`. Double-click the Variable `wav`, change its value to `'L13-lab-capture.wav'`, with the quotes, and run it. The Wav File Source reads the file only when the flowgraph starts.
@@ -142,7 +142,7 @@ For the receiver, check that the WAV files are in the same folder as the flowgra
 :::
 ::::
 
-::::{frame} Part 3: After the Lab
+::::{frame} Part 3: After Class
 :::{present}
 - Compare where the decoder missed digits with the lesson's 40 ms tones and 20 ms gaps.
 - Explain what a shorter and a longer block gain and lose.
@@ -152,17 +152,17 @@ For the receiver, check that the WAV files are in the same folder as the flowgra
 The Writeup is three questions. The first compares where the decoder started to miss digits as you moved the twist, tone, and gap sliders with the lesson's timing, tones of 40 ms and up and gaps of 20 ms and up, and with the decoder's twist test, and explains why it fails where it does. The second uses your Question 6 measurements to explain what a shorter and a longer Goertzel block gain and lose. The third compares the real phone with the synthetic captures and proposes one change to the decoder for a noisy room.
 ::::
 
-::::{frame} Lab Packet
+::::{frame} Packet
 :class: read-only doc-links
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L13_DTMF_blank.pdf" target="_blank" rel="noopener">L13 Lab packet (PDF)</a>
-- <a class="doc-link" href="../../grc/L13-lab-capture.wav" download>L13-lab-capture.wav</a>: the lab's synthetic capture, a number you decode in Question 4.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L13_DTMF_blank.pdf" target="_blank" rel="noopener">Assignment 13B packet (PDF)</a>
+- <a class="doc-link" href="../../grc/L13-lab-capture.wav" download>L13-lab-capture.wav</a>: the assignment's synthetic capture, a number you decode in Question 4.
 - <a class="doc-link" href="../../grc/L13-dtmf-mic.grc" download>L13-dtmf-mic.grc</a>: the receiver on the laptop's microphone. Needs a microphone. Compiled only; not yet tested with a real microphone.
 - The Lesson 13 page has `L13-dtmf-rx.grc`, `L13-dtmf-link.grc`, `L13-capture.wav`, and the keypad flowgraph to check your build against after Question 3.
 
-Tutorials this lab follows:
+Tutorials this assignment follows:
 
 - <a class="doc-link" href="https://wiki.gnuradio.org/index.php/Embedded_Python_Block" target="_blank" rel="noopener">Embedded Python Block</a>, GNU Radio wiki: how the DTMF Dialer and DTMF Decoder are written.
 - <a class="doc-link" href="https://wiki.gnuradio.org/index.php/Goertzel" target="_blank" rel="noopener">Goertzel</a>, GNU Radio wiki: the block behind the receiver's eight bins.
@@ -177,5 +177,5 @@ Tutorials this lab follows:
 - Lesson 17 takes an unknown signal from the spectrum to its bits.
 :::
 
-Keep your keypad flowgraph and your tables. Lesson 14 returns to RF with HD Radio, the digital signal that sits beside many FM stations. Lesson 17, on RF reverse engineering, starts where this lab's capture did: a recording of a signal whose content you do not know, which you identify by its spectrum and its timing before you decode it.
+Keep your keypad flowgraph and your tables. Lesson 14 returns to RF with HD Radio, the digital signal that sits beside many FM stations. Lesson 17, on RF reverse engineering, starts where this assignment's capture did: a recording of a signal whose content you do not know, which you identify by its spectrum and its timing before you decode it.
 ::::

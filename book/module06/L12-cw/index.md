@@ -286,7 +286,7 @@ The dots are a perfect sender. Each boundary sits between two dots, so uneven ti
 
 The **CW Decoder** measures how long the key stays at each level and converts the length to units at its own WPM setting. Each boundary sits between two values a perfect sender produces: 2 units lies between a 1-unit dit and a 3-unit dah, and between a 1-unit gap inside a letter and a 3-unit gap between letters, and 5 units lies between 3 and 7. When a space reaches 2 units, the decoder looks up the dots and dashes it has collected and adds the letter to the text, or a # if the pattern is not in the table. A change of level that lasts less than 0.3 unit is noise, and the decoder ignores it.
 
-The windows are wide, so the decoder accepts the uneven timing of a human operator. They also let it copy a sender whose speed differs from its own setting, as long as every mark and space still falls in the right window. The L12 Lab measures how far the speed can drift.
+The windows are wide, so the decoder accepts the uneven timing of a human operator. They also let it copy a sender whose speed differs from its own setting, as long as every mark and space still falls in the right window. Assignment 12B measures how far the speed can drift.
 ::::
 
 ::::{frame} Noise Hides the Carrier
@@ -329,7 +329,7 @@ At a noise amplitude of 1 the space level is about 0.04, and `thr` = 0.3 works. 
 
 $$\frac{0.26 + 0.68}{2} = 0.47$$
 
-A real decoder tracks the two levels and moves its threshold automatically; in the lab you set it by eye from the envelope plot.
+A real decoder tracks the two levels and moves its threshold automatically; in Assignment 12B you set it by eye from the envelope plot.
 ::::
 
 ::::{frame} Narrow the Filter
@@ -385,9 +385,9 @@ Every column breaks the same way as the noise rises, and the narrower the filter
 :::{step} An **AGC** holds the carrier near amplitude 1, so the marks still read about 0.64 at any TX attenuation.
 :::
 
-The L12 Lab moves this link onto a PlutoSDR. The transmit half ends at a PlutoSDR Sink at 915 MHz instead of the Noise Source, and the receive half starts at a PlutoSDR Source, with the same Xlating filter, product detector, CW filter, envelope detector, threshold, and decoder. As in L10, a Rational Resampler raises the 32 kHz stream by 32, to 1.024 MS/s, on the way out and lowers it again on the way in. The received level depends on the cable, the TX attenuation, and the Pluto's gain, and at the course's settings it is much smaller than in the simulation, so the lab flowgraph adds an **AGC** after the Xlating filter. It holds the tuned carrier near amplitude 1, which puts the envelope's mark level back near 0.64 at any attenuation, and the envelope plot shows the threshold as a red line so you can check it sits halfway between the space and mark levels.
+Assignment 12B moves this link onto a PlutoSDR. The transmit half ends at a PlutoSDR Sink at 915 MHz instead of the Noise Source, and the receive half starts at a PlutoSDR Source, with the same Xlating filter, product detector, CW filter, envelope detector, threshold, and decoder. As in L10, a Rational Resampler raises the 32 kHz stream by 32, to 1.024 MS/s, on the way out and lowers it again on the way in. The received level depends on the cable, the TX attenuation, and the Pluto's gain, and at the course's settings it is much smaller than in the simulation, so the Assignment 12B flowgraph adds an **AGC** after the Xlating filter. It holds the tuned carrier near amplitude 1, which puts the envelope's mark level back near 0.64 at any attenuation, and the envelope plot shows the threshold as a red line so you can check it sits halfway between the space and mark levels.
 
-In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. Nothing in this lesson transmits; the L12 Lab transmits from the Pluto's TX port through a cable into its own RX port. We have run the PlutoSDR flowgraph only in simulation, with a model of the cable in place of the radio, so the lab is its first run on hardware.
+In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. Nothing in this lesson transmits; Assignment 12B transmits from the Pluto's TX port through a cable into its own RX port. We have run the PlutoSDR flowgraph only in simulation, with a model of the cable in place of the radio, so Assignment 12B is its first run on hardware.
 
 The figure shows only the blocks that replace the simulated channel, and moves them closer together. The rest of the flowgraph is the keyer and the receiver from class.
 ::::
@@ -420,7 +420,7 @@ The figure is a simulation of that waterfall, with the letters "ECE" in place of
 - <a class="doc-link" href="../../grc/L12-cw-link.grc" download>L12-cw-link.grc</a>: the whole CW link, with sliders for the noise, the CW filter, the threshold, the tuning, and both speeds, a waterfall, the envelope, the key, and the audio. Its CW Decoder is empty, and you write it in the assignment. No hardware needed.
 - <a class="doc-link" href="../../grc/L12-vor-pluto.grc" download>L12-vor-pluto.grc</a>: an AM receiver for a VOR's Morse identifier, 108 to 118 MHz, with the band, a channel waterfall, and audio. Needs a PlutoSDR; receive only.
 
-Open a `.grc` file from GRC's File menu, or run `gnuradio-companion L12-cw-link.grc` from the radioconda prompt. The Morse Keyer and the CW Decoder are Embedded Python Blocks, saved inside the `.grc` file; double-click one and choose Open in Editor to read its code. The L12 Lab page has the PlutoSDR version of the link.
+Open a `.grc` file from GRC's File menu, or run `gnuradio-companion L12-cw-link.grc` from the radioconda prompt. The Morse Keyer and the CW Decoder are Embedded Python Blocks, saved inside the `.grc` file; double-click one and choose Open in Editor to read its code. The Assignment 12B page has the PlutoSDR version of the link.
 
 Tutorials this lesson follows:
 
@@ -445,15 +445,15 @@ CW keys a carrier on and off, and a dit lasts $1.2/W$ s at $W$ WPM. Shaped edges
 | Decoder | marks: 2 units; spaces: 2 and 5 units | ignores changes under 0.3 unit |
 ::::
 
-::::{frame} Preparing for the Lab
+::::{frame} Preparing for Assignment 12B
 :class: read-only doc-links
 
-Part 1 of the L12 Lab packet, the Pre-Lab, prepares you for the lab. It runs the link with the decoder you write in this lesson's assignment, so finish the assignment first. Do Part 1 before the lab period and bring it to class.
+Part 1 of the Assignment 12B packet, the Prep, prepares you for Assignment 12B. It runs the link with the decoder you write in this lesson's assignment, so finish the assignment first. Do Part 1 before class and bring it to class.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L12_CW_blank.pdf" target="_blank" rel="noopener">L12 Lab packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L12_CW_blank.pdf" target="_blank" rel="noopener">Assignment 12B packet (PDF)</a>
 ::::
 
-::::{frame} Assignment: Build a CW Decoder
+::::{frame} Assignment 12A: Build a CW Decoder
 :::{present}
 <img src="../../viz/img/L12-assignment-start.png"
      alt="The link flowgraph running with an empty decoder. The envelope sits near 0.64 in each mark and near 0.04 in each space, the key is a clean row of short and long pulses with short and long gaps between them, and the Received label reads: listening"
@@ -470,30 +470,30 @@ Part 1 of the L12 Lab packet, the Pre-Lab, prepares you for the lab. It runs the
 :::{step} Check it on a line of your own, at a second speed, and with more noise.
 :::
 :::{takeaway}
-Upload your `.grc` to the autograder, then answer two questions about what noise does to it. The L12 Lab uses your decoder.
+Upload your `.grc` to the autograder, then answer two questions about what noise does to it. Assignment 12B uses your decoder.
 :::
 
-In class we built the transmitter and followed the signal through the receiver. You finish the link by writing its decoder, in about 20 lines of Python. In the L11 Lab you wrote a decoder for a different code, and the same way of working applies here. The assignment needs only your laptop.
+In class we built the transmitter and followed the signal through the receiver. You finish the link by writing its decoder, in about 20 lines of Python. In Assignment 11B you wrote a decoder for a different code, and the same way of working applies here. The assignment needs only your laptop.
 
-The L12 Lab uses this decoder from its first question to its last, so finish it before the lab. If yours doesn't work by the lab, ask me for one.
+Assignment 12B uses this decoder from its first question to its last, so finish it before Assignment 12B. If yours doesn't work by Assignment 12B, ask me for one.
 
 1. **Open the link.** Download `L12-cw-link.grc` and run it. The plot shows the envelope and the key, and the Received label stays at "(listening)". Pick out the letters U and S of `USAFA` in the red trace by eye. Your code has to do the same.
 2. **Open the block.** Double-click the CW Decoder and choose Open in Editor. The table `LETTERS` turns a string of dots and dashes into a letter, so `LETTERS['.-']` is `'A'`. The function `text()` is finished, and it returns the last 60 characters of `self.out`. You write `work()`, and add lines to `__init__()` for anything your decoder has to remember.
 3. **Find the unit.** The key arrives at `self.samp_rate`, 1000 samples a second. Work out how many samples one dit lasts at `self.wpm` words per minute. Do this inside `work()`, so that the decoder follows the Decoder speed slider.
 4. **Count.** Go through the key one sample at a time and count how long it has stayed at its present level. When the level changes, start the count again.
 5. **Read the marks.** When a mark ends, its count tells you which kind it was: under 2 units is a dit, and 2 units or more is a dah. Add a `.` or a `-` to the marks of the letter you are building.
-6. **Read the spaces.** While the key is up, watch the count. When the space reaches 2 units, the letter is over: look the marks up, add the letter to `self.out`, and clear the marks for the next letter. When the space reaches 5 units, the word is over: add one space. If the marks are not in the table, add a `#`. The lab measures how far a sender's speed can drift, and its results depend on these two boundaries.
+6. **Read the spaces.** While the key is up, watch the count. When the space reaches 2 units, the letter is over: look the marks up, add the letter to `self.out`, and clear the marks for the next letter. When the space reaches 5 units, the word is over: add one space. If the marks are not in the table, add a `#`. Assignment 12B measures how far a sender's speed can drift, and its results depend on these two boundaries.
 7. **Check it.** Run it at the default settings until `USAFA ECE 448` repeats without an error. The first letters can be wrong, because the decoder may start in the middle of one. Then change `msg` to a line of your own and check that. Last, set the Sender speed and the Decoder speed to a second value, the same for both, and check it again.
-8. **Ignore short changes.** Set the noise to 3.5 and the threshold to 0.35, and wrong letters appear. The lab turns the noise up further. Treat a change of level that lasts less than 0.3 unit as if it never happened: the old level and its count carry on through it. The text should now repeat without an error at these settings.
+8. **Ignore short changes.** Set the noise to 3.5 and the threshold to 0.35, and wrong letters appear. Assignment 12B turns the noise up further. Treat a change of level that lasts less than 0.3 unit as if it never happened: the old level and its count carry on through it. The text should now repeat without an error at these settings.
 
 GNU Radio hands `work()` the key in pieces, and a mark can start in one call and end in the next. Whatever the decoder has to remember between calls, such as the count, the level, and the marks so far, belongs in `self`, as in Lesson 11.
 
 Keep the block's name, CW Decoder, and its ID, `epy_block_1`. Keep the function name `text()` and the IDs `msg`, `wpm`, `rx_wpm`, `noise`, and `thr`. The autograder finds them by name.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0:
 
-1. **Build** (30 points). Upload the `.grc` file. An autograder compiles it, runs it with other lines, at other speeds, and at the noise setting in step 8, always with the sender and the decoder set to the same speed, and reads `text()`. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, and include a documentation statement that covers both submissions.
+1. **Build.** Upload the `.grc` file. An autograder compiles it, runs it with other lines, at other speeds, and at the noise setting in step 8, always with the sender and the decoder set to the same speed, and reads `text()`. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - At 20 WPM, the sender keys `ET`. Halfway through the gap between the two letters, a burst of noise turns the key on for 5 ms. What does a decoder without step 8 print? Now suppose the decoder leaves the short mark out of the letter, but still starts its count again at the burst. What does it print, and why is that still wrong?
    - Noise turns `USAFA` into `USAFS`, and your decoder prints it without a `#` or any other warning. Why can't the decoder tell that it is wrong? You may change what the sender keys and what your decoder does with it. Describe a change that would let the decoder know that a word arrived wrong, and say what the change costs.
 
@@ -502,11 +502,11 @@ The assignment is two submissions on Gradescope:
 
 ::::{frame} What's Next
 :::{present}
-- The L12 Lab keys your initials by hand, sweeps the noise, and sends CW through a PlutoSDR.
+- Assignment 12B keys your initials by hand, sweeps the noise, and sends CW through a PlutoSDR.
 - Lesson 13 decodes DTMF, a signal made of two tones at once.
 :::
 
-The L12 Lab is the hands-on version of this lesson. You build a keyer from standard blocks on an empty canvas and see its key clicks, measure how the noise, the filter width, the decoder's speed, and the tuning limit the link, and then send a message of your own through a PlutoSDR and a cable and decode it.
+Assignment 12B is the hands-on version of this lesson. You build a keyer from standard blocks on an empty canvas and see its key clicks, measure how the noise, the filter width, the decoder's speed, and the tuning limit the link, and then send a message of your own through a PlutoSDR and a cable and decode it.
 
 Lesson 13 turns to DTMF, the tones a telephone keypad sends. Each key sends two tones at once, so where today's receiver asked whether one tone was present, the DTMF receiver asks which two of eight tones are present.
 ::::

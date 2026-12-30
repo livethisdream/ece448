@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# L5 Lab — First Flowgraphs
+# Assignment 5B — First Flowgraphs
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Build a tone flowgraph from an empty canvas, then receive, record, and plot the FM band on the PlutoSDR.
 
-Module 2: SDR & GNU Radio Foundations · L5 Lab
+Module 2: SDR & GNU Radio Foundations · Assignment 5B
 ::::
 
 ::::{frame} Learning Objectives
@@ -27,11 +27,11 @@ Module 2: SDR & GNU Radio Foundations · L5 Lab
 ::::{frame} The Big Picture
 :::{present}
 <img src="../../viz/img/L05-big-picture.png"
-     alt="The L5 Lab's three runs as a strip. Steps 1 to 7: build a tone flowgraph, shown as the lesson's tone flowgraph on the GRC canvas. Steps 8 to 12: receive the FM band, shown as a simulated spectrum of four stations. Steps 13 to 17: record and plot it, shown as L05-psd.py's plot of a simulated recording."
+     alt="Assignment 5B's three runs as a strip. Steps 1 to 7: build a tone flowgraph, shown as the lesson's tone flowgraph on the GRC canvas. Steps 8 to 12: receive the FM band, shown as a simulated spectrum of four stations. Steps 13 to 17: record and plot it, shown as L05-psd.py's plot of a simulated recording."
      style="max-width: 900px; width: 100%; display: block; margin: 0 auto;">
 :::
 
-Steps 1 to 7 run your own tone flowgraph at a 48 kHz sample rate and read where the $+20$, $+30$, and $-35$ kHz tones appear. Steps 8 to 12 run `L05-fm-spectrum.grc` on the PlutoSDR, centered on 96.5 MHz, and step the RF gain from 0 to 71 dB. Steps 13 to 17 record about 3 s with the SigMF Sink and plot the file. The pictures use the lesson's settings, not today's. Each reading goes beside your Part 1 prediction in Tables A and B of the packet, and the screenshots go in Figures 1 to 3. Nothing in this lab transmits.
+Steps 1 to 7 run your own tone flowgraph at a 48 kHz sample rate and read where the $+20$, $+30$, and $-35$ kHz tones appear. Steps 8 to 12 run `L05-fm-spectrum.grc` on the PlutoSDR, centered on 96.5 MHz, and step the RF gain from 0 to 71 dB. Steps 13 to 17 record about 3 s with the SigMF Sink and plot the file. The pictures use the lesson's settings, not today's. Each reading goes beside your Part 1 prediction in Tables A and B of the packet, and the screenshots go in Figures 1 to 3. Nothing in this assignment transmits.
 ::::
 
 ::::{frame} Predict First
@@ -137,7 +137,7 @@ This part needs only your laptop.
 
 :::{admonition} If your PlutoSDR is missing or will not open
 :class: tip
-Steps 1 to 7 need no radio. For Steps 8 to 17, work at the laptop of a classmate whose PlutoSDR works, taking turns, and take your own readings, your own screenshots, and your own capture; note whose PlutoSDR you used on the packet's Documentation line. Bring the failed Pluto to EI so it works before the L7 Lab.
+Steps 1 to 7 need no radio. For Steps 8 to 17, work at the laptop of a classmate whose PlutoSDR works, taking turns, and take your own readings, your own screenshots, and your own capture; note whose PlutoSDR you used on the packet's Documentation line. Bring the failed Pluto to EI so it works before Assignment 7B.
 
 If no PlutoSDR in the room works, do Steps 15 and 17 on a simulated recording. Download <a href="../../grc/L07-fm-test-tx.grc" download>L07-fm-test-tx.grc</a> and run it; it needs no radio, and it writes `L07-fm-test.sigmf-data` and `.sigmf-meta`, 4 s at 2.4 MS/s centered on 100.0 MHz. In Step 15, read that file's size and compare it with your Part 1 prediction scaled to 4 s. In Step 17, run `python L05-psd.py L07-fm-test.sigmf-data`. Write "Simulated" on Figure 3 and on the Documentation line.
 :::
@@ -151,18 +151,18 @@ This frame collects every box you filled in on this page. Your entries stay in t
 <div class="rec-summary" data-lab="L05" data-pdf="../../labs/ECE448_Lab_L05_FirstFlowgraphs_blank.pdf" data-file="ECE448_L05_Lab"></div>
 ::::
 
-::::{frame} Lab Packet
+::::{frame} Packet
 :class: read-only doc-links
 
-The L5 Lab packet is one submission, turned in complete before Lesson 6:
+The Assignment 5B packet is one submission, turned in complete before Lesson 6:
 
-1. Part 1, Predict (individual, before the lab period): the shaded Predicted cells of Tables A and B, with your work for one row of each attached.
+1. Part 1, Predict (individual, before class): the shaded Predicted cells of Tables A and B, with your work for one row of each attached.
 2. Part 2, Measure (in class, on your own laptop and PlutoSDR): the white Measured cells of the same tables, and Figures 1 to 3.
-3. Part 3, Analyze (individual, after the lab): three prompts, each answered from your own tables and figures.
+3. Part 3, Analyze (individual, after class): three prompts, each answered from your own tables and figures.
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L05_FirstFlowgraphs_blank.pdf" target="_blank" rel="noopener">L5 Lab packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L05_FirstFlowgraphs_blank.pdf" target="_blank" rel="noopener">Assignment 5B packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L05-fm-spectrum.grc" download>L05-fm-spectrum.grc</a> and <a class="doc-link" href="../../grc/L05-psd.py" download>L05-psd.py</a>
 ::::
 

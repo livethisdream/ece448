@@ -31,7 +31,7 @@ parts:
       - file: module02/L05-gnu-radio-intro/index
         title: "L5 — GNU Radio Introduction"
       - file: module02/L05-lab-first-flowgraphs/index
-        title: "L5 Lab — First Flowgraphs"
+        title: "Assignment 5B — First Flowgraphs"
 
   - caption: Module 3 — Analog Modulation
     chapters:
@@ -40,11 +40,11 @@ parts:
       - file: module03/L06-am-simulation/index
         title: "L6 — AM Simulation"
       - file: module03/L06-lab-am-simulation/index
-        title: "L6 Lab — AM Simulation"
+        title: "Assignment 6B — AM Simulation"
       - file: module03/L07-am-fm-receivers/index
         title: "L7 — AM and FM Receivers"
       - file: module03/L07-lab-am-fm-receivers/index
-        title: "L7 Lab — AM and FM Receivers"
+        title: "Assignment 7B — AM and FM Receivers"
 
   - caption: Module 4 — Digital Modulation
     chapters:
@@ -53,13 +53,13 @@ parts:
       - file: module04/L08-fsk/index
         title: "L8 — FSK"
       - file: module04/L08-lab-fsk/index
-        title: "L8 Lab — FSK"
+        title: "Assignment 8B — FSK"
       - file: module04/L09-pam-theory/index
         title: "L9 — PAM Theory"
       - file: module04/L10-ascii-pam/index
         title: "L10 — ASCII over PAM"
       - file: module04/L10-lab-pam-link/index
-        title: "L10 Lab — PAM Link"
+        title: "Assignment 10B — PAM Link"
 
   - caption: Module 5 — Custom Blocks & Midterm
     chapters:
@@ -68,7 +68,7 @@ parts:
       - file: module05/L11-custom-blocks/index
         title: "L11 — Out-of-Tree Modules and Custom Blocks"
       - file: module05/L11-lab-custom-block/index
-        title: "L11 Lab — Custom Block"
+        title: "Assignment 11B — Custom Block"
       - file: module05/midterm/index
         title: "Midterm — Fox Hunt and CTF"
 
@@ -79,33 +79,33 @@ parts:
       - file: module06/L12-cw/index
         title: "L12 — CW"
       - file: module06/L12-lab-cw/index
-        title: "L12 Lab — CW"
+        title: "Assignment 12B — CW"
       - file: module06/L13-dtmf/index
         title: "L13 — DTMF"
       - file: module06/L13-lab-dtmf/index
-        title: "L13 Lab — DTMF"
+        title: "Assignment 13B — DTMF"
       - file: module06/L14-hd-radio/index
         title: "L14 — HD Radio"
       - file: module06/L14-lab-hd-radio/index
-        title: "L14 Lab — HD Radio"
+        title: "Assignment 14B — HD Radio"
       - file: module06/L15-mpsk/index
         title: "L15 — mPSK"
       - file: module06/L15-lab-mpsk/index
-        title: "L15 Lab — mPSK"
+        title: "Assignment 15B — mPSK"
       - file: module06/L16-fhss/index
         title: "L16 — Frequency Hopping"
       - file: module06/L16-lab-fhss/index
-        title: "L16 Lab — Frequency Hopping"
+        title: "Assignment 16B — Frequency Hopping"
       - file: module06/L17-rf-reverse-engineering/index
         title: "L17 — RF Reverse Engineering"
       - file: module06/L17-lab-rf-reverse-engineering/index
-        title: "L17 Lab — RF Reverse Engineering"
+        title: "Assignment 17B — RF Reverse Engineering"
       - file: module06/L18-adsb/index
         title: "L18 — ADS-B"
       - file: module06/L19-ais/index
         title: "L19 — AIS"
       - file: module06/L18-L19-lab-adsb-ais/index
-        title: "L18–L19 Lab — ADS-B and AIS"
+        title: "Assignment 19 — ADS-B and AIS"
 
   - caption: Module 7 — Final Project
     chapters:

@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# L8 Lab — FSK
+# Assignment 8B — FSK
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Decode an FSK recording whose tones and baud you find yourself, then find out why a frequency offset stops your decoder and fix it.
 
-Module 4: Digital Modulation · L8 Lab
+Module 4: Digital Modulation · Assignment 8B
 ::::
 
 ::::{frame} Learning Objectives
@@ -26,11 +26,11 @@ Module 4: Digital Modulation · L8 Lab
 ::::{frame} The Big Picture
 :::{present}
 <img src="../../viz/img/L08-big-picture.png"
-     alt="The L8 Lab's three blocks as GNU Radio Companion canvases: the flowgraph that reads the recording (Steps 1 to 4) beside the decoder you build (Steps 5 to 11), and below it the same decoder with a Signal Source and a Multiply that add an offset (Steps 12 to 16)."
+     alt="Assignment 8B's three blocks as GNU Radio Companion canvases: the flowgraph that reads the recording (Steps 1 to 4) beside the decoder you build (Steps 5 to 11), and below it the same decoder with a Signal Source and a Multiply that add an offset (Steps 12 to 16)."
      style="max-width: 860px; width: 100%; display: block; margin: 0 auto;">
 :::
 
-Steps 1 to 4 play `L08-lab-unknown.sigmf-data`, a recording from a transmitter like the one you built in class, with its own baud rate and tones, and read those off a spectrum and a demodulator. Steps 5 to 11 build a decoder from Lesson 8's blocks with those settings and recover the recording's message into a file. Steps 12 to 16 shift the recording by a frequency offset your flowgraph draws at random and does not show, as a second radio's oscillator would; you find out from the spectrum and the eye why the text stops, and retune your receiver to bring it back. Your Part 1 predictions go with Steps 15 and 16, what you work out goes in Tables A and B of the packet, and the screenshots go in Figures 1 to 4. Nothing in this lab transmits.
+Steps 1 to 4 play `L08-lab-unknown.sigmf-data`, a recording from a transmitter like the one you built in class, with its own baud rate and tones, and read those off a spectrum and a demodulator. Steps 5 to 11 build a decoder from Lesson 8's blocks with those settings and recover the recording's message into a file. Steps 12 to 16 shift the recording by a frequency offset your flowgraph draws at random and does not show, as a second radio's oscillator would; you find out from the spectrum and the eye why the text stops, and retune your receiver to bring it back. Your Part 1 predictions go with Steps 15 and 16, what you work out goes in Tables A and B of the packet, and the screenshots go in Figures 1 to 4. Nothing in this assignment transmits.
 ::::
 
 ::::{frame} Predict First
@@ -64,7 +64,7 @@ Choose a deviation and a frequency offset. The dashed blue lines are the eye's t
 
 The recording comes from a transmitter like the one you built in class, with the same packets, but with a baud rate and tone frequencies of its own. Your job is to recover its message.
 
-1. **Read the meta file.** Put `L08-lab-unknown.sigmf-data` and `L08-lab-unknown.sigmf-meta` from the Lab Packet frame in one folder, open the `.sigmf-meta` in a text editor, and note `core:sample_rate`. The samples are complex float, the type GNU Radio calls complex.
+1. **Read the meta file.** Put `L08-lab-unknown.sigmf-data` and `L08-lab-unknown.sigmf-meta` from the Packet frame in one folder, open the `.sigmf-meta` in a text editor, and note `core:sample_rate`. The samples are complex float, the type GNU Radio calls complex.
 2. **Find the tones.** In GRC choose File, New, QT GUI, and save the flowgraph as `L08-lab-decoder.grc` in that folder. Set `samp_rate` to the sample rate, and add a complex File Source on the `.sigmf-data` with Repeat set to Yes, a complex Throttle at `samp_rate`, and a complex QT GUI Frequency Sink with bandwidth `samp_rate`. Run it and read the frequencies of the two tones; the two tracks need not sit evenly about 0.
 
     <div class="rec" data-lab="L08">
@@ -134,7 +134,7 @@ The recording comes from a transmitter like the one you built in class, with the
 ::::{frame} No Hardware?
 :class: read-only
 
-:::{admonition} This lab needs no radio
+:::{admonition} This assignment needs no radio
 :class: tip
 Every flowgraph here runs on your laptop on my recording, and the Signal Source and Multiply of Step 12 stand in for a second radio's oscillator, so a missing or broken PlutoSDR does not matter today.
 :::
@@ -148,18 +148,18 @@ This frame collects every box you filled in on this page. Your entries stay in t
 <div class="rec-summary" data-lab="L08" data-pdf="../../labs/ECE448_Lab_L08_FSK_blank.pdf" data-file="ECE448_L08_Lab"></div>
 ::::
 
-::::{frame} Lab Packet
+::::{frame} Packet
 :class: read-only doc-links
 
-The L8 Lab packet is one submission, turned in complete before Lesson 9:
+The Assignment 8B packet is one submission, turned in complete before Lesson 9:
 
-1. Part 1, Predict (individual, before the lab period): the three shaded cells in Table B, with your reasoning attached.
+1. Part 1, Predict (individual, before class): the three shaded cells in Table B, with your reasoning attached.
 2. Part 2, Measure (in class, on your own laptop): the white Measured cells of Tables A and B, and Figures 1 to 4.
-3. Part 3, Analyze (individual, after the lab): three prompts, each answered from your own tables and figures.
+3. Part 3, Analyze (individual, after class): three prompts, each answered from your own tables and figures.
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L08_FSK_blank.pdf" target="_blank" rel="noopener">L8 Lab packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L08_FSK_blank.pdf" target="_blank" rel="noopener">Assignment 8B packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L08-lab-unknown.sigmf-data" download>L08-lab-unknown.sigmf-data</a> and <a class="doc-link" href="../../grc/L08-lab-unknown.sigmf-meta" download>L08-lab-unknown.sigmf-meta</a>, the recording you decode
 ::::
 

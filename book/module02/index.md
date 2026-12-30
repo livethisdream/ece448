@@ -45,7 +45,7 @@ What is inside an SDR, how sample rate and bandwidth trade, and your first GNU R
     <p>GNU Radio Companion from install to a running flowgraph, then a real capture in time and frequency. Objectives 2.3, 2.4.</p>
   </a>
   <a class="mt-card mt-lesson" href="L05-lab-first-flowgraphs/index.html">
-    <span class="mt-kind">L5 Lab</span>
+    <span class="mt-kind">Assignment 5B</span>
     <h2>First Flowgraphs</h2>
     <p>Build, run, and inspect your first flowgraphs against a real capture. Objectives 2.3, 2.4.</p>
   </a>

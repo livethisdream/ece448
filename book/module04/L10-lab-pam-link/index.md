@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# L10 Lab — PAM Link
+# Assignment 10B — PAM Link
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Get your own line across a PlutoSDR at 915 MHz with the course's PAM chain, and fix what a real radio does to it.
 
-Module 4: Digital Modulation · L10 Lab
+Module 4: Digital Modulation · Assignment 10B
 ::::
 
 ::::{frame} Learning Objectives
@@ -58,11 +58,11 @@ Choose a run, read where its signal sits on the received spectrum, and set the M
 :::
 :::{present}
 <img src="../../viz/img/L10-cabling.png"
-     alt="The two hookups: on every lab day, the PlutoSDR's TX port connects through an SMA cable to its RX port; only when I say so, an antenna goes on each port instead, with TX attenuation at 60 dB or more"
+     alt="The two hookups: on every assignment day, the PlutoSDR's TX port connects through an SMA cable to its RX port; only when I say so, an antenna goes on each port instead, with TX attenuation at 60 dB or more"
      style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
 :::
 
-1. **Connect the radio.** With the Pluto unplugged, connect its TX port to its RX port with a short SMA cable. The flowgraph keeps the transmitter turned down, because the RX input survives only a few dBm, and at low TX attenuation the transmitter can put out more than that. If I say we are going over the air today, put an antenna on each port instead and keep **Pluto TX attenuation (dB)** at 60 or more for the whole lab, so the 915 MHz signal stays at low power.
+1. **Connect the radio.** With the Pluto unplugged, connect its TX port to its RX port with a short SMA cable. The flowgraph keeps the transmitter turned down, because the RX input survives only a few dBm, and at low TX attenuation the transmitter can put out more than that. If I say we are going over the air today, put an antenna on each port instead and keep **Pluto TX attenuation (dB)** at 60 or more for the whole assignment, so the 915 MHz signal stays at low power.
 2. **Send your line.** Plug in the Pluto, open `L10-pam-pluto.grc`, put your line from Part 1 Table A in `msg`, in quotes, and run it with **TX oscillator** on exact and **RX tuning (Hz)** at 0. **Pluto TX attenuation (dB)** starts at 60 and goes no lower than 30; never set it lower or change the slider's range, because the 30 dB floor keeps the RX input below its limit.
 3. **Check the picture.** The spectrum should show one signal about 5.4 kHz wide, $(1 + \alpha) \times 4$ kbaud as in Lesson 9, centered on 0, and the Received samples should stay inside ±1, the Pluto's limit, above which they clip. Compare the Before carrier recovery and After carrier recovery constellations with Lesson 10's "Carrier Recovery".
 4. **Get the line.** If no line arrives within 5 s, switch **Polarity**, because the Costas Loop may have locked upside down. Once your line shows in the Received label, paste a screenshot of the running window as Figure 1. If neither setting delivers it, check the spectrum: no signal at all points to the cable or the Pluto's URI, and a signal with no line usually means `msg` holds more than one line, so put it on one line and run it again.
@@ -148,18 +148,18 @@ This frame collects every box you filled in on this page. Your entries stay in t
 <div class="rec-summary" data-lab="L10" data-pdf="../../labs/ECE448_Lab_L10_PAMLink_blank.pdf" data-file="ECE448_L10_Lab"></div>
 ::::
 
-::::{frame} Lab Packet
+::::{frame} Packet
 :class: read-only doc-links
 
-The L10 Lab packet is one submission, turned in complete before Lesson 11:
+The Assignment 10B packet is one submission, turned in complete before Lesson 11:
 
-1. Part 1, Predict (individual, before the lab period): your line of text in Table A and the two shaded cells in Table B, with your reasoning attached.
+1. Part 1, Predict (individual, before class): your line of text in Table A and the two shaded cells in Table B, with your reasoning attached.
 2. Part 2, Measure (in class, on your own laptop and PlutoSDR): the white Measured cells of Table B, and Figures 1 to 4.
-3. Part 3, Analyze (individual, after the lab): three prompts, each answered from your own table and figures.
+3. Part 3, Analyze (individual, after class): three prompts, each answered from your own table and figures.
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L10_PAMLink_blank.pdf" target="_blank" rel="noopener">L10 Lab packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L10_PAMLink_blank.pdf" target="_blank" rel="noopener">Assignment 10B packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L10-pam-pluto.grc" download>L10-pam-pluto.grc</a>: the link on one PlutoSDR at 915 MHz, from its TX port to its RX port.
 - <a class="doc-link" href="../../grc/L10-pam-sim.grc" download>L10-pam-sim.grc</a>: the same link with a simulated channel in place of the radio, for No Hardware?.
 ::::

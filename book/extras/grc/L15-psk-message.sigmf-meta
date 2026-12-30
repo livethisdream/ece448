@@ -1,0 +1,17 @@
+{
+  "global": {
+    "core:datatype": "cf32_le",
+    "core:sample_rate": 32000.0,
+    "core:version": "1.0.0",
+    "core:hw": "Simulated in GNU Radio; no radio",
+    "core:author": "ECE 448",
+    "core:description": "L15 assignment: a Simulated PSK transmitter sending one line of text again and again. 4000 symbols per second, 8 samples per symbol, RRC pulses with roll-off 0.35, Gray map, differential coding on."
+  },
+  "captures": [
+    {
+      "core:sample_start": 0,
+      "core:frequency": 915000000.0
+    }
+  ],
+  "annotations": []
+}

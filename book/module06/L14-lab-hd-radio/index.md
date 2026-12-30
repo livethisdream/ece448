@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# L14 Lab — HD Radio
+# Assignment 14B — HD Radio
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Build a sideband power meter, identify a station's configuration from a capture, and measure a live station on the PlutoSDR.
 
-Module 6: Waveform Applications & RF Reverse Engineering · L14 Lab
+Module 6: Waveform Applications & RF Reverse Engineering · Assignment 14B
 ::::
 
 ::::{frame} Learning Objectives
@@ -25,14 +25,14 @@ Module 6: Waveform Applications & RF Reverse Engineering · L14 Lab
 
 ::::{frame} From Lesson to Bench
 :::{present}
-- **Pre-Lab:** change one test-file setting and read the finder.
+- **Prep:** change one test-file setting and read the finder.
 - **Bench:** build a sideband meter, identify a capture's configuration, and measure a live station.
 - **Writeup:** explain what you saw and what it tells you about each station.
 :::
 
-Lesson 14 found the HD Radio sidebands in a simulated test file and measured them with `L14-hd-find.grc`. Today you build the sideband meter yourself from an empty canvas, use it on a second capture whose configuration you do not know, and then point it at a live station with the PlutoSDR. Last, if you have gr-hdradio installed, you can play the station live with `L14-hd-rx.grc`; that step is optional. The lab packet has three parts, and you turn it in once, complete, before Lesson 15. You do **Part 1, the Pre-Lab**, on your own before the period, record **Part 2**'s measurements in class, and explain them in **Part 3, the Writeup**.
+Lesson 14 found the HD Radio sidebands in a simulated test file and measured them with `L14-hd-find.grc`. Today you build the sideband meter yourself from an empty canvas, use it on a second capture whose configuration you do not know, and then point it at a live station with the PlutoSDR. Last, if you have gr-hdradio installed, you can play the station live with `L14-hd-rx.grc`; that step is optional. The packet has three parts, and you turn it in once, complete, before Lesson 15. You do **Part 1, the Prep**, on your own before the period, record **Part 2**'s measurements in class, and explain them in **Part 3, the Writeup**.
 
-Nothing in this lab transmits. The PlutoSDR only receives, because your meter has no transmit block, and both captures came from GNU Radio flowgraphs, not from an antenna.
+Nothing in this assignment transmits. The PlutoSDR only receives, because your meter has no transmit block, and both captures came from GNU Radio flowgraphs, not from an antenna.
 ::::
 
 ::::{frame} Part 1: Before the Period
@@ -41,7 +41,7 @@ Nothing in this lab transmits. The PlutoSDR only receives, because your meter ha
 - Slide the finder's Inner subcarrier and watch the readings.
 :::
 
-Do the Pre-Lab before you arrive. Put both flowgraphs from the Lesson 14 page in one folder. Question 1 has you open `L14-hd-test-tx.grc`, change the Variable `upper_dbc` from −23 to −18, run it once to write `L14-hd-test.sigmf-data` and `L14-hd-test.sigmf-meta`, and then run `L14-hd-find.grc` and record what its three meters read; if GRC reports an error, the L5 lesson page lists the install checks.
+Do the Prep before you arrive. Put both flowgraphs from the Lesson 14 page in one folder. Question 1 has you open `L14-hd-test-tx.grc`, change the Variable `upper_dbc` from −23 to −18, run it once to write `L14-hd-test.sigmf-data` and `L14-hd-test.sigmf-meta`, and then run `L14-hd-find.grc` and record what its three meters read; if GRC reports an error, the L5 lesson page lists the install checks.
 
 Question 2 uses the same run: slide the finder's **Inner subcarrier** from 356 down to 280, one step at a time, and record what the meters do at each step. Part 2 uses the same slider on a capture whose configuration you do not know.
 ::::
@@ -55,7 +55,7 @@ Question 2 uses the same run: slide the finder's **Inner subcarrier** from 356 d
 | A sideband on the display | at least 10 dB above the floor |
 :::
 
-Your meter should match the finder's readings on the same file within 0.1 dB; a larger difference means a filter setting or a center frequency is off. The lab capture comes from a different station, and you identify its configuration from its spectrum and its meter readings.
+Your meter should match the finder's readings on the same file within 0.1 dB; a larger difference means a filter setting or a center frequency is off. The assignment capture comes from a different station, and you identify its configuration from its spectrum and its meter readings.
 ::::
 
 ::::{frame} Part 2: Build the Meter
@@ -72,7 +72,7 @@ Your meter should match the finder's readings on the same file within 0.1 dB; a 
 9. Run it on the file you wrote in Question 1, wait 5 s, and record the three readings and a screenshot for Question 3.
 ::::
 
-::::{frame} Part 2: The Lab Capture
+::::{frame} Part 2: The Capture
 :class: read-only
 
 1. Stop your meter and change the File Source's file to `'L14-lab-capture.sigmf-data'`. The File Source reads the file only when the flowgraph starts.
@@ -118,23 +118,23 @@ For a file, check that the file name in the File Source is in quotes, that the f
 :::
 ::::
 
-::::{frame} Part 3: After the Lab
+::::{frame} Part 3: After Class
 :::{present}
 - Compare the live station with the test file and say what each difference means.
 - Explain how the capture's spectrum identified its configuration.
 - Explain why nrsc5 cannot decode the lesson's test file.
 :::
 
-The Writeup is three questions. The first compares the live station with the lesson's test file, its edges, the height of its shelves, and whether its two sides match, and says what each difference tells you about the station. The second explains how the lab capture's edges and meter readings identified its configuration, and why a station would choose it. The third lists what nrsc5 needs from a signal that the lesson's test file does not provide.
+The Writeup is three questions. The first compares the live station with the lesson's test file, its edges, the height of its shelves, and whether its two sides match, and says what each difference tells you about the station. The second explains how the assignment capture's edges and meter readings identified its configuration, and why a station would choose it. The third lists what nrsc5 needs from a signal that the lesson's test file does not provide.
 ::::
 
-::::{frame} Lab Packet
+::::{frame} Packet
 :class: read-only doc-links
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L14_HDRadio_blank.pdf" target="_blank" rel="noopener">L14 Lab packet (PDF)</a>
-- `L14-lab-capture.sigmf-data` and `L14-lab-capture.sigmf-meta`, the lab's simulated capture for Question 4: I post them here before the lab.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L14_HDRadio_blank.pdf" target="_blank" rel="noopener">Assignment 14B packet (PDF)</a>
+- `L14-lab-capture.sigmf-data` and `L14-lab-capture.sigmf-meta`, the assignment's simulated capture for Question 4: I post them here before class.
 - The Lesson 14 page has `L14-hd-test-tx.grc`, which writes the lesson's test file, and `L14-hd-find.grc`, to check your meter against after Question 3.
 - gr-hdradio, for the optional Question 6, is at <a href="https://github.com/livethisdream/gr-hdradio" target="_blank" rel="noopener">github.com/livethisdream/gr-hdradio</a>; its README covers installing it and nrsc5.
 ::::

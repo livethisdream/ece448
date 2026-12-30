@@ -19,9 +19,9 @@ work through alongside the in-class flowgraphs.
 - **PlutoSDR / ADALM-PLUTO**: full-duplex Tx/Rx SDR, issued to every cadet, set to extended-frequency mode (70 MHz–6 GHz).
 - **Antennas**: the antennas that come with the PlutoSDR, or your own, for the midterm fox hunt.
 
-## Lab packets
+## Assignment packets
 
-Each lab packet is posted on its lab page, and here, before the lab.
+Each packet or brief is posted on its assignment's page before class.
 
 ## Legacy slides
 

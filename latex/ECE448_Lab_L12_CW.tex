@@ -82,12 +82,12 @@
 % need to print key on top if this is the key
 \ifkey
 	\firstpageheader{}{\color{red}{ KEY}}{}
-	\runningheader{\thisclass\hspace{1pt} -- \thisterm }{L\labLesson\ Lab\hspace{1pt}\color{red}{ KEY}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\runningheader{\thisclass\hspace{1pt} -- \thisterm }{Assignment 12B\hspace{1pt}\color{red}{ KEY}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
 	\firstpagefooter{}{}{}
 	\runningfooter{}{}{}
 \else
 	\firstpageheader{}{}{}
-	\runningheader{\thisclass \hspace{1pt} -- \thisterm }{L\labLesson\ Lab\hspace{1pt}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\runningheader{\thisclass \hspace{1pt} -- \thisterm }{Assignment 12B\hspace{1pt}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
 	\firstpagefooter{}{}{}
 	\runningfooter{}{}{}
 \fi
@@ -105,8 +105,8 @@
 \begin{center}
 USAF ACADEMY \\
 DEPARTMENT OF ELECTRICAL AND COMPUTER ENGINEERING \\
-LESSON \labLesson\ LAB - CW \\
-\textbf{Lab Packet} \\
+ASSIGNMENT 12B - CW \\
+\textbf{Packet} \\
 \thisterm \\[4mm]
 \end{center}
 
@@ -122,13 +122,13 @@ GNU Radio and decode a received CW stream.}
 
 \vspace{2pt}
 
-This packet is the L\labLesson\ Lab, in three parts, and you turn it in once, complete,
-before Lesson 13. Do \textbf{Part 1} on your own before the lab period: run your link
+This packet is Assignment 12B, in three parts, and you turn it in once, complete,
+before Lesson 13. Do \textbf{Part 1} on your own before class: run your link
 flowgraph, watch what noise does to it, and work out the timing and settings the bench
 uses. \textbf{Part 2} is
 your own measurements, recorded in class: Questions 3 to 5 on your own laptop, and
 Question 6 at a PlutoSDR station with your team. Do \textbf{Part 3} on your own after
-the lab: explain what you saw in the analysis questions.
+class: explain what you saw in the analysis questions.
 
 \textbf{Grading.} You submit the packet once, we grade it against Objective 6.1 on
 the course's 1 / 0 scale, and you may revise it under course policy. Paste screenshots where a
@@ -148,8 +148,8 @@ run the PlutoSDR flowgraph only in simulation, so Question 6 is its first run on
 hardware.
 
 The flowgraphs are on the L12 lesson page, \texttt{L12-cw-tx.grc} and
-\texttt{L12-cw-link.grc}, and on the L12 Lab page, \texttt{L12-cw-pluto.grc}. The CW
-Decoder in the last two is empty, and this lab uses the one you wrote for the
+\texttt{L12-cw-link.grc}, and on the Assignment 12B page, \texttt{L12-cw-pluto.grc}. The CW
+Decoder in the last two is empty, and this assignment uses the one you wrote for the
 Lesson 12 assignment. Every
 number below assumes their settings: the keyed carrier at 5 kHz in a 32 kHz band,
 a 700 Hz BFO, 5 ms edges, and the default message
@@ -157,7 +157,7 @@ a 700 Hz BFO, 5 ms edges, and the default message
 
 \begin{questions}
 
-\fullwidth{\large\textbf{Part 1: Pre-Lab} \normalsize(individual, before the lab period)}
+\fullwidth{\large\textbf{Part 1: Prep} \normalsize(individual, before class)}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question \textbf{Run the link.} Open your \texttt{L12-cw-link.grc}, with your decoder in it, in GRC and run it
@@ -245,7 +245,7 @@ with every slider at its default.
 \fullwidth{\large\textbf{Part 2: Measurements} \normalsize(in class)}
 
 \question \textbf{Build a hand keyer.} Start GRC with an empty canvas. Do not open
-\texttt{L12-cw-tx.grc}: build the keyer yourself as the lab page lists, with your
+\texttt{L12-cw-tx.grc}: build the keyer yourself as the assignment page lists, with your
 list from Question 2(b) in the Vector Source.
 
 \begin{parts}
@@ -284,7 +284,7 @@ list from Question 2(b) in the Vector Source.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
-\question \textbf{The receiver in noise.} Follow the lab page's steps for
+\question \textbf{The receiver in noise.} Follow the assignment page's steps for
 your \texttt{L12-cw-link.grc}. At each setting, set the threshold halfway between the space
 and mark levels you read on the envelope plot, wait for three new repeats of the
 message, and count the wrong, missing, and extra characters among those 39.
@@ -316,7 +316,7 @@ message, and count the wrong, missing, and extra characters among those 39.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
-\question \textbf{Speed and tuning.} Follow the lab page's steps, with the noise
+\question \textbf{Speed and tuning.} Follow the assignment page's steps, with the noise
 amplitude at 1, the 200 Hz filter, and the threshold at 0.3.
 
 \begin{parts}
@@ -354,7 +354,7 @@ amplitude at 1, the 200 Hz filter, and the threshold at 0.3.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 \question \textbf{CW on a PlutoSDR.} At a PlutoSDR station, with your team, follow the
-lab page's steps: connect the Pluto's TX port to its RX port with the cable, check the Pluto with \texttt{iio\_info -s}, paste your
+assignment page's steps: connect the Pluto's TX port to its RX port with the cable, check the Pluto with \texttt{iio\_info -s}, paste your
 decoder into the CW Decoder block of \texttt{L12-cw-pluto.grc}, and run it. The transmitter and receiver share the Pluto's clock, so
 the carrier should arrive close to +5 kHz. When you finish, stop the flowgraph and
 unplug the Pluto before you disconnect the cable.
@@ -390,7 +390,7 @@ unplug the Pluto before you disconnect the cable.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
-\fullwidth{\large\textbf{Part 3: Writeup} \normalsize(individual, after the lab)}
+\fullwidth{\large\textbf{Part 3: Writeup} \normalsize(individual, after class)}
 
 \question \textbf{Analysis.}
 

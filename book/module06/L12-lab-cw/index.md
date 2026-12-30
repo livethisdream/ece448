@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# L12 Lab — CW
+# Assignment 12B — CW
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Key your initials by hand, find where noise, filter width, speed, and tuning stop the decoder, and send CW through a PlutoSDR.
 
-Module 6: Waveform Applications & RF Reverse Engineering · L12 Lab
+Module 6: Waveform Applications & RF Reverse Engineering · Assignment 12B
 ::::
 
 ::::{frame} Learning Objectives
@@ -25,12 +25,12 @@ Module 6: Waveform Applications & RF Reverse Engineering · L12 Lab
 
 ::::{frame} From Lesson to Bench
 :::{present}
-- **Pre-Lab:** run the link, watch the noise, and work out the timing and windows.
+- **Prep:** run the link, watch the noise, and work out the timing and windows.
 - **Bench:** build a keyer, sweep noise, speed, and tuning, then use a PlutoSDR.
 - **Writeup:** explain the threshold, the filter width, and the speed limits.
 :::
 
-Lesson 12 keyed, received, and decoded CW in one flowgraph. Today you first build a keyer yourself from standard blocks and see its key clicks, then measure where the simulated link stops decoding, and then run the same link on a PlutoSDR. The lab packet has three parts, and you turn it in once, complete, before Lesson 13. **Part 1, the Pre-Lab**, is on your own before the period: run your `L12-cw-link.grc`, with the decoder you wrote for the Lesson 12 assignment, watch what the noise slider does, and work out the timing and settings Part 2 uses. **Part 2** is your own measurements in class. **Part 3, the Writeup**, explains them.
+Lesson 12 keyed, received, and decoded CW in one flowgraph. Today you first build a keyer yourself from standard blocks and see its key clicks, then measure where the simulated link stops decoding, and then run the same link on a PlutoSDR. The packet has three parts, and you turn it in once, complete, before Lesson 13. **Part 1, the Prep**, is on your own before the period: run your `L12-cw-link.grc`, with the decoder you wrote for Assignment 12A, watch what the noise slider does, and work out the timing and settings Part 2 uses. **Part 2** is your own measurements in class. **Part 3, the Writeup**, explains them.
 
 Questions 1 to 5 run on your laptop and transmit nothing. Question 6 transmits at 915 MHz, into a cable unless I say otherwise, as the PlutoSDR frame below describes.
 ::::
@@ -42,7 +42,7 @@ Questions 1 to 5 run on your laptop and transmit nothing. Question 6 transmits a
 - Turn up the noise and watch the envelope and the text; find the decoder's windows in ms.
 :::
 
-Do the Pre-Lab before you arrive. Question 1 checks that your link flowgraph, with the decoder you wrote for the Lesson 12 assignment, runs and decodes on your laptop: if GRC reports an error, the L5 lesson page lists the install checks, and EI before the lab is the place to fix it. If your decoder doesn't work by the lab, ask me for one.
+Do the Prep before you arrive. Question 1 checks that your link flowgraph, with the decoder you wrote for Assignment 12A, runs and decodes on your laptop: if GRC reports an error, the L5 lesson page lists the install checks, and EI before class is the place to fix it. If your decoder doesn't work by class, ask me for one.
 
 Question 2 is the arithmetic and watching the bench builds on: the dit, dah, and gap lengths at 13 WPM; your initials in Morse code, written as one 0 or 1 per unit, which is the list you type into your keyer in Question 3; what you see on the envelope plot and in the Received label as you raise the noise slider; the decoder's 2-unit and 5-unit boundaries in milliseconds at 20 WPM; and how far you can mistune the receiver before the tone leaves a 200 Hz filter.
 ::::
@@ -143,7 +143,7 @@ The figure is the PlutoSDR flowgraph run in simulation, with the Pluto Sink and 
 6. Set the TX attenuation to 60, 70, 80, and 89 dB in turn. At each, read the mark and space levels, set the threshold halfway again, and record both levels and whether the text decodes for Question 6(c). Stop the flowgraph and unplug the Pluto before you disconnect the cable.
 ::::
 
-::::{frame} Part 3: After the Lab
+::::{frame} Part 3: After Class
 :::{present}
 - Describe what noise did to the envelope and text, and explain the threshold.
 - Compare the 50 Hz, 200 Hz, and 1 kHz filters, and the tuning each requires.
@@ -153,16 +153,16 @@ The figure is the PlutoSDR flowgraph run in simulation, with the Pluto Sink and 
 The Writeup is Question 7, in three parts. Part (a) describes what rising noise did to the envelope and the decoded text, and explains why the threshold had to move. Part (b) compares the three filter widths and connects your tuning measurement to the narrowest one. Part (c) uses the windows from Question 2(d) to say which one failed at each end of the speeds you tried, and proposes a change that would let the decoder follow any sender's speed.
 ::::
 
-::::{frame} Lab Packet
+::::{frame} Packet
 :class: read-only doc-links
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L12_CW_blank.pdf" target="_blank" rel="noopener">L12 Lab packet (PDF)</a>
-- <a class="doc-link" href="../../grc/L12-cw-link.grc" download>L12-cw-link.grc</a>: the whole CW link with sliders for the noise, filter, threshold, tuning, and both speeds, and an empty CW Decoder. Use your own copy, with the decoder you wrote for the Lesson 12 assignment. No hardware needed.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L12_CW_blank.pdf" target="_blank" rel="noopener">Assignment 12B packet (PDF)</a>
+- <a class="doc-link" href="../../grc/L12-cw-link.grc" download>L12-cw-link.grc</a>: the whole CW link with sliders for the noise, filter, threshold, tuning, and both speeds, and an empty CW Decoder. Use your own copy, with the decoder you wrote for Assignment 12A. No hardware needed.
 - <a class="doc-link" href="../../grc/L12-cw-pluto.grc" download>L12-cw-pluto.grc</a>: the link on one PlutoSDR, transmitting at 915 MHz into a cable from its TX port to its RX port. Paste your decoder into its empty CW Decoder block. Needs a PlutoSDR.
 
-Tutorials this lab follows:
+Tutorials this assignment follows:
 
 - GNU Radio wiki: <a class="doc-link" href="https://wiki.gnuradio.org/index.php/Embedded_Python_Block" target="_blank" rel="noopener">Embedded Python Block</a>, <a class="doc-link" href="https://wiki.gnuradio.org/index.php/Frequency_Shifting" target="_blank" rel="noopener">Frequency Shifting</a>, <a class="doc-link" href="https://wiki.gnuradio.org/index.php/Low_Pass_Filter_Example" target="_blank" rel="noopener">Low Pass Filter Example</a>, and <a class="doc-link" href="https://wiki.gnuradio.org/index.php/Runtime_Updating_Variables" target="_blank" rel="noopener">Runtime Updating Variables</a>.
 - PySDR: <a class="doc-link" href="https://pysdr.org/content/filters.html" target="_blank" rel="noopener">Filters</a> and <a class="doc-link" href="https://pysdr.org/content/noise.html" target="_blank" rel="noopener">Noise and dB</a>.

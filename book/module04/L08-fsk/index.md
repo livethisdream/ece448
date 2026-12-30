@@ -404,7 +404,7 @@ Those two numbers set the receiver's filter, its gain, and its samples per symbo
 
 On a waterfall, FSK is two tracks side by side with the signal jumping between them. The figures simulate a 433.92 MHz remote, the kind Lesson 17 decodes. Read two numbers off them: the tracks are 40 kHz apart, so $\Delta f = 20$ kHz, and the shortest stay on one track, in the alternating **preamble** that starts the burst, is 1 ms, so the symbol rate is 1000 baud. A live waterfall row often lasts longer than one bit, so measure the dwell on the Quadrature Demod output, as the second figure does. Those two numbers set the receiver's filter, gain, and samples per symbol. If the two tracks do not sit evenly about 0, their midpoint is the carrier, and a Frequency Xlating FIR Filter, as in Lesson 7's receiver, moves it to 0 before the demodulator.
 
-To run this link over the air, replace the Throttle and Channel Model with a PlutoSDR Sink on one side and a source on the other, with a resampler to raise the 32 kHz stream to a rate the radio supports. In class we transmit only into a cable, and only when the lesson says to. Nothing in this lesson or its lab transmits.
+To run this link over the air, replace the Throttle and Channel Model with a PlutoSDR Sink on one side and a source on the other, with a resampler to raise the 32 kHz stream to a rate the radio supports. In class we transmit only into a cable, and only when the lesson says to. Nothing in this lesson or its assignment transmits.
 ::::
 
 ::::{frame} Downloads and Sources
@@ -439,12 +439,12 @@ FSK sends each bit as one of two tones. The transmitter is a Frequency Mod block
 | Access code | marks the start of each packet | 64 bits, 2 errors allowed |
 ::::
 
-::::{frame} Preparing for the Lab
+::::{frame} Preparing for Assignment 8B
 :class: read-only doc-links
 
-Part 1 of the L8 Lab packet is three predictions you work out before the lab period. The lab then decodes a recording whose tones and symbol rate you read yourself, with the methods below:
+Part 1 of the Assignment 8B packet is three predictions you work out before class. Assignment 8B then decodes a recording whose tones and symbol rate you read yourself, with the methods below:
 
-| Part 1 entry or lab step | Method on this page | Used in |
+| Part 1 entry or assignment step | Method on this page | Used in |
 | :-- | :-- | :-- |
 | Table B: where the tones and the eye's levels sit with an offset | "An Offset Moves the Eye" | Step 15 |
 | Table B: the RX tuning that undoes the offset | "An Offset Moves the Eye" and "Read an Unknown FSK Signal" | Step 16 |
@@ -452,13 +452,13 @@ Part 1 of the L8 Lab packet is three predictions you work out before the lab per
 | The receive filter's band | "The Bandwidth of FSK" and "The Receiver Has Three Steps" | Step 5 |
 | The Quadrature Demod gain | "Turn Tones into Levels" | Step 6 |
 
-Download the recording from the lab page before the period.
+Download the recording from the Assignment 8B page before the period.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L08_FSK_blank.pdf" target="_blank" rel="noopener">L8 Lab packet (PDF)</a>
-- <a class="doc-link" href="../L08-lab-fsk/index.html">L8 Lab page</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L08_FSK_blank.pdf" target="_blank" rel="noopener">Assignment 8B packet (PDF)</a>
+- <a class="doc-link" href="../L08-lab-fsk/index.html">Assignment 8B page</a>
 ::::
 
-::::{frame} Assignment: Double the Speed
+::::{frame} Assignment 8A: Double the Speed
 :::{present}
 <img src="../../viz/img/L08-link-clean.png"
      alt="The starting point, L08-fsk-link.grc running at 1000 baud and noise voltage 0.3: the received spectrum, the eye diagram, the received line of text, and the count of correct lines"
@@ -497,10 +497,10 @@ This assignment changes the link from class so it sends text twice as fast. It n
 
 Leave the IDs of the class blocks and Variables as they are, because the autograder finds them by name.
 
-The assignment is two submissions on Gradescope:
+The assignment is two submissions on Gradescope, each graded 1 or 0:
 
-1. **Build** (30 points). Save both flowgraphs and upload `L08-1000.grc` and `L08-2000.grc` together. An autograder compiles and runs each one, and tells you the speed and tones it measured and how many lines of text came back correct. Submit as many times as you like before the deadline.
-2. **Explain** (70 points). Answer each question in a few sentences, with your table and your two screenshots as evidence, and include a documentation statement that covers both submissions.
+1. **Build.** Save both flowgraphs and upload `L08-1000.grc` and `L08-2000.grc` together. An autograder compiles and runs each one, and tells you the speed and tones it measured and how many lines of text came back correct. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, with your table and your two screenshots as evidence, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
    - You double the speed again, to 4000 baud. What fails first, and what would you change?
    - In the time it takes to send a line once at 1000 baud, you can send it twice at 2000 baud. At the noise setting in your screenshots, which would you choose? Would you choose the same at a lower noise setting?
 
@@ -509,11 +509,11 @@ The assignment is two submissions on Gradescope:
 
 ::::{frame} What's Next
 :::{present}
-- The L8 Lab decodes a recording whose tones and baud you find yourself, then fixes the decoder when a frequency offset stops it.
+- Assignment 8B decodes a recording whose tones and baud you find yourself, then fixes the decoder when a frequency offset stops it.
 - Lesson 9 sends bits as amplitudes instead of frequencies: PAM.
 :::
 
-Today we built an FSK transmitter from a Frequency Mod block, a receiver from a filter, a quadrature demodulator, and a slicer, and a packet format that lets the receiver find each line of text. The L8 Lab is the hands-on version: read the tones and the symbol rate off a recording from a transmitter like today's, build a decoder with those settings and recover its message, then shift the recording by a hidden frequency offset, find out from the spectrum and the eye why the text stops, and retune the decoder until it comes back.
+Today we built an FSK transmitter from a Frequency Mod block, a receiver from a filter, a quadrature demodulator, and a slicer, and a packet format that lets the receiver find each line of text. Assignment 8B is the hands-on version: read the tones and the symbol rate off a recording from a transmitter like today's, build a decoder with those settings and recover its message, then shift the recording by a hidden frequency offset, find out from the spectrum and the eye why the text stops, and retune the decoder until it comes back.
 
 Lesson 9 changes what carries the bits. Pulse-amplitude modulation (PAM) sends each symbol as a pulse of a chosen height, and Lesson 10 sends ASCII text over it. Its receiver ends the same way as today's, with symbol timing and a slicer.
 ::::

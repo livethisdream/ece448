@@ -5,26 +5,17 @@ frame_view: true
 # L17 - RF Reverse Engineering
 
 ::::{frame}
-:class: title-frame
+:class: title-frame title-art
 
 <h1 class="frame-title">RF Reverse Engineering</h1>
 
 <div class="title-rule"></div>
 
-Take an unknown signal from spectrum to bits with a PlutoSDR and GNU Radio.
+Today we take a remote with no manual from its signal to its bits, and then build a transmitter that sends them.
 
 Module 6: Waveform Applications & RF Reverse Engineering · Lesson 17
-::::
 
-::::{frame} Slides
-:class: read-only
-
-:::{admonition} Slides
-:class: slides
-<a href="../../slides/L17-rf-reverse-engineering.html" target="_blank" rel="noopener">html slides</a>
-<a href="../../slides/L17-rf-reverse-engineering.html?print-pdf" target="_blank" rel="noopener">pdf slides</a>
-<a href="../../slides/L17-rf-reverse-engineering.md" target="_blank" rel="noopener">raw markdown slides</a>
-:::
+<div class="title-hero"><img src="../../viz/img/L17-hero.svg" alt=""></div>
 ::::
 
 ::::{frame} Learning Objectives
@@ -34,36 +25,45 @@ Module 6: Waveform Applications & RF Reverse Engineering · Lesson 17
 </ol>
 ::::
 
-::::{frame} A Remote Nobody Described
+::::{frame} A Remote with No Manual
 :::{present}
-<img src="../../viz/img/L17-chips.png"
-     alt="L17-chips.grc running on L17-fan-remote.sigmf-data, labeled simulated, with the carrier offset at 40000 Hz, envelope gain 0 dB, threshold 0.5, and chip length 80 samples: the envelope plot shows 40 ms, a frame of 16 on-off pulses of two widths, a quiet gap of about 12 ms, and the start of the next frame; the line below reads Last burst: 46 chips: 1101001101001001101101001001001001101101101101, pause 2560 samples"
-     style="max-width: 820px; width: 100%; display: block; margin: 0 auto;">
+<img src="../../viz/img/L17-run.png"
+     alt="L17-chips.grc running on the fan remote's recording, labeled Simulated: the envelope over 40 ms shows a frame of 16 on-off pulses of two widths, a quiet gap of about 12 ms, and the start of the next frame; the line below reads Last burst: 46 chips: 1101001101001001101101001001001001101101101101, pause 2560 samples"
+     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;">
 :::
-:::{present}
-- A ceiling-fan remote sends five commands near 350 MHz, and no one gave us its manual.
-- Today we go from the recording to the bits, then build a transmitter for it.
+:::{step} A ceiling-fan remote sends five commands near 350 MHz. No one gave us its manual.
+:::
+:::{step} We recorded each button. This is one press of Light: pulses of two widths, then a gap.
+:::
+:::{step} The line of 1s and 0s below the plot is what those pulses say.
+:::
+:::{takeaway}
+Today we learn to get that line from a recording, find the command in it, and build a transmitter that sends it.
 :::
 
-Neil's 2025 class reverse-engineered a Hunter ceiling-fan remote, a low-power transmitter near 350 MHz that operates under FCC Part 15. Not every cadet has that fan, so this lesson uses a **Simulated** fan remote of our own with five buttons: Light, Fan Off, Low, Medium, and High. Its recording, `L17-fan-remote.sigmf-data`, holds one press of each button, and the figure is that recording in `L17-chips.grc`, a GNU Radio flowgraph that reads each burst as a line of on and off chips.
+The 2025 class reverse-engineered a Hunter ceiling-fan remote, a low-power transmitter near 350 MHz that operates under FCC Part 15. Not every cadet has that fan, so this lesson uses a **Simulated** fan remote of our own with five buttons: Light, Fan Off, Low, Medium, and High. Its recording, `L17-fan-remote.sigmf-data`, holds one press of each button, and the figure is the start of that recording in `L17-chips.grc`, a GNU Radio flowgraph that reads each burst as a line of on and off chips. The figure leaves out its sliders.
 
 The two lines of the objective from 2025 set the plan: reverse engineer a simple RF transmitter, and create a GNU Radio flowgraph that operates the fan. Lesson 11 found the bursts of a 433.92 MHz remote with an energy detector, and Lesson 12 keyed a carrier on and off. Today we read what those bursts say.
 ::::
 
-::::{frame} The Process
+::::{frame} The Process in Five Steps
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L17-process.svg"
-     alt="Five boxes joined by arrows: Step 1 find the carrier, with a spectrum and waterfall; Step 2 identify the modulation, OOK, FSK, PSK; Step 3 identify the encoding, bits, fields, rates; Step 4 build an encoder, a GNU Radio flowgraph; Step 5 transmit: cadets into a cable, my demo over the air to the fan. Steps 1 to 3 work from a recording, and steps 4 and 5 build it back"
-     style="max-width: 820px; width: 100%; display: block; margin: 0 auto;">
+     alt="Five boxes joined by arrows, each with a small picture: find the carrier, a peak on a spectrum; identify the modulation, a carrier keyed on and off; identify the encoding, 110 100 read as 1 0; build an encoder, three connected blocks; and transmit, an antenna. The first three are bracketed as from the recording, and the last two as back to a signal"
+     style="max-width: 1150px; max-height: 34vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;">
 :::
-:::{present}
-- These are the five steps of the 2025 slides, in their order.
-- Steps 1 to 3 need only the recording.
+:::{step} Steps 1 to 3 need only the recording. No radio transmits.
+:::
+:::{step} Step 4 uses what we found to build the same signal.
+:::
+:::{step} Step 5 sends it. You send into a cable, and then to our classroom's fan.
 :::
 
 The process comes from the 2025 slides. First we find the **carrier**, the frequency the transmitter uses. Next we identify the **modulation**, what the transmitter changes to send information. Then we identify the **encoding**: what the commands are, how the bits group into bytes or nibbles, and the bit rate and baud rate. With those three answers we build an **encoder** that produces the same signal, and last we transmit it.
 
-Steps 1 to 3 work entirely from a recording, so they need no radio. Step 5 transmits: a cadet's transmitter goes into a cable, or over the air at 915 MHz at low power only if I say so, and I close the lesson by operating the real fan over the air. Every step runs in GNU Radio: a capture flowgraph finds the carrier, as in 2025, and `L17-chips.grc` takes the bursts apart.
+Steps 1 to 3 work entirely from a recording, so they need no radio. Step 5 transmits: your transmitter goes into a cable, or over the air at 915 MHz at low power only if I say so. The one other place it goes is the real fan in our classroom. Every step runs in GNU Radio: a capture flowgraph finds the carrier, as in 2025, and `L17-chips.grc` takes the bursts apart.
 ::::
 
 ::::{frame} The Recording
@@ -86,13 +86,18 @@ The recording is 2.4 s long and 3.9 MB. `L17-fan-remote-gen.grc` made it: it key
 
 ::::{frame} Step 1: Find the Carrier
 :::{present}
-<img src="../../viz/img/L17-view-find.png"
-     alt="L17-sigmf-view.grc running on the recording, labeled simulated, with the carrier offset at 0: the spectrum from 349.90 to 350.10 MHz shows a narrow steady line near 349.945 MHz and a wider bump near 350.040 MHz; the waterfall shows a solid vertical line at 349.945 MHz and short bursts near 350.040 MHz; the envelope plot is empty"
-     style="max-width: 820px; width: 100%; display: block; margin: 0 auto;">
+<img src="../../viz/img/L17-find.png"
+     alt="L17-sigmf-view.grc running on the recording, labeled Simulated: the spectrum from 349.90 to 350.10 MHz shows a narrow steady line near 349.945 MHz and a wider bump near 350.040 MHz; the waterfall below it shows a solid vertical line at 349.945 MHz and short bursts at 350.040 MHz"
+     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;">
 :::
-:::{present}
-- Run `L17-sigmf-view.grc` and watch the waterfall while the recording loops.
-- The steady line never changes; the remote is the one that bursts.
+:::{step} We run `L17-sigmf-view.grc` and watch the waterfall while the recording loops.
+:::
+:::{step} The line near 349.945 MHz never stops. No one is pressing a button that long.
+:::
+:::{step} The signal near 350.040 MHz comes and goes, five times a loop. That is the remote.
+:::
+:::{takeaway}
+A remote transmits only while someone presses a button, so look for the signal that starts and stops.
 :::
 
 In 2025 the first tool was a GNU Radio capture flowgraph: a PlutoSDR Source, a **SigMF Sink (Minimal)** to record, and frequency, time, and waterfall sinks. That flowgraph is `L17-capture.grc`, with a PlutoSDR Source. `L17-sigmf-view.grc` is the same flowgraph with a SigMF Source in place of the radio: the recording, a Throttle, and a **Frequency Sink** and **Waterfall Sink** centered at 350 MHz. The recording loops, so the bursts come back every 2.4 s.
@@ -100,15 +105,26 @@ In 2025 the first tool was a GNU Radio capture flowgraph: a PlutoSDR Source, a *
 Two signals appear. A narrow line near 349.945 MHz stays on the whole time. The bursts near 350.04 MHz come and go five times per loop, once for each button press, and that is the remote. A real band holds many steady carriers, such as another receiver's oscillator or a nearby digital clock, so the waterfall is how we tell them apart: the remote's signal starts and stops when someone presses a button. The bursts are wider on the spectrum than the steady line because switching a carrier on and off spreads it.
 ::::
 
-::::{frame} Step 1: Shift the Carrier to 0 Hz
-:::{present}
-<img src="../../viz/img/L17-view-tuned.png"
-     alt="L17-sigmf-view.grc running on the recording, labeled simulated, with the carrier offset at 40000 Hz: the spectrum and waterfall are as before, and the envelope plot shows 40 ms of the signal after the shift: a frame of 16 on-off pulses of two widths, about 20 ms long, a quiet gap of about 12 ms, and the start of the next frame"
-     style="max-width: 820px; width: 100%; display: block; margin: 0 auto;">
+::::{frame} Step 1: Shift It to 0 Hz
+:class: compare
+
+:::{step} At an offset of 0, the remote is outside the filter. The plot stays empty.
+<img src="../../viz/img/L17-env-0.png"
+     alt="The envelope plot with the carrier offset at 0 Hz: a flat line at zero"
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-- Set the carrier offset to 40000 Hz; the envelope plot fills with pulses.
-- Each frame lasts about 20 ms, and the frames repeat.
+:::{step} At 50 kHz we are 10 kHz off. The pulses reach half their height.
+<img src="../../viz/img/L17-env-50.png"
+     alt="The envelope plot with the carrier offset at 50 kHz: a frame of pulses that reach about 0.5"
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} At 40 kHz they reach full height, so the offset is right.
+<img src="../../viz/img/L17-env-40.png"
+     alt="The envelope plot with the carrier offset at 40 kHz: the same frame, about 20 ms long, with pulses that reach 1, a gap of about 12 ms, and the start of the next frame"
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{takeaway}
+The carrier is at $350.000 + 0.040 = 350.040$ MHz. Each frame lasts about 20 ms, and the frames repeat.
 :::
 
 The **Frequency Xlating FIR Filter** shifts the frequency set by the Carrier offset slider down to 0 Hz and keeps $\pm 10$ kHz around it, as in the GNU Radio wiki's Frequency Shifting tutorial. A **Complex to Mag** block then gives the signal's envelope, and the time sink triggers on a rising edge at 0.5, so it holds one frame still on screen.
@@ -116,11 +132,22 @@ The **Frequency Xlating FIR Filter** shifts the frequency set by the Carrier off
 At 40,000 Hz the pulses appear. In the 2025 class the next move was to fine-tune the carrier on a live spectrum; with a recording, the slider does the same thing. Move the offset 10 kHz away from 40 kHz and the pulses drop to half their height, because the signal now sits at the edge of the filter; move it 20 kHz away and they disappear. The carrier is at $350.000 + 0.040 = 350.040$ MHz.
 ::::
 
-::::{frame} Explore: The Live Band on the PlutoSDR
+::::{frame} Search the Live Band
 :::{present}
-1. Run `L17-explore-pluto.grc` at 433.72 MHz and watch the waterfall.
-2. Step the center frequency to find bursts that start and stop.
-3. Retune near 315 MHz and look again.
+<img src="../../viz/img/L17-tune-low.svg"
+     alt="A spectrum from 433.5 to 434.1 MHz: the Pluto's DC spike, in teal, at 433.72 MHz, where it is tuned, and a remote's signal, in purple, at 433.92 MHz, 200 kHz away"
+     style="max-width: 600px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} We run `L17-explore-pluto.grc` at 433.72 MHz, <span class="q2">200 kHz low</span>, so the DC spike misses the <span class="q1">remotes</span>.
+:::
+:::{step} On the waterfall we look for bursts that start and stop, as in the recording.
+:::
+:::{step} We retune to 314.8 MHz and look again.
+:::
+:::{step} With `L17-capture.grc` you can record a key fob, a doorbell, or a sensor of your own.
+:::
+:::{takeaway}
+Most U.S. remotes are near 315 or 433.92 MHz. Your Pluto only receives here.
 :::
 
 The recording showed one remote; the air around you holds many. `L17-explore-pluto.grc` is `L17-capture.grc` without the SigMF Sink: a **PlutoSDR Source** at 2 MS/s, the same spectrum, waterfall, and envelope displays, and a **Center frequency** control you can change while it runs. It records nothing, so the center frequency does not have to be set before it starts. It opens at 433.72 MHz, 200 kHz below 433.92 MHz, so the Pluto's DC spike at the center stays off the devices.
@@ -130,22 +157,34 @@ Look for what Step 1 taught: a steady line is a carrier that never stops, and a 
 SDR Flex is an optional quick look at the same band; nothing in this lesson needs it.
 ::::
 
-::::{frame} Capture a Real Remote
-:::{present}
-- Record every button of a real 315 or 433.92 MHz key fob, doorbell, or sensor to SigMF.
-- Hold a button down and read its carrier off the spectrum, as in 2025.
-- Your Pluto only receives.
-:::
+::::{frame} Record a Real Remote
+:class: read-only
 
 The 2025 class captured a real remote, and every step so far works the same on one. Take a key fob, a wireless doorbell, or a weather sensor that you own; in the U.S. most use 315 MHz or 433.92 MHz, FCC Part 15 frequencies. Find it first with `L17-explore-pluto.grc`, then run `L17-capture.grc` with the variable `fc` set about 200 kHz below the device's frequency, so the Pluto's DC spike stays off the signal. Set it before you start the flowgraph, because the SigMF Sink writes the center frequency into the meta file when the flowgraph starts. Press each button a few times, close the flowgraph, and rename `capture.sigmf-data` and `.sigmf-meta` for that button.
 
-In 2025 the class fine-tuned the carrier on a live spectrum: hold a button down and read the peak off `L17-explore-pluto.grc`'s spectrum. Then open the recordings in `L17-chips.grc` as in Step 3. Receiving is always allowed, and your Pluto only receives in this step. A car key fob usually sends a **rolling code**, which changes with every press, so its frames will not repeat from press to press; the L17 Lab asks why.
+In 2025 the class fine-tuned the carrier on a live spectrum: hold a button down and read the peak off `L17-explore-pluto.grc`'s spectrum. Then open the recordings in `L17-chips.grc` as in Step 3. Receiving is always allowed, and your Pluto only receives in this step. A car key fob usually sends a **rolling code**, which changes with every press, so its frames will not repeat from press to press.
 ::::
 
-::::{frame} Step 2: Identify the Modulation
-:::{present}
-- The envelope switches between two levels, and the carrier's frequency does not move.
-- That is on-off keying (OOK), Lesson 12's keyed carrier.
+::::{frame} Step 2: Name the Modulation
+:class: compare
+
+:::{step} **On-off keying** (OOK): the level switches, and the frequency stays put.
+<img src="../../viz/img/L17-mod-ook.svg"
+     alt="On-off keying: the envelope steps between on and off, and the frequency plot shows one track with gaps in it"
+     style="max-width: 360px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} **FSK**, from Lesson 8: the level is steady, and the frequency switches.
+<img src="../../viz/img/L17-mod-fsk.svg"
+     alt="FSK: the envelope stays on, and the frequency plot shows the signal moving between two tracks"
+     style="max-width: 360px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} **PSK**, from Lesson 15: both stay put. Only the phase changes.
+<img src="../../viz/img/L17-mod-psk.svg"
+     alt="PSK: the envelope stays on, and the frequency plot shows one track with no gaps"
+     style="max-width: 360px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{takeaway}
+Our remote switches between two levels at one frequency, so it is OOK, the keyed carrier of Lesson 12.
 :::
 
 The question for Step 2 is what the transmitter changes. The envelope plot shows the amplitude jumping between zero and one level, with nothing in between. The waterfall shows the bursts in one place; an FSK signal would show two tracks, as in Lesson 8, and a PSK signal would stay on at constant amplitude, as in Lesson 15. A carrier switched fully on and off is **on-off keying** (OOK), the simplest form of amplitude-shift keying (ASK). It is Lesson 12's CW, keyed hundreds of times faster by a circuit instead of a hand.
@@ -153,15 +192,19 @@ The question for Step 2 is what the transmitter changes. The envelope plot shows
 Most simple remotes, doorbells, and weather sensors use OOK, because the transmitter is one oscillator and one switch, and the receiver needs only an envelope detector like Lesson 11's.
 ::::
 
-::::{frame} SigID: Name the Signal
+::::{frame} Name Three Unknown Signals
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L17-sigid.png"
      alt="Spectrograms of three Simulated recordings, 0.8 s each, offsets from minus 50 to plus 50 kHz: signal A shows two parallel lines 6 kHz apart near plus 20 kHz, with the energy switching between them; signal B shows one band about 4 kHz wide near minus 15 kHz that stays on; signal C shows a narrow line that jumps to a new frequency every 80 ms among seven positions from minus 30 to plus 30 kHz"
-     style="max-width: 820px; width: 100%; display: block; margin: 0 auto;">
+     style="max-width: 1150px; max-height: 38vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;">
 :::
-:::{present}
-- Open `L17-sigid-a`, `-b`, and `-c` in `L17-sigmf-view.grc` and name each modulation.
-- Set `samp_rate` to 100000 and `fc` to 915e6 first.
+:::{step} Open the three SigID recordings in `L17-sigmf-view.grc`. Set `samp_rate` to 100000 and `fc` to 915e6 first.
+:::
+:::{step} For each one, ask what changes: the level, the frequency, or neither.
+:::
+:::{step} Name the modulation, and say what on the plot told you.
 :::
 
 The 2025 class practiced Step 2 on a set of unknown recordings, the **SigID** exercise: open each one in a frequency and waterfall flowgraph with a SigMF Source (Minimal) and say what it is. The three recordings here are Simulated, 0.8 s each at 100 kS/s; set `rec` to each file in turn. The figure shows their spectrograms, time going up.
@@ -172,16 +215,27 @@ Signal A has two lines 6 kHz apart and the energy moves between them: two-level 
 ::::
 
 ::::{frame} Step 3: Read the Chips
+:class: figure-first
+
 :::{present}
+<img src="../../viz/img/L17-chain-chips.png"
+     alt="L17-chips.grc in GNU Radio Companion: a SigMF Source (Minimal), a Throttle, a Frequency Xlating FIR Filter at 40 kHz, Complex to Mag, and a Multiply Const, then a QT GUI Time Sink on one branch, and on the other an Add Const of minus 0.5, a Binary Slicer, and the Chip Reader with a chip length of 80"
+     style="max-width: 1150px; max-height: 28vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;">
+:::
+:::{step} The shortest pulse on the plot lasts 400 µs. We call that one **chip**, 80 samples.
+$$200{,}000\ \tfrac{\text{S}}{\text{s}} \times 400\ \mu\text{s} = 80$$
+:::
+:::{step} **Add Const** and **Binary Slicer** compare the envelope with the threshold: 1 above it, 0 below.
+:::
+:::{step} The **Chip Reader** starts at a burst's first rising edge and keeps the middle sample of every 80.
+:::
+:::{takeaway}
+It prints one line of chips for each burst, and the pause that follows.
+:::
+
 <img src="../../viz/img/L17-grc-chips.png"
      alt="L17-chips.grc in GNU Radio Companion: a SigMF Source (Minimal), a Throttle, a Frequency Xlating FIR Filter at the carrier offset, Complex to Mag, a Multiply Const for the envelope gain, then a QT GUI Time Sink on one branch and an Add Const of minus the threshold, a Binary Slicer, and the Chip Reader, an Embedded Python Block, on the other; QT GUI Ranges set the carrier offset, envelope gain, threshold, and chip length, and a Function Probe feeds a QT GUI Label"
-     style="max-width: 820px; width: 100%; display: block; margin: 0 auto;">
-:::
-:::{present}
-1. Open the recording in `L17-chips.grc` with the carrier offset at 40000 Hz.
-2. Measure the shortest pulse on the envelope: 400 µs, 80 samples.
-3. Set the chip length to 80 and read one line of chips per burst.
-:::
+     style="max-width: 820px; width: 100%; display: block; margin: 0 auto 12px;">
 
 `L17-chips.grc` starts as Step 1's flowgraph: the SigMF Source, the shift to 0 Hz, and **Complex to Mag** for the envelope. The time sink triggers at the threshold, so it holds a frame still. The shortest pulse lasts 400 µs, and at 200 kS/s that is $200{,}000\ \text{S/s} \times 400\ \mu\text{s} = 80$ samples. We call each 400 µs slot a **chip**, because the next frame shows it takes more than one chip to make a bit.
 
@@ -189,31 +243,48 @@ The other branch turns the envelope into chips. **Add Const** subtracts the thre
 ::::
 
 ::::{frame} Step 3: Chips to Bits
-:::{present}
-<img src="../../viz/img/L17-encodings.svg"
-     alt="The bits 1 0 1 1 drawn three ways: pulse width, where every bit starts on and a 1 is a long pulse and a 0 a short one; pulse distance, where every pulse is short and the gap after it is long for a 1 and short for a 0; and Manchester, where a 1 is on then off and a 0 is off then on"
-     style="max-width: 760px; width: 100%; display: block; margin: 0 auto;">
+:class: compare
+
+:::{step} **Pulse width**: every bit starts on. A <span class="q1">1 is long</span>, and a <span class="q2">0 is short</span>.
+<img src="../../viz/img/L17-enc-width.svg"
+     alt="The bits 1 0 1 1 in pulse width: chips 110, 100, 110, 110"
+     style="max-width: 380px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-- The fan remote's chips come in threes: `110` and `100`.
-- Every bit starts on, and a long pulse is a 1: pulse-width coding.
+:::{step} **Pulse distance**: every pulse is short. The gap after it is the bit.
+<img src="../../viz/img/L17-enc-distance.svg"
+     alt="The bits 1 0 1 1 in pulse distance: chips 1000, 10, 1000, 1000"
+     style="max-width: 380px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} **Manchester**: every bit switches in its middle, so the chips come in pairs.
+<img src="../../viz/img/L17-enc-manchester.svg"
+     alt="The bits 1 0 1 1 in Manchester: chips 10, 01, 10, 10"
+     style="max-width: 380px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{takeaway}
+The fan remote prints `110 100 110 100 100`. Every group is `110` or `100`, so it uses pulse width.
 :::
 
-The Chip Reader prints the Light button's frame as `46 chips: 1101001101001001101101001001001001101101101101  pause 2560 samples`. Split into groups of three, it starts `110 100 110 100 100 110 110 100`, and every group is `110` or `100`, which is **pulse-width** coding: each bit starts with the carrier on, a 1 stays on for two chips and a 0 for one, and each bit ends off. The figure shows it beside two other common schemes. In **pulse-distance** coding every pulse is short and the length of the gap carries the bit; in **Manchester** coding every bit has a transition in its middle, so the chips come in pairs. The figure draws a 1 as on then off; IEEE 802.3 Ethernet uses the opposite convention, so a Manchester device can use either.
+The Chip Reader prints the Light button's frame as `46 chips: 1101001101001001101101001001001001101101101101  pause 2560 samples`. Split into groups of three, it starts `110 100 110 100 100 110 110 100`, and every group is `110` or `100`, which is **pulse-width** coding: each bit starts with the carrier on, a 1 stays on for two chips and a 0 for one, and each bit ends off. The slide shows it beside two other common schemes. In **pulse-distance** coding every pulse is short and the length of the gap carries the bit; in **Manchester** coding every bit has a transition in its middle, so the chips come in pairs. The figure draws a 1 as on then off; IEEE 802.3 Ethernet uses the opposite convention, so a Manchester device can use either.
 
 A frame of 16 bits is 48 chips, yet the Chip Reader prints 46 or 47. The last chip of every bit is off, and a frame ending in a 0 ends in two off chips; the reader ends a line at its last on chip, so it counts those chips as part of the pause. We add them back.
 ::::
 
 ::::{frame} Step 3: The Fields
+:class: figure-first
+
 :::{present}
 <img src="../../viz/img/L17-frame.svg"
-     alt="One frame of the Simulated fan remote's Light button: 48 chips of 400 microseconds, read as 16 bits, 1010 0110 0001 1110; the first 8 bits are the address 0xA6, the next 4 the command 0x1, and the last 4 the check 0xE; the frame lasts 19.2 ms"
-     style="max-width: 820px; width: 100%; display: block; margin: 0 auto;">
+     alt="One frame of the Simulated fan remote's Light button, 19.2 ms long, read as 16 bits, 1010 0110 0001 1110: the first 8 bits are the address 0xA6, the next 4, in purple, the command 0x1, and the last 4, in teal, the check 0xE"
+     style="max-width: 1150px; max-height: 38vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;">
 :::
-:::{present}
-- Eight bits never change: the **address**.
-- Four bits change with the button: the **command**.
-- The last four are the command inverted: a **check**.
+:::{step} We compare the five buttons. Eight bits never change. They are the **address**, 0xA6.
+:::
+:::{step} The next four count up from Light to High: 1, 2, 3, 4, 5. They are the <span class="q1">command</span>.
+:::
+:::{step} The last four are the command with every bit flipped, a <span class="q2">check</span>.
+:::
+:::{takeaway}
+A receiver ignores a frame whose command and check disagree.
 :::
 
 Reading every press the same way gives one 16-bit word per button:
@@ -245,19 +316,23 @@ The 2025 slides asked five questions about the encoding. For the Simulated fan r
 The repeats let a receiver that misses one frame, to noise or to a collision with another remote, act on the next. They also mean that a press lasts about 190 ms, long enough to see on the waterfall.
 ::::
 
-::::{frame} Bit Rate and Baud Rate
-:class: read-only
+::::{frame} Baud Rate and Bit Rate
+:class: chain
 
-The chip is the shortest thing the transmitter switches, so the **baud rate**, the rate the Chip Reader keeps samples at, is one chip per symbol. The **bit rate** counts data bits, and each bit takes three chips:
+:::{step} One chip is 80 samples long.
+$$\frac{80}{200{,}000\text{ S/s}} = 400\ \mu\text{s}$$
+:::
+:::{step} The transmitter sends one chip per symbol, so chips a second is the **baud rate**.
+$$\frac{1}{400\ \mu\text{s}} = 2500\text{ baud}$$
+:::
+:::{step} Three chips make one bit, so the **bit rate** is a third of that.
+$$\frac{2500}{3} = 833\text{ bits/s}$$
+:::
+:::{step} Sixteen bits of three chips each make one frame.
+$$16 \times 3 \times 400\ \mu\text{s} = 19.2\text{ ms}$$
+:::
 
-$$\begin{aligned}
-\text{chip} &= \frac{80}{200{,}000 \text{ S/s}} \\
-&= 400\ \mu\text{s}, \\
-\text{baud rate} &= \frac{1}{400\ \mu\text{s}} \\
-&= 2500 \text{ baud}, \\
-\text{bit rate} &= \frac{2500}{3} \\
-&= 833 \text{ bits/s}.
-\end{aligned}$$
+The chip is the shortest thing the transmitter switches, so the **baud rate**, the rate the Chip Reader keeps samples at, is one chip per symbol. The **bit rate** counts data bits, and each bit takes three chips. That makes 2500 baud and 833 bits/s.
 
 A frame of 16 bits takes $16 \times 1.2 = 19.2$ ms, and with the 12 ms gap a frame starts every 31.2 ms. These are the numbers the encoder needs: its Repeat block holds each chip for `chip_len` samples, and its Stream Mux inserts the gap.
 ::::
@@ -279,10 +354,21 @@ The explorer draws one frame of the Simulated fan remote's envelope and reads it
 :::
 ::::
 
-::::{frame} Noise
-:::{present}
-- Raise the explorer's noise until the frame breaks.
-- Frames read cleanly to about 0.4; from about 0.45 the groups break apart.
+::::{frame} Noise Breaks the Groups
+:class: compare
+
+:::{step} At a noise amplitude of 0.2, every group is still `110` or `100`.
+<img src="../../viz/img/L17-noise-low.svg"
+     alt="The last eight bits of a frame at noise amplitude 0.2, labeled Simulated: the envelope stays well clear of the 0.5 threshold, and the groups read 0 0 0 1 1 1 1 0"
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} At 0.5, chips land on the wrong side of the threshold. <span class="q1">Two groups</span> are neither.
+<img src="../../viz/img/L17-noise-high.svg"
+     alt="The same eight bits at noise amplitude 0.5: the envelope hovers near the threshold in the gaps, and two groups, 101 and 111, are shaded in purple and marked with a question mark"
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{takeaway}
+A receiver ignores a frame it cannot read. The remote sends each frame six times, so one usually gets through.
 :::
 
 Raise the Noise amplitude in the explorer a step at a time, and press new noise a few times at each step. Up to about 0.4 the envelope roughens but the frame reads correctly. From about 0.45 chips start to land on the wrong side of the threshold, and most often that breaks a group, so it reads as neither `110` nor `100` and shows `?`; by 0.5 almost every frame has a broken group. Now and then a flipped chip turns one bit into the other instead, and then the frame still reads as 16 bits but the Frame readout says the check fails.
@@ -291,30 +377,46 @@ The Chip Reader shows the same thing on a real recording: as the signal weakens,
 ::::
 
 ::::{frame} Step 4: Build an Encoder
+:class: figure-first
+
 :::{present}
+<img src="../../viz/img/L17-chain-encoder.png"
+     alt="The encoder in GNU Radio Companion: a Vector Source of bits, a Map of 4 and 6, Unpack K Bits with K 3, Char To Float, a Repeat of 80, a Stream Mux of 3840 samples with 2400 samples from a Constant Source of 0, Float To Complex, and a Multiply by a 40 kHz Signal Source"
+     style="max-width: 1150px; max-height: 32vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;">
+:::
+:::{step} **Map** turns a 0 into 4 and a 1 into 6. **Unpack K Bits** writes those in binary: `100` and `110`.
+:::
+:::{step} **Repeat** holds each chip for 80 samples, which is 400 µs.
+:::
+:::{step} **Stream Mux** sends one frame, 3840 samples, and then 2400 zeros, the 12 ms gap.
+:::
+:::{step} **Multiply** puts the pulses on the 40 kHz carrier.
+:::
+
 <img src="../../viz/img/L17-grc-tx-sim.png"
      alt="L17-fan-tx-sim.grc in GNU Radio Companion: a QT GUI Chooser of the five buttons sets the variables word and bits; a Vector Source of bits, a Map of 4 and 6, Unpack K Bits with K 3, Char To Float, a Repeat of 80, and a Stream Mux with a Constant Source of 0 make the envelope; Float To Complex and a Multiply with a 40 kHz Signal Source put it on a carrier; a Noise Source, an Add, a Throttle, a waterfall, an envelope time sink, and a SigMF Sink follow"
-     style="max-width: 820px; width: 100%; display: block; margin: 0 auto;">
-:::
-:::{present}
-- **Map** turns a 0 into 4 and a 1 into 6; **Unpack K Bits** with K = 3 gives `100` and `110`.
-- **Repeat** and **Stream Mux** set the chip length and the gap.
-:::
+     style="max-width: 820px; width: 100%; display: block; margin: 0 auto 12px;">
 
 The encoder is the 2025 hier block laid out flat. A **Vector Source** repeats the 16 bits of the chosen button's word. A **Map** replaces each bit with a number whose binary form is its chip pattern, 0 with 4 (`100`) and 1 with 6 (`110`), and **Unpack K Bits** with $K = 3$ writes those three bits out one at a time, most significant first. **Repeat** holds each chip for `chip_len` = 80 samples, 400 µs at 200 kS/s.
 
-The **Stream Mux** takes $48 \times 80 = 3840$ samples, one frame, from the encoder, then $30 \times 80 = 2400$ samples of zero from a **Constant Source**, the 12 ms gap, and repeats. **Float To Complex** and a **Multiply** with a 40 kHz **Signal Source** put the envelope on the carrier, as Lesson 12's keyer did. `L17-encoder.grc` packs the whole chain, from the Vector Source to the Multiply, into one hier block, as the 2025 class did and as the GNU Radio wiki's Hier Blocks and Parameters tutorial describes. The Map comes before Unpack K Bits because it is the Map that turns each bit into its chip pattern.
+The **Stream Mux** takes $48 \times 80 = 3840$ samples, one frame, from the encoder, then $30 \times 80 = 2400$ samples of zero from a **Constant Source**, the 12 ms gap, and repeats. **Float To Complex** and a **Multiply** with a 40 kHz **Signal Source** put the envelope on the carrier, as Lesson 12's keyer did. The slide shows only the encoder, with its blocks moved closer together. `L17-encoder.grc` packs the whole chain, from the Vector Source to the Multiply, into one hier block, as the 2025 class did and as the GNU Radio wiki's Hier Blocks and Parameters tutorial describes. The Map comes before Unpack K Bits because it is the Map that turns each bit into its chip pattern.
 ::::
 
 ::::{frame} Step 4: Check the Encoder
-:::{present}
-<img src="../../viz/img/L17-tx-sim.png"
-     alt="L17-fan-tx-sim.grc running, labeled simulated, with the Light button chosen and noise amplitude 0.05: the waterfall shows a steady signal near 350.04 MHz, and the envelope shows a frame of 16 pulses of two widths, a 12 ms gap, and the next frame, matching the recording"
-     style="max-width: 820px; width: 100%; display: block; margin: 0 auto;">
+:class: compare
+
+:::{step} The remote's recording, in `L17-chips.grc`:
+<img src="../../viz/img/L17-same-rec.png"
+     alt="The Light button in the recording, labeled Simulated: the envelope of one frame and the start of the next, and the line 46 chips: 1101001101001001101101001001001001101101101101, pause 2560 samples"
+     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-- Run `L17-fan-tx-sim.grc` and choose a button; compare the envelope with the recording.
-- Open `my-fan-remote.sigmf-data` in `L17-chips.grc`: the chips should match.
+:::{step} Our encoder's recording, opened the same way:
+<img src="../../viz/img/L17-same-enc.png"
+     alt="The Light button from our encoder: the same envelope, and the same line of 46 chips with the same pause of 2560 samples"
+     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{takeaway}
+The chips and the pause are identical, so we found the carrier, the modulation, the encoding, and the fields correctly.
 :::
 
 `L17-fan-tx-sim.grc` runs the encoder with no radio. Its envelope plot should match the recording's frame for the same button, pulse for pulse, and its SigMF Sink writes what it makes to `my-fan-remote.sigmf-data` and `.sigmf-meta` while it runs. Run it for a few seconds, close it, and set `rec` in `L17-chips.grc` to `my-fan-remote.sigmf-data`: with the same settings as for `L17-fan-remote.sigmf-data`, the lines of chips should be identical.
@@ -334,23 +436,27 @@ That comparison is the test of the reverse engineering. If our encoder makes chi
 
 ::::{frame} Step 5: Transmit
 :::{present}
-- `L17-fan-tx-pluto.grc` sends the encoder from a PlutoSDR at 915.04 MHz, not 350 MHz.
-- Cadets: a cable to a second PlutoSDR.
-- My demo: the real fan, over the air, at very low power.
+<img src="../../viz/img/L17-transmit.svg"
+     alt="A block diagram: the encoder flowgraph feeds a PlutoSDR transmitting at 915.04 MHz, a cable joins it to a second PlutoSDR that receives, and that one writes a SigMF file, which we read as chips"
+     style="max-width: 600px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{step} `L17-fan-tx-pluto.grc` sends the encoder at <span class="q1">915.04 MHz</span>, not at the remote's 350 MHz.
+:::
+:::{step} You transmit into a cable. A <span class="q2">second PlutoSDR</span> records what arrives.
+:::
+:::{step} We read that recording in `L17-chips.grc`. The chips should match the remote's.
+:::
+:::{step} In our classroom, you can also turn on the real fan's light, at very low power. Do this nowhere else.
+:::
+:::{takeaway}
+The fan answers a transmitter it has never seen, because a fixed code has no way to tell the two apart.
 :::
 
-The last step puts the encoder on a radio. `L17-fan-tx-pluto.grc` is the simulation flowgraph at 1 MS/s, so `chip_len` is 400 samples, with a **PlutoSDR Sink** tuned to 915 MHz in place of the noise and the waterfall; the 40 kHz tone puts the carrier at 915.04 MHz. A signal the course makes never goes out on the real device's frequency, so the encoder leaves the remote's 350 MHz for 915 MHz. A short SMA cable carries it to a second PlutoSDR running `L17-capture.grc`, with `fc` at its default of 915e6, which records what arrives at 1 MS/s as a SigMF pair. Open that recording in `L17-chips.grc` with `samp_rate` 1000000, `fc` 915e6, and a chip length of 400. Two Plutos' clocks can disagree by several kilohertz at 915 MHz, so read the bursts' offset off the capture's spectrum and set the carrier offset to it, not to 40 kHz, and raise the Envelope gain until the pulses reach about 1: the chips should match `L17-fan-remote.sigmf-data`.
+The last step puts the encoder on a radio. `L17-fan-tx-pluto.grc` is the simulation flowgraph at 1 MS/s, so `chip_len` is 400 samples, with a **PlutoSDR Sink** tuned to 915 MHz in place of the noise and the waterfall; the 40 kHz tone puts the carrier at 915.04 MHz. A signal the course makes stays off the real device's frequency, with our classroom's fan as the one exception, so the encoder leaves the remote's 350 MHz for 915 MHz. A short SMA cable carries it to a second PlutoSDR running `L17-capture.grc`, with `fc` at its default of 915e6, which records what arrives at 1 MS/s as a SigMF pair. Open that recording in `L17-chips.grc` with `samp_rate` 1000000, `fc` 915e6, and a chip length of 400. Two Plutos' clocks can disagree by several kilohertz at 915 MHz, so read the bursts' offset off the capture's spectrum and set the carrier offset to it, not to 40 kHz, and raise the Envelope gain until the pulses reach about 1: the chips should match `L17-fan-remote.sigmf-data`.
 
-Cadets transmit into a cable, or, if I say so, over the air at 915 MHz at low power, and only when the lesson says to. 915 MHz is in the U.S. 902 to 928 MHz ISM band; the remote's 350 MHz is an FCC Part 15 frequency, not an ISM band. The TX attenuation slider opens at 60 dB and cannot go below 30 dB; connect an antenna to this flowgraph only when I say so.
+You transmit into a cable, or, if I say so, over the air at 915 MHz at low power, and only when the lesson says to. The one exception is the real fan in our classroom: there you may transmit on the fan remote's own frequency. Don't transmit on it anywhere else, not in your room, at home, or at another fan. 915 MHz is in the U.S. 902 to 928 MHz ISM band; the remote's 350 MHz is an FCC Part 15 frequency, not an ISM band. The TX attenuation slider opens at 60 dB and cannot go below 30 dB; connect an antenna to this flowgraph only for the classroom fan, or when I say so.
 
-The 2025 class ended by operating the fan, and this one does too, as a demo: I record the classroom's Hunter fan remote, decode it with the same steps, and send its Light command from my own encoder flowgraph over the air, a few meters from the fan, at the lowest power that still works it. The fan answers a transmitter it has never seen, which is the point of the lesson: a fixed code has no way to tell the two apart. The cadet Pluto flowgraphs have been compiled but not run on a radio, so the L17 Lab is their first run on hardware.
-::::
-
-::::{frame} Key Point
-:::{present}
-:class: callout
-Reverse engineering runs in five steps: find the carrier, identify the modulation, identify the encoding, build an encoder, and transmit. An encoder whose output decodes the same as the recording confirms the first three.
-:::
+The 2025 class ended by operating the fan, and this one does too. I go first: I turn on the light from my own encoder, over the air, a few meters from the fan, at the lowest power that still works it. The Hunter remote is not our Simulated one, so it has its own carrier, chip length, and bits. We decode its capture together in class, with the same steps. In Assignment 17B you build the encoder for it and transmit, and the bonus is turning on the light yourself. Start at 60 dB of attenuation, lower it a little at a time until the light responds, and stop the flowgraph as soon as it does. The fan answers a transmitter it has never seen, which is the point of the lesson: a fixed code has no way to tell the two apart. The cadet Pluto flowgraphs have been compiled but not run on a radio, so Assignment 17B is their first run on hardware.
 ::::
 
 ::::{frame} Downloads
@@ -359,14 +465,15 @@ Reverse engineering runs in five steps: find the carrier, identify the modulatio
 - <a class="doc-link" href="../../grc/L17-fan-remote.sigmf-data" download>L17-fan-remote.sigmf-data</a> and <a class="doc-link" href="../../grc/L17-fan-remote.sigmf-meta" download>L17-fan-remote.sigmf-meta</a>: the Simulated fan remote, one press of each button, 200 kS/s centered at 350 MHz, 3.9 MB. Keep the two files in the same folder.
 - <a class="doc-link" href="../../grc/L17-sigmf-view.grc" download>L17-sigmf-view.grc</a>: a SigMF recording's spectrum and waterfall, a carrier-offset slider, and the envelope after the shift. Set `rec`, `samp_rate`, and `fc` from the meta file. No hardware needed.
 - <a class="doc-link" href="../../grc/L17-chips.grc" download>L17-chips.grc</a>: a SigMF recording's envelope after the shift, with an envelope gain, a threshold, and the Chip Reader, which prints one line of chips per burst. Set `rec`, `samp_rate`, and `fc` from the meta file. No hardware needed.
+- <a class="doc-link" href="../../grc/L17-decode.grc" download>L17-decode.grc</a>: the Chip Reader on the fan remote's recording, with a noise slider and an empty Button Decoder, which you write in the assignment. Needs the recording in the same folder. No hardware needed.
 - <a class="doc-link" href="../../grc/L17-fan-tx-sim.grc" download>L17-fan-tx-sim.grc</a>: the encoder with a button chooser and a noise slider, recording to `my-fan-remote.sigmf-data`. No hardware needed.
 - <a class="doc-link" href="../../grc/L17-encoder.grc" download>L17-encoder.grc</a>: the encoder as a hier block, L17 OOK Encoder. Press Generate once to install it.
 - <a class="doc-link" href="../../grc/L17-fan-remote-gen.grc" download>L17-fan-remote-gen.grc</a>: the flowgraph that made the recording. No hardware needed.
 - <a class="doc-link" href="../../grc/L17-sigid-a.sigmf-data" download>L17-sigid-a</a>, <a class="doc-link" href="../../grc/L17-sigid-b.sigmf-data" download>-b</a>, and <a class="doc-link" href="../../grc/L17-sigid-c.sigmf-data" download>-c</a> (.sigmf-data), with <a class="doc-link" href="../../grc/L17-sigid-a.sigmf-meta" download>a</a>, <a class="doc-link" href="../../grc/L17-sigid-b.sigmf-meta" download>b</a>, and <a class="doc-link" href="../../grc/L17-sigid-c.sigmf-meta" download>c</a> meta files: three Simulated unknown signals for SigID, 0.8 s each at 100 kS/s, 640 KB each. <a class="doc-link" href="../../grc/L17-sigid-gen.grc" download>L17-sigid-gen.grc</a> made them.
 - <a class="doc-link" href="../../grc/L17-explore-pluto.grc" download>L17-explore-pluto.grc</a>: a PlutoSDR Source at 2 MS/s with spectrum, waterfall, and envelope displays and a center frequency you change while it runs. Receive only; records nothing.
 - <a class="doc-link" href="../../grc/L17-capture.grc" download>L17-capture.grc</a>: a PlutoSDR Source at 1 MS/s with spectrum, waterfall, and envelope displays, recording to `capture.sigmf-data`. Receive only; needs a PlutoSDR. Set `fc` before you run it.
-- <a class="doc-link" href="../../grc/L17-fan-tx-pluto.grc" download>L17-fan-tx-pluto.grc</a>: the encoder on a PlutoSDR at 915.04 MHz. Transmit into the cable unless I say otherwise, to a second PlutoSDR.
-- Optional: <a class="doc-link" href="../../grc/L17-capture-rtl.grc" download>L17-capture-rtl.grc</a> is `L17-capture.grc` with a Soapy RTL-SDR Source at 1.024 MS/s, if you own an RTL-SDR. Nothing in the lesson or lab needs it.
+- <a class="doc-link" href="../../grc/L17-fan-tx-pluto.grc" download>L17-fan-tx-pluto.grc</a>: the encoder on a PlutoSDR at 915.04 MHz. Transmit into the cable, to a second PlutoSDR, unless I say otherwise or you are at our classroom's fan.
+- Optional: <a class="doc-link" href="../../grc/L17-capture-rtl.grc" download>L17-capture-rtl.grc</a> is `L17-capture.grc` with a Soapy RTL-SDR Source at 1.024 MS/s, if you own an RTL-SDR. Nothing in the lesson or its assignments needs it.
 - <a class="doc-link" href="https://wiki.gnuradio.org/index.php/Frequency_Shifting" target="_blank" rel="noopener">GNU Radio wiki: Frequency Shifting</a> and <a class="doc-link" href="https://wiki.gnuradio.org/index.php/Hier_Blocks_and_Parameters" target="_blank" rel="noopener">Hier Blocks and Parameters</a>: the tutorials behind Steps 1 and 4.
 - <a class="doc-link" href="https://pysdr.org/content/iq_files.html" target="_blank" rel="noopener">PySDR: IQ Files and SigMF</a>: the recording format.
 - <a class="doc-link" href="https://livethisdream.github.io/sdr-flex/" target="_blank" rel="noopener">SDR Flex</a>: an optional quick look at a band.
@@ -376,6 +483,8 @@ Open a `.grc` file from GRC's File menu, or run `gnuradio-companion L17-sigmf-vi
 
 ::::{frame} Summary
 :class: read-only
+
+Reverse engineering runs in five steps: find the carrier, identify the modulation, identify the encoding, build an encoder, and transmit. An encoder whose output decodes the same as the recording confirms the first three.
 
 | Step | What we did | The fan remote |
 | :-- | :-- | :-- |
@@ -388,21 +497,63 @@ Open a `.grc` file from GRC's File menu, or run `gnuradio-companion L17-sigmf-vi
 | Noise | watch the chips and the check | bad frames fail the check |
 ::::
 
-::::{frame} Preparing for the Lab
+::::{frame} Preparing for Assignment 17B
 :class: read-only doc-links
 
-Part 1 of the L17 Lab packet, the Pre-Lab, prepares you for the lab. Do it before the lab period and bring it to class.
+In Assignment 17B you build an encoder for our classroom's Hunter remote and transmit it. The brief is one page, with no steps to follow. Read it before we start, and bring the protocol we worked out in class: the carrier, the chip length, how chips make a bit, the word for each button, and how many frames one press sends.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">L17 Lab packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">Assignment 17B brief (PDF)</a>
+::::
+
+::::{frame} Assignment 17A: Name the Button
+:::{present}
+<img src="../../viz/img/L17-buttons.png"
+     alt="The finished assignment running, labeled Simulated: the envelope of one frame, the line Last burst: 46 chips: 1101001101001001101101001001001001101101101101, pause 2560 samples, and below it the Buttons label, Fan Off x6, Low x6, Medium x6, High x6, Light x6"
+     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;">
+:::
+:::{step} In <a href="../../grc/L17-decode.grc" download>L17-decode.grc</a> the Button Decoder is empty. The chips arrive, but no name comes out.
+:::
+:::{step} Put back the last off chips, so a frame has 48 again. Group them in threes and read 16 bits.
+:::
+:::{step} Ignore a frame whose check is wrong.
+:::
+:::{step} Return the button's name, six times a press.
+:::
+:::{step} Add noise until some frames are lost. No wrong name should appear.
+:::
+:::{takeaway}
+Upload your `.grc` to the autograder, then answer two questions about your decoder.
+:::
+
+In class we read the fan remote's chips by hand. You write the last step in Python, about 15 lines, so the flowgraph names the button itself. The assignment needs only your laptop.
+
+1. **Open the flowgraph.** Download `L17-decode.grc`, `L17-fan-remote.sigmf-data`, and `L17-fan-remote.sigmf-meta` into one folder, and run the flowgraph. It is `L17-chips.grc` with the settings already made. The Last burst label shows the chips, and the Buttons label stays at "(none yet)".
+2. **Open the block.** Double-click the Button Decoder and choose Open in Editor. You write one function, `decode()`. The block calls it once for each burst and hands it `chips`, a line of text such as `'110100110'`, but longer. Return the button's name, or return `None` to ignore the burst. The table `BUTTONS` turns the four command bits into a name, so `BUTTONS['0001']` is `'Light'`. The rest of the block is finished: it counts the names you return and shows the last five presses.
+3. **Put back the off chips.** The Chip Reader ends a line at its last on chip, so a frame of 48 chips arrives as 46 or 47. Add 0s to the end until there are 48. If a burst has more than 48, it is not a frame, so ignore it.
+4. **Read the bits.** Take the chips three at a time. A `110` is a 1, and a `100` is a 0. If any group is something else, ignore the whole frame.
+5. **Check the frame.** The first eight bits are the address, the next four the command, and the last four the check. Every bit of the check should be the opposite of the same bit of the command. If one isn't, ignore the frame.
+6. **Name the button.** Return its name from `BUTTONS`. If the command is not in the table, return `None`. Run the flowgraph through a full loop of the recording. The label should go through Light, Fan Off, Low, Medium, and High, and count to x6 for each one.
+7. **Add noise.** Move the Noise added slider to 0.65. Some presses now count fewer than six frames, because your decoder ignores the ones it can't trust. The names should still be right.
+
+Keep the block's name, Button Decoder, and its ID, `decoder`. Keep the function names `decode()` and `text()` and the IDs `rec` and `noise`. The autograder finds them by name.
+
+The assignment is two submissions on Gradescope, each graded 1 or 0:
+
+1. **Build.** Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it on this recording and on others from the same remote, and hands `decode()` good frames and damaged ones. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
+2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
+   - On a noisy day, all six frames of a press arrive, each with one group that is neither `110` nor `100`, in a different place each time. Your decoder ignores all six. Describe how it could work out the button from those same six frames. Then describe a case where your new version shows the wrong button, or none, and this one gets it right.
+   - The house next door has the same model of remote, but it sends a different address. What does your decoder show when that remote sends High, and what does the check do about it? Describe how a real fan's receiver could learn which address to obey, and say what happens in your scheme if both houses end up with the same one.
+
+**Generative AI: Level 3** (syllabus, Generative AI). Write the decoder and the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- The L17 Lab hands you a different remote's recording and no description.
+- In Assignment 17B you build the encoder for our classroom's fan and transmit.
 - Lessons 18 and 19 decode signals whose formats are published: ADS-B and AIS.
 :::
 
-The L17 Lab is today's process on a device you have not seen. You get a SigMF recording of a Simulated remote with several buttons, with settings of its own, and you find its carrier, modulation, encoding, and fields, build an encoder for it from an empty canvas, check your encoder against the recording in `L17-chips.grc`, and then send it at 915 MHz through a PlutoSDR and a cable to a second PlutoSDR.
+In Assignment 17B you take the Hunter protocol we decode in class and build its encoder from standard blocks. You send it at 915 MHz through a cable to a second PlutoSDR, and check that the chips that arrive match the remote's. The bonus is turning on the light.
 
 Lessons 18 and 19 receive aircraft and ship transponders. Their formats are public standards, so there the work is building and running the receiver rather than discovering the format.
 ::::

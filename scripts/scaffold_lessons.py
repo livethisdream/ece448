@@ -186,19 +186,19 @@ LESSONS = [
 # (module, anchor lesson slug, lab slug, toc title, synopsis[, lo_ids])
 # lo_ids defaults to the anchor lesson's objectives.
 LABS = [
-    (2, "L05-gnu-radio-intro", "L05-lab-first-flowgraphs", "L5 Lab — First Flowgraphs", "Build, run, and inspect your first flowgraphs against a real capture."),
-    (3, "L06-am-simulation", "L06-lab-am-simulation", "L6 Lab — AM Simulation", "Build an AM modulator and demodulator and check the audio against the source."),
-    (3, "L07-am-fm-receivers", "L07-lab-am-fm-receivers", "L7 Lab — AM and FM Receivers", "Receive a live FM broadcast and decode its RDS data."),
-    (4, "L08-fsk", "L08-lab-fsk", "L8 Lab — FSK", "Send and receive data over an FSK link."),
-    (4, "L10-ascii-pam", "L10-lab-pam-link", "L10 Lab — PAM Link", "Send ASCII text over a PAM link, end to end."),
-    (5, "L11-custom-blocks", "L11-lab-custom-block", "L11 Lab — Custom Block", "Write a custom block and use it in a working flowgraph."),
-    (6, "L12-cw", "L12-lab-cw", "L12 Lab — CW", "Transmit, receive, and decode CW."),
-    (6, "L13-dtmf", "L13-lab-dtmf", "L13 Lab — DTMF", "Decode DTMF tones from a capture."),
-    (6, "L14-hd-radio", "L14-lab-hd-radio", "L14 Lab — HD Radio", "Find and demodulate an HD Radio signal."),
-    (6, "L15-mpsk", "L15-lab-mpsk", "L15 Lab — mPSK", "Build an mPSK modem and close the loop on carrier and timing."),
-    (6, "L16-fhss", "L16-lab-fhss", "L16 Lab — Frequency Hopping", "Hop a transmitter and keep a receiver on it."),
-    (6, "L17-rf-reverse-engineering", "L17-lab-rf-reverse-engineering", "L17 Lab — RF Reverse Engineering", "Reverse-engineer an unknown signal from capture to payload."),
-    (6, "L19-ais", "L18-L19-lab-adsb-ais", "L18–L19 Lab — ADS-B and AIS", "Decode live ADS-B and a simulated AIS recording.", ["6.7", "6.8"]),
+    (2, "L05-gnu-radio-intro", "L05-lab-first-flowgraphs", "Assignment 5B — First Flowgraphs", "Build, run, and inspect your first flowgraphs against a real capture."),
+    (3, "L06-am-simulation", "L06-lab-am-simulation", "Assignment 6B — AM Simulation", "Build an AM modulator and demodulator and check the audio against the source."),
+    (3, "L07-am-fm-receivers", "L07-lab-am-fm-receivers", "Assignment 7B — AM and FM Receivers", "Receive a live FM broadcast and decode its RDS data."),
+    (4, "L08-fsk", "L08-lab-fsk", "Assignment 8B — FSK", "Send and receive data over an FSK link."),
+    (4, "L10-ascii-pam", "L10-lab-pam-link", "Assignment 10B — PAM Link", "Send ASCII text over a PAM link, end to end."),
+    (5, "L11-custom-blocks", "L11-lab-custom-block", "Assignment 11B — Custom Block", "Write a custom block and use it in a working flowgraph."),
+    (6, "L12-cw", "L12-lab-cw", "Assignment 12B — CW", "Transmit, receive, and decode CW."),
+    (6, "L13-dtmf", "L13-lab-dtmf", "Assignment 13B — DTMF", "Decode DTMF tones from a capture."),
+    (6, "L14-hd-radio", "L14-lab-hd-radio", "Assignment 14B — HD Radio", "Find and demodulate an HD Radio signal."),
+    (6, "L15-mpsk", "L15-lab-mpsk", "Assignment 15B — mPSK", "Build an mPSK modem and close the loop on carrier and timing."),
+    (6, "L16-fhss", "L16-lab-fhss", "Assignment 16B — Frequency Hopping", "Hop a transmitter and keep a receiver on it."),
+    (6, "L17-rf-reverse-engineering", "L17-lab-rf-reverse-engineering", "Assignment 17B — RF Reverse Engineering", "Build an encoder for the classroom's fan remote and put it on the air."),
+    (6, "L19-ais", "L18-L19-lab-adsb-ais", "Assignment 19 — ADS-B and AIS", "Decode live ADS-B and a simulated AIS recording.", ["6.7", "6.8"]),
 ]
 
 # ---- Calendar events with pages of their own --------------------------------
@@ -319,7 +319,7 @@ frame_view: true
 ::::{{frame}} Lab Packet
 :class: read-only
 
-One packet, one submission: Part 1 Pre-Lab before the period, Part 2 on the
+One packet, one submission: Part 1 Prep before the period, Part 2 on the
 bench in class, Part 3 Writeup after. The {TERM} packet will be posted here
 before the lab.
 ::::
@@ -349,7 +349,7 @@ def module_pages(mnum):
         pages.append((slug, f"L{num} — {title}", f"Lesson · L{num}", lo_ids, synopsis))
         for lab in LABS:
             if lab[1] == slug:
-                pages.append((lab[2], lab[3], "Lab", lab_los(lab), lab[4]))
+                pages.append((lab[2], lab[3], "Assignment", lab_los(lab), lab[4]))
         for (em, after, eslug, etitle, elos, _ed, esyn) in EXTRA_PAGES:
             if after == slug:
                 pages.append((eslug, etitle, "Event", elos, esyn))

@@ -170,6 +170,14 @@ budget; the lab follows it.
   out, a screenshot per checkpoint, the recovered message, and two or three
   prompts on how the chain works. Where any rule below pulls toward
   measuring, this one wins.
+- **Never write "lab" where a cadet reads it** (Neil, 2026-12-30). A lab is
+  "Assignment NB", the lesson's own is "Assignment NA", and a lesson with one
+  has "Assignment N". File names keep "lab".
+- **An open lab (L12-L19) is a one-page brief and a report** (Neil,
+  2026-12-30), not a packet: the goal, the capture, what to turn in, hints
+  under "If You're Stuck", and the transmit rules. No steps, tables, Part 1, or
+  Predict First widget. The L17 Lab is the model, and it overrides the packet
+  rules below.
 - **The lab page has cadets predict first.** Keep it as short as it can be,
   and prefer a figure or a widget to bullets ("Visuals are always better");
   `LAB_BEATS` (10) is a ceiling. It presents: title; objectives; **The Big
