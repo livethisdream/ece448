@@ -51,13 +51,13 @@ I will post the capture here before the lab. It is the one we decode in class, a
 
 ::::{frame} What You Turn In
 :::{present}
-A three-page report, with your flowgraphs attached:
+A three-page report, with your flowgraphs:
 
 1. **The protocol** you built to.
-2. **The encoder**, and how it works.
+2. **The encoder**, block by block.
 3. **The proof**: your chips beside the remote's.
 4. **What didn't work**.
-5. **The weakness**: why does the fan obey you?
+5. **The weakness**: why the fan obeys you.
 :::
 
 Write it for an engineer who has never seen this remote and wants to build one that works the same fan.
@@ -87,7 +87,7 @@ Try a problem on your own before you read its hint.
 ::::{frame} On the Air
 :::{present}
 - Everyone: Pluto to Pluto, by cable, at 915 MHz.
-- Bonus: the fan **in our classroom**, and nowhere else.
+- Bonus: the fan **in our classroom**, nowhere else.
 - Start at 60 dB of attenuation. Never go below 30 dB.
 - Stop when the light responds.
 :::
