@@ -256,13 +256,15 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     | L8 FSK | Receiver | decode Neil's recording, tones and baud unknown |
     | L10 PAM | Both, over the air | take the course's working PAM chain and get your line across on the PlutoSDR at 915 MHz, low power over the air if I say so, or by cable loopback (Neil: "we have a robust chain. Doing it over the air would be good, but loopback would be ok too") |
     | L11 Custom block | Both | write the block that makes a broken chain work |
-    | L12 CW | Transmitter | key a CW message that a given decoder reads |
+    | L12 CW | Receiver | write the CW decoder, then copy your own line through a PlutoSDR (Neil, 2026-12-29: "I was thinking just build a decoder") |
     | L13 DTMF | Receiver | pull the digits out of the hidden recording |
-    | L14 HD Radio | Receiver | find a station's digital sidebands and decode them with gr-hdradio |
+    | L14 HD Radio | Receiver | demodulate one digital subcarrier of KUT, then find a live station's sidebands |
     | L15 mPSK | Both | a PSK link end to end, carrier and timing recovery included |
     | L16 FHSS | Receiver | follow the hops and recover the message |
     | L17 Reverse engineering | Transmitter | the class decodes a real capture of the classroom's Hunter remote together; the lab builds its encoder and transmits it to a second Pluto (Neil, 2026-12-30: "The idea is not to decode, but to encode and transmit. We'll do the decode in class"); bonus, turn the light on, sent on the fan's own frequency at very low power, in the classroom and nowhere else: the one exception to the 915 MHz rule (Neil, 2026-12-29) |
-    | L18-L19 ADS-B/AIS | Transmitter, then receiver | send your own aircraft at 915 MHz so gr-adsb decodes it; decode the AIS recording |
+    | L18 Track Aircraft | Receiver | build the ADS-B receiver and list the aircraft overhead |
+    | L19 Find the Ships | Receiver | work out a new AIS recording's settings and list its ships |
+    | L20 OFDM on the Pluto | Both | move the class OFDM link from a simulated channel to a PlutoSDR and a cable |
   - **Guided steps toward the goal**, with checkpoints ("you should now see two
     clusters"), not a recipe of readings. Steps say what to build and what to
     look for; the thinking is the cadet's.
