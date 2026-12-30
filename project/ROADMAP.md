@@ -302,8 +302,9 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     goal and a few checkpoints, with no block-by-block steps. L12-L19 are a
     one-page brief and a report, graded 1 or 0 against the brief's short list:
     no Part 1, no tables, no steps, hints on the page under "If You're Stuck".
-    Safety rules for transmitting stay as steps. The L17 Lab is the model; the
-    others follow once Neil likes it. Where this conflicts with a lab rule
+    Safety rules for transmitting stay as steps. The L17 Lab is the model;
+    12, 14, 18, 19, and 20 follow it since 2026-12-30, and 13, 15, and 16 keep
+    their packets until Neil says. Where this conflicts with a lab rule
     below, this wins for an open lab.
   - **Labs to bring in line:** L8's offset-limit steps become a diagnose-and-fix
     step; L10 becomes a puzzle (recover your line through the PlutoSDR, and

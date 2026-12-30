@@ -180,7 +180,7 @@ else
 fi
 
 # 7. the lab packet link. A lesson with a lab (a sibling LNN-lab-* page, or
-# a shared one such as L18-L19-lab-*) links that lab's blank packet from its
+# a shared one such as L05-lab-*) links that lab's blank packet from its
 # read-only "Preparing for the Lab" frame, and the PDF must be committed. A
 # lesson without a lab links nothing in its place. No lesson links a practice
 # set any more (Neil, 2026-11-21).
