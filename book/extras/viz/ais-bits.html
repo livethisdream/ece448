@@ -6,7 +6,7 @@
 <title>AIS Bit Explorer — bit stuffing, NRZI, and GMSK</title>
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
-          --ink:#15202b; --ink3:#5b6573; --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --ink:#15202b; --ink3:#5b6573; --purple:#8e3a80; --teal:#0b6b7d; }  /* purple: the flag; teal: a stuffed 0 */
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -27,7 +27,6 @@
         border:1px solid var(--edge2); border-radius:6px; background:#eef4fa; }
   .ro .k { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink3); white-space:nowrap; }
   .ro .v { font-size:14px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--navy); }
-  .ro .v.bad { color:var(--red); } .ro .v.good { color:var(--grn); }
 </style>
 </head>
 <body>
@@ -61,7 +60,7 @@
 // samples each bit at its center, slices it, and undoes NRZI. AIS uses
 // BT = 0.4. The noise is on the demodulated frequency, not on the RF.
 const SPS = 16, SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', mid:'#0067b9', rule:'#cddce9', ink3:'#5b6573', amber:'#8a5a00', red:'#b01e24', grn:'#3f7d34', gray:'#9aa5b1' };
+const C = { navy:'#004a85', mid:'#0067b9', rule:'#cddce9', ink3:'#5b6573', ink:'#15202b', purple:'#8e3a80', teal:'#0b6b7d', gray:'#9aa5b1' };
 // Bits before stuffing. The first two are the end of the training sequence
 // and the start flag; the flag is never stuffed.
 const PICKS = [
@@ -125,7 +124,7 @@ function update() {
   $('o-n').textContent = String(n);
   $('o-st').textContent = String(s.filter(x => x.stuffed).length);
   $('o-ch').textContent = String(lev.filter((v, k) => v !== (k ? lev[k - 1] : 1)).length);
-  const ne = wrong.filter(Boolean).length, e = $('o-err'); e.textContent = String(ne); e.className = 'v ' + (ne ? 'bad' : 'good');
+  const ne = wrong.filter(Boolean).length, e = $('o-err'); e.textContent = String(ne);
 }
 
 function draw(s, lev, fr, rxf, dec, rb, wrong) {
@@ -134,13 +133,14 @@ function draw(s, lev, fr, rxf, dec, rb, wrong) {
   ctx.clearRect(0, 0, w, h);
   const n = s.length, mL = narrow ? 64 : 92, mR = 8, X = i => mL + i / n * (w - mL - mR), bw = (w - mL - mR) / n;
   const fs = Math.max(9, Math.min(13, bw * 0.55));
-  const rows = [['bits sent', 10, 34], ['NRZI level', 50, 104], ['GMSK frequency', 120, 194], ['received', 210, h - 30]];
+  const rows = [['bits sent', 10, 34], ['NRZI level', 50, 104], ['frequency', 120, 194], ['received', 210, h - 30]];
   for (const [name, y0, y1] of rows) txt(ctx, name, 6, (y0 + y1) / 2, 10.5, C.ink3, 'left', true);
-  // row 1: bits, stuffed bits amber, flag boxed
+  // row 1: bits, the flag boxed in purple, a stuffed bit in teal
   s.forEach((x, k) => {
-    if (x.stuffed) { ctx.fillStyle = '#f6ead2'; ctx.fillRect(X(k), 12, bw, 22); }
-    if (x.flag) { ctx.fillStyle = '#e6eff8'; ctx.fillRect(X(k), 12, bw, 22); }
-    txt(ctx, String(x.b), X(k) + bw / 2, 23, fs, x.stuffed ? C.amber : C.navy, 'center', true);
+    if (x.stuffed) { ctx.strokeStyle = C.teal; ctx.lineWidth = 2; ctx.strokeRect(X(k) + 1, 13, bw - 2, 20); }
+    if (x.flag && !(k && s[k - 1].flag)) { let e = k; while (e < n && s[e].flag) e++;
+      ctx.strokeStyle = C.purple; ctx.lineWidth = 2; ctx.strokeRect(X(k) + 1, 13, X(e) - X(k) - 2, 20); }
+    txt(ctx, String(x.b), X(k) + bw / 2, 23, fs, x.stuffed ? C.teal : x.flag ? C.purple : C.navy, 'center', true);
   });
   ctx.strokeStyle = C.rule; ctx.lineWidth = 1;
   for (let k = 0; k <= n; k++) { ctx.beginPath(); ctx.moveTo(X(k), 50); ctx.lineTo(X(k), h - 30); ctx.stroke(); }
@@ -160,9 +160,11 @@ function draw(s, lev, fr, rxf, dec, rb, wrong) {
   ctx.strokeStyle = C.rule; ctx.beginPath(); ctx.moveTo(X(0), Y4(0)); ctx.lineTo(X(n), Y4(0)); ctx.stroke();
   ctx.strokeStyle = C.mid; ctx.lineWidth = 1.2; ctx.beginPath();
   rxf.forEach((v, i) => { const x = X(i / SPS); i ? ctx.lineTo(x, Y4(v)) : ctx.moveTo(x, Y4(v)); }); ctx.stroke();
-  dec.forEach((v, k) => { const i = k * SPS + SPS / 2; ctx.fillStyle = wrong[k] ? C.red : C.navy;
+  dec.forEach((v, k) => { const i = k * SPS + SPS / 2; ctx.fillStyle = C.navy;
     ctx.beginPath(); ctx.arc(X(i / SPS), Y4(rxf[i]), 3.2, 0, 2 * Math.PI); ctx.fill(); });
-  rb.forEach((b, k) => txt(ctx, String(b), X(k) + bw / 2, h - 16, fs, wrong[k] ? C.red : C.navy, 'center', true));
+  // a wrong bit gets a box in ink
+  rb.forEach((b, k) => txt(ctx, String(b), X(k) + bw / 2, h - 16, fs, wrong[k] ? C.ink : C.navy, 'center', true));
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 2; wrong.forEach((v, k) => { if (v) ctx.strokeRect(X(k) + 1, h - 27, bw - 2, 21); });
   txt(ctx, 'decided', 6, h - 16, 10.5, C.ink3, 'left', true);
 }
 

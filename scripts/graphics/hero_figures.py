@@ -442,6 +442,24 @@ def l17():
     save(fig, "L17-hero.svg")
 
 
+def l19():
+    """Lesson 19, AIS: eight bursts' smoothed frequency, one above the other,
+    like a sea; two ships (purple and teal) stand out from the rest."""
+    fig, ax = plt.subplots(figsize=(7.4, 5.8)); ax.axis("off")
+    rng = np.random.default_rng(7)
+    sps, n = 24, 15
+    t = np.arange(4 * sps) - 0.5 * (4 * sps - 1)
+    g = np.exp(-(np.pi * 0.4 * np.sqrt(2 / np.log(2)) * t / sps) ** 2)
+    for r in range(8):
+        lv = np.repeat(rng.choice([-1.0, 1.0], n + 8), sps)
+        y = np.convolve(lv, g / g.sum(), "same")[4 * sps:-4 * sps]
+        x = np.arange(y.size) / sps
+        col, a = (PURPLE, 0.95) if r == 2 else (TEAL, 0.95) if r == 5 else (BLUE, 0.35 + 0.07 * r)
+        ax.plot(x, 0.42 * y - 1.18 * r, color=to_rgba(col, a), lw=5.5, solid_capstyle="round", solid_joinstyle="round")
+    ax.set_xlim(-0.3, n + 0.3); ax.set_ylim(-9.0, 0.8)
+    save(fig, "L19-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}
