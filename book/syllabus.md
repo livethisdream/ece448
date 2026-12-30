@@ -439,7 +439,7 @@ academic calendar.
 | Assignment 17B | [RF Reverse Engineering](module06/L17-lab-rf-reverse-engineering/index.md) | 6.6 |
 | L18 | [ADS-B](module06/L18-adsb/index.md) | 6.7 |
 | L19 | [AIS](module06/L19-ais/index.md) | 6.8 |
-| Assignment 19 | [ADS-B and AIS](module06/L18-L19-lab-adsb-ais/index.md) | 6.7, 6.8 |
+| Assignment 19B | [ADS-B and AIS](module06/L18-L19-lab-adsb-ais/index.md) | 6.7, 6.8 |
 
 ### Module 7 — Final Project
 

@@ -198,7 +198,7 @@ LABS = [
     (6, "L15-mpsk", "L15-lab-mpsk", "Assignment 15B — mPSK", "Build an mPSK modem and close the loop on carrier and timing."),
     (6, "L16-fhss", "L16-lab-fhss", "Assignment 16B — Frequency Hopping", "Hop a transmitter and keep a receiver on it."),
     (6, "L17-rf-reverse-engineering", "L17-lab-rf-reverse-engineering", "Assignment 17B — RF Reverse Engineering", "Build an encoder for the classroom's fan remote and put it on the air."),
-    (6, "L19-ais", "L18-L19-lab-adsb-ais", "Assignment 19 — ADS-B and AIS", "Decode live ADS-B and a simulated AIS recording.", ["6.7", "6.8"]),
+    (6, "L19-ais", "L18-L19-lab-adsb-ais", "Assignment 19B — ADS-B and AIS", "Decode live ADS-B and a simulated AIS recording.", ["6.7", "6.8"]),
 ]
 
 # ---- Calendar events with pages of their own --------------------------------

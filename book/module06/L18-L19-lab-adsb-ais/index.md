@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# Assignment 19 — ADS-B and AIS
+# Assignment 19B — ADS-B and AIS
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Decode the aircraft overhead with your own PlutoSDR and gr-adsb receiver, and a recording of ships with your own AIS receiver.
 
-Module 6: Waveform Applications & RF Reverse Engineering · Assignment 19
+Module 6: Waveform Applications & RF Reverse Engineering · Assignment 19B
 ::::
 
 ::::{frame} Learning Objectives
@@ -118,7 +118,7 @@ The Writeup is Question 9, in three parts. Part (a) compares your two receivers 
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSBAIS_blank.pdf" target="_blank" rel="noopener">Assignment 19 packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSBAIS_blank.pdf" target="_blank" rel="noopener">Assignment 19B packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L18-L19-lab-ais.sigmf-data" download>L18-L19-lab-ais.sigmf-data</a> and <a class="doc-link" href="../../grc/L18-L19-lab-ais.sigmf-meta" download>L18-L19-lab-ais.sigmf-meta</a>: the assignment's simulated AIS recording for Questions 2 and 6 to 8, 7.7 MB. GRC 3.10 marks the SigMF Source (Minimal) and SigMF Sink (Minimal) blocks as deprecated and shows a warning when the flowgraph loads; the warning is expected and harmless, and both blocks work.
 - The Lesson 18 page has `L18-adsb-tx.grc`, `L18-adsb-tx-pluto.grc`, and `L18-adsb-rx.grc`, whose Aircraft Table you copy, and the Lesson 19 page has `L19-ais-rx.grc`, whose AIS Decoder you copy.
 - <a href="https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx" target="_blank" rel="noopener">ITU table of Maritime Identification Digits</a>, for the ships' flags.

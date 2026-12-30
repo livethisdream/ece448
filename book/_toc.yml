@@ -105,7 +105,7 @@ parts:
       - file: module06/L19-ais/index
         title: "L19 — AIS"
       - file: module06/L18-L19-lab-adsb-ais/index
-        title: "Assignment 19 — ADS-B and AIS"
+        title: "Assignment 19B — ADS-B and AIS"
 
   - caption: Module 7 — Final Project
     chapters:

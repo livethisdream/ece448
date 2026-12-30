@@ -139,7 +139,7 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
     <p>Receive and decode AIS messages from ships. Objective 6.8.</p>
   </a>
   <a class="mt-card mt-lesson" href="L18-L19-lab-adsb-ais/index.html">
-    <span class="mt-kind">Assignment 19</span>
+    <span class="mt-kind">Assignment 19B</span>
     <h2>ADS-B and AIS</h2>
     <p>Decode live ADS-B and a simulated AIS recording. Objectives 6.7, 6.8.</p>
   </a>

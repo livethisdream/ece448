@@ -286,7 +286,7 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     are kind of the same thing for this class"; "Let's just call everything an
     assignment"). A cadet never reads "lab". Names: Assignment 12A in the
     lesson and Assignment 12B for the former lab; one number alone when a
-    lesson has one; the L18-L19 lab is Assignment 19. Each counts once in the
+    lesson has one; the L18-L19 lab is Assignment 19B. Each counts once in the
     25%, and an A earns its 1 when both Build and Explain do. File names and
     URLs keep "lab".
   - **Structure comes off in stages** (Neil, 2026-12-30: the L17 Lab was
