@@ -1,0 +1,157 @@
+\documentclass{exam}
+
+\newif\ifA
+\newif\ifkey
+\newif\ifprintselected   % required by exam_config's \ansbox
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% SET THESE IF VARIABLES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Lab name -- labs are named by the lesson they belong to, never by a
+% sequential lab number (Neil, 2026-10-12): this is the L19 Lab.
+\def\labLesson{19}
+
+% is this the key or not?
+\ifdefined\iskey
+	\ifnum\iskey=1
+		\keytrue
+	\else
+		\keyfalse
+	\fi
+\else
+	%% Pick one manually
+	\keyfalse % if this is NOT the key
+%	\keytrue     % if this IS the key
+\fi
+
+% set up the header and footer - change for every term
+\ifdefined\thisTermIn
+	\def\thisterm{\thisTermIn}
+\else
+	\def\thisterm{Spring 2027}
+\fi
+%
+\def\thisclass{ECE 448}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% END SET THESE IF VARIABLES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% packages and shortcuts
+\input{myPackages_gr}
+\usepackage[hidelinks, linkcolor=red]{hyperref}
+\input{myShortcuts}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+%% exam class customization
+\input{exam_config}
+\input{ece448_fonts}   % Barlow body text (needs lualatex)
+\input{ece448_genai}   % \genailab, the generative AI level
+\printselectedfalse      % full worked solutions in the key, not answers-only
+\CorrectChoiceEmphasis{\color{red}}
+\SolutionEmphasis{\color{red}}
+\renewcommand\questionlabel{\textbf{\thequestion.}}
+\renewcommand{\thepartno}{\alph{partno}}
+\renewcommand{\partlabel}{(\thepartno)}
+
+% Fillable table cell: blank in the student copy, the expected value in red on
+% the KEY. Fixed-width centered columns keep the blank cells writable.
+\newcolumntype{K}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\kv}[1]{\ifkey{\color{red}#1}\fi\rule[-0.10in]{0pt}{0.34in}}
+
+% Answers are not in this public file. Every solution, \kv value, and \ansbox
+% value is \keysol{<id>}, defined in the private ECE448-faculty repo at
+% lab-keys/src/ECE448_Lab_L19_AIS_solutions.tex; build_lab.sh puts that
+% folder on TEXINPUTS (KEYDIR) for the KEY. A KEY build without it stops.
+\long\def\defkeysol#1#2{\expandafter\long\expandafter\def\csname keysol@#1\endcsname{#2}}
+\def\keysol#1{\ifcsname keysol@#1\endcsname\csname keysol@#1\endcsname\fi}
+\ifkey
+	\IfFileExists{ECE448_Lab_L19_AIS_solutions.tex}%
+		{\input{ECE448_Lab_L19_AIS_solutions}}%
+		{\errmessage{KEY build needs ECE448_Lab_L19_AIS_solutions.tex from ECE448-faculty/lab-keys/src (set KEYDIR)}}
+\fi
+
+% print the answers if this is the key
+\ifkey
+	\printanswers % if this IS the key
+\else
+	\noprintanswers  %if this is NOT the key
+\fi
+
+% print the header and footer
+% need to print key on top if this is the key
+\ifkey
+	\firstpageheader{}{\color{red}{ KEY}}{}
+	\runningheader{\thisclass\hspace{1pt} -- \thisterm }{Assignment 19\hspace{1pt}\color{red}{ KEY}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\firstpagefooter{}{}{}
+	\runningfooter{}{}{}
+\else
+	\firstpageheader{}{}{}
+	\runningheader{\thisclass \hspace{1pt} -- \thisterm }{Assignment 19\hspace{1pt}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\firstpagefooter{}{}{}
+	\runningfooter{}{}{}
+\fi
+
+\runningheadrule
+
+
+\begin{document}
+\pagestyle{headandfoot}   % exam class
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% title block
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{center}
+USAF ACADEMY \\
+DEPARTMENT OF ELECTRICAL AND COMPUTER ENGINEERING \\
+ASSIGNMENT 19 - FIND THE SHIPS \\
+\textbf{Brief} \\
+\thisterm \\[4mm]
+\end{center}
+
+\fullwidth{\textbf{Learning Objective 6.8: } I can receive and decode AIS messages from marine vessels.}
+
+\textbf{Your job.} In class we decoded four ships off Norfolk. Here is a recording from a different
+harbor, at a different sample rate and a different center frequency, so the class settings don't fit it.
+Work out the ones that do, build the receiver, and list every ship. Start from an empty canvas. You may
+copy the AIS Decoder, with its Function Probes and labels, from \texttt{L19-ais-rx.grc}. The chain in
+front of it, from the recording to the bits on both channels, is yours to build and to set.
+
+\textbf{The recording.} \texttt{L19-lab-ais.sigmf-data} and \texttt{L19-lab-ais.sigmf-meta}, on the
+Assignment 19 page. It runs for 5 seconds and then repeats. It is simulated, made by a GNU Radio
+flowgraph and not captured from an antenna.
+
+\textbf{What you turn in.} A short report, about two pages, before Lesson 20. Write it for an
+engineer who has a recording from some other harbor and wants to build a receiver for it.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \textbf{The receiver.} Follow one burst from the recording to the bits, and say what each block
+does to it. Show how you worked out every setting that differs from the class receiver's.
+\item \textbf{The ships.} Name the harbor. List every ship with its name, its number, its flag, where it
+is, how fast it is moving, and where it is going. Then give the evidence that you found them all.
+\item \textbf{What didn't work.} At least one wrong turn, and how you found out.
+\item \textbf{The sharing.} Dozens of ships share these two channels, and no controller tells them when
+to send. Explain how that works. Then suppose one ship's clock is off by half a slot: say what goes
+wrong, for that ship and for the others, and who would notice.
+\end{enumerate}
+Attach your \texttt{.grc} file, include a screenshot of the flowgraph and one of the running window, and
+end with a documentation statement.
+
+\textbf{Grading.} 1 or 0. It earns the 1 when all four parts are there and your evidence supports
+what you say. You may revise it after my feedback.
+
+\textbf{On the air.} Nothing in this assignment transmits. Never transmit on the AIS channels, because
+ships use them to avoid each other.
+
+\textbf{Stuck?} The Assignment 19 page has hints. Try the problem first.
+
+\textbf{Generative AI:} Level 3. Build the flowgraphs, write the code, and write the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make
+your own fixes. Your report contains nothing AI wrote.
+
+\ifkey
+\newpage
+{\color{red}\keysol{grader}}
+\fi
+
+\end{document}

@@ -12,11 +12,13 @@
   L18-me-*      : what the 56-bit ME field holds in an identification, a
                   position, and a velocity message
   L18-threshold : the Framer threshold between the noise floor and the pulses
+  L18-lab-job   : Assignment 18: aircraft, Pluto, receiver, table, flight tracker
 
 Color: navy is the signal. In L18-ppm a bit that is 1 is purple and a bit that
 is 0 teal, as in L17. In L18-frame the aircraft's address is purple and the ME
 field teal. In L18-me-* the type code is purple.
-In L18-threshold the threshold is purple.
+In L18-threshold the threshold is purple. In L18-lab-job the part the cadet
+builds is purple.
 
 The GNU Radio screenshots are not generated here; they keep GNU Radio's own
 colors. L18-run, L18-run-noise, and L18-one-message are cut from L18-adsb-rx.png
@@ -42,7 +44,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-from matplotlib.patches import Polygon, Rectangle  # noqa: E402
+from matplotlib.patches import FancyBboxPatch, Polygon, Rectangle  # noqa: E402
 
 from svg_font_stack import apply_font_stack  # noqa: E402
 
@@ -195,9 +197,29 @@ def threshold():
     write("L18-threshold", fig)
 
 
+def lab_job():
+    fig, ax = plt.subplots(figsize=(11.0, 5.4))
+    ax.set_xlim(0, 15.4); ax.set_ylim(0.2, 7.8); ax.axis("off")
+
+    def box(x, y, s, col):
+        ax.add_patch(FancyBboxPatch((x, y), 4.2, 2.0, boxstyle="round,pad=0,rounding_size=0.25", fc=TINT, ec=col, lw=2.2))
+        ax.text(x + 2.1, y + 1.0, s, ha="center", va="center", color=INK, fontsize=22, linespacing=1.25)
+    plane(ax, 1.3, 6.5, 0.95, -60, NAVY)
+    plane(ax, 3.0, 5.6, 0.75, -40, NAVY)
+    ax.text(2.0, 4.0, "1090 MHz", ha="center", va="center", color=INK, fontsize=21)
+    box(5.6, 5.2, "PlutoSDR\nRX", NAVY)
+    box(11.0, 5.2, "your\nreceiver", PURPLE)
+    box(11.0, 0.8, "your\naircraft", NAVY)
+    box(3.0, 0.8, "matches\nthe tracker?", NAVY)
+    for a, b in (((4.1, 6.2), (5.56, 6.2)), ((9.8, 6.2), (10.96, 6.2)), ((13.1, 5.2), (13.1, 2.84)), ((11.0, 1.8), (7.24, 1.8))):
+        ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="-|>,head_width=0.35,head_length=0.6", color=GRAY, lw=2, shrinkA=0, shrinkB=0))
+    write("L18-lab-job", fig)
+
+
 if __name__ == "__main__":
     modes()
     ppm()
     frame()
     me_fields()
     threshold()
+    lab_job()
