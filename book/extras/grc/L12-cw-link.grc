@@ -601,7 +601,7 @@ blocks:
   parameters:
     _source_code: "\"\"\"CW Decoder: turns the key, 1 or 0, from the Threshold block\
       \ into text.\nThe Received label reads text() through a Function Probe.\n\n\
-      work() is yours to write (L12 assignment). The block's two settings are\nself.wpm,\
+      work() is yours to write (Assignment 12). The block's two settings are\nself.wpm,\
       \ the speed in words per minute, and self.samp_rate, the number of\nkey samples\
       \ in one second.\"\"\"\n\nimport numpy as np\nfrom gnuradio import gr\n\nLETTERS\
       \ = {\n    '.-': 'A', '-...': 'B', '-.-.': 'C', '-..': 'D', '.': 'E', '..-.':\
