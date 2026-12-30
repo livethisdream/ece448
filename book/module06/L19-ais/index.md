@@ -294,21 +294,21 @@ Put the receiver and the recording in one folder; GRC runs a flowgraph from its 
 | Noise | frames fail the CRC; the squelch opens | the Added noise and Squelch sliders |
 ::::
 
-::::{frame} Preparing for the Lab
+::::{frame} Preparing for Assignment 19
 :class: read-only doc-links
 
-Part 1 of the L18–L19 Lab packet, the Pre-Lab, prepares you for the lab. Do it before the lab period and bring it to class.
+Part 1 of the Assignment 19 packet, the Prep, prepares you for Assignment 19. Do it before class and bring it to class.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSBAIS_blank.pdf" target="_blank" rel="noopener">L18–L19 Lab packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSBAIS_blank.pdf" target="_blank" rel="noopener">Assignment 19 packet (PDF)</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- The L18–L19 Lab decodes live aircraft and a recording of ships.
+- Assignment 19 decodes live aircraft and a recording of ships.
 - Lesson 20 turns to QAM and OFDM.
 :::
 
-The L18–L19 Lab is the bench version of both lessons. You build an ADS-B front end yourself and decode the aircraft overhead, then build an AIS receiver from an empty canvas and decode a recording of ships whose sample rate and center frequency differ from today's, so the settings are yours to work out.
+Assignment 19 is the bench version of both lessons. You build an ADS-B front end yourself and decode the aircraft overhead, then build an AIS receiver from an empty canvas and decode a recording of ships whose sample rate and center frequency differ from today's, so the settings are yours to work out.
 
 Lesson 20 closes the course's signals with QAM and OFDM, which carry more bits per symbol than anything we have decoded so far.
 ::::

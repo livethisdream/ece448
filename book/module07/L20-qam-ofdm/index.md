@@ -148,7 +148,7 @@ The explorer sends the line `USAFA ECE 448: QAM` over and over with the chosen c
 
 A PSK receiver ignores the amplitude, because every point sits on the same circle, but a QAM receiver cannot. The **Receiver gain** slider in `L20-qam-noise.grc` scales the received points, as a receiver with the wrong level would, and the figure sets it to 0.6. QPSK's points shrink but stay in their quadrants, so a QPSK decoder still reads every one. 16-QAM's outer points move from $\pm 0.95$ to about $\pm 0.57$, inside the lines at $\pm 0.63$ that separate outer points from inner ones, so a decoder that expects the full-size grid reads every outer point as an inner one.
 
-A real QAM receiver therefore runs an **AGC** to hold the average power where the constellation expects it, as the L15 Lab's PlutoSDR flowgraph did, and its amplifiers have to stay out of compression, which would squeeze the outer points inward. Carrier recovery for QAM uses GNU Radio's **Constellation Receiver** block in place of the Costas Loop, and a final project that sends QAM over a radio would start there.
+A real QAM receiver therefore runs an **AGC** to hold the average power where the constellation expects it, as Assignment 15B's PlutoSDR flowgraph did, and its amplifiers have to stay out of compression, which would squeeze the outer points inward. Carrier recovery for QAM uses GNU Radio's **Constellation Receiver** block in place of the Costas Loop, and a final project that sends QAM over a radio would start there.
 ::::
 
 ::::{frame} From One Carrier to Many

@@ -82,12 +82,12 @@
 % need to print key on top if this is the key
 \ifkey
 	\firstpageheader{}{\color{red}{ KEY}}{}
-	\runningheader{\thisclass\hspace{1pt} -- \thisterm }{L\labLesson\ Lab\hspace{1pt}\color{red}{ KEY}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\runningheader{\thisclass\hspace{1pt} -- \thisterm }{Assignment 15B\hspace{1pt}\color{red}{ KEY}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
 	\firstpagefooter{}{}{}
 	\runningfooter{}{}{}
 \else
 	\firstpageheader{}{}{}
-	\runningheader{\thisclass \hspace{1pt} -- \thisterm }{L\labLesson\ Lab\hspace{1pt}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\runningheader{\thisclass \hspace{1pt} -- \thisterm }{Assignment 15B\hspace{1pt}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
 	\firstpagefooter{}{}{}
 	\runningfooter{}{}{}
 \fi
@@ -105,8 +105,8 @@
 \begin{center}
 USAF ACADEMY \\
 DEPARTMENT OF ELECTRICAL AND COMPUTER ENGINEERING \\
-LESSON \labLesson\ LAB - mPSK \\
-\textbf{Lab Packet} \\
+ASSIGNMENT 15B - mPSK \\
+\textbf{Packet} \\
 \thisterm \\[4mm]
 \end{center}
 
@@ -122,12 +122,12 @@ demodulator (BPSK, QPSK, 8PSK) and recover carrier and symbol timing.}
 
 \vspace{2pt}
 
-This packet is the L\labLesson\ Lab, in three parts, and you turn it in once, complete,
-before Lesson 16. Do \textbf{Part 1} on your own before the lab period: run the link
+This packet is Assignment 15B, in three parts, and you turn it in once, complete,
+before Lesson 16. Do \textbf{Part 1} on your own before class: run the link
 flowgraph and work out the settings you will need at the bench. \textbf{Part 2} is
 your own measurements, recorded in class: Questions 3 to 6 on your own laptop, and
 Question 7 at a PlutoSDR station with your team. Do \textbf{Part 3} on your own after
-the lab: explain what you saw and answer the analysis questions.
+class: explain what you saw and answer the analysis questions.
 
 \textbf{Grading.} You submit the packet once, we grade it against Objective 6.4 on
 the course's 1 / 0 scale, and you may revise it under course policy. Paste screenshots
@@ -140,20 +140,20 @@ enclosure, or at very low power in an ISM band, and only when the lesson says to
 Questions 1 to 6 run on your laptop and transmit nothing. Question 7 transmits from a
 PlutoSDR's TX port, through a cable, to the same
 Pluto's RX port, at 915 MHz. Connect the cable before you run the
-flowgraph, and never connect an antenna in this lab. Never set TX attenuation below
+flowgraph, and never connect an antenna in this assignment. Never set TX attenuation below
 30 dB or change the slider's range; the RX input is rated to only a few dBm. We have
 run the PlutoSDR flowgraph only in simulation, so Question 7 is its first run on
 hardware.
 
 The flowgraphs are on the L15 lesson page, \texttt{L15-psk-tx.grc} and
-\texttt{L15-psk-link.grc}, and on the L15 Lab page, \texttt{L15-psk-pluto.grc}. Every
+\texttt{L15-psk-link.grc}, and on the Assignment 15B page, \texttt{L15-psk-pluto.grc}. Every
 number below assumes their settings: 4,000 symbols per second, RRC pulses with
 $\alpha = 0.35$ at 8 samples per symbol, Gray-coded points, a Costas Loop bandwidth of
 0.02, a default noise amplitude of 0.5, and the default message.
 
 \begin{questions}
 
-\fullwidth{\large\textbf{Part 1: Pre-Lab} \normalsize(individual, before the lab period)}
+\fullwidth{\large\textbf{Part 1: Prep} \normalsize(individual, before class)}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question \textbf{Run the link.} Open \texttt{L15-psk-link.grc} in GRC and run it
@@ -230,7 +230,7 @@ with every slider at its default.
 
 \question \textbf{Build a carrier-recovery loop.} Start GRC with an empty canvas. Do not
 open the lesson's flowgraphs: build the 8PSK carrier-recovery flowgraph yourself as the
-lab page lists, with a 20 Hz frequency offset.
+assignment page lists, with a 20 Hz frequency offset.
 
 \begin{parts}
 
@@ -259,7 +259,7 @@ lab page lists, with a 20 Hz frequency offset.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
-\question \textbf{Noise.} Follow the lab page's steps for \texttt{L15-psk-link.grc}, with
+\question \textbf{Noise.} Follow the assignment page's steps for \texttt{L15-psk-link.grc}, with
 \texttt{diff} = 1, no frequency offset, and the channel phase at 0. For each
 constellation, raise the noise amplitude by 0.1 at a time from 0.5, wait about 20 s at
 each step, and watch the Costas Loop's output and the Lines label.
@@ -292,9 +292,9 @@ each step, and watch the Costas Loop's output and the Lines label.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
-\question \textbf{Carrier recovery.} Follow the lab page's steps at the default noise
+\question \textbf{Carrier recovery.} Follow the assignment page's steps at the default noise
 amplitude of 0.5, with differential coding on. Before each offset, start from a loop locked at 0 Hz,
-as the lab page describes, and then type the new offset in one jump. Watch the frequency
+as the assignment page describes, and then type the new offset in one jump. Watch the frequency
 estimate for up to 20 s.
 
 \begin{parts}
@@ -332,10 +332,10 @@ estimate for up to 20 s.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
-\question \textbf{Phase ambiguity.} Follow the lab page's steps: set \texttt{diff} to 0 and run
+\question \textbf{Phase ambiguity.} Follow the assignment page's steps: set \texttt{diff} to 0 and run
 the flowgraph again, so that the loop locks with no frequency offset and the channel phase
 at 0, and leave the noise amplitude at 0.5. For each channel phase, start from a loop locked at
-0 degrees, as the lab page describes, and then type the phase in one jump. Mark each setting at which
+0 degrees, as the assignment page describes, and then type the phase in one jump. Mark each setting at which
 the Lines count keeps rising.
 
 \begin{parts}
@@ -364,7 +364,7 @@ the Lines count keeps rising.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 \question \textbf{QPSK on a PlutoSDR.} At a PlutoSDR station, with your team, follow the
-lab page's steps: connect the Pluto's TX port to its RX port with the cable, check the Pluto with \texttt{iio\_info -s}, and run
+assignment page's steps: connect the Pluto's TX port to its RX port with the cable, check the Pluto with \texttt{iio\_info -s}, and run
 \texttt{L15-psk-pluto.grc}. When you finish, stop the flowgraph and unplug the Pluto
 before you disconnect the cable.
 
@@ -406,7 +406,7 @@ before you disconnect the cable.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
-\fullwidth{\large\textbf{Part 3: Writeup} \normalsize(individual, after the lab)}
+\fullwidth{\large\textbf{Part 3: Writeup} \normalsize(individual, after class)}
 
 \question \textbf{Analysis.}
 

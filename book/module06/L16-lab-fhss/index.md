@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# L16 Lab — Frequency Hopping
+# Assignment 16B — Frequency Hopping
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Hop a transmitter and keep a receiver on it.
 
-Module 6: Waveform Applications & RF Reverse Engineering · L16 Lab
+Module 6: Waveform Applications & RF Reverse Engineering · Assignment 16B
 ::::
 
 ::::{frame} Learning Objectives
@@ -25,12 +25,12 @@ Module 6: Waveform Applications & RF Reverse Engineering · L16 Lab
 
 ::::{frame} From Lesson to Bench
 :::{present}
-- **Pre-Lab:** run the link and work out your hopper's settings.
+- **Prep:** run the link and work out your hopper's settings.
 - **Bench:** build a hopper and a de-hopper, measure jamming and sync, then use a PlutoSDR.
 - **Writeup:** explain the jamming results, the guard bits, and the sync channel.
 :::
 
-Lesson 16 hopped Lesson 8's FSK packets over eight channels and kept a receiver on the same hops. Today you first build a hop synthesizer and a de-hopper yourself from standard blocks, then measure how the link holds up against a jammer and against sync errors, and then run the same link on a PlutoSDR. The lab packet has three parts, and you turn it in once, complete, before Lesson 17. **Part 1, the Pre-Lab**, is on your own before the period: run `L16-fhss-link.grc` once and work out the settings Part 2 uses. **Part 2** is what you build and observe in class. **Part 3, the Writeup**, explains them.
+Lesson 16 hopped Lesson 8's FSK packets over eight channels and kept a receiver on the same hops. Today you first build a hop synthesizer and a de-hopper yourself from standard blocks, then measure how the link holds up against a jammer and against sync errors, and then run the same link on a PlutoSDR. The packet has three parts, and you turn it in once, complete, before Lesson 17. **Part 1, the Prep**, is on your own before the period: run `L16-fhss-link.grc` once and work out the settings Part 2 uses. **Part 2** is what you build and observe in class. **Part 3, the Writeup**, explains them.
 
 Questions 1 to 5 run on your laptop and transmit nothing. Question 6 transmits, into a cable only, as the PlutoSDR frame below describes.
 ::::
@@ -42,12 +42,12 @@ Questions 1 to 5 run on your laptop and transmit nothing. Question 6 transmits, 
 - Choose your hopper's channel order, and work out its frequencies and timing.
 :::
 
-Do the Pre-Lab before you arrive. Question 1 checks that the link flowgraph opens, locks, and decodes on your laptop: if GRC reports an error, the L5 lesson page lists the install checks, and EI before the lab is the place to fix it.
+Do the Prep before you arrive. Question 1 checks that the link flowgraph opens, locks, and decodes on your laptop: if GRC reports an error, the L5 lesson page lists the install checks, and EI before class is the place to fix it.
 
 Question 2 is the arithmetic the flowgraphs need: the length of a hop, the hop rate, the cycle time, and the samples per hop when each packet carries 4 guard bytes at each end instead of 2, and how long each guard lasts; and the hop frequencies, hop time, and cycle time of the hopper you build in Question 3.
 ::::
 
-::::{frame} Pre-Lab Arithmetic
+::::{frame} Prep Arithmetic
 :::{present}
 | Setting | How to get it |
 | :-- | :-- |
@@ -58,7 +58,7 @@ Question 2 is the arithmetic the flowgraphs need: the length of a hop, the hop r
 | Your hop frequencies | 10 kHz × (k − 3.5) |
 :::
 
-These are exact, from the flowgraph's settings. Everything else in the lab, such as how many packets get through a jammer or how far the receiver's timing can be off before packets are lost, you observe at the bench and record.
+These are exact, from the flowgraph's settings. Everything else in the assignment, such as how many packets get through a jammer or how far the receiver's timing can be off before packets are lost, you observe at the bench and record.
 ::::
 
 ::::{frame} Part 2: Build a Hopper and a De-Hopper
@@ -141,7 +141,7 @@ The figure is the PlutoSDR flowgraph run in simulation, with the Pluto Sink and 
 6. Set the TX attenuation to 60, 70, 80, and 89 dB in turn. At each, wait 30 s and record the Receiver and Packets labels for Question 6(c). Stop the flowgraph and unplug the Pluto before you disconnect the cable.
 ::::
 
-::::{frame} Part 3: After the Lab
+::::{frame} Part 3: After Class
 :::{present}
 - Describe how the jammer and the channel count changed the packets delivered, and why more jammer power took no more.
 - Explain what the guard bytes allow and take from each hop.
@@ -151,12 +151,12 @@ The figure is the PlutoSDR flowgraph run in simulation, with the Pluto Sink and 
 The Writeup is Question 7, in three parts. Part (a) describes what happened to the packets delivered as you changed the number of channels and the jammer, and explains, from the De-hopped waterfall of Question 3, why a jammer stronger than the signal still takes only the hops on its own channel. Part (b) compares the timing errors the link tolerated with 2 guard bytes, from the lesson's Timing Error frame, and with 4, from Question 5(b), and explains in words what the extra guard bytes take from each hop. Part (c) explains, from Question 4(d), why one jammed channel can keep a receiver from ever locking, and proposes a change to Hop Sync or to the packet that removes that weakness.
 ::::
 
-::::{frame} Lab Packet
+::::{frame} Packet
 :class: read-only doc-links
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L16_FHSS_blank.pdf" target="_blank" rel="noopener">L16 Lab packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L16_FHSS_blank.pdf" target="_blank" rel="noopener">Assignment 16B packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L16-fhss-link.grc" download>L16-fhss-link.grc</a>: the whole hopping link with sliders for the noise, the jammer, the path delay, and the receiver's hop offset and timing error. No hardware needed.
 - <a class="doc-link" href="../../grc/L16-fhss-pluto.grc" download>L16-fhss-pluto.grc</a>: the link on one PlutoSDR, transmitting at 915 MHz into a cable from its TX port to its RX port. Needs a PlutoSDR.
 ::::

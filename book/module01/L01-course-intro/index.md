@@ -170,7 +170,7 @@ See the [syllabus](../../syllabus.md) for the full schedule, the midterm (a fox 
 | Work | USAFA level | What you may do |
 | :-- | :-: | :-- |
 | Studying | no limit | Ask AI to explain any topic |
-| Assignments, labs, midterm | 3 | Do the work yourself, then ask AI for feedback |
+| Assignments, midterm | 3 | Do the work yourself, then ask AI for feedback |
 | Final project | 4 | Draft with AI, then test, revise, and explain |
 :::
 

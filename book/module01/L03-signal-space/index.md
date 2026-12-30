@@ -356,7 +356,7 @@ A modulation is a set of points. Noise turns each point into a cloud, and a samp
 | Gray coding | neighbors differ in one bit | a slip costs one bit |
 ::::
 
-::::{frame} Assignment: BPSK in Noise
+::::{frame} Assignment 3: BPSK in Noise
 :::{present}
 <img src="../../viz/img/L03-assignment.svg"
      alt="The first plot the notebook draws: 1000 BPSK samples at 20 dB SNR, in two tight clouds at plus 1 and minus 1 on the I axis, with the boundary between them on the Q axis and none in the wrong region"
@@ -379,7 +379,7 @@ This assignment makes the plots from class in Python. The notebook already draws
 - <a class="doc-link" href="../../notebooks/L03-constellation-noise.ipynb" download>L03-constellation-noise.ipynb</a>: open it in your own Jupyter setup. It needs only NumPy and Matplotlib, and its first cell tells you if either one is missing.
 - <a href="https://colab.research.google.com/github/livethisdream/ece448/blob/main/book/extras/notebooks/L03-constellation-noise.ipynb" target="_blank" rel="noopener">Open it in Google Colab</a> if your setup is not working. Save a copy there before you close it.
 
-Run the cells from top to bottom, and leave each part at the setting that answers its question. The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
+Run the cells from top to bottom, and leave each part at the setting that answers its question. The assignment is two submissions on Gradescope, each graded 1 or 0:
 
 1. **Build.** Save the notebook and upload the `.ipynb` file. An autograder checks the settings you left in each part and tells you which parts to look at again. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
 2. **Explain.** Answer each question in a few sentences, with your own plots as evidence, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.

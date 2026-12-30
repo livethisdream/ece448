@@ -82,12 +82,12 @@
 % need to print key on top if this is the key
 \ifkey
 	\firstpageheader{}{\color{red}{ KEY}}{}
-	\runningheader{\thisclass\hspace{1pt} -- \thisterm }{L\labLesson\ Lab\hspace{1pt}\color{red}{ KEY}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\runningheader{\thisclass\hspace{1pt} -- \thisterm }{Assignment 16B\hspace{1pt}\color{red}{ KEY}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
 	\firstpagefooter{}{}{}
 	\runningfooter{}{}{}
 \else
 	\firstpageheader{}{}{}
-	\runningheader{\thisclass \hspace{1pt} -- \thisterm }{L\labLesson\ Lab\hspace{1pt}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\runningheader{\thisclass \hspace{1pt} -- \thisterm }{Assignment 16B\hspace{1pt}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
 	\firstpagefooter{}{}{}
 	\runningfooter{}{}{}
 \fi
@@ -105,8 +105,8 @@
 \begin{center}
 USAF ACADEMY \\
 DEPARTMENT OF ELECTRICAL AND COMPUTER ENGINEERING \\
-LESSON \labLesson\ LAB - FREQUENCY HOPPING \\
-\textbf{Lab Packet} \\
+ASSIGNMENT 16B - FREQUENCY HOPPING \\
+\textbf{Packet} \\
 \thisterm \\[4mm]
 \end{center}
 
@@ -122,12 +122,12 @@ reception, including hop-sequence synchronization.}
 
 \vspace{2pt}
 
-This packet is the L\labLesson\ Lab, in three parts, and you turn it in once, complete,
-before Lesson 17. Do \textbf{Part 1} on your own before the lab period: run the link
+This packet is Assignment 16B, in three parts, and you turn it in once, complete,
+before Lesson 17. Do \textbf{Part 1} on your own before class: run the link
 flowgraph and work out the settings the bench uses. \textbf{Part 2} is what you
 build and observe, recorded in class: Questions 3 to 5 on your own laptop, and
 Question 6 at a PlutoSDR station with your team. Do \textbf{Part 3} on your own after
-the lab: explain, in words, what changed and why.
+class: explain, in words, what changed and why.
 
 \textbf{Grading.} You submit the packet once, we grade it against Objective 6.5 on
 the course's 1 / 0 scale, and you may revise it under course policy. Paste screenshots where a
@@ -140,13 +140,13 @@ enclosure, or at very low power in an ISM band, and only when the lesson says to
 Questions 1 to 5 run on your laptop and transmit nothing. Question 6 transmits from a
 PlutoSDR's TX port, through a cable, to the same
 Pluto's RX port, at 915 MHz. Connect the cable before you run the
-flowgraph, and never connect an antenna in this lab. Never set TX attenuation below
+flowgraph, and never connect an antenna in this assignment. Never set TX attenuation below
 30 dB or change the slider's range; the RX input is rated to only a few dBm. We have
 run the PlutoSDR flowgraph only in simulation, so Question 6 is its first run on
 hardware.
 
 The flowgraphs are on the L16 lesson page, \texttt{L16-fhss-tx.grc} and
-\texttt{L16-fhss-link.grc}, and on the L16 Lab page, \texttt{L16-fhss-pluto.grc}. Every
+\texttt{L16-fhss-link.grc}, and on the Assignment 16B page, \texttt{L16-fhss-pluto.grc}. Every
 number below assumes their settings: Lesson 8's FSK at 1000 baud, sampled at 128 kHz;
 one packet per hop, made of \texttt{guard} guard bytes, the 12-byte access code and
 header, the 14-byte payload \texttt{USAFA ECE 448} with its newline, and
@@ -155,7 +155,7 @@ channel for $N = 8$ is channel 7.
 
 \begin{questions}
 
-\fullwidth{\large\textbf{Part 1: Pre-Lab} \normalsize(individual, before the lab period)}
+\fullwidth{\large\textbf{Part 1: Prep} \normalsize(individual, before class)}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question \textbf{Run the link.} Open \texttt{L16-fhss-link.grc} in GRC and run it
@@ -222,7 +222,7 @@ with every slider at its default.
 
 \question \textbf{Build a hopper and a de-hopper.} Start GRC with an empty canvas.
 Do not open \texttt{L16-fhss-tx.grc}: build the hopper and the de-hopper yourself as
-the lab page lists, with your order from Question 2(c).
+the assignment page lists, with your order from Question 2(c).
 
 \begin{parts}
 
@@ -241,7 +241,7 @@ the lab page lists, with your order from Question 2(c).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
-\question \textbf{Jamming.} Follow the lab page's steps for \texttt{L16-fhss-link.grc}.
+\question \textbf{Jamming.} Follow the assignment page's steps for \texttt{L16-fhss-link.grc}.
 Record the Packets label after 30 s at each setting, as correct of sent, and as a
 percent.
 
@@ -283,7 +283,7 @@ percent.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
-\question \textbf{Sync.} Follow the lab page's steps.
+\question \textbf{Sync.} Follow the assignment page's steps.
 
 \begin{parts}
 
@@ -323,7 +323,7 @@ percent.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 \question \textbf{Frequency hopping on a PlutoSDR.} At a PlutoSDR station, with your
-team, follow the lab page's steps: connect the Pluto's TX port to its RX port with the cable, check the Pluto with \texttt{iio\_info -s}, and run
+team, follow the assignment page's steps: connect the Pluto's TX port to its RX port with the cable, check the Pluto with \texttt{iio\_info -s}, and run
 \texttt{L16-fhss-pluto.grc}. When you finish, stop the flowgraph and unplug the Pluto
 before you disconnect the cable.
 
@@ -361,7 +361,7 @@ before you disconnect the cable.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
-\fullwidth{\large\textbf{Part 3: Writeup} \normalsize(individual, after the lab)}
+\fullwidth{\large\textbf{Part 3: Writeup} \normalsize(individual, after class)}
 
 \question \textbf{Analysis.}
 

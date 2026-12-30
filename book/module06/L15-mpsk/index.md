@@ -312,7 +312,7 @@ The phase error averages to zero there, so the loop stays. This is a **false loc
 
 At 450 Hz the QPSK loop does not lock. Its estimate settles near −50 Hz, 500 Hz from the true offset. The symbols then keep turning by 45° each, so they alternate between the four QPSK positions and the four positions between them, and the plot shows eight clusters. The detector's error averages to zero there, so the loop stays. This is a **false lock**, and no packet arrives.
 
-Every Costas Loop has a limit like this, and the L15 Lab finds it for 8PSK. A real receiver therefore corrects most of the frequency error before the Costas Loop, often with a frequency-locked loop such as GNU Radio's **FLL Band-Edge** block, and leaves the Costas Loop only the last few tens of hertz. Two separate radios can differ by tens of kilohertz, far beyond any Costas Loop's range. The L15 Lab uses one Pluto, whose transmitter and receiver share the same reference, so its frequency offset is close to zero.
+Every Costas Loop has a limit like this, and Assignment 15B finds it for 8PSK. A real receiver therefore corrects most of the frequency error before the Costas Loop, often with a frequency-locked loop such as GNU Radio's **FLL Band-Edge** block, and leaves the Costas Loop only the last few tens of hertz. Two separate radios can differ by tens of kilohertz, far beyond any Costas Loop's range. Assignment 15B uses one Pluto, whose transmitter and receiver share the same reference, so its frequency offset is close to zero.
 ::::
 
 ::::{frame} Carrier Recovery Explorer
@@ -405,7 +405,7 @@ The noise is the same in all three. More bits per symbol put the points closer t
 
 The figure runs the link three times with the noise amplitude at 0.8 and no frequency offset, changing only `M`. The noise spreads every point into a cloud of the same size. BPSK's two points are far apart, so its clouds stay separate and every line arrives. QPSK's clouds grow toward each other, a few symbols cross, and a few lines arrive with a wrong character. 8PSK's eight clouds merge into a ring, the decoder picks the wrong point again and again, and almost no line arrives intact.
 
-More bits per symbol put the points closer together, so the same channel that carries BPSK cleanly can be too noisy for 8PSK. Try it in `L15-psk-link.grc` by raising the noise amplitude a step at a time and watching the clouds grow and the Received label break up; the L15 Lab records where each constellation stops delivering text.
+More bits per symbol put the points closer together, so the same channel that carries BPSK cleanly can be too noisy for 8PSK. Try it in `L15-psk-link.grc` by raising the noise amplitude a step at a time and watching the clouds grow and the Received label break up; Assignment 15B records where each constellation stops delivering text.
 ::::
 
 ::::{frame} mPSK on a Real Radio
@@ -416,7 +416,7 @@ More bits per symbol put the points closer together, so the same channel that ca
      alt="The radio end of the L15 PlutoSDR flowgraph in GNU Radio Companion. Top row: a Multiply Const of 0.5, a Rational Resampler up by 32, and a PlutoSDR Sink at 915 MHz with 60 dB of attenuation. Bottom row: a PlutoSDR Source at 915 MHz, a Rational Resampler down by 32, an AGC3, the matched filter, and Symbol Sync"
      style="max-width: 1150px; max-height: 42vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;">
 :::
-:::{step} In the L15 Lab, the PlutoSDR replaces the Channel Model, with a cable from its TX port to its RX port.
+:::{step} In Assignment 15B, the PlutoSDR replaces the Channel Model, with a cable from its TX port to its RX port.
 :::
 :::{step} The resamplers go up by 32, to 1.024&nbsp;MS/s, and back down.
 :::
@@ -425,9 +425,9 @@ More bits per symbol put the points closer together, so the same channel that ca
 :::{step} The carrier's phase is new on every run, so differential coding decides whether text arrives.
 :::
 
-The L15 Lab moves this link onto a PlutoSDR. The transmit half ends at a PlutoSDR Sink at 915 MHz instead of the Channel Model, and the receive half starts at a PlutoSDR Source, with the same matched filter, Symbol Sync, Costas Loop, decoder, and text search. As in L10 and L12, a Rational Resampler raises the 32 kHz stream by 32, to 1.024 MS/s, on the way out and lowers it again on the way in, and an **AGC** after it holds the received level near amplitude 1 at any attenuation. The radio supplies the phase ambiguity on its own: every time the flowgraph starts, the carrier arrives with a new phase, and differential coding decides whether the text still arrives. The figure shows only the blocks around the radio.
+Assignment 15B moves this link onto a PlutoSDR. The transmit half ends at a PlutoSDR Sink at 915 MHz instead of the Channel Model, and the receive half starts at a PlutoSDR Source, with the same matched filter, Symbol Sync, Costas Loop, decoder, and text search. As in L10 and L12, a Rational Resampler raises the 32 kHz stream by 32, to 1.024 MS/s, on the way out and lowers it again on the way in, and an **AGC** after it holds the received level near amplitude 1 at any attenuation. The radio supplies the phase ambiguity on its own: every time the flowgraph starts, the carrier arrives with a new phase, and differential coding decides whether the text still arrives. The figure shows only the blocks around the radio.
 
-In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. Nothing in this lesson transmits; the L15 Lab transmits from the Pluto's TX port through a cable into its own RX port. We have run the PlutoSDR flowgraph only in simulation, with a model of the cable in place of the radio, so the lab is its first run on hardware.
+In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. Nothing in this lesson transmits; Assignment 15B transmits from the Pluto's TX port through a cable into its own RX port. We have run the PlutoSDR flowgraph only in simulation, with a model of the cable in place of the radio, so Assignment 15B is its first run on hardware.
 ::::
 
 ::::{frame} Downloads
@@ -441,7 +441,7 @@ In class we transmit only into a cable, into a shielded enclosure, or at very lo
 - <a class="doc-link" href="https://pysdr.org/content/digital_modulation.html" target="_blank" rel="noopener">PySDR: Digital Modulation</a> and <a class="doc-link" href="https://pysdr.org/content/sync.html" target="_blank" rel="noopener">PySDR: Synchronization</a>: background on constellations, timing, and carrier recovery.
 - <a class="doc-link" href="../../legacy/refs/differential-encoding-tutorial.pdf" target="_blank" rel="noopener">Differential encoding tutorial (PDF)</a>
 
-Open a `.grc` file from GRC's File menu, or run `gnuradio-companion L15-psk-link.grc` from the radioconda prompt. To change the constellation in the link, double-click the variable `M`, set it to 2, 4, or 8, and run the flowgraph again; the Costas Loop's order and every table follow it. The variable `diff` works the same way: 1 turns differential coding on and 0 turns it off. The Text Sink is an Embedded Python Block saved inside the `.grc` file. The L15 Lab page has the PlutoSDR version of the link.
+Open a `.grc` file from GRC's File menu, or run `gnuradio-companion L15-psk-link.grc` from the radioconda prompt. To change the constellation in the link, double-click the variable `M`, set it to 2, 4, or 8, and run the flowgraph again; the Costas Loop's order and every table follow it. The variable `diff` works the same way: 1 turns differential coding on and 0 turns it off. The Text Sink is an Embedded Python Block saved inside the `.grc` file. The Assignment 15B page has the PlutoSDR version of the link.
 ::::
 
 ::::{frame} Summary
@@ -462,16 +462,16 @@ mPSK sends $\log_2 M$ bits per symbol on the carrier's phase. Symbol Sync recove
 | Noise | spreads each point into a cloud | watch the clouds and the Received label |
 ::::
 
-::::{frame} Preparing for the Lab
+::::{frame} Preparing for Assignment 15B
 :class: read-only doc-links
 
-Part 1 of the L15 Lab packet, the Pre-Lab, prepares you for the lab. Do it before the lab period and bring it to class.
+Part 1 of the Assignment 15B packet, the Prep, prepares you for Assignment 15B. Do it before class and bring it to class.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L15_MPSK_blank.pdf" target="_blank" rel="noopener">L15 Lab packet (PDF)</a>
-- <a class="doc-link" href="../L15-lab-mpsk/index.html">L15 Lab page</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L15_MPSK_blank.pdf" target="_blank" rel="noopener">Assignment 15B packet (PDF)</a>
+- <a class="doc-link" href="../L15-lab-mpsk/index.html">Assignment 15B page</a>
 ::::
 
-::::{frame} Assignment: Read a PSK Signal
+::::{frame} Assignment 15A: Read a PSK Signal
 :class: figure-first
 
 :::{present}
@@ -502,7 +502,7 @@ This assignment points the receiver from class at a signal somebody else sent. I
 
 Keep the IDs `M`, `msg`, and `diff` on those variables, and `epy_block_0` on the Text Sink, because the autograder finds them by name. Leave the blocks from the Decimating FIR Filter to the Text Sink as they are, and use only one SigMF Source.
 
-The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
+The assignment is two submissions on Gradescope, each graded 1 or 0:
 
 1. **Build.** Upload the `.grc` file, without the recording. An autograder compiles it, checks the line you read, and plays another recording from the same transmitter through your receiver. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
 2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
@@ -514,11 +514,11 @@ The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
 ::::{frame} What's Next
 :::{present}
-- The L15 Lab builds a carrier-recovery loop, finds the noise and offset limits, and runs QPSK on a PlutoSDR.
+- Assignment 15B builds a carrier-recovery loop, finds the noise and offset limits, and runs QPSK on a PlutoSDR.
 - Lesson 16 hops the carrier itself from channel to channel.
 :::
 
-The L15 Lab is the hands-on version of this lesson, and it takes most of the second period. You build an 8PSK carrier-recovery flowgraph from an empty canvas, find the noise at which each constellation stops delivering text, find the 8PSK loop's pull-in range, map the phase ambiguity with differential coding off, and then send your own text through a PlutoSDR and a cable.
+Assignment 15B is the hands-on version of this lesson, and it takes most of the second period. You build an 8PSK carrier-recovery flowgraph from an empty canvas, find the noise at which each constellation stops delivering text, find the 8PSK loop's pull-in range, map the phase ambiguity with differential coding off, and then send your own text through a PlutoSDR and a cable.
 
 Lesson 16 turns to frequency hopping, where the transmitter moves its carrier from channel to channel many times a second and the receiver has to follow it. Lesson 20 returns to constellations with QAM and OFDM.
 ::::

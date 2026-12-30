@@ -82,12 +82,12 @@
 % need to print key on top if this is the key
 \ifkey
 	\firstpageheader{}{\color{red}{ KEY}}{}
-	\runningheader{\thisclass\hspace{1pt} -- \thisterm }{L\labLesson\ Lab\hspace{1pt}\color{red}{ KEY}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\runningheader{\thisclass\hspace{1pt} -- \thisterm }{Assignment 14B\hspace{1pt}\color{red}{ KEY}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
 	\firstpagefooter{}{}{}
 	\runningfooter{}{}{}
 \else
 	\firstpageheader{}{}{}
-	\runningheader{\thisclass \hspace{1pt} -- \thisterm }{L\labLesson\ Lab\hspace{1pt}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\runningheader{\thisclass \hspace{1pt} -- \thisterm }{Assignment 14B\hspace{1pt}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
 	\firstpagefooter{}{}{}
 	\runningfooter{}{}{}
 \fi
@@ -107,8 +107,8 @@
 \begin{center}
 USAF ACADEMY \\
 DEPARTMENT OF ELECTRICAL AND COMPUTER ENGINEERING \\
-LESSON \labLesson\ LAB - HD RADIO \\
-\textbf{Lab Packet} \\
+ASSIGNMENT 14B - HD RADIO \\
+\textbf{Packet} \\
 \thisterm \\[4mm]
 \end{center}
 
@@ -124,11 +124,11 @@ demodulate an HD Radio signal.}
 
 \vspace{2pt}
 
-This packet is the L\labLesson\ Lab, in three parts, and you turn it in once, complete,
-before Lesson 15. Do \textbf{Part 1} on your own before the lab period: run the sideband
+This packet is Assignment 14B, in three parts, and you turn it in once, complete,
+before Lesson 15. Do \textbf{Part 1} on your own before class: run the sideband
 finder, change one test-file setting, and slide Inner subcarrier to see what it does. \textbf{Part 2} is your own
 measurements, recorded in class on your own laptop with a PlutoSDR. Do \textbf{Part 3}
-on your own after the lab: explain what you measured and answer the
+on your own after class: explain what you measured and answer the
 analysis questions.
 
 \textbf{Grading.} One submission, graded against Objective 6.3 on the course's
@@ -137,12 +137,12 @@ question asks for one.
 
 \genailab
 
-\textbf{Transmitting.} Nothing in this lab transmits. The PlutoSDR only receives, and both
+\textbf{Transmitting.} Nothing in this assignment transmits. The PlutoSDR only receives, and both
 captures came from GNU Radio flowgraphs, not from an antenna.
 
 The flowgraphs are on the L14 lesson page, \texttt{L14-hd-test-tx.grc} and
 \texttt{L14-hd-find.grc}, and the capture, \texttt{L14-lab-capture.sigmf-data} and its
-\texttt{.sigmf-meta}, which I post on the L14 Lab page before the lab. Both captures are
+\texttt{.sigmf-meta}, which I post on the Assignment 14B page before the assignment. Both captures are
 simulated SigMF pairs: unsigned 8-bit I and Q at 1,488,375 samples per second, the default
 format nrsc5 reads. Each meta file gives the datatype \texttt{cu8}, a sample rate of 1488375,
 and a center frequency of 100300000. GNU Radio's SigMF Source does not read \texttt{cu8}, so
@@ -153,7 +153,7 @@ station adding one, two, or four partitions inside subcarrier 356 on each side.
 
 \begin{questions}
 
-\fullwidth{\large\textbf{Part 1: Pre-Lab} \normalsize(individual, before the lab period)}
+\fullwidth{\large\textbf{Part 1: Prep} \normalsize(individual, before class)}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \question \textbf{Change a setting and read the finder.} Put both L14 flowgraphs in one
@@ -206,7 +206,7 @@ upper sideband reading at each step.
 \fullwidth{\large\textbf{Part 2: Measurements} \normalsize(in class)}
 
 \question \textbf{Build the sideband meter.} Start GRC with an empty canvas. Do not open
-\texttt{L14-hd-find.grc}: build the meter yourself as the lab page lists.
+\texttt{L14-hd-find.grc}: build the meter yourself as the assignment page lists.
 
 \begin{parts}
 
@@ -234,8 +234,8 @@ upper sideband reading at each step.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
-\question \textbf{Identify the lab capture.} Run your meter on
-\texttt{L14-lab-capture.sigmf-data}, as the lab page lists. Its meta file gives the center, 100.3 MHz.
+\question \textbf{Identify the assignment capture.} Run your meter on
+\texttt{L14-lab-capture.sigmf-data}, as the assignment page lists. Its meta file gives the center, 100.3 MHz.
 
 \begin{parts}
 
@@ -288,7 +288,7 @@ upper sideband reading at each step.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 \question \textbf{A live station.} Add the PlutoSDR Source to your meter and find a local
-station with HD Radio, as the lab page lists.
+station with HD Radio, as the assignment page lists.
 
 \begin{parts}
 
@@ -319,7 +319,7 @@ station with HD Radio, as the lab page lists.
 \newpage
 \question \textbf{Decode it (optional).} This question is optional and does not count
 toward the grade. Play the same station live with \texttt{L14-hd-rx.grc} on the PlutoSDR,
-which needs gr-hdradio and nrsc5, as the lab page lists. These steps follow the lesson; we
+which needs gr-hdradio and nrsc5, as the assignment page lists. These steps follow the lesson; we
 have not yet run them on a live station in this course.
 
 \begin{parts}
@@ -337,7 +337,7 @@ have not yet run them on a live station in this course.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
-\fullwidth{\large\textbf{Part 3: Writeup} \normalsize(individual, after the lab)}
+\fullwidth{\large\textbf{Part 3: Writeup} \normalsize(individual, after class)}
 
 \question \textbf{Analysis.}
 
@@ -348,7 +348,7 @@ have not yet run them on a live station in this course.
 	you about the station's HD Radio signal?
 		\begin{solution}[1.5in]\keysol{sol16}\end{solution}
 
-	\part Explain how the lab capture's waterfall, edges, and meter readings identified its
+	\part Explain how the assignment capture's waterfall, edges, and meter readings identified its
 	configuration.
 		\begin{solution}[1.5in]\keysol{sol17}\end{solution}
 

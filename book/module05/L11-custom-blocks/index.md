@@ -378,7 +378,7 @@ Every radioconda install has `gr_modtool`. CMake and its compiler take one more 
 
 Radioconda installs GNU Radio from conda-forge, and its `gnuradio-core` package includes `gr_modtool` on Linux, macOS, and Windows, where it is `gr_modtool.exe`. Radioconda has no CMake and no compiler, and the `project()` line of a module's top-level `CMakeLists.txt` declares C and C++, so CMake stops at that line without a compiler, even when the module has no C++. The package `gnuradio-build-deps`, installed with `conda install -c conda-forge gnuradio-build-deps`, adds CMake, Ninja, and a compiler. On Linux that compiler is complete. On macOS the conda compiler does not include Apple's SDK, which `xcode-select --install` provides; we have not tested this route on a Mac. On Windows, conda-forge's `gnuradio-build-deps` pulls in `vs2022_win-64`, which only locates an existing Visual Studio 2022 installation, so a Windows laptop also needs Microsoft's Visual Studio 2022 Build Tools, a large separate install; we have not tested this route either.
 
-A Windows laptop without them has two other routes. The first is WSL2 with Ubuntu 24.04: inside it, `sudo apt install gnuradio-dev cmake g++` installs GNU Radio 3.10.9 and a compiler, the module builds exactly as on Ubuntu, and WSLg runs GRC in a window; we have tested the Ubuntu 24.04 route but not WSL itself. The second needs nothing installed: `L11-keyed-carrier-epy.grc` has the same `energy_detector` class pasted into an Embedded Python Block, renamed `blk`, and runs identically. The block's code, its tests, and its YAML file move into a module unchanged on any Linux or macOS machine, such as a teammate's in the lab.
+A Windows laptop without them has two other routes. The first is WSL2 with Ubuntu 24.04: inside it, `sudo apt install gnuradio-dev cmake g++` installs GNU Radio 3.10.9 and a compiler, the module builds exactly as on Ubuntu, and WSLg runs GRC in a window; we have tested the Ubuntu 24.04 route but not WSL itself. The second needs nothing installed: `L11-keyed-carrier-epy.grc` has the same `energy_detector` class pasted into an Embedded Python Block, renamed `blk`, and runs identically. The block's code, its tests, and its YAML file move into a module unchanged on any Linux or macOS machine, such as a teammate's in Assignment 11B.
 ::::
 
 ::::{frame} Use the Block Like Any Other
@@ -563,21 +563,21 @@ A block several flowgraphs need belongs in an out-of-tree module: `gr_modtool` w
 | Windows | CMake needs Visual Studio 2022 Build Tools | fallbacks: WSL2 Ubuntu, then an Embedded Python Block |
 ::::
 
-::::{frame} Preparing for the Lab
+::::{frame} Preparing for Assignment 11B
 :class: read-only doc-links
 
-Part 1 of the L11 Lab packet is two entries in Table A, worked out before the lab period. A step of the lab uses each one:
+Part 1 of the Assignment 11B packet is two entries in Table A, worked out before class. A step of Assignment 11B uses each one:
 
 | Part 1 entry | Method | Used in |
 | :-- | :-- | :-- |
 | The first bit of every printable ASCII character | Lesson 10's "Text to Bits": ASCII runs from 0 to 127 | Step 4 |
 | What your block keeps in `self` between calls of `work()` | "The work() Function" and "Key Length: Dit or Dah" | Step 6 |
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" target="_blank" rel="noopener">L11 Lab packet (PDF)</a>
-- <a class="doc-link" href="../L11-lab-custom-block/index.html">L11 Lab page</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" target="_blank" rel="noopener">Assignment 11B packet (PDF)</a>
+- <a class="doc-link" href="../L11-lab-custom-block/index.html">Assignment 11B page</a>
 ::::
 
-::::{frame} Assignment: Follow the Noise
+::::{frame} Assignment 11A: Follow the Noise
 :::{present}
 <img src="../../viz/img/L11-gain-low.png"
      alt="The class flowgraph with a Receiver gain slider added, set to minus 20 dB. The Power plot shows the signal at minus 20 dB and the floor at minus 40 dB, both below the on level at minus 10 dB and the off level at minus 13 dB. The detected key stays at 0 while the sent key spells ECE"
@@ -613,7 +613,7 @@ A fixed threshold works until the receiver's gain changes. Then the signal and t
 
 Keep the IDs `gain_db`, `noise`, `threshold`, and `hyst` on the four sliders and `epy_block_0` on the Energy Detector, and keep its two outputs in order, because the autograder finds them by name.
 
-The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
+The assignment is two submissions on Gradescope, each graded 1 or 0:
 
 1. **Build.** Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, moves your gain slider, and tells you whether the key matched the sent keying. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
 2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
@@ -625,9 +625,9 @@ The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
 ::::{frame} What's Next
 :::{present}
-- The L11 Lab writes the block that reads a recorded key, and the encoder that sends your own line in the same code.
+- Assignment 11B writes the block that reads a recorded key, and the encoder that sends your own line in the same code.
 - Lesson 12 receives Morse code from the timing of its key.
 :::
 
-Today we wrote a block, gave it a YAML file and a unit test, and installed it as a module. In the L11 Lab you write the block that reads a recorded key whose bits are in the lengths of its levels, not in samples at a fixed rate, and the encoder that sends your own line in the same code. Lesson 12, on CW, receives Morse code, whose receiver tells a dit from a dah by the timing of the key, as the Key Timer does.
+Today we wrote a block, gave it a YAML file and a unit test, and installed it as a module. In Assignment 11B you write the block that reads a recorded key whose bits are in the lengths of its levels, not in samples at a fixed rate, and the encoder that sends your own line in the same code. Lesson 12, on CW, receives Morse code, whose receiver tells a dit from a dah by the timing of the key, as the Key Timer does.
 ::::

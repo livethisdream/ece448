@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# L11 Lab — Custom Block
+# Assignment 11B — Custom Block
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Work out a keyed recording's code, write the block that reads it, and write the encoder that sends your own line.
 
-Module 5: Custom Blocks & Midterm · L11 Lab
+Module 5: Custom Blocks & Midterm · Assignment 11B
 ::::
 
 ::::{frame} Learning Objectives
@@ -27,7 +27,7 @@ Module 5: Custom Blocks & Midterm · L11 Lab
 ::::{frame} The Big Picture
 :::{present}
 <img src="../../viz/img/L11-big-picture.png"
-     alt="The L11 Lab's three blocks, top to bottom: L11-lab-rx.grc in GNU Radio Companion, with a File Source, Throttle, Energy Detector, two time sinks, the sliders, and a Key Decoder whose work() is empty (Steps 1 to 8); the gr-l11lab files the module steps edit (Steps 9 to 14); and L11-lab-link.grc, with a Key Encoder whose make_key() is empty, noise, and the same receiver (Steps 15 to 18)."
+     alt="Assignment 11B's three blocks, top to bottom: L11-lab-rx.grc in GNU Radio Companion, with a File Source, Throttle, Energy Detector, two time sinks, the sliders, and a Key Decoder whose work() is empty (Steps 1 to 8); the gr-l11lab files the module steps edit (Steps 9 to 14); and L11-lab-link.grc, with a Key Encoder whose make_key() is empty, noise, and the same receiver (Steps 15 to 18)."
      style="max-width: 760px; width: 100%; display: block; margin: 0 auto;">
 :::
 
@@ -38,7 +38,7 @@ Steps 1 to 4 run `L11-lab-rx.grc` on `L11-lab-remote.sigmf-data`, a simulated on
 :class: viz-frame
 
 :::{depth}
-Each key sends two characters after a long silence. In some keys the length of each mark carries the bit and every space is short; in others every mark is short and the length of the space after it carries the bit. Choose where you think the bit is and which length is a 0, then press **Show the bytes**. Changing the key or either choice hides the answer again. Each kind of key appears once with a short 0 and once with a long 0, and the lab's lengths are different, so the same reasoning finds the lab's 0 and the widget does not. A wrong choice reads as characters outside ASCII, the symptom Step 8 names.
+Each key sends two characters after a long silence. In some keys the length of each mark carries the bit and every space is short; in others every mark is short and the length of the space after it carries the bit. Choose where you think the bit is and which length is a 0, then press **Show the bytes**. Changing the key or either choice hides the answer again. Each kind of key appears once with a short 0 and once with a long 0, and the assignment's lengths are different, so the same reasoning finds the assignment's 0 and the widget does not. A wrong choice reads as characters outside ASCII, the symptom Step 8 names.
 :::
 
 :::{present}
@@ -63,7 +63,7 @@ Each key sends two characters after a long silence. In some keys the length of e
      style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
 :::
 
-1. **Run the chain.** Put `L11-lab-remote.sigmf-data`, `L11-lab-remote.sigmf-meta`, and `L11-lab-rx.grc` from the Lab Packet frame in one folder, open the flowgraph in GRC, and run it. The Energy Detector is the Lesson 11 block, here as an Embedded Python Block so the flowgraph runs on any laptop. The Received label stays at "(nothing decoded)".
+1. **Run the chain.** Put `L11-lab-remote.sigmf-data`, `L11-lab-remote.sigmf-meta`, and `L11-lab-rx.grc` from the Packet frame in one folder, open the flowgraph in GRC, and run it. The Energy Detector is the Lesson 11 block, here as an Embedded Python Block so the flowgraph runs on any laptop. The Received label stays at "(nothing decoded)".
 2. **Check the key.** Every burst on the Power plot should be one mark on the Key plot. If the key stays on or misses bursts, set the **Threshold (dB)** slider halfway between the floor and the bursts, as in Lesson 11's "Setting the Levels".
 3. **Read the lengths.** Middle-click the Key plot and choose **Stop** to freeze it, then drag a box to zoom in on a few dozen marks; the time axis is in milliseconds. Read the length of each kind of mark and each kind of space, including the long silence between two sendings of the line. Paste a screenshot of the zoomed key as Figure 1.
 
@@ -119,15 +119,15 @@ Each key sends two characters after a long silence. In some keys the length of e
 9. **Make the module.** On a Windows laptop without WSL2, do Steps 9 to 14 on another cadet's Linux, macOS, or WSL2 laptop and note it on the Documentation line. In a new folder at the radioconda prompt, run `gr_modtool newmod l11lab`, `cd gr-l11lab`, and `gr_modtool add -t sink -l python key_decoder`. Give your name as the copyright holder and your two arguments with their Step 5 values as the argument list, and answer yes when `gr_modtool` asks whether to add Python QA code.
 10. **Move the class in.** Copy your class from the Embedded Python Block into `python/l11lab/key_decoder.py`, named `key_decoder` instead of `blk`, and check that the `gr_python_install(FILES ...)` line of `python/l11lab/CMakeLists.txt` lists `key_decoder.py`, as Lesson 11's "The Module Tree" warns. Without it, the module installs without your block and Python reports a `ModuleNotFoundError`.
 11. **Fill in the YAML file.** In `grc/l11lab_key_decoder.block.yml`, give the block the label Key Decoder, a `make` template with both arguments, an `int` parameter for each, and one `float` input, as in Lesson 11's "The Block's YAML File".
-12. **Write the test.** In `python/l11lab/qa_key_decoder.py`, replace the template's test with one that builds the key for a short word of your own in the lab's code, at the key's own rate, runs it from a Vector Source into your block, and checks `last_line()`. End the key with a silence longer than your gap, so your block knows the line has ended.
+12. **Write the test.** In `python/l11lab/qa_key_decoder.py`, replace the template's test with one that builds the key for a short word of your own in the assignment's code, at the key's own rate, runs it from a Vector Source into your block, and checks `last_line()`. End the key with a silence longer than your gap, so your block knows the line has ended.
 13. **Build and test.** Build, run `ctest --output-on-failure`, and install, as in Lesson 11's "Build, Test, and Install", then restart GRC, which reads its block library only when it starts. Paste your test's key lines and the `ctest` output as Figure 3.
-14. **Swap it in.** In `L11-lab-rx.grc`, disable the Embedded Key Decoder, add your **Key Decoder** from the L11 Lab category of the block library, and set its ID to `decoder`: the Function Probe behind the Received label reads the block with that ID. Connect the key to it and run, and the line arrives as before. If the block is missing from the library, check that you installed from the same radioconda prompt that runs GRC.
+14. **Swap it in.** In `L11-lab-rx.grc`, disable the Embedded Key Decoder, add your **Key Decoder** from the Assignment 11B category of the block library, and set its ID to `decoder`: the Function Probe behind the Received label reads the block with that ID. Connect the key to it and run, and the line arrives as before. If the block is missing from the library, check that you installed from the same radioconda prompt that runs GRC.
 ::::
 
 ::::{frame} Send Your Own Line
 :::{present}
 - Put your module's block in `L11-lab-link.grc`.
-- Write the Key Encoder's `make_key()` to send your own line in the lab's code.
+- Write the Key Encoder's `make_key()` to send your own line in the assignment's code.
 - The link adds noise: diagnose why the line does not arrive, and fix it.
 :::
 :::{present}
@@ -149,7 +149,7 @@ Each key sends two characters after a long silence. In some keys the length of e
 ::::{frame} No Hardware?
 :class: read-only
 
-:::{admonition} This lab needs no radio
+:::{admonition} This assignment needs no radio
 :class: tip
 Every flowgraph here runs on your laptop from the recording or from a simulated link, and nothing transmits, so a missing or broken PlutoSDR does not matter today.
 :::
@@ -163,18 +163,18 @@ This frame collects every box you filled in on this page. Your entries stay in t
 <div class="rec-summary" data-lab="L11" data-pdf="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" data-file="ECE448_L11_Lab"></div>
 ::::
 
-::::{frame} Lab Packet
+::::{frame} Packet
 :class: read-only doc-links
 
-The L11 Lab packet is one submission, turned in complete by the Gradescope date, before the midterm:
+The Assignment 11B packet is one submission, turned in complete by the Gradescope date, before the midterm:
 
-1. Part 1, Predict (individual, before the lab period): the two shaded entries, with your reasoning.
+1. Part 1, Predict (individual, before class): the two shaded entries, with your reasoning.
 2. Part 2, Measure (in class, on your own laptop): the white cells of Tables A and B, and Figures 1 to 4.
-3. Part 3, Analyze (individual, after the lab): three prompts, each answered from your own tables, code, and figures.
+3. Part 3, Analyze (individual, after class): three prompts, each answered from your own tables, code, and figures.
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" target="_blank" rel="noopener">L11 Lab packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" target="_blank" rel="noopener">Assignment 11B packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L11-lab-remote.sigmf-data" download>L11-lab-remote.sigmf-data</a> and <a class="doc-link" href="../../grc/L11-lab-remote.sigmf-meta" download>L11-lab-remote.sigmf-meta</a>, the recording you decode
 - <a class="doc-link" href="../../grc/L11-lab-rx.grc" download>L11-lab-rx.grc</a>: the receiver, with the Key Decoder's `work()` empty
 - <a class="doc-link" href="../../grc/L11-lab-link.grc" download>L11-lab-link.grc</a>: the link, with the Key Encoder's `make_key()` and the Key Decoder's `work()` empty

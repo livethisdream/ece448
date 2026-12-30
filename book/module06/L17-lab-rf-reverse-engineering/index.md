@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# L17 Lab — RF Reverse Engineering
+# Assignment 17B — RF Reverse Engineering
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Build the transmitter that speaks our fan's language, and put it on the air.
 
-Module 6: Waveform Applications & RF Reverse Engineering · L17 Lab
+Module 6: Waveform Applications & RF Reverse Engineering · Assignment 17B
 ::::
 
 ::::{frame} Learning Objectives
@@ -36,7 +36,7 @@ Module 6: Waveform Applications & RF Reverse Engineering · L17 Lab
 - Bonus: turn on the light.
 :::
 
-In class we took the Hunter remote for our classroom's ceiling fan from a capture to bits. You leave class with its protocol: the carrier, the chip length, how chips make a bit, and the word for each button. In the lab you build the other half, a flowgraph that turns a button into that same signal and puts it on the air.
+In class we took the Hunter remote for our classroom's ceiling fan from a capture to bits. You leave class with its protocol: the carrier, the chip length, how chips make a bit, and the word for each button. In the assignment you build the other half, a flowgraph that turns a button into that same signal and puts it on the air.
 
 Build the encoder yourself from standard blocks. The lesson's encoder sends a different remote's signal, so it shows you one way to do the job, but its settings won't work here. Don't use the hier block in `L17-encoder.grc`.
 
@@ -46,7 +46,7 @@ Your encoder should do two things the remote does. It sends any button you choos
 ::::{frame} The Capture
 :class: read-only
 
-I will post the capture here before the lab. It is the one we decode in class, a SigMF pair named `L17-hunter-remote.sigmf-data` and `L17-hunter-remote.sigmf-meta`. Keep the two files in the same folder as your flowgraph. You need it for comparison: open it in `L17-chips.grc`, and its lines of chips are what your encoder has to match.
+I will post the capture here before class. It is the one we decode in class, a SigMF pair named `L17-hunter-remote.sigmf-data` and `L17-hunter-remote.sigmf-meta`. Keep the two files in the same folder as your flowgraph. You need it for comparison: open it in `L17-chips.grc`, and its lines of chips are what your encoder has to match.
 ::::
 
 ::::{frame} What You Turn In
@@ -68,7 +68,7 @@ Write it for an engineer who has never seen this remote and wants to build one t
 4. **What didn't work.** Describe at least one wrong turn and how you found out.
 5. **The weakness.** Explain why a fan would obey a transmitter it has never met. Then propose a change to the remote and the fan that would stop you, and describe how you might attack your own design.
 
-Attach your `.grc` files, and include a screenshot of each flowgraph in the report. End with a documentation statement. The lab is graded 1 or 0. It earns the 1 when all five parts are there and your evidence supports what you say, and you may revise it after my feedback.
+Attach your `.grc` files, and include a screenshot of each flowgraph in the report. End with a documentation statement. The assignment is graded 1 or 0. It earns the 1 when all five parts are there and your evidence supports what you say, and you may revise it after my feedback.
 ::::
 
 ::::{frame} If You're Stuck
@@ -103,12 +103,12 @@ Transmit only while I am in the room.
 The remote's frequency is an FCC Part 15 frequency, not an ISM band. You may send on it only to our classroom's fan, not in your room, at home, or at another fan.
 ::::
 
-::::{frame} Lab Brief
+::::{frame} Brief
 :class: read-only doc-links
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, and write the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">L17 Lab brief (PDF)</a>: this page on one sheet.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">Assignment 17B brief (PDF)</a>: this page on one sheet.
 - <a class="doc-link" href="../../grc/L17-sigmf-view.grc" download>L17-sigmf-view.grc</a> and <a class="doc-link" href="../../grc/L17-chips.grc" download>L17-chips.grc</a>: the viewer and the Chip Reader from the lesson, to check your signal.
 - <a class="doc-link" href="../../grc/L17-fan-tx-pluto.grc" download>L17-fan-tx-pluto.grc</a> and <a class="doc-link" href="../../grc/L17-capture.grc" download>L17-capture.grc</a>: the lesson's transmitter, for its attenuation slider, and the recorder.
 ::::

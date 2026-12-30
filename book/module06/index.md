@@ -50,7 +50,7 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
     <p>Send and decode Morse code in GNU Radio. Objective 6.1.</p>
   </a>
   <a class="mt-card mt-lesson" href="L12-lab-cw/index.html">
-    <span class="mt-kind">L12 Lab</span>
+    <span class="mt-kind">Assignment 12B</span>
     <h2>CW</h2>
     <p>Transmit, receive, and decode CW. Objective 6.1.</p>
   </a>
@@ -66,7 +66,7 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L13-lab-dtmf/index.html">
-    <span class="mt-kind">L13 Lab</span>
+    <span class="mt-kind">Assignment 13B</span>
     <h2>DTMF</h2>
     <p>Decode DTMF tones from a capture. Objective 6.2.</p>
   </a>
@@ -76,7 +76,7 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
     <p>How HD Radio hides OFDM sidebands beside an FM station, and how to demodulate them. Objective 6.3.</p>
   </a>
   <a class="mt-card mt-lesson" href="L14-lab-hd-radio/index.html">
-    <span class="mt-kind">L14 Lab</span>
+    <span class="mt-kind">Assignment 14B</span>
     <h2>HD Radio</h2>
     <p>Find and demodulate an HD Radio signal. Objective 6.3.</p>
   </a>
@@ -92,7 +92,7 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
     <p>BPSK, QPSK, and 8PSK in GNU Radio, with carrier and symbol-timing recovery. Objective 6.4.</p>
   </a>
   <a class="mt-card mt-lesson" href="L15-lab-mpsk/index.html">
-    <span class="mt-kind">L15 Lab</span>
+    <span class="mt-kind">Assignment 15B</span>
     <h2>mPSK</h2>
     <p>Build an mPSK modem and close the loop on carrier and timing. Objective 6.4.</p>
   </a>
@@ -108,7 +108,7 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L16-lab-fhss/index.html">
-    <span class="mt-kind">L16 Lab</span>
+    <span class="mt-kind">Assignment 16B</span>
     <h2>Frequency Hopping</h2>
     <p>Hop a transmitter and keep a receiver on it. Objective 6.5.</p>
   </a>
@@ -118,7 +118,7 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
     <p>Take an unknown signal from spectrum to bits with a PlutoSDR and GNU Radio. Objective 6.6.</p>
   </a>
   <a class="mt-card mt-lesson" href="L17-lab-rf-reverse-engineering/index.html">
-    <span class="mt-kind">L17 Lab</span>
+    <span class="mt-kind">Assignment 17B</span>
     <h2>RF Reverse Engineering</h2>
     <p>Build an encoder for the classroom's fan remote and put it on the air. Objective 6.6.</p>
   </a>
@@ -139,7 +139,7 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
     <p>Receive and decode AIS messages from ships. Objective 6.8.</p>
   </a>
   <a class="mt-card mt-lesson" href="L18-L19-lab-adsb-ais/index.html">
-    <span class="mt-kind">L18–L19 Lab</span>
+    <span class="mt-kind">Assignment 19</span>
     <h2>ADS-B and AIS</h2>
     <p>Decode live ADS-B and a simulated AIS recording. Objectives 6.7, 6.8.</p>
   </a>

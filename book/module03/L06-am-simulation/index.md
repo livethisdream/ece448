@@ -500,10 +500,10 @@ The deck's opening sampling and data-type demos are in Lesson 5.
 | SSB | $\mathrm{Re}\{z(t)\ e^{\pm j2\pi f_c t}\}$ | one sideband, $W$ | product detector at $f_c$ | $\Delta f$ shifts the audio |
 ::::
 
-::::{frame} Preparing for the Lab
+::::{frame} Preparing for Assignment 6B
 :class: read-only doc-links
 
-Part 1 of the L6 Lab packet is your predictions, made before the lab period for the lab's own message. A step of the lab checks each one:
+Part 1 of the Assignment 6B packet is your predictions, made before class for Assignment 6B's own message. A step of Assignment 6B checks each one:
 
 | Part 1 prediction | Method on this page | Checked in |
 | :-- | :-- | :-- |
@@ -512,13 +512,13 @@ Part 1 of the L6 Lab packet is your predictions, made before the lab period for 
 | Table A: the lines of LSB | "SSB Sends One Sideband" | Step 16 |
 | Table B: the coherent receiver's peak at an LO phase error | "Phase Error Shrinks the Output" | Step 13 |
 
-Bring headphones: every receiver in the lab plays through the Audio Sink.
+Bring headphones: every receiver in Assignment 6B plays through the Audio Sink.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L06_AMSimulation_blank.pdf" target="_blank" rel="noopener">L6 Lab packet (PDF)</a>
-- <a class="doc-link" href="../L06-lab-am-simulation/index.html">L6 Lab page</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L06_AMSimulation_blank.pdf" target="_blank" rel="noopener">Assignment 6B packet (PDF)</a>
+- <a class="doc-link" href="../L06-lab-am-simulation/index.html">Assignment 6B page</a>
 ::::
 
-::::{frame} Assignment: Voice on a Carrier
+::::{frame} Assignment 6A: Voice on a Carrier
 :::{present}
 <img src="../../viz/img/L06-grc-voice.png"
      alt="Two pieces of the GRC canvas. In class: Signal Sources at 1 and 2.5 kHz into an Add, then the Multiply Const that applies m. In your copy: a Wav File Source set to voice.wav, with Repeat on, into a Decimating FIR Filter that uses lpf_taps, then the same Multiply Const"
@@ -562,7 +562,7 @@ Do not add a Throttle, because the Audio Sink still sets the pace. Leave the IDs
 10. Put on headphones, start with the volume low, and run it at $m = 0.5$. The two traces on the "Detector output against the envelope" plot should lie on top of each other. Take one screenshot of the window while you are speaking in the recording.
 11. Raise $m$ slowly past 1, up to 3, and listen at each setting. Take a second screenshot at a setting where the two traces come apart. To hold a plot still, click it with the middle mouse button and choose Stop, or take a few screenshots and keep the best one.
 
-The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
+The assignment is two submissions on Gradescope, each graded 1 or 0:
 
 1. **Build.** Save the flowgraph and upload the `.grc` file, without your recording. An autograder compiles it, plays a test recording through your Wav File Source, turns the $m$ slider, and tells you what it measured. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
 2. **Explain.** Answer each question in a few sentences, with what you heard and your two screenshots as evidence, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
@@ -574,11 +574,11 @@ The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
 ::::{frame} What's Next
 :::{present}
-- The L6 Lab builds DSB-AM from an empty canvas and measures DSB-SC and SSB.
+- Assignment 6B builds DSB-AM from an empty canvas and measures DSB-SC and SSB.
 - Lesson 7 receives real AM and FM with a PlutoSDR.
 :::
 
-Today we built DSB-AM, DSB-SC, and SSB transmitters in GNU Radio, received each one, and compared the output with the message on a time sink and by ear. The L6 Lab is the hands-on version: build the DSB-AM flowgraph yourself, find its overmodulation point with the slider, and then watch and listen to what LO phase and tuning errors do to the DSB-SC and SSB receivers.
+Today we built DSB-AM, DSB-SC, and SSB transmitters in GNU Radio, received each one, and compared the output with the message on a time sink and by ear. Assignment 6B is the hands-on version: build the DSB-AM flowgraph yourself, find its overmodulation point with the slider, and then watch and listen to what LO phase and tuning errors do to the DSB-SC and SSB receivers.
 
 Lesson 7 replaces the simulated transmitter with the air. A PlutoSDR delivers complex samples, the envelope detector becomes a Complex to Mag block, and we receive an aircraft band AM station, then a broadcast FM station with its RDS data.
 ::::

@@ -233,7 +233,7 @@
         });
         button('Import entries...', function () { importPicker.click(); });
         button('Clear', function () {
-            if (!window.confirm('Clear every ' + self.name + ' Lab entry in this browser?')) return;
+            if (!window.confirm('Clear every entry for this assignment in this browser?')) return;
             self.data = {};
             save(self.name, self.data);
             self.inputs.forEach(function (i) { i.value = ''; });

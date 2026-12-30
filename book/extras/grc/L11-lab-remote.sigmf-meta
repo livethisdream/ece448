@@ -5,7 +5,7 @@
     "core:version": "1.0.0",
     "core:hw": "Simulated in Python; no radio",
     "core:author": "ECE 448",
-    "core:description": "L11 Lab: a Simulated on-off keyed transmitter sending one line of text four times, recorded at 915 MHz with the carrier 2 kHz above center."
+    "core:description": "Assignment 11B: a Simulated on-off keyed transmitter sending one line of text four times, recorded at 915 MHz with the carrier 2 kHz above center."
   },
   "captures": [
     {

@@ -144,7 +144,7 @@ Objective 7.4 asks you to **defend your trade-offs**. Every design gives somethi
 - Never transmit on a real service's frequency.
 :::
 
-Your Pluto can receive any real signal in its range, on its own frequency. Any signal your project generates, whatever it imitates, you transmit only at 915 MHz, either into a cable with TX attenuation at 30 dB or more, as in the L16 Lab, or over the air at low power where I approve it for your project. Never transmit on the frequency of a real service such as aircraft, ships, satellites, or a commercial broadcast band.
+Your Pluto can receive any real signal in its range, on its own frequency. Any signal your project generates, whatever it imitates, you transmit only at 915 MHz, either into a cable with TX attenuation at 30 dB or more, as in Assignment 16B, or over the air at low power where I approve it for your project. Never transmit on the frequency of a real service such as aircraft, ships, satellites, or a commercial broadcast band.
 ::::
 
 ::::{frame} Project Ideas

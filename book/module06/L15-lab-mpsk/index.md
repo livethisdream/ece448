@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# L15 Lab — mPSK
+# Assignment 15B — mPSK
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Build a carrier-recovery loop, turn up the noise until each constellation breaks, find the Costas Loop's limits, and send QPSK through a PlutoSDR.
 
-Module 6: Waveform Applications & RF Reverse Engineering · L15 Lab
+Module 6: Waveform Applications & RF Reverse Engineering · Assignment 15B
 ::::
 
 ::::{frame} Learning Objectives
@@ -25,12 +25,12 @@ Module 6: Waveform Applications & RF Reverse Engineering · L15 Lab
 
 ::::{frame} From Lesson to Bench
 :::{present}
-- **Pre-Lab:** run the link and work out the settings the bench needs.
+- **Prep:** run the link and work out the settings the bench needs.
 - **Bench:** build a Costas Loop, find the noise, offset, and phase limits, then use a PlutoSDR.
 - **Writeup:** explain the noise order, the pull-in limits, and differential coding.
 :::
 
-Lesson 15 built an mPSK text link with timing and carrier recovery, following the GNU Radio wiki's Guided Tutorial PSK Demodulation. Today you first build an 8PSK carrier-recovery loop yourself, then raise the noise until each constellation stops delivering text, find the Costas Loop's pull-in range, map its phase ambiguity, and then run QPSK on a PlutoSDR. The lab takes most of the lesson's second period. The lab packet has three parts, and you turn it in once, complete, before Lesson 16. **Part 1, the Pre-Lab**, is on your own before the period: run `L15-psk-link.grc` once and work out the block settings Part 2 needs. **Part 2** is your own measurements in class. **Part 3, the Writeup**, explains them.
+Lesson 15 built an mPSK text link with timing and carrier recovery, following the GNU Radio wiki's Guided Tutorial PSK Demodulation. Today you first build an 8PSK carrier-recovery loop yourself, then raise the noise until each constellation stops delivering text, find the Costas Loop's pull-in range, map its phase ambiguity, and then run QPSK on a PlutoSDR. The assignment takes most of the lesson's second period. The packet has three parts, and you turn it in once, complete, before Lesson 16. **Part 1, the Prep**, is on your own before the period: run `L15-psk-link.grc` once and work out the block settings Part 2 needs. **Part 2** is your own measurements in class. **Part 3, the Writeup**, explains them.
 
 Questions 1 to 6 run on your laptop and transmit nothing. Question 7 transmits, into a cable only, as the PlutoSDR frame below describes.
 ::::
@@ -41,7 +41,7 @@ Questions 1 to 6 run on your laptop and transmit nothing. Question 7 transmits, 
 - Work out the 8PSK point angles and the Costas frequency scale for your build.
 :::
 
-Do the Pre-Lab before you arrive. Question 1 checks that the link flowgraph opens and runs on your laptop, and has you type a 50 Hz frequency offset to see the ring of the lesson's opening figure: if GRC reports an error, the L5 lesson page lists the install checks, and EI before the lab is the place to fix it.
+Do the Prep before you arrive. Question 1 checks that the link flowgraph opens and runs on your laptop, and has you type a 50 Hz frequency offset to see the ring of the lesson's opening figure: if GRC reports an error, the L5 lesson page lists the install checks, and EI before class is the place to fix it.
 
 Question 2 asks for the settings the bench needs: the angles of the eight 8PSK points for your Chunks to Symbols table, the constant that turns the Costas Loop's frequency output into hertz, and how far a 20 Hz offset turns the constellation each symbol.
 ::::
@@ -139,7 +139,7 @@ The figure is the PlutoSDR flowgraph run in simulation, with the Pluto Sink and 
 6. With `diff` = 1, set the TX attenuation to 70, 80, and 89 dB in turn. At each, wait 30 s and record the Lines label for Question 7(c). Stop the flowgraph and unplug the Pluto before you disconnect the cable.
 ::::
 
-::::{frame} Part 3: After the Lab
+::::{frame} Part 3: After Class
 :::{present}
 - Explain the order in which the constellations stopped delivering text.
 - Compare the 8PSK pull-in range with QPSK's.
@@ -149,12 +149,12 @@ The figure is the PlutoSDR flowgraph run in simulation, with the Pluto Sink and 
 The Writeup is Question 8, in three parts. Part (a) explains, in words, why the three constellations stopped delivering text in the order they did. Part (b) compares the 8PSK pull-in range with QPSK's and asks what a link between two different PlutoSDRs would need before its Costas Loop. Part (c) explains which channel phases decoded, why the Pluto runs behaved as they did, and why real mPSK links use differential coding.
 ::::
 
-::::{frame} Lab Packet
+::::{frame} Packet
 :class: read-only doc-links
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L15_MPSK_blank.pdf" target="_blank" rel="noopener">L15 Lab packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L15_MPSK_blank.pdf" target="_blank" rel="noopener">Assignment 15B packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L15-psk-link.grc" download>L15-psk-link.grc</a>: the whole mPSK text link with sliders for the noise amplitude, frequency offset, channel phase, and clock error, and a variable that turns differential coding on or off. No hardware needed.
 - <a class="doc-link" href="../../grc/L15-psk-pluto.grc" download>L15-psk-pluto.grc</a>: the link on one PlutoSDR, transmitting at 915 MHz into a cable from its TX port to its RX port. Needs a PlutoSDR.
 ::::

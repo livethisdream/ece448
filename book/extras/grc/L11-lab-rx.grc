@@ -6,7 +6,7 @@ options:
     cmake_opt: ''
     comment: ''
     copyright: ''
-    description: 'L11 Lab: the recording through the Energy Detector into a Key Decoder
+    description: 'Assignment 11B: the recording through the Energy Detector into a Key Decoder
       whose work() you write. No hardware; transmits nothing.'
     gen_cmake: 'On'
     gen_linking: dynamic
@@ -23,7 +23,7 @@ options:
     run_options: prompt
     sizing_mode: fixed
     thread_safe_setters: ''
-    title: L11 Lab - Receiver
+    title: Assignment 11B - Receiver
     window_size: (1060,800)
   states:
     bus_sink: false
@@ -192,7 +192,7 @@ blocks:
   parameters:
     _source_code: "\"\"\"Key Decoder: reads the Energy Detector's key and shows the\
       \ line of text\nit carries. The Received label reads last_line() through a Function\
-      \ Probe.\n\nwork() is yours to write (L11 Lab, Steps 5 to 8). Add any parameters\
+      \ Probe.\n\nwork() is yours to write (Assignment 11B, Steps 5 to 8). Add any parameters\
       \ you\nneed to __init__(); GRC shows each one in the block's properties.\"\"\
       \"\n\nimport numpy as np\nfrom gnuradio import gr\n\n\nclass blk(gr.sync_block):\n\
       \    def __init__(self):\n        gr.sync_block.__init__(self, name='Key Decoder',\

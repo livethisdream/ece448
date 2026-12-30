@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# L18–L19 Lab — ADS-B and AIS
+# Assignment 19 — ADS-B and AIS
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Decode the aircraft overhead with your own PlutoSDR and gr-adsb receiver, and a recording of ships with your own AIS receiver.
 
-Module 6: Waveform Applications & RF Reverse Engineering · L18–L19 Lab
+Module 6: Waveform Applications & RF Reverse Engineering · Assignment 19
 ::::
 
 ::::{frame} Learning Objectives
@@ -26,25 +26,25 @@ Module 6: Waveform Applications & RF Reverse Engineering · L18–L19 Lab
 
 ::::{frame} From Lesson to Bench
 :::{present}
-- **Pre-Lab:** fly your own aircraft through the ADS-B generator; work out the AIS settings.
+- **Prep:** fly your own aircraft through the ADS-B generator; work out the AIS settings.
 - **Bench:** build both receivers yourself; decode live aircraft on the Pluto and a recording of ships.
 - **Writeup:** compare the two receivers and explain what you saw.
 :::
 
-Lessons 18 and 19 decoded simulated aircraft and ships with `L18-adsb-rx.grc` and `L19-ais-rx.grc`. Today you build both receivers from an empty canvas. The ADS-B one is a PlutoSDR Source and gr-adsb's blocks listening to the real aircraft over Colorado Springs, so your table is your own and you check it against a public flight tracker. The AIS one decodes the lab's own recording of ships, with a sample rate and center frequency different from the lesson's, so its settings are yours to work out. The lab packet has three parts, and you turn it in once, complete, before Lesson 20. You do **Part 1, the Pre-Lab**, on your own before the period, record **Part 2**'s measurements in class, and explain them in **Part 3, the Writeup**.
+Lessons 18 and 19 decoded simulated aircraft and ships with `L18-adsb-rx.grc` and `L19-ais-rx.grc`. Today you build both receivers from an empty canvas. The ADS-B one is a PlutoSDR Source and gr-adsb's blocks listening to the real aircraft over Colorado Springs, so your table is your own and you check it against a public flight tracker. The AIS one decodes the assignment's own recording of ships, with a sample rate and center frequency different from the lesson's, so its settings are yours to work out. The packet has three parts, and you turn it in once, complete, before Lesson 20. You do **Part 1, the Prep**, on your own before the period, record **Part 2**'s measurements in class, and explain them in **Part 3, the Writeup**.
 
-The Pluto only receives on 1090 MHz; nothing in this course transmits there. The AIS recording was written by a GNU Radio flowgraph, not captured from an antenna. The one transmission in the lab is optional: your own aircraft, sent at 915 MHz into a cable, or, if I say so, over the air at 915 MHz at low power.
+The Pluto only receives on 1090 MHz; nothing in this course transmits there. The AIS recording was written by a GNU Radio flowgraph, not captured from an antenna. The one transmission in the assignment is optional: your own aircraft, sent at 915 MHz into a cable, or, if I say so, over the air at 915 MHz at low power.
 ::::
 
 ::::{frame} Part 1: Before the Period
 :::{present}
 - Add your own aircraft to the ADS-B generator, decode it, and raise the noise until it leaves.
-- Work out the AIS receiver's settings from the lab recording's meta file.
+- Work out the AIS receiver's settings from the assignment recording's meta file.
 :::
 
-Do the Pre-Lab before you arrive. Question 1 uses the Lesson 18 flowgraphs: put `L18-adsb-tx.grc` and `L18-adsb-rx.grc` in one folder, add an aircraft of your own to the generator's `AIRCRAFT` list as the packet describes, run the generator once, and check that the receiver decodes your aircraft. Then raise the Added noise slider until your aircraft leaves the table. If GRC reports an error, the L5 lesson page lists the install checks.
+Do the Prep before you arrive. Question 1 uses the Lesson 18 flowgraphs: put `L18-adsb-tx.grc` and `L18-adsb-rx.grc` in one folder, add an aircraft of your own to the generator's `AIRCRAFT` list as the packet describes, run the generator once, and check that the receiver decodes your aircraft. Then raise the Added noise slider until your aircraft leaves the table. If GRC reports an error, the L5 lesson page lists the install checks.
 
-Question 2 works out the AIS receiver's settings for the lab recording, whose `.sigmf-meta` the packet describes: each channel's offset from the center, the decimation to about 48 kS/s, the samples per bit, and the Quadrature Demod gain. The Lesson 19 page's On the SDR frame describes the same steps for any recording.
+Question 2 works out the AIS receiver's settings for the assignment recording, whose `.sigmf-meta` the packet describes: each channel's offset from the center, the decimation to about 48 kS/s, the samples per bit, and the Quadrature Demod gain. The Lesson 19 page's On the SDR frame describes the same steps for any recording.
 ::::
 
 ::::{frame} Part 2: Build an ADS-B Front End
@@ -103,7 +103,7 @@ For ADS-B, check that the PlutoSDR Source's URI is `"ip:192.168.2.1"`, its LO fr
 :::
 ::::
 
-::::{frame} Part 3: After the Lab
+::::{frame} Part 3: After Class
 :::{present}
 - Explain why ADS-B needs only the power and AIS needs FM and timing recovery.
 - Rank the ships you decoded by strength from your squelch table.
@@ -113,13 +113,13 @@ For ADS-B, check that the PlutoSDR Source's URI is `"ip:192.168.2.1"`, its LO fr
 The Writeup is Question 9, in three parts. Part (a) compares your two receivers and explains why each needs the blocks it has. Part (b) ranks the ships you decoded by received strength from your squelch table, explains what each step told you, and says how you would choose a squelch for a real recording. Part (c) compares your live aircraft with the flight tracker and explains any aircraft the tracker showed that you did not decode.
 ::::
 
-::::{frame} Lab Packet
+::::{frame} Packet
 :class: read-only doc-links
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSBAIS_blank.pdf" target="_blank" rel="noopener">L18–L19 Lab packet (PDF)</a>
-- <a class="doc-link" href="../../grc/L18-L19-lab-ais.sigmf-data" download>L18-L19-lab-ais.sigmf-data</a> and <a class="doc-link" href="../../grc/L18-L19-lab-ais.sigmf-meta" download>L18-L19-lab-ais.sigmf-meta</a>: the lab's simulated AIS recording for Questions 2 and 6 to 8, 7.7 MB. GRC 3.10 marks the SigMF Source (Minimal) and SigMF Sink (Minimal) blocks as deprecated and shows a warning when the flowgraph loads; the warning is expected and harmless, and both blocks work.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSBAIS_blank.pdf" target="_blank" rel="noopener">Assignment 19 packet (PDF)</a>
+- <a class="doc-link" href="../../grc/L18-L19-lab-ais.sigmf-data" download>L18-L19-lab-ais.sigmf-data</a> and <a class="doc-link" href="../../grc/L18-L19-lab-ais.sigmf-meta" download>L18-L19-lab-ais.sigmf-meta</a>: the assignment's simulated AIS recording for Questions 2 and 6 to 8, 7.7 MB. GRC 3.10 marks the SigMF Source (Minimal) and SigMF Sink (Minimal) blocks as deprecated and shows a warning when the flowgraph loads; the warning is expected and harmless, and both blocks work.
 - The Lesson 18 page has `L18-adsb-tx.grc`, `L18-adsb-tx-pluto.grc`, and `L18-adsb-rx.grc`, whose Aircraft Table you copy, and the Lesson 19 page has `L19-ais-rx.grc`, whose AIS Decoder you copy.
 - <a href="https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx" target="_blank" rel="noopener">ITU table of Maritime Identification Digits</a>, for the ships' flags.
 ::::

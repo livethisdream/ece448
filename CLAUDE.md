@@ -132,6 +132,12 @@ goal with checkpoints; predictions are reasoning, not numbers; impairments
 are puzzles to diagnose and fix, never sweeps to tabulate. This leads every
 lab rule below; details in `project/ROADMAP.md`, "Labs are puzzles".
 
+**Everything is an assignment** (Neil, 2026-12-30: "Let's just call everything
+an assignment"). A cadet never reads "lab". The assignment in a lesson is A and
+the former lab is B when a lesson has both (Assignment 12A, Assignment 12B);
+with one, it is just Assignment 9. Each counts once in the 25%, graded 1 or 0. "Lab"
+stays in file names, URLs, scripts, and these notes, where it means a B assignment.
+
 **Structure comes off in stages** (Neil, 2026-12-30: the old L17 Lab was
 "overstructured"): L5-L8 are guided, L10-L11 give a goal and checkpoints, and
 L12-L19 are a one-page brief and a report with the flowgraphs attached. The L17

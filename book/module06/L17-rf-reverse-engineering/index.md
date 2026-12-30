@@ -456,7 +456,7 @@ The last step puts the encoder on a radio. `L17-fan-tx-pluto.grc` is the simulat
 
 You transmit into a cable, or, if I say so, over the air at 915 MHz at low power, and only when the lesson says to. The one exception is the real fan in our classroom: there you may transmit on the fan remote's own frequency. Don't transmit on it anywhere else, not in your room, at home, or at another fan. 915 MHz is in the U.S. 902 to 928 MHz ISM band; the remote's 350 MHz is an FCC Part 15 frequency, not an ISM band. The TX attenuation slider opens at 60 dB and cannot go below 30 dB; connect an antenna to this flowgraph only for the classroom fan, or when I say so.
 
-The 2025 class ended by operating the fan, and this one does too. I go first: I turn on the light from my own encoder, over the air, a few meters from the fan, at the lowest power that still works it. The Hunter remote is not our Simulated one, so it has its own carrier, chip length, and bits. We decode its capture together in class, with the same steps. In the L17 Lab you build the encoder for it and transmit, and the bonus is turning on the light yourself. Start at 60 dB of attenuation, lower it a little at a time until the light responds, and stop the flowgraph as soon as it does. The fan answers a transmitter it has never seen, which is the point of the lesson: a fixed code has no way to tell the two apart. The cadet Pluto flowgraphs have been compiled but not run on a radio, so the L17 Lab is their first run on hardware.
+The 2025 class ended by operating the fan, and this one does too. I go first: I turn on the light from my own encoder, over the air, a few meters from the fan, at the lowest power that still works it. The Hunter remote is not our Simulated one, so it has its own carrier, chip length, and bits. We decode its capture together in class, with the same steps. In Assignment 17B you build the encoder for it and transmit, and the bonus is turning on the light yourself. Start at 60 dB of attenuation, lower it a little at a time until the light responds, and stop the flowgraph as soon as it does. The fan answers a transmitter it has never seen, which is the point of the lesson: a fixed code has no way to tell the two apart. The cadet Pluto flowgraphs have been compiled but not run on a radio, so Assignment 17B is their first run on hardware.
 ::::
 
 ::::{frame} Downloads
@@ -473,7 +473,7 @@ The 2025 class ended by operating the fan, and this one does too. I go first: I 
 - <a class="doc-link" href="../../grc/L17-explore-pluto.grc" download>L17-explore-pluto.grc</a>: a PlutoSDR Source at 2 MS/s with spectrum, waterfall, and envelope displays and a center frequency you change while it runs. Receive only; records nothing.
 - <a class="doc-link" href="../../grc/L17-capture.grc" download>L17-capture.grc</a>: a PlutoSDR Source at 1 MS/s with spectrum, waterfall, and envelope displays, recording to `capture.sigmf-data`. Receive only; needs a PlutoSDR. Set `fc` before you run it.
 - <a class="doc-link" href="../../grc/L17-fan-tx-pluto.grc" download>L17-fan-tx-pluto.grc</a>: the encoder on a PlutoSDR at 915.04 MHz. Transmit into the cable, to a second PlutoSDR, unless I say otherwise or you are at our classroom's fan.
-- Optional: <a class="doc-link" href="../../grc/L17-capture-rtl.grc" download>L17-capture-rtl.grc</a> is `L17-capture.grc` with a Soapy RTL-SDR Source at 1.024 MS/s, if you own an RTL-SDR. Nothing in the lesson or lab needs it.
+- Optional: <a class="doc-link" href="../../grc/L17-capture-rtl.grc" download>L17-capture-rtl.grc</a> is `L17-capture.grc` with a Soapy RTL-SDR Source at 1.024 MS/s, if you own an RTL-SDR. Nothing in the lesson or its assignments needs it.
 - <a class="doc-link" href="https://wiki.gnuradio.org/index.php/Frequency_Shifting" target="_blank" rel="noopener">GNU Radio wiki: Frequency Shifting</a> and <a class="doc-link" href="https://wiki.gnuradio.org/index.php/Hier_Blocks_and_Parameters" target="_blank" rel="noopener">Hier Blocks and Parameters</a>: the tutorials behind Steps 1 and 4.
 - <a class="doc-link" href="https://pysdr.org/content/iq_files.html" target="_blank" rel="noopener">PySDR: IQ Files and SigMF</a>: the recording format.
 - <a class="doc-link" href="https://livethisdream.github.io/sdr-flex/" target="_blank" rel="noopener">SDR Flex</a>: an optional quick look at a band.
@@ -497,15 +497,15 @@ Reverse engineering runs in five steps: find the carrier, identify the modulatio
 | Noise | watch the chips and the check | bad frames fail the check |
 ::::
 
-::::{frame} Preparing for the Lab
+::::{frame} Preparing for Assignment 17B
 :class: read-only doc-links
 
-In the L17 Lab you build an encoder for our classroom's Hunter remote and transmit it. The brief is one page, with no steps to follow. Read it before the lab period, and bring the protocol we worked out in class: the carrier, the chip length, how chips make a bit, the word for each button, and how many frames one press sends.
+In Assignment 17B you build an encoder for our classroom's Hunter remote and transmit it. The brief is one page, with no steps to follow. Read it before we start, and bring the protocol we worked out in class: the carrier, the chip length, how chips make a bit, the word for each button, and how many frames one press sends.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">L17 Lab brief (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">Assignment 17B brief (PDF)</a>
 ::::
 
-::::{frame} Assignment: Name the Button
+::::{frame} Assignment 17A: Name the Button
 :::{present}
 <img src="../../viz/img/L17-buttons.png"
      alt="The finished assignment running, labeled Simulated: the envelope of one frame, the line Last burst: 46 chips: 1101001101001001101101001001001001101101101101, pause 2560 samples, and below it the Buttons label, Fan Off x6, Low x6, Medium x6, High x6, Light x6"
@@ -537,7 +537,7 @@ In class we read the fan remote's chips by hand. You write the last step in Pyth
 
 Keep the block's name, Button Decoder, and its ID, `decoder`. Keep the function names `decode()` and `text()` and the IDs `rec` and `noise`. The autograder finds them by name.
 
-The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
+The assignment is two submissions on Gradescope, each graded 1 or 0:
 
 1. **Build.** Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it on this recording and on others from the same remote, and hands `decode()` good frames and damaged ones. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
 2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
@@ -549,11 +549,11 @@ The assignment is two submissions on Gradescope, each graded 1 or 0 like a lab:
 
 ::::{frame} What's Next
 :::{present}
-- The L17 Lab hands you a different remote's recording and no description.
+- In Assignment 17B you build the encoder for our classroom's fan and transmit.
 - Lessons 18 and 19 decode signals whose formats are published: ADS-B and AIS.
 :::
 
-The L17 Lab is today's process on a device you have not seen. You get a SigMF recording of a Simulated remote with several buttons, with settings of its own, and you find its carrier, modulation, encoding, and fields, build an encoder for it from an empty canvas, check your encoder against the recording in `L17-chips.grc`, and then send it at 915 MHz through a PlutoSDR and a cable to a second PlutoSDR.
+In Assignment 17B you take the Hunter protocol we decode in class and build its encoder from standard blocks. You send it at 915 MHz through a cable to a second PlutoSDR, and check that the chips that arrive match the remote's. The bonus is turning on the light.
 
 Lessons 18 and 19 receive aircraft and ship transponders. Their formats are public standards, so there the work is building and running the receiver rather than discovering the format.
 ::::

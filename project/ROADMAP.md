@@ -166,8 +166,8 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
   three parts and one submission, which is one Gradescope assignment. The
   parts were Pre-Lab, Bench, and Writeup; from 2026-11-21 they are Predict,
   Measure, and Analyze (below).
-- **Grades use the 2025 weights**: Final Project 40%, Labs and lesson
-  assignments 25%, Engagement 20%, Midterm 15%. Assignments are graded 1 or 0
+- **Grades use the 2025 weights**: Final Project 40%, Assignments
+  25%, Engagement 20%, Midterm 15%. Assignments are graded 1 or 0
   and count with the labs (Neil, 2026-12-29).
 - **Objectives** are the two-level "I can…" list (module.N). Neil reviews
   them before anything is scaffolded.
@@ -282,6 +282,13 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
   - **Departure from 444:** 444's packets are measurement-centered
     (predicted beside measured) because 444 is a measurement course. 448
     keeps the shape and the macros but not the measurement focus.
+  - **Everything is an assignment** (Neil, 2026-12-30: "Labs and assignments
+    are kind of the same thing for this class"; "Let's just call everything an
+    assignment"). A cadet never reads "lab". Names: Assignment 12A in the
+    lesson and Assignment 12B for the former lab; one number alone when a
+    lesson has one; the L18-L19 lab is Assignment 19. Each counts once in the
+    25%, and an A earns its 1 when both Build and Explain do. File names and
+    URLs keep "lab".
   - **Structure comes off in stages** (Neil, 2026-12-30: the L17 Lab was
     "overstructured. In the past, I said 'here's a capture, sort out the
     protocol, create an encoder/decoder, turn on the light (maybe as a bonus).

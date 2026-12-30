@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# L6 Lab — AM Simulation
+# Assignment 6B — AM Simulation
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Build an AM modulator and demodulator and check the audio against the source.
 
-Module 3: Analog Modulation · L6 Lab
+Module 3: Analog Modulation · Assignment 6B
 ::::
 
 ::::{frame} Learning Objectives
@@ -27,18 +27,18 @@ Module 3: Analog Modulation · L6 Lab
 ::::{frame} The Big Picture
 :::{present}
 <img src="../../viz/img/L06-big-picture.png"
-     alt="The L6 Lab's three blocks as GNU Radio Companion canvases in a two-by-two grid: the DSB-AM flowgraph you build (Steps 1 to 10), L06-dsb-sc.grc (Steps 11 to 14), and L06-ssb.grc (Steps 15 to 17), each with the lab's message; the fourth panel lists Figures 1 to 3 and the two Table B readings."
+     alt="Assignment 6B's three blocks as GNU Radio Companion canvases in a two-by-two grid: the DSB-AM flowgraph you build (Steps 1 to 10), L06-dsb-sc.grc (Steps 11 to 14), and L06-ssb.grc (Steps 15 to 17), each with the assignment's message; the fourth panel lists Figures 1 to 3 and the two Table B readings."
      style="max-width: 900px; width: 100%; display: block; margin: 0 auto;">
 :::
 
-Steps 1 to 10 build DSB-AM from an empty canvas with the lab's own message, read its spectrum, and take a quick look at overmodulation. Steps 11 to 14 run `L06-dsb-sc.grc` with the same message, set the receiver's LO phase, and switch between its two receivers. Steps 15 to 17 run `L06-ssb.grc`, read the LSB spectrum, and step the tuning error. The spectra go in Figure 2 of the packet beside your Table A predictions, the two readings go in Table B, and the screenshots go in Figures 1 to 3. Every flowgraph is a simulation, so you need only your laptop and headphones.
+Steps 1 to 10 build DSB-AM from an empty canvas with the assignment's own message, read its spectrum, and take a quick look at overmodulation. Steps 11 to 14 run `L06-dsb-sc.grc` with the same message, set the receiver's LO phase, and switch between its two receivers. Steps 15 to 17 run `L06-ssb.grc`, read the LSB spectrum, and step the tuning error. The spectra go in Figure 2 of the packet beside your Table A predictions, the two readings go in Table B, and the screenshots go in Figures 1 to 3. Every flowgraph is a simulation, so you need only your laptop and headphones.
 ::::
 
 ::::{frame} Predict First
 :class: viz-frame
 
 :::{depth}
-Choose an LO phase error. Before you press **Show the output**, set the My Prediction slider to the peak you expect from the coherent receiver; in phase, the peak is 1. Changing the phase error or your prediction hides the answer again, so each guess comes first. The widget offers 20°, 60°, and 75°, not the lab's 45°, so its answers are not your Part 1 answer.
+Choose an LO phase error. Before you press **Show the output**, set the My Prediction slider to the peak you expect from the coherent receiver; in phase, the peak is 1. Changing the phase error or your prediction hides the answer again, so each guess comes first. The widget offers 20°, 60°, and 75°, not the assignment's 45°, so its answers are not your Part 1 answer.
 :::
 
 :::{present}
@@ -54,13 +54,13 @@ Choose an LO phase error. Before you press **Show the output**, set the My Predi
 ::::{frame} Build DSB-AM
 :::{present}
 - Start from an empty QT GUI canvas, not `L06-dsb-am.grc`.
-- Build the lab's message, the transmitter, and the envelope detector.
+- Build the assignment's message, the transmitter, and the envelope detector.
 - Screenshot the canvas, the window, and the spectrum.
 - Take a quick look at overmodulation.
 :::
 :::{present}
 <img src="../../viz/img/L06-canvas-dsb-am.png"
-     alt="The DSB-AM flowgraph you build, as GNU Radio Companion shows it with the lab's message: two Signal Sources at 1.5 and 2.25 kHz into an Add, Multiply Const, Add Const, and a Multiply with a carrier Signal Source, then a QT GUI Frequency Sink; a Delay into a QT GUI Time Sink; and the receiver, Abs, Decimating FIR Filter, Multiply Const, DC Blocker, Multiply Const, and Audio Sink"
+     alt="The DSB-AM flowgraph you build, as GNU Radio Companion shows it with the assignment's message: two Signal Sources at 1.5 and 2.25 kHz into an Add, Multiply Const, Add Const, and a Multiply with a carrier Signal Source, then a QT GUI Frequency Sink; a Delay into a QT GUI Time Sink; and the receiver, Abs, Decimating FIR Filter, Multiply Const, DC Blocker, Multiply Const, and Audio Sink"
      style="max-width: 600px; width: 100%; display: block; margin: 0 auto;">
 :::
 
@@ -78,14 +78,14 @@ Choose an LO phase error. Before you press **Show the output**, set the My Predi
 
 ::::{frame} Receive DSB-SC
 :::{present}
-- Run `L06-dsb-sc.grc` with the lab's message.
+- Run `L06-dsb-sc.grc` with the assignment's message.
 - Screenshot its spectrum.
 - Set the LO phase to $45°$ and read the coherent output.
 - Switch between the coherent and envelope receivers.
 :::
 :::{present}
 <img src="../../viz/img/L06-canvas-dsb-sc.png"
-     alt="L06-dsb-sc.grc in GNU Radio Companion with the lab's message: the DSB-SC transmitter, a coherent receiver and an envelope detector into a Selector, the audio chain, and the frequency and time sinks"
+     alt="L06-dsb-sc.grc in GNU Radio Companion with the assignment's message: the DSB-SC transmitter, a coherent receiver and an envelope detector into a Selector, the audio chain, and the frequency and time sinks"
      style="max-width: 600px; width: 100%; display: block; margin: 0 auto;">
 :::
 
@@ -101,13 +101,13 @@ Choose an LO phase error. Before you press **Show the output**, set the My Predi
 
 ::::{frame} Receive SSB
 :::{present}
-- Run `L06-ssb.grc` with the lab's message.
+- Run `L06-ssb.grc` with the assignment's message.
 - Select LSB and screenshot its spectrum.
 - Step the tuning error until you hear the pitch change.
 :::
 :::{present}
 <img src="../../viz/img/L06-canvas-ssb.png"
-     alt="L06-ssb.grc in GNU Radio Companion with the lab's message: a Hilbert, a Multiply with a complex carrier, Complex To Real, and a product detector, with the frequency and time sinks and the audio chain"
+     alt="L06-ssb.grc in GNU Radio Companion with the assignment's message: a Hilbert, a Multiply with a complex carrier, Complex To Real, and a product detector, with the frequency and time sinks and the audio chain"
      style="max-width: 600px; width: 100%; display: block; margin: 0 auto;">
 :::
 
@@ -125,7 +125,7 @@ Choose an LO phase error. Before you press **Show the output**, set the My Predi
 
 :::{admonition} If the flowgraph stops with an audio error
 :class: tip
-Every flowgraph in this lab is a simulation, so the only hardware it needs is your laptop's sound card. An Audio Sink that cannot open it stops the flowgraph with an error such as `audio_alsa_sink` or `audio_portaudio_sink`. Plug in your headphones and run it again, or set the Audio Sink's Device Name to the device your operating system lists. If neither works, disable the Audio Sink and add a Throttle at `samp_rate` before the sinks: every reading still works. For the listening in Steps 10, 14, and 17, work at the laptop of a classmate whose audio works, taking turns, and note whose laptop you used on the packet's Documentation line.
+Every flowgraph in this assignment is a simulation, so the only hardware it needs is your laptop's sound card. An Audio Sink that cannot open it stops the flowgraph with an error such as `audio_alsa_sink` or `audio_portaudio_sink`. Plug in your headphones and run it again, or set the Audio Sink's Device Name to the device your operating system lists. If neither works, disable the Audio Sink and add a Throttle at `samp_rate` before the sinks: every reading still works. For the listening in Steps 10, 14, and 17, work at the laptop of a classmate whose audio works, taking turns, and note whose laptop you used on the packet's Documentation line.
 :::
 ::::
 
@@ -137,18 +137,18 @@ This frame collects every box you filled in on this page. Your entries stay in t
 <div class="rec-summary" data-lab="L06" data-pdf="../../labs/ECE448_Lab_L06_AMSimulation_blank.pdf" data-file="ECE448_L06_Lab"></div>
 ::::
 
-::::{frame} Lab Packet
+::::{frame} Packet
 :class: read-only doc-links
 
-The L6 Lab packet is one submission, turned in complete before Lesson 7:
+The Assignment 6B packet is one submission, turned in complete before Lesson 7:
 
-1. Part 1, Predict (individual, before the lab period): the shaded Predicted cells of Tables A and B, with your work for one row of each attached.
+1. Part 1, Predict (individual, before class): the shaded Predicted cells of Tables A and B, with your work for one row of each attached.
 2. Part 2, Measure (in class, on your own laptop): the white Measured cells of Table B, and Figures 1 to 3.
-3. Part 3, Analyze (individual, after the lab): three prompts, each answered from your own tables and figures.
+3. Part 3, Analyze (individual, after class): three prompts, each answered from your own tables and figures.
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L06_AMSimulation_blank.pdf" target="_blank" rel="noopener">L6 Lab packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L06_AMSimulation_blank.pdf" target="_blank" rel="noopener">Assignment 6B packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L06-dsb-sc.grc" download>L06-dsb-sc.grc</a> and <a class="doc-link" href="../../grc/L06-ssb.grc" download>L06-ssb.grc</a>
 ::::
 
