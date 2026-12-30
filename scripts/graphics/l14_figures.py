@@ -25,6 +25,9 @@
                     measurements, and the straight line between them. Schematic.
   L14-partition   : the same as L14-channel, with the partition's subcarriers above it, for the
                     reading text.
+  L14-lab-job     : the assignment page's one figure: one subcarrier (purple) from the
+                    station, through the class flowgraph and the cadet's blocks (teal), to
+                    an empty plot. Schematic, and it shows no result.
 
 Color, the same in every figure: navy and blue are the station's own signal;
 purple is what the slide points at (the digital sidebands, the reference
@@ -261,6 +264,33 @@ def partition():
     write("L14-partition", fig)
 
 
+def lab_job():
+    from matplotlib.patches import FancyBboxPatch
+    fig, ax = plt.subplots(figsize=(8.6, 7.0))
+    ax.set_xlim(0, 11.4); ax.set_ylim(0, 9.3); ax.set_aspect("equal"); ax.axis("off")
+
+    def box(y, s, col):
+        ax.add_patch(FancyBboxPatch((7.0, y), 4.2, 2.0, boxstyle="round,pad=0,rounding_size=0.25", fc=TINT, ec=col, lw=2.2))
+        ax.text(9.1, y + 1.0, s, ha="center", va="center_baseline", color=INK, fontsize=22, linespacing=1.25)
+    xs = np.linspace(-1.25, 1.25, 201)
+    ax.fill_between(2.6 + xs, 5.6, 5.6 + 2.6 * np.exp(-(xs / 0.55) ** 2), color=NAVY, alpha=0.85, lw=0)
+    for c in (0.65, 4.55):
+        ax.add_patch(Rectangle((c - 0.55, 5.6), 1.1, 0.9, color=BLUE, alpha=0.35, lw=0))
+    ax.plot([0.1, 5.1], [5.6, 5.6], color=GRAY, lw=1.5)
+    ax.plot([4.7, 4.7], [5.6, 6.5], color=PURPLE, lw=5, solid_capstyle="butt")
+    ax.annotate("one\nsubcarrier", xy=(4.7, 6.6), xytext=(4.8, 7.6), ha="center", va="bottom", color=PURPLE, fontsize=22,
+                linespacing=1.1, arrowprops=dict(arrowstyle="->", color=PURPLE, lw=2, shrinkB=2))
+    ax.text(2.6, 5.35, "HD Radio station", ha="center", va="top", color=INK, fontsize=22)
+    box(5.1, "class\nflowgraph", NAVY); box(1.4, "your\nblocks", TEAL)
+    for a, b in (((5.5, 6.1), (6.9, 6.1)), ((9.1, 5.0), (9.1, 3.5)), ((6.9, 2.4), (4.4, 2.4))):
+        ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="-|>,head_width=0.35,head_length=0.6", color=GRAY, lw=2, shrinkA=0, shrinkB=0))
+    ax.add_patch(Rectangle((1.1, 0.9), 3.0, 3.0, fill=False, ec=GRAY, lw=1.8))
+    ax.plot([1.1, 4.1], [2.4, 2.4], color=RULE, lw=1.5); ax.plot([2.6, 2.6], [0.9, 3.9], color=RULE, lw=1.5)
+    ax.text(2.6, 2.4, "?", ha="center", va="center", color=PURPLE, fontsize=40, fontweight="bold")
+    ax.text(2.6, 0.7, "what it sends", ha="center", va="top", color=INK, fontsize=22)
+    write("L14-lab-job", fig)
+
+
 def slide_shots(raw: Path):
     """The 2x shots the slides use: trim the margins, stamp the simulated ones."""
     from PIL import Image, ImageChops, ImageDraw, ImageFont
@@ -398,7 +428,7 @@ def demod_shots(raw: Path):
 
 
 if __name__ == "__main__":
-    for draw in (hybrid, subcarriers, symbol, prefix, channel, partition):
+    for draw in (hybrid, subcarriers, symbol, prefix, channel, partition, lab_job):
         draw()
     if len(sys.argv) > 1:
         raw = Path(sys.argv[1])
