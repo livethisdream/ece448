@@ -255,7 +255,7 @@ On the test file the two sidebands read $-23.04$ and $-23.06$ dBc, the level the
 
 A band-power meter is a row of blocks we have used before. A **Frequency Xlating FFT Filter** moves the band's center to 0 Hz and keeps only the band, $\pm 100$ kHz for the host and $\pm 34.7$ kHz around $\pm 163.9$ kHz for each sideband, and decimates by 6. **Complex to Mag^2** gives each sample's power, a **Moving Average** over 0.2 s averages it, **Keep 1 in N** slows the result to 50 readings a second, and **Log10** with a factor of 10 converts each reading to dB. Subtracting the host's meter from a sideband's meter gives that sideband in dBc, and a third Subtract shows the upper sideband minus the lower.
 
-On the test file the meters read $-23.04$ and $-23.06$ dBc, the level the test transmitter sets, and the sides differ by 0.02 dB. The same flowgraph on the real station recorded in the nrsc5 project's sample file reads about $-24.3$ and $-23.8$ dBc, close to the test file. On a live station the two meters need not agree, and Assignment 14 compares them. The **Inner subcarrier** slider steps the meters' inner edge down one partition at a time, from 356 to 280, so the same meters work on an extended hybrid station: slide it down until the readings stop rising.
+On the test file the meters read $-23.04$ and $-23.06$ dBc, the level the test transmitter sets, and the sides differ by 0.02 dB. The same flowgraph on the real station recorded in the nrsc5 project's sample file reads about $-24.3$ and $-23.8$ dBc, close to the test file. On a live station the two meters need not agree. The **Inner subcarrier** slider steps the meters' inner edge down one partition at a time, from 356 to 280, so the same meters work on an extended hybrid station: slide it down until the readings stop rising.
 ::::
 
 ::::{frame} Noise Raises the Floor
@@ -499,8 +499,8 @@ On a weak station the meters read high, as "Noise Raises the Floor" showed. As i
 :class: read-only doc-links
 
 - <a class="doc-link" href="../../grc/L14-hd-test-tx.grc" download>L14-hd-test-tx.grc</a>: writes `L14-hd-test.sigmf-data` and `.sigmf-meta`, 4 s (11.9 MB) of a simulated hybrid station at 100.3 MHz, with an analog-only neighbor 400 kHz below. Run it once; it stops on its own.
-- <a class="doc-link" href="../../grc/L14-hd-find.grc" download>L14-hd-find.grc</a>: the spectrum, waterfall, and sideband power meters, playing the test file, or any SigMF recording of datatype `cu8` at 1,488,375 samples per second, or the PlutoSDR live. Its disabled Rational Resampler and SigMF Sink record the Pluto at half rate for Assignment 14's optional nrsc5 part.
-- <a class="doc-link" href="../../grc/L14-hd-demod.grc" download>L14-hd-demod.grc</a>: the sidebands, the cyclic prefix match, the reference subcarriers, and the equalized QPSK, from the KUT capture or the PlutoSDR live, with an Added noise slider.
+- <a class="doc-link" href="../../grc/L14-hd-find.grc" download>L14-hd-find.grc</a>: the spectrum, waterfall, and sideband power meters, playing the test file, or any SigMF recording of datatype `cu8` at 1,488,375 samples per second, or the PlutoSDR live. Its disabled Rational Resampler and SigMF Sink record the Pluto at half rate, in the format nrsc5 reads. You use this flowgraph in Assignment 14.
+- <a class="doc-link" href="../../grc/L14-hd-demod.grc" download>L14-hd-demod.grc</a>: the sidebands, the cyclic prefix match, the reference subcarriers, and the equalized QPSK, from the KUT capture or the PlutoSDR live, with an Added noise slider. Assignment 14 starts from this flowgraph.
 - <a class="doc-link" href="../../grc/L14-hd-rx.grc" download>L14-hd-rx.grc</a>: plays HD1 to HD4 with gr-hdradio, prints the station and song, and saves album art to `hd_files`, from the KUT capture or the PlutoSDR live. It needs gr-hdradio and nrsc5; see Setting Up gr-hdradio.
 - <a class="doc-link" href="https://github.com/theori-io/nrsc5/raw/master/support/sample.xz" download>sample.xz</a> and <a class="doc-link" href="../../grc/L14-kut.sigmf-meta" download>L14-kut.sigmf-meta</a>: nrsc5's capture of KUT 90.5, 23 MB, and its SigMF meta file. Unpack `sample.xz` with `xz -d` or 7-Zip and rename the 50 MB result `L14-kut.sigmf-data`, beside the meta file.
 
@@ -539,18 +539,19 @@ HD Radio adds two OFDM sidebands, about 23 dB below the host, 129.4 to 198.4 kHz
 ::::{frame} Preparing for Assignment 14
 :class: read-only doc-links
 
-Part 1 of the Assignment 14 packet, the Prep, prepares you for Assignment 14. Do it before class and bring it to class.
+In Assignment 14 you start from `L14-hd-demod.grc`, pull out one subcarrier, and plot what it sends. Then you find an HD Radio station on the air. Read the assignment page before class, and have the KUT recording playing in `L14-hd-demod.grc` on your own laptop. Two frames of this lesson matter most for it: "The OFDM Receiver" and "22 Spikes Are the References".
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L14_HDRadio_blank.pdf" target="_blank" rel="noopener">Assignment 14 packet (PDF)</a>
+- <a class="doc-link" href="../L14-lab-hd-radio/index.html">Assignment 14</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L14_HDRadio_blank.pdf" target="_blank" rel="noopener">Assignment 14 brief (PDF)</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- Assignment 14 builds a sideband meter, identifies a station's mode, and measures a live station.
+- In Assignment 14 you demodulate one subcarrier, and find a live HD Radio station.
 - Lesson 15 recovers the carrier phase and symbol timing of a single mPSK carrier.
 :::
 
-Today we found the HD Radio sidebands beside an FM station, measured their power with meters built from familiar blocks, built an OFDM signal from GNU Radio's own blocks, demodulated a real station to QPSK, and played it with gr-hdradio. Assignment 14 is the hands-on version: build the sideband meter yourself, use it on a capture whose configuration you do not know, and measure a live station on the PlutoSDR, with an optional decode in its last part.
+Today we found the HD Radio sidebands beside an FM station, measured their power with meters built from familiar blocks, built an OFDM signal from GNU Radio's own blocks, demodulated a real station to QPSK, and played it with gr-hdradio. In Assignment 14 you follow one subcarrier all the way to its points, and find a local HD Radio station on the PlutoSDR.
 
 Today the cyclic prefix gave us each symbol's timing and the reference subcarriers gave us each subcarrier's phase. A single mPSK carrier has neither, so Lesson 15 recovers its carrier phase and symbol timing from the signal itself, in GNU Radio.
 ::::
