@@ -44,7 +44,7 @@ The Pluto only receives on 1090 MHz; nothing in this course transmits there. The
 
 Do the Prep before you arrive. Question 1 uses the Lesson 18 flowgraphs: put `L18-adsb-tx.grc` and `L18-adsb-rx.grc` in one folder, add an aircraft of your own to the generator's `AIRCRAFT` list as the packet describes, run the generator once, and check that the receiver decodes your aircraft. Then raise the Added noise slider until your aircraft leaves the table. If GRC reports an error, the L5 lesson page lists the install checks.
 
-Question 2 works out the AIS receiver's settings for the assignment recording, whose `.sigmf-meta` the packet describes: each channel's offset from the center, the decimation to about 48 kS/s, the samples per bit, and the Quadrature Demod gain. The Lesson 19 page's On the SDR frame describes the same steps for any recording.
+Question 2 works out the AIS receiver's settings for the assignment recording, whose `.sigmf-meta` the packet describes: each channel's offset from the center, the decimation to about 48 kS/s, the samples per bit, and the Quadrature Demod gain. The Lesson 19 page, under Open a Real Recording, describes the same steps for any recording.
 ::::
 
 ::::{frame} Part 2: Build an ADS-B Front End
