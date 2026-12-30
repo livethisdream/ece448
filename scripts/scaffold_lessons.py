@@ -197,7 +197,7 @@ LABS = [
     (6, "L14-hd-radio", "L14-lab-hd-radio", "L14 Lab — HD Radio", "Find and demodulate an HD Radio signal."),
     (6, "L15-mpsk", "L15-lab-mpsk", "L15 Lab — mPSK", "Build an mPSK modem and close the loop on carrier and timing."),
     (6, "L16-fhss", "L16-lab-fhss", "L16 Lab — Frequency Hopping", "Hop a transmitter and keep a receiver on it."),
-    (6, "L17-rf-reverse-engineering", "L17-lab-rf-reverse-engineering", "L17 Lab — RF Reverse Engineering", "Reverse-engineer an unknown signal from capture to payload."),
+    (6, "L17-rf-reverse-engineering", "L17-lab-rf-reverse-engineering", "L17 Lab — RF Reverse Engineering", "Build an encoder for the classroom's fan remote and put it on the air."),
     (6, "L19-ais", "L18-L19-lab-adsb-ais", "L18–L19 Lab — ADS-B and AIS", "Decode live ADS-B and a simulated AIS recording.", ["6.7", "6.8"]),
 ]
 

@@ -113,20 +113,22 @@ LESSON \labLesson\ LAB - RF REVERSE ENGINEERING \\
 \fullwidth{\textbf{Learning Objective 6.6: } I can perform RF reverse engineering on
 an unknown signal: identify its modulation, symbol rate, and payload structure.}
 
-\textbf{Your job.} The capture \texttt{L17-hunter-remote.sigmf-data} is a real recording of the
-Hunter remote that works the ceiling fan in our classroom. Sort out its protocol. Build a decoder
-that names the button, and an encoder that sends one. The meta file gives the sample rate, the
-center frequency, and the order I pressed the buttons in. The rest is up to you.
+\textbf{Your job.} In class we decoded the Hunter remote that works the ceiling fan in our classroom.
+Now send what it sends. Build an encoder that turns a button into the remote's signal, transmit it from
+a PlutoSDR, and prove that what arrives matches the remote. Build it yourself from standard blocks, not
+from the hier block in \texttt{L17-encoder.grc}. It should send any button you choose, and it should
+send one press and then go quiet, as the remote does. The rest is up to you.
 
 \textbf{What you turn in.} A short report, about three pages, before Lesson 18. Write it for an
 engineer who has never seen this remote and wants to build one that works the same fan.
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item \textbf{The protocol.} The carrier, the modulation, the chip length, how chips make a bit, and
-what each part of a frame does, with the evidence for each. If you are not sure of something, say
-so, and say what capture would settle it.
-\item \textbf{The decoder.} Show it naming every button in the capture, in order.
-\item \textbf{The encoder.} Show your decoder reading its signal, and its chips beside the capture's.
+\item \textbf{The protocol.} Everything a transmitter has to get right, in half a page. We worked it out
+together, so state it and don't re-derive it.
+\item \textbf{The encoder.} Follow one button through your flowgraph, from its bits to the antenna port.
+Say what each block does, and how it sends one press and stops.
+\item \textbf{The proof.} Send your signal from one PlutoSDR to another at 915 MHz. Show the chips that
+arrive beside the capture's, for at least two buttons, and compare the pause between frames.
 \item \textbf{What didn't work.} At least one wrong turn, and how you found out.
 \item \textbf{The weakness.} Explain why a fan would obey a transmitter it has never met. Then propose
 a change to the remote and the fan that would stop you, and describe how you might attack your own
@@ -138,15 +140,16 @@ statement.
 \textbf{Grading.} 1 or 0. It earns the 1 when all five parts are there and your evidence supports
 what you say. You may revise it after my feedback.
 
-\textbf{Bonus: turn on the light.} Only in our classroom, with me in the room. Test your encoder
-through a cable at 915 MHz first. Then send your Light command to the fan on the remote's own
-frequency, starting at 60 dB of TX attenuation and never going below 30 dB. Stop as soon as the light
-responds. Don't transmit on that frequency anywhere else.
+\textbf{On the air.} Transmit only while I am in the room. For the proof, connect the two radios with a
+cable and no antenna. Start at 60 dB of TX attenuation, and never go below 30 dB.
+
+\textbf{Bonus: turn on the light.} Once your chips match, send your Light command to the fan in our
+classroom on the remote's own frequency, with the same limits. Stop as soon as the light responds. Don't
+transmit on that frequency anywhere else.
 
 \textbf{Stuck?} The L17 Lab page has hints. Try the problem first.
 
-\textbf{Generative AI:} Level 3. Build the flowgraphs, write the code, take the measurements, and write
-the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make
+\textbf{Generative AI:} Level 3. Build the flowgraphs, write the code, and write the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make
 your own fixes. Your report contains nothing AI wrote.
 
 \ifkey

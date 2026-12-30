@@ -11,7 +11,7 @@ frame_view: true
 
 <div class="title-rule"></div>
 
-Reverse-engineer an unknown signal from capture to payload.
+Build the transmitter that speaks our fan's language, and put it on the air.
 
 Module 6: Waveform Applications & RF Reverse Engineering · L17 Lab
 ::::
@@ -26,45 +26,45 @@ Module 6: Waveform Applications & RF Reverse Engineering · L17 Lab
 ::::{frame} Your Job
 :::{present}
 <img src="../../viz/img/L17-lab-job.svg"
-     alt="A capture leads to the protocol. The protocol leads to a decoder, which names the button, and to an encoder, which sends it. An arrow from the encoder to the decoder is labeled test."
+     alt="Four boxes in a row: the protocol from class, your encoder, a PlutoSDR that transmits, and a second PlutoSDR that receives, with a cable between the two radios. An arrow leads from the second PlutoSDR to a box that reads: matches the remote?"
      style="max-width: 900px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{present}
-- Here is a capture of our classroom's fan remote. Sort out the protocol.
-- Build a <span class="q2">decoder</span> that names the button.
-- Build an <span class="q1">encoder</span> that sends one.
+- We decoded the fan remote. Now send what it sends.
+- Build an <span class="q1">encoder</span> for its buttons.
+- Transmit, and prove it matches the remote.
 - Bonus: turn on the light.
 :::
 
-The capture is a real recording of the Hunter remote that works the ceiling fan in our classroom. It isn't the Simulated remote from Lesson 17, so its carrier, timing, and bits are its own. You know the method from the lesson, and how you get through it is up to you. Start from any flowgraph we have used in this course, or from an empty one.
+In class we took the Hunter remote for our classroom's ceiling fan from a capture to bits. You leave class with its protocol: the carrier, the chip length, how chips make a bit, and the word for each button. In the lab you build the other half, a flowgraph that turns a button into that same signal and puts it on the air.
 
-The decoder and encoder run on your laptop and transmit nothing. They also check each other: when your decoder reads your encoder's signal, and the chips match the capture, you have the protocol right.
+Build the encoder yourself from standard blocks. The lesson's encoder sends a different remote's signal, so it shows you one way to do the job, but its settings won't work here. Don't use the hier block in `L17-encoder.grc`.
+
+Your encoder should do two things the remote does. It sends any button you choose, and it sends one press and then goes quiet. How you get there is up to you.
 ::::
 
 ::::{frame} The Capture
 :class: read-only
 
-I will post the capture here before the lab. It is a SigMF pair, `L17-hunter-remote.sigmf-data` and `L17-hunter-remote.sigmf-meta`. Keep the two files in the same folder as your flowgraph. The meta file gives the sample rate, the center frequency, and the order I pressed the buttons in. It doesn't describe the signal.
-
-A real capture isn't as clean as a Simulated one. Expect other signals in the band, and pulses that are not all the same height.
+I will post the capture here before the lab. It is the one we decode in class, a SigMF pair named `L17-hunter-remote.sigmf-data` and `L17-hunter-remote.sigmf-meta`. Keep the two files in the same folder as your flowgraph. You need it for comparison: open it in `L17-chips.grc`, and its lines of chips are what your encoder has to match.
 ::::
 
 ::::{frame} What You Turn In
 :::{present}
 A three-page report, with your flowgraphs attached:
 
-1. **The protocol**, and how you know.
-2. **The decoder**, naming every button.
-3. **The encoder**, read by your decoder.
+1. **The protocol** you built to.
+2. **The encoder**, and how it works.
+3. **The proof**: your chips beside the remote's.
 4. **What didn't work**.
 5. **The weakness**: why does the fan obey you?
 :::
 
 Write it for an engineer who has never seen this remote and wants to build one that works the same fan.
 
-1. **The protocol.** Give the carrier, the modulation, the chip length, how chips make a bit, and what each part of a frame does. For each one, show the evidence: a plot, a line of chips, or two buttons side by side. If you aren't sure of something, say so, and say what capture would settle it.
-2. **The decoder.** Show it naming every button in the capture, in order.
-3. **The encoder.** Show your decoder reading its signal, and its chips beside the capture's.
+1. **The protocol.** Give everything a transmitter has to get right, in half a page. We worked it out together, so state it and don't re-derive it.
+2. **The encoder.** Follow one button through your flowgraph, from its bits to the antenna port, and say what each block does. Explain how it sends one press and stops.
+3. **The proof.** Send your signal from one PlutoSDR to another at 915 MHz, and show the chips that arrive beside the capture's, for at least two buttons. Compare the pause between frames too.
 4. **What didn't work.** Describe at least one wrong turn and how you found out.
 5. **The weakness.** Explain why a fan would obey a transmitter it has never met. Then propose a change to the remote and the fan that would stop you, and describe how you might attack your own design.
 
@@ -76,28 +76,29 @@ Attach your `.grc` files, and include a screenshot of each flowgraph in the repo
 
 Try a problem on your own before you read its hint.
 
-- **I can't tell which signal is the remote.** A remote is only on while a button is down. Watch the waterfall for a signal that starts and stops, and count its presses against the list in the meta file.
-- **The pulses look ragged or weak.** Check the sample rate first, then the carrier offset, then the threshold. Do them in that order, because each one depends on the one before.
-- **The lines of chips change from burst to burst.** The chip length is probably a little off. Measure across several pulses, not one, and divide.
-- **The chips don't fall into groups.** Try a different group size. Then remember what the Chip Reader can't see: a line starts at the first on chip and ends at the last one, so any off chips at either end are missing.
-- **I have bits, but I don't know what they mean.** Write one frame of each button in a column, one above the other. Bits that never change and bits that change do different jobs.
-- **My decoder works on the capture but not on my encoder.** Compare the two lines of chips from left to right, and find the first one that differs. Then compare the pauses between frames.
+- **I don't know where to start.** Get one frame of one button right with no radio. Save it with a SigMF Sink, open it in `L17-chips.grc`, and compare it with the capture. Add the rest after that works.
+- **My chips don't match the capture's.** Compare the two lines from left to right, and find the first chip that differs. A pattern that is wrong in every bit is a different problem from one that is wrong in one place.
+- **Every chip is right, but the timing is off.** Work out the samples per chip again at your flowgraph's sample rate. It has to be a whole number, so some sample rates suit this remote better than others.
+- **It never stops sending.** Look for a block that passes a fixed number of samples and then ends the stream. Then count how many samples one press takes.
+- **It worked in simulation, but not on the radio.** Changing the sample rate changes every length you counted in samples. Then look at the receiving side: two Plutos' clocks can disagree by several kilohertz, so read the offset off the spectrum.
+- **The end of the press never arrives.** The PlutoSDR Sink sends its samples a full buffer at a time, so a last, part-full buffer may never go out. Give it some quiet to send after the press.
 ::::
 
-::::{frame} Bonus: Turn On the Light
+::::{frame} On the Air
 :::{present}
-- Test through a cable at 915 MHz first.
-- Then send your Light command to the fan **in our classroom**, and nowhere else.
+- Everyone: Pluto to Pluto, by cable, at 915 MHz.
+- Bonus: the fan **in our classroom**, and nowhere else.
 - Start at 60 dB of attenuation. Never go below 30 dB.
-- Stop as soon as the light responds.
+- Stop when the light responds.
 :::
 
 Transmit only while I am in the room.
 
-1. **Cable first.** With both radios unplugged, connect one PlutoSDR's TX port to a second one's RX port with a short SMA cable, and no antenna. Send your encoder at 915 MHz with the TX attenuation at 60 dB, and record it on the second Pluto with `L17-capture.grc`. Your decoder should name the button.
-2. **Copy the slider.** Use the `tx_atten` slider from `L17-fan-tx-pluto.grc` as it is, from 30 to 89 dB. A Pluto's input is rated to only a few dBm, and the fan doesn't need more.
-3. **Then the fan.** Stop the flowgraph, connect the antenna, and set the frequency to the remote's carrier. Start at 60 dB from a few meters away, and lower the attenuation a little at a time until the light responds. Stop the flowgraph as soon as it does.
-4. **Put it back.** Set your flowgraph to 915 MHz again before you save it.
+1. **Connect the cable.** With both radios unplugged, connect one PlutoSDR's TX port to a second one's RX port with a short SMA cable, and no antenna.
+2. **Copy the slider.** Use the `tx_atten` slider from `L17-fan-tx-pluto.grc` as it is, from 30 to 89 dB, starting at 60. A Pluto's input is rated to only a few dBm, and the fan doesn't need more.
+3. **Send and record.** Send your encoder at 915 MHz, and record it on the second Pluto with `L17-capture.grc`. Open that recording in `L17-chips.grc`. This is the proof for your report.
+4. **Bonus: the fan.** Once your chips match, stop the flowgraph, connect the antenna, and set the frequency to the remote's carrier. Start at 60 dB from a few meters away, and lower the attenuation a little at a time until the light responds. Stop the flowgraph as soon as it does.
+5. **Put it back.** Set your flowgraph to 915 MHz again before you save it.
 
 The remote's frequency is an FCC Part 15 frequency, not an ISM band. You may send on it only to our classroom's fan, not in your room, at home, or at another fan.
 ::::
@@ -105,11 +106,11 @@ The remote's frequency is an FCC Part 15 frequency, not an ISM band. You may sen
 ::::{frame} Lab Brief
 :class: read-only doc-links
 
-**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, and write the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
 - <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">L17 Lab brief (PDF)</a>: this page on one sheet.
-- <a class="doc-link" href="../../grc/L17-sigmf-view.grc" download>L17-sigmf-view.grc</a> and <a class="doc-link" href="../../grc/L17-chips.grc" download>L17-chips.grc</a>: the viewer and the Chip Reader from the lesson.
-- <a class="doc-link" href="../../grc/L17-fan-tx-pluto.grc" download>L17-fan-tx-pluto.grc</a> and <a class="doc-link" href="../../grc/L17-capture.grc" download>L17-capture.grc</a>: the transmitter and the recorder, for the bonus.
+- <a class="doc-link" href="../../grc/L17-sigmf-view.grc" download>L17-sigmf-view.grc</a> and <a class="doc-link" href="../../grc/L17-chips.grc" download>L17-chips.grc</a>: the viewer and the Chip Reader from the lesson, to check your signal.
+- <a class="doc-link" href="../../grc/L17-fan-tx-pluto.grc" download>L17-fan-tx-pluto.grc</a> and <a class="doc-link" href="../../grc/L17-capture.grc" download>L17-capture.grc</a>: the lesson's transmitter, for its attenuation slider, and the recorder.
 ::::
 
 ::::{frame} What's Next
@@ -118,5 +119,5 @@ The remote's frequency is an FCC Part 15 frequency, not an ISM band. You may sen
 - Its format is a public standard, so the work is the receiver.
 :::
 
-Turn in your report before Lesson 18. Aircraft and ship transponders publish their formats, so Lessons 18 and 19 skip the detective work. The first steps are the same: find the carrier on a waterfall, and identify the modulation before you build anything.
+Turn in your report before Lesson 18. Aircraft and ship transponders publish their formats, so Lessons 18 and 19 skip the detective work, and we go straight to building receivers.
 ::::

@@ -15,12 +15,13 @@
                      Reader reads it, with the groups it breaks.
   L17-transmit     : the encoder on one PlutoSDR, a cable, and a second
                      PlutoSDR that records it.
-  L17-lab-job      : the L17 Lab's job: capture, protocol, decoder, encoder.
+  L17-lab-job      : the L17 Lab's job: encoder, transmitter, cable, receiver.
   L17-sigid        : spectrograms of the three Simulated SigID recordings,
                      book/extras/grc/L17-sigid-{a,b,c}.sigmf-data, made by
                      L17-sigid-gen.grc (rasterized PNG).
 
-Color: navy is the signal. In L17-enc-* and L17-noise-* a bit that is 1 is
+Color: navy is the signal. In L17-lab-job purple is what
+the cadet sends and teal what receives it. In L17-enc-* and L17-noise-* a bit that is 1 is
 purple and a bit that is 0 teal; in L17-frame the command is purple and the
 check teal; in L17-tune-low and L17-transmit purple is the device's signal and
 teal the Pluto's own spike or the second Pluto.
@@ -274,20 +275,22 @@ def transmit():
 
 
 def lab_job():
-    fig, ax = plt.subplots(figsize=(11.5, 4.0))
-    ax.set_xlim(0, 18.4); ax.set_ylim(0.1, 6.5); ax.axis("off")
+    fig, ax = plt.subplots(figsize=(11.0, 5.4))
+    ax.set_xlim(0, 15.4); ax.set_ylim(0.2, 7.8); ax.axis("off")
     arrow = dict(arrowstyle="-|>,head_width=0.35,head_length=0.6", color=GRAY, lw=2, shrinkA=0, shrinkB=0)
 
-    def box(x, y, w, h, s, col):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.25", fc=TINT, ec=col, lw=2.2))
-        ax.text(x + w / 2, y + h / 2, s, ha="center", va="center", color=INK, fontsize=19, linespacing=1.25)
-    box(0.2, 2.4, 3.8, 1.8, "capture", NAVY)
-    box(5.4, 2.4, 3.8, 1.8, "protocol?", NAVY)
-    box(11.2, 4.3, 7.0, 1.8, "decoder:\nnames the button", TEAL)
-    box(11.2, 0.4, 7.0, 1.8, "encoder:\nsends the button", PURPLE)
-    for a, b in (((4.0, 3.3), (5.36, 3.3)), ((9.2, 3.7), (11.16, 5.2)), ((9.2, 2.9), (11.16, 1.3)), ((14.7, 2.2), (14.7, 4.26))):
+    def box(x, y, s, col):
+        ax.add_patch(FancyBboxPatch((x, y), 4.2, 2.0, boxstyle="round,pad=0,rounding_size=0.25", fc=TINT, ec=col, lw=2.2))
+        ax.text(x + 2.1, y + 1.0, s, ha="center", va="center", color=INK, fontsize=22, linespacing=1.25)
+    box(0.2, 5.2, "protocol\nfrom class", NAVY)
+    box(5.6, 5.2, "your\nencoder", PURPLE)
+    box(11.0, 5.2, "PlutoSDR\nTX", PURPLE)
+    box(11.0, 0.8, "PlutoSDR\nRX", TEAL)
+    box(3.0, 0.8, "matches\nthe remote?", NAVY)
+    for a, b in (((4.4, 6.2), (5.56, 6.2)), ((9.8, 6.2), (10.96, 6.2)), ((11.0, 1.8), (7.24, 1.8))):
         ax.annotate("", xy=b, xytext=a, arrowprops=arrow)
-    ax.text(15.0, 3.2, "test", ha="left", va="center", color=INK, fontsize=18)
+    ax.plot([13.1, 13.1], [2.8, 5.2], color=INK, lw=5, solid_capstyle="butt")
+    ax.text(12.8, 4.0, "cable, 915 MHz", ha="right", va="center", color=INK, fontsize=21)
     write("L17-lab-job", fig)
 
 

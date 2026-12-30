@@ -261,7 +261,7 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     | L14 HD Radio | Receiver | find a station's digital sidebands and decode them with gr-hdradio |
     | L15 mPSK | Both | a PSK link end to end, carrier and timing recovery included |
     | L16 FHSS | Receiver | follow the hops and recover the message |
-    | L17 Reverse engineering | Receiver, then transmitter | from a real capture of the classroom's Hunter remote, sort out the protocol and build a decoder that names the button and an encoder; bonus, turn the light on, sent on the fan's own frequency at very low power, in the classroom and nowhere else: the one exception to the 915 MHz rule (Neil, 2026-12-29) |
+    | L17 Reverse engineering | Transmitter | the class decodes a real capture of the classroom's Hunter remote together; the lab builds its encoder and transmits it to a second Pluto (Neil, 2026-12-30: "The idea is not to decode, but to encode and transmit. We'll do the decode in class"); bonus, turn the light on, sent on the fan's own frequency at very low power, in the classroom and nowhere else: the one exception to the 915 MHz rule (Neil, 2026-12-29) |
     | L18-L19 ADS-B/AIS | Transmitter, then receiver | send your own aircraft at 915 MHz so gr-adsb decodes it; decode the AIS recording |
   - **Guided steps toward the goal**, with checkpoints ("you should now see two
     clusters"), not a recipe of readings. Steps say what to build and what to

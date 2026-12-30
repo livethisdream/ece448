@@ -456,7 +456,7 @@ The last step puts the encoder on a radio. `L17-fan-tx-pluto.grc` is the simulat
 
 You transmit into a cable, or, if I say so, over the air at 915 MHz at low power, and only when the lesson says to. The one exception is the real fan in our classroom: there you may transmit on the fan remote's own frequency. Don't transmit on it anywhere else, not in your room, at home, or at another fan. 915 MHz is in the U.S. 902 to 928 MHz ISM band; the remote's 350 MHz is an FCC Part 15 frequency, not an ISM band. The TX attenuation slider opens at 60 dB and cannot go below 30 dB; connect an antenna to this flowgraph only for the classroom fan, or when I say so.
 
-The 2025 class ended by operating the fan, and this one does too. I go first: I turn on the light from my own encoder, over the air, a few meters from the fan, at the lowest power that still works it. I won't show you its settings, because finding them is the L17 Lab. The Hunter remote is not our Simulated one, so it has its own carrier, chip length, and bits. In the lab you work them out from a capture and build your own decoder and encoder, and the bonus is turning on the light yourself. Start at 60 dB of attenuation, lower it a little at a time until the light responds, and stop the flowgraph as soon as it does. The fan answers a transmitter it has never seen, which is the point of the lesson: a fixed code has no way to tell the two apart. The cadet Pluto flowgraphs have been compiled but not run on a radio, so the L17 Lab is their first run on hardware.
+The 2025 class ended by operating the fan, and this one does too. I go first: I turn on the light from my own encoder, over the air, a few meters from the fan, at the lowest power that still works it. The Hunter remote is not our Simulated one, so it has its own carrier, chip length, and bits. We decode its capture together in class, with the same steps. In the L17 Lab you build the encoder for it and transmit, and the bonus is turning on the light yourself. Start at 60 dB of attenuation, lower it a little at a time until the light responds, and stop the flowgraph as soon as it does. The fan answers a transmitter it has never seen, which is the point of the lesson: a fixed code has no way to tell the two apart. The cadet Pluto flowgraphs have been compiled but not run on a radio, so the L17 Lab is their first run on hardware.
 ::::
 
 ::::{frame} Downloads
@@ -500,7 +500,7 @@ Reverse engineering runs in five steps: find the carrier, identify the modulatio
 ::::{frame} Preparing for the Lab
 :class: read-only doc-links
 
-The L17 Lab gives you a capture of our classroom's fan remote and a one-page brief, with no steps to follow. Read the brief before the lab period. Bring a laptop with `L17-chips.grc` working on this lesson's recording, so you know your tools are ready before you meet a signal you don't know.
+In the L17 Lab you build an encoder for our classroom's Hunter remote and transmit it. The brief is one page, with no steps to follow. Read it before the lab period, and bring the protocol we worked out in class: the carrier, the chip length, how chips make a bit, the word for each button, and how many frames one press sends.
 
 - <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">L17 Lab brief (PDF)</a>
 ::::

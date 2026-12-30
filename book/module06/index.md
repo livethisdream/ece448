@@ -120,7 +120,7 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
   <a class="mt-card mt-lesson" href="L17-lab-rf-reverse-engineering/index.html">
     <span class="mt-kind">L17 Lab</span>
     <h2>RF Reverse Engineering</h2>
-    <p>Reverse-engineer an unknown signal from capture to payload. Objective 6.6.</p>
+    <p>Build an encoder for the classroom's fan remote and put it on the air. Objective 6.6.</p>
   </a>
 </div>
 ::::
