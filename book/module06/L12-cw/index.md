@@ -40,7 +40,7 @@ Module 6: Waveform Applications & RF Reverse Engineering · Lesson 12
 :::{step} A decoder turns the marks and spaces back into letters, in the Received label.
 :::
 
-The figure is today's flowgraph, `L12-cw-link.grc`, running, with its sliders left out of the picture. In class I run a finished copy. In your download everything works up to the key, the red trace, and the CW Decoder is empty, because writing it is this lesson's assignment. A keyer turns the line `USAFA ECE 448` into Morse code and switches a carrier on and off with it. The carrier sits 5 kHz above the center of a 32 kHz band, and on the waterfall it appears as a broken vertical line, because the key keeps switching it off. The receiver tunes to that carrier, recovers its on-off **envelope**, the blue trace, and decides from it when the key was down, the red trace. A decoder then turns those marks and spaces back into letters, shown in the Received label.
+The figure is today's flowgraph, `L12-cw-link.grc`, running, with its sliders left out of the picture. In class I run a finished copy. In your download everything works up to the key, the red trace, and the CW Decoder is empty, because writing it is Assignment 12. A keyer turns the line `USAFA ECE 448` into Morse code and switches a carrier on and off with it. The carrier sits 5 kHz above the center of a 32 kHz band, and on the waterfall it appears as a broken vertical line, because the key keeps switching it off. The receiver tunes to that carrier, recovers its on-off **envelope**, the blue trace, and decides from it when the key was down, the red trace. A decoder then turns those marks and spaces back into letters, shown in the Received label.
 
 Lesson 11 showed how to write a custom block. The keyer and the decoder in this flowgraph are two Embedded Python Blocks, and everything between them is standard GNU Radio.
 ::::
@@ -286,7 +286,7 @@ The dots are a perfect sender. Each boundary sits between two dots, so uneven ti
 
 The **CW Decoder** measures how long the key stays at each level and converts the length to units at its own WPM setting. Each boundary sits between two values a perfect sender produces: 2 units lies between a 1-unit dit and a 3-unit dah, and between a 1-unit gap inside a letter and a 3-unit gap between letters, and 5 units lies between 3 and 7. When a space reaches 2 units, the decoder looks up the dots and dashes it has collected and adds the letter to the text, or a # if the pattern is not in the table. A change of level that lasts less than 0.3 unit is noise, and the decoder ignores it.
 
-The windows are wide, so the decoder accepts the uneven timing of a human operator. They also let it copy a sender whose speed differs from its own setting, as long as every mark and space still falls in the right window. Assignment 12 measures how far the speed can drift.
+The windows are wide, so the decoder accepts the uneven timing of a human operator. They also let it copy a sender whose speed differs from its own setting, as long as every mark and space still falls in the right window.
 ::::
 
 ::::{frame} Noise Hides the Carrier
@@ -417,7 +417,7 @@ The figure is a simulation of that waterfall, with the letters "ECE" in place of
 :class: read-only doc-links
 
 - <a class="doc-link" href="../../grc/L12-cw-tx.grc" download>L12-cw-tx.grc</a>: a hard-keyed and a shaped Morse keyer side by side, in time and in frequency. No hardware needed.
-- <a class="doc-link" href="../../grc/L12-cw-link.grc" download>L12-cw-link.grc</a>: the whole CW link, with sliders for the noise, the CW filter, the threshold, the tuning, and both speeds, a waterfall, the envelope, the key, and the audio. Its CW Decoder is empty, and you write it in the assignment. No hardware needed.
+- <a class="doc-link" href="../../grc/L12-cw-link.grc" download>L12-cw-link.grc</a>: the whole CW link, with sliders for the noise, the CW filter, the threshold, the tuning, and both speeds, a waterfall, the envelope, the key, and the audio. Its CW Decoder is empty, and you write it in Assignment 12. No hardware needed.
 - <a class="doc-link" href="../../grc/L12-vor-pluto.grc" download>L12-vor-pluto.grc</a>: an AM receiver for a VOR's Morse identifier, 108 to 118 MHz, with the band, a channel waterfall, and audio. Needs a PlutoSDR; receive only.
 
 Open a `.grc` file from GRC's File menu, or run `gnuradio-companion L12-cw-link.grc` from the radioconda prompt. The Morse Keyer and the CW Decoder are Embedded Python Blocks, saved inside the `.grc` file; double-click one and choose Open in Editor to read its code. The Assignment 12 page has the PlutoSDR version of the link.
@@ -448,18 +448,19 @@ CW keys a carrier on and off, and a dit lasts $1.2/W$ s at $W$ WPM. Shaped edges
 ::::{frame} Preparing for Assignment 12
 :class: read-only doc-links
 
-Part 1 of the Assignment 12 packet, the Prep, prepares you for Assignment 12. It runs the link with the decoder you write in this lesson's assignment, so finish the assignment first. Do Part 1 before class and bring it to class.
+In Assignment 12 you write the CW Decoder, and then use it to copy a line of your own sent through a PlutoSDR. Before you start, run `L12-cw-link.grc` and watch the red trace: it is what your decoder receives. The frame "The Decoder Measures Length" has the rules it follows.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L12_CW_blank.pdf" target="_blank" rel="noopener">Assignment 12 packet (PDF)</a>
+- <a class="doc-link" href="../L12-lab-cw/index.html">Assignment 12</a>: the job, what to turn in, and hints.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L12_CW_blank.pdf" target="_blank" rel="noopener">Assignment 12 brief (PDF)</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- Assignment 12 keys your initials by hand, sweeps the noise, and sends CW through a PlutoSDR.
+- In Assignment 12 you build the decoder, and copy a line sent through a PlutoSDR.
 - Lesson 13 decodes DTMF, a signal made of two tones at once.
 :::
 
-Assignment 12 is the hands-on version of this lesson. You build a keyer from standard blocks on an empty canvas and see its key clicks, measure how the noise, the filter width, the decoder's speed, and the tuning limit the link, and then send a message of your own through a PlutoSDR and a cable and decode it.
+In class we built the sender and followed the signal as far as the key. In Assignment 12 you finish the link: you write the decoder, check it in the simulated link, and then send a line of your own through a PlutoSDR and a cable and read it back.
 
 Lesson 13 turns to DTMF, the tones a telephone keypad sends. Each key sends two tones at once, so where today's receiver asked whether one tone was present, the DTMF receiver asks which two of eight tones are present.
 ::::

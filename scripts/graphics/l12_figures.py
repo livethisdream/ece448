@@ -19,6 +19,9 @@
   L12-vor-waterfall  : a VOR's channel, simulated: an AM carrier with "ECE"
                        keyed as a 1020 Hz tone, so each mark is a dash 1020 Hz
                        either side of the carrier.
+  L12-lab-job        : Assignment 12's job: a line goes through the keyer, the
+                       PlutoSDR, a cable, and the receiver to the cadet's own
+                       decoder, in purple.
 
 Color, the same in every figure: navy is the signal; a dah is purple and a
 dit teal, as in L11; in the receiver figures purple is what the step points at
@@ -53,7 +56,7 @@ import numpy as np
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
-from matplotlib.patches import Rectangle  # noqa: E402
+from matplotlib.patches import FancyBboxPatch, Rectangle  # noqa: E402
 
 from svg_font_stack import apply_font_stack  # noqa: E402
 
@@ -278,8 +281,25 @@ def vor_waterfall():
     write("L12-vor-waterfall", fig)
 
 
+def lab_job():
+    fig, ax = plt.subplots(figsize=(11.0, 5.4))
+    ax.set_xlim(0, 15.4); ax.set_ylim(0.2, 7.8); ax.axis("off")
+    arrow = dict(arrowstyle="-|>,head_width=0.35,head_length=0.6", color=GRAY, lw=2, shrinkA=0, shrinkB=0)
+    for x, y, s, col in ((0.2, 5.2, "your line", NAVY), (5.6, 5.2, "Morse\nKeyer", NAVY), (11.0, 5.2, "PlutoSDR\nTX", NAVY),
+                         (11.0, 0.8, "PlutoSDR\nRX", NAVY), (5.6, 0.8, "receiver", NAVY), (0.2, 0.8, "your\ndecoder", PURPLE)):
+        ax.add_patch(FancyBboxPatch((x, y), 4.2, 2.0, boxstyle="round,pad=0,rounding_size=0.25", fc=TINT, ec=col, lw=2.2))
+        ax.text(x + 2.1, y + 1.0, s, ha="center", va="center", color=INK, fontsize=22, linespacing=1.25)
+    for a, b in (((4.4, 6.2), (5.56, 6.2)), ((9.8, 6.2), (10.96, 6.2)), ((11.0, 1.8), (9.84, 1.8)), ((5.6, 1.8), (4.44, 1.8))):
+        ax.annotate("", xy=b, xytext=a, arrowprops=arrow)
+    ax.annotate("", xy=(2.3, 5.16), xytext=(2.3, 2.8), arrowprops={**arrow, "ls": (0, (4, 3))})
+    ax.text(2.6, 4.0, "the same?", ha="left", va="center", color=INK, fontsize=21)
+    ax.plot([13.1, 13.1], [2.8, 5.2], color=INK, lw=5, solid_capstyle="butt")
+    ax.text(12.8, 4.0, "cable, 915 MHz", ha="right", va="center", color=INK, fontsize=21)
+    write("L12-lab-job", fig)
+
+
 if __name__ == "__main__":
-    for f in (key_carrier, paris_timing, product_detector, threshold, decoder_windows, vor_waterfall):
+    for f in (key_carrier, paris_timing, product_detector, threshold, decoder_windows, vor_waterfall, lab_job):
         f()
     for bw, nz in ((200, 1), (200, 6), (1000, 6), (50, 6)):   # the space and mark levels the page quotes
         e, u = envelope(nz, bw)
