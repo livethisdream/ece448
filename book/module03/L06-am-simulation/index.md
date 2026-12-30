@@ -500,10 +500,10 @@ The deck's opening sampling and data-type demos are in Lesson 5.
 | SSB | $\mathrm{Re}\{z(t)\ e^{\pm j2\pi f_c t}\}$ | one sideband, $W$ | product detector at $f_c$ | $\Delta f$ shifts the audio |
 ::::
 
-::::{frame} Preparing for Assignment 6B
+::::{frame} Preparing for Assignment 6
 :class: read-only doc-links
 
-Part 1 of the Assignment 6B packet is your predictions, made before class for Assignment 6B's own message. A step of Assignment 6B checks each one:
+Part 1 of the Assignment 6 packet is your predictions, made before class for Assignment 6's own message. A step of Assignment 6 checks each one:
 
 | Part 1 prediction | Method on this page | Checked in |
 | :-- | :-- | :-- |
@@ -512,73 +512,19 @@ Part 1 of the Assignment 6B packet is your predictions, made before class for As
 | Table A: the lines of LSB | "SSB Sends One Sideband" | Step 16 |
 | Table B: the coherent receiver's peak at an LO phase error | "Phase Error Shrinks the Output" | Step 13 |
 
-Bring headphones: every receiver in Assignment 6B plays through the Audio Sink.
+Bring headphones: every receiver in Assignment 6 plays through the Audio Sink.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L06_AMSimulation_blank.pdf" target="_blank" rel="noopener">Assignment 6B packet (PDF)</a>
-- <a class="doc-link" href="../L06-lab-am-simulation/index.html">Assignment 6B page</a>
-::::
-
-::::{frame} Assignment 6A: Voice on a Carrier
-:::{present}
-<img src="../../viz/img/L06-grc-voice.png"
-     alt="Two pieces of the GRC canvas. In class: Signal Sources at 1 and 2.5 kHz into an Add, then the Multiply Const that applies m. In your copy: a Wav File Source set to voice.wav, with Repeat on, into a Decimating FIR Filter that uses lpf_taps, then the same Multiply Const"
-     style="max-width: 560px; width: 100%; object-fit: contain; display: block; margin: 0 auto;">
-:::
-:::{step} Record a few seconds of your voice. Export it as a mono WAV at 48 kHz, with its peak at 1.
-:::
-:::{step} In your copy of <a href="../../grc/L06-dsb-am.grc" download>L06-dsb-am.grc</a>, replace the two tones with a **Wav File Source** and a low-pass filter.
-:::
-:::{step} Run it at $m = 0.5$ and listen to yourself through the envelope detector.
-:::
-:::{step} Raise $m$ past 1. Listen, and watch the time plots and the spectrum.
-:::
-:::{takeaway}
-Upload your `.grc` to the autograder, then answer two questions about what you heard and saw.
-:::
-
-This assignment replaces the two-tone message in the class flowgraph with your own voice. It needs your laptop, a microphone, and headphones, and no radio.
-
-**Record your voice.** <a href="https://www.audacityteam.org/download/" target="_blank" rel="noopener">Audacity</a> is free, runs on Windows, macOS, and Linux, and needs no account.
-
-1. Record five to ten seconds of speech, then stop. Leave a short pause at the end, because the recording will repeat.
-2. Select all of it and choose Effect, then Normalize (newer versions list it under Volume and Compression). Check "Remove DC offset", set the peak amplitude to 0 dB, and apply. A peak of 0 dB is a sample value of 1, so $x(t)$ stays between $-1$ and 1, as the equation needs.
-3. Choose File, then Export Audio, and save it to your computer as `voice.wav`: format WAV, mono, 48000 Hz, signed 16-bit PCM. In versions before 3.4, set the Project Rate at the bottom of the window to 48000 before you export.
-
-The rate matters. The Wav File Source does not convert the file's sample rate, so a 44.1 kHz file plays fast and high in a 48 kHz flowgraph.
-
-**Change the flowgraph.** Open `L06-dsb-am.grc` and use File, Save As to make your own copy.
-
-4. Delete the 1 kHz and 2.5 kHz Signal Sources and the Add block. Keep the 10 kHz Signal Source, which is the carrier.
-5. Add a **Wav File Source**, from Audio in the block library. Set File to your `voice.wav`, Repeat to Yes, and N Channels to 1.
-6. Add a **Decimating FIR Filter**, from Filters, with Type Float->Float (Real Taps), Decimation 1, and Taps `lpf_taps`. Connect the Wav File Source to it, and connect it to the Multiply Const that applies $m$. Speech has energy well above 3 kHz, and the receiver's filter stops there, so we limit the message to the same 3 kHz before we send it.
-7. In the **Modulation index m** QT GUI Range, set Stop to 3. A voice reaches its peak only for a moment, so it takes more than the class slider's 1.5 to hear the change.
-8. In both QT GUI Time Sinks, set Number of Points to 4800, which shows 100 ms at a time, and set Y min to $-4$ and Y max to 4.
-9. In the DC Blocker, set Length to 256. At 32 it also weakens everything below about 500 Hz, which the class tones did not need and your voice does.
-
-Do not add a Throttle, because the Audio Sink still sets the pace. Leave the IDs of the class blocks as they are, because the autograder turns the slider `m` by name. If you hear nothing, check the volume slider and the file's path.
-
-**Run it.**
-
-10. Put on headphones, start with the volume low, and run it at $m = 0.5$. The two traces on the "Detector output against the envelope" plot should lie on top of each other. Take one screenshot of the window while you are speaking in the recording.
-11. Raise $m$ slowly past 1, up to 3, and listen at each setting. Take a second screenshot at a setting where the two traces come apart. To hold a plot still, click it with the middle mouse button and choose Stop, or take a few screenshots and keep the best one.
-
-The assignment is two submissions on Gradescope, each graded 1 or 0:
-
-1. **Build.** Save the flowgraph and upload the `.grc` file, without your recording. An autograder compiles it, plays a test recording through your Wav File Source, turns the $m$ slider, and tells you what it measured. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
-2. **Explain.** Answer each question in a few sentences, with what you heard and your two screenshots as evidence, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
-   - Would you choose AM for a battery-powered radio? What would you give up either way?
-   - You raise $m$ to make the received audio louder. How would you decide where to stop for your voice, and would you stop at the same setting for a steady tone? Explain from what the envelope detector does.
-
-**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraph and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L06_AMSimulation_blank.pdf" target="_blank" rel="noopener">Assignment 6 packet (PDF)</a>
+- <a class="doc-link" href="../L06-lab-am-simulation/index.html">Assignment 6 page</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- Assignment 6B builds DSB-AM from an empty canvas and measures DSB-SC and SSB.
+- Assignment 6 builds DSB-AM from an empty canvas and measures DSB-SC and SSB.
 - Lesson 7 receives real AM and FM with a PlutoSDR.
 :::
 
-Today we built DSB-AM, DSB-SC, and SSB transmitters in GNU Radio, received each one, and compared the output with the message on a time sink and by ear. Assignment 6B is the hands-on version: build the DSB-AM flowgraph yourself, find its overmodulation point with the slider, and then watch and listen to what LO phase and tuning errors do to the DSB-SC and SSB receivers.
+Today we built DSB-AM, DSB-SC, and SSB transmitters in GNU Radio, received each one, and compared the output with the message on a time sink and by ear. Assignment 6 is the hands-on version: build the DSB-AM flowgraph yourself, find its overmodulation point with the slider, and then watch and listen to what LO phase and tuning errors do to the DSB-SC and SSB receivers.
 
 Lesson 7 replaces the simulated transmitter with the air. A PlutoSDR delivers complex samples, the envelope detector becomes a Complex to Mag block, and we receive an aircraft band AM station, then a broadcast FM station with its RDS data.
 ::::

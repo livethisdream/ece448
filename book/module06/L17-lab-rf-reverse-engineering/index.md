@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# Assignment 17B — RF Reverse Engineering
+# Assignment 17 — RF Reverse Engineering
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Build the transmitter that speaks our fan's language, and put it on the air.
 
-Module 6: Waveform Applications & RF Reverse Engineering · Assignment 17B
+Module 6: Waveform Applications & RF Reverse Engineering · Assignment 17
 ::::
 
 ::::{frame} Learning Objectives
@@ -108,7 +108,7 @@ The remote's frequency is an FCC Part 15 frequency, not an ISM band. You may sen
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, and write the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">Assignment 17B brief (PDF)</a>: this page on one sheet.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">Assignment 17 brief (PDF)</a>: this page on one sheet.
 - <a class="doc-link" href="../../grc/L17-sigmf-view.grc" download>L17-sigmf-view.grc</a> and <a class="doc-link" href="../../grc/L17-chips.grc" download>L17-chips.grc</a>: the viewer and the Chip Reader from the lesson, to check your signal.
 - <a class="doc-link" href="../../grc/L17-fan-tx-pluto.grc" download>L17-fan-tx-pluto.grc</a> and <a class="doc-link" href="../../grc/L17-capture.grc" download>L17-capture.grc</a>: the lesson's transmitter, for its attenuation slider, and the recorder.
 ::::

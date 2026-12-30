@@ -40,7 +40,7 @@ Out-of-tree modules and custom Python blocks, then the midterm: a fox hunt for a
     <p>Package a GNU Radio out-of-tree module and write your own Python block. Objectives 5.1, 5.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="L11-lab-custom-block/index.html">
-    <span class="mt-kind">Assignment 11B</span>
+    <span class="mt-kind">Assignment 11</span>
     <h2>Custom Block</h2>
     <p>Write a custom block and use it in a working flowgraph. Objectives 5.1, 5.2.</p>
   </a>

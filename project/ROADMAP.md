@@ -284,11 +284,14 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     keeps the shape and the macros but not the measurement focus.
   - **Everything is an assignment** (Neil, 2026-12-30: "Labs and assignments
     are kind of the same thing for this class"; "Let's just call everything an
-    assignment"). A cadet never reads "lab". Names: Assignment 12A in the
-    lesson and Assignment 12B for the former lab; one number alone when a
-    lesson has one; the L18-L19 lab is Assignment 19B. Each counts once in the
-    25%, and an A earns its 1 when both Build and Explain do. File names and
-    URLs keep "lab".
+    assignment"). A cadet never reads "lab". **One assignment per lesson, with the
+    lesson's number** (Neil, 2026-12-30, on 19A and 19B: "Feels like we just
+    miscounted. Let's do it right"). L2-L20 have one each, and there are no
+    letters. Where a lesson had both, the one that builds or recovers the whole
+    signal stayed; the smaller one came off. **An assignment is about the
+    signal, never a niche detail of it** (Neil, same day: "focusing on niche
+    aspects of those signals, which isn't the intent of the course"). Each
+    counts once in the 25%. File names and URLs keep "lab".
   - **Structure comes off in stages** (Neil, 2026-12-30: the L17 Lab was
     "overstructured. In the past, I said 'here's a capture, sort out the
     protocol, create an encoder/decoder, turn on the light (maybe as a bonus).

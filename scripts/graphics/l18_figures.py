@@ -12,13 +12,11 @@
   L18-me-*      : what the 56-bit ME field holds in an identification, a
                   position, and a velocity message
   L18-threshold : the Framer threshold between the noise floor and the pulses
-  L18-character : the start of the example's ME field, read as a type code and
-                  6-bit characters
 
 Color: navy is the signal. In L18-ppm a bit that is 1 is purple and a bit that
 is 0 teal, as in L17. In L18-frame the aircraft's address is purple and the ME
-field teal. In L18-me-* and L18-character the type code is purple; in
-L18-character the characters are teal. In L18-threshold the threshold is purple.
+field teal. In L18-me-* the type code is purple.
+In L18-threshold the threshold is purple.
 
 The GNU Radio screenshots are not generated here; they keep GNU Radio's own
 colors. L18-run, L18-run-noise, and L18-one-message are cut from L18-adsb-rx.png
@@ -197,31 +195,9 @@ def threshold():
     write("L18-threshold", fig)
 
 
-def character():
-    bits = "".join(f"{int(c, 16):04b}" for c in EXAMPLE[8:14])
-    fig, ax = plt.subplots(figsize=(13.4, 3.7)); ax.axis("off")
-    for k, c in enumerate(EXAMPLE[8:14]):
-        ax.text(4 * k + 2, 2.62, c, ha="center", va="center", color=GRAY, fontsize=24)
-        ax.plot([4 * k + 0.3, 4 * k + 3.7], [2.28, 2.28], color=RULE, lw=2)
-    groups = [(0, 5, PURPLE, "type code"), (5, 8, GRAY, "category")] + [(8 + 6 * k, 14 + 6 * k, TEAL, None) for k in range(2)]
-    for a, b, col, name in groups:
-        v = int(bits[a:b], 2)
-        for i in range(a, b):
-            ax.text(i + 0.5, 1.85, bits[i], ha="center", va="center", color=col, fontsize=25)
-        ax.plot([a + 0.15, b - 0.15], [1.45, 1.45], color=col, lw=3)
-        ax.text((a + b) / 2, 1.02, f"{v}" if name else f"{v} \u2192 {CHARS[v]}", ha="center", va="center", color=col, fontsize=25)
-        ax.text((a + b) / 2, 0.45, name or ("first character" if a == 8 else "second character"), ha="center", va="center", color=col, fontsize=18)
-    for i in range(20, 24):
-        ax.text(i + 0.5, 1.85, bits[i], ha="center", va="center", color=GRAY, fontsize=25)
-    ax.text(22, 1.02, "and so on", ha="center", va="center", color=GRAY, fontsize=18)
-    ax.set_xlim(0, 24); ax.set_ylim(0.2, 2.95)
-    write("L18-character", fig)
-
-
 if __name__ == "__main__":
     modes()
     ppm()
     frame()
     me_fields()
     threshold()
-    character()

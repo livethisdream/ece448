@@ -41,7 +41,7 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
 </ol>
 ::::
 
-::::{frame} In This Module (1 of 5)
+::::{frame} In This Module (1 of 6)
 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L12-cw/index.html">
@@ -50,7 +50,7 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
     <p>Send and decode Morse code in GNU Radio. Objective 6.1.</p>
   </a>
   <a class="mt-card mt-lesson" href="L12-lab-cw/index.html">
-    <span class="mt-kind">Assignment 12B</span>
+    <span class="mt-kind">Assignment 12</span>
     <h2>CW</h2>
     <p>Transmit, receive, and decode CW. Objective 6.1.</p>
   </a>
@@ -62,11 +62,11 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
 </div>
 ::::
 
-::::{frame} In This Module (2 of 5)
+::::{frame} In This Module (2 of 6)
 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L13-lab-dtmf/index.html">
-    <span class="mt-kind">Assignment 13B</span>
+    <span class="mt-kind">Assignment 13</span>
     <h2>DTMF</h2>
     <p>Decode DTMF tones from a capture. Objective 6.2.</p>
   </a>
@@ -76,14 +76,14 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
     <p>How HD Radio hides OFDM sidebands beside an FM station, and how to demodulate them. Objective 6.3.</p>
   </a>
   <a class="mt-card mt-lesson" href="L14-lab-hd-radio/index.html">
-    <span class="mt-kind">Assignment 14B</span>
+    <span class="mt-kind">Assignment 14</span>
     <h2>HD Radio</h2>
     <p>Find and demodulate an HD Radio signal. Objective 6.3.</p>
   </a>
 </div>
 ::::
 
-::::{frame} In This Module (3 of 5)
+::::{frame} In This Module (3 of 6)
 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L15-mpsk/index.html">
@@ -92,7 +92,7 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
     <p>BPSK, QPSK, and 8PSK in GNU Radio, with carrier and symbol-timing recovery. Objective 6.4.</p>
   </a>
   <a class="mt-card mt-lesson" href="L15-lab-mpsk/index.html">
-    <span class="mt-kind">Assignment 15B</span>
+    <span class="mt-kind">Assignment 15</span>
     <h2>mPSK</h2>
     <p>Build an mPSK modem and close the loop on carrier and timing. Objective 6.4.</p>
   </a>
@@ -104,11 +104,11 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
 </div>
 ::::
 
-::::{frame} In This Module (4 of 5)
+::::{frame} In This Module (4 of 6)
 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L16-lab-fhss/index.html">
-    <span class="mt-kind">Assignment 16B</span>
+    <span class="mt-kind">Assignment 16</span>
     <h2>Frequency Hopping</h2>
     <p>Hop a transmitter and keep a receiver on it. Objective 6.5.</p>
   </a>
@@ -118,14 +118,14 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
     <p>Take an unknown signal from spectrum to bits with a PlutoSDR and GNU Radio. Objective 6.6.</p>
   </a>
   <a class="mt-card mt-lesson" href="L17-lab-rf-reverse-engineering/index.html">
-    <span class="mt-kind">Assignment 17B</span>
+    <span class="mt-kind">Assignment 17</span>
     <h2>RF Reverse Engineering</h2>
     <p>Build an encoder for the classroom's fan remote and put it on the air. Objective 6.6.</p>
   </a>
 </div>
 ::::
 
-::::{frame} In This Module (5 of 5)
+::::{frame} In This Module (5 of 6)
 
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L18-adsb/index.html">
@@ -133,15 +133,26 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
     <h2>ADS-B</h2>
     <p>Receive and decode aircraft ADS-B messages at 1090 MHz. Objective 6.7.</p>
   </a>
+  <a class="mt-card mt-lesson" href="L18-lab-adsb/index.html">
+    <span class="mt-kind">Assignment 18</span>
+    <h2>Track Aircraft</h2>
+    <p>Build an ADS-B receiver on the PlutoSDR and list the aircraft overhead. Objective 6.7.</p>
+  </a>
   <a class="mt-card mt-lesson" href="L19-ais/index.html">
     <span class="mt-kind">Lesson · L19</span>
     <h2>AIS</h2>
     <p>Receive and decode AIS messages from ships. Objective 6.8.</p>
   </a>
-  <a class="mt-card mt-lesson" href="L18-L19-lab-adsb-ais/index.html">
-    <span class="mt-kind">Assignment 19B</span>
-    <h2>ADS-B and AIS</h2>
-    <p>Decode live ADS-B and a simulated AIS recording. Objectives 6.7, 6.8.</p>
+</div>
+::::
+
+::::{frame} In This Module (6 of 6)
+
+<div class="module-toc">
+  <a class="mt-card mt-lesson" href="L19-lab-ais/index.html">
+    <span class="mt-kind">Assignment 19</span>
+    <h2>Find the Ships</h2>
+    <p>Build an AIS receiver for a new recording and list the ships in it. Objective 6.8.</p>
   </a>
 </div>
 ::::

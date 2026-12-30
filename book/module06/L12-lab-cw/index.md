@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# Assignment 12B — CW
+# Assignment 12 — CW
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Key your initials by hand, find where noise, filter width, speed, and tuning stop the decoder, and send CW through a PlutoSDR.
 
-Module 6: Waveform Applications & RF Reverse Engineering · Assignment 12B
+Module 6: Waveform Applications & RF Reverse Engineering · Assignment 12
 ::::
 
 ::::{frame} Learning Objectives
@@ -30,7 +30,7 @@ Module 6: Waveform Applications & RF Reverse Engineering · Assignment 12B
 - **Writeup:** explain the threshold, the filter width, and the speed limits.
 :::
 
-Lesson 12 keyed, received, and decoded CW in one flowgraph. Today you first build a keyer yourself from standard blocks and see its key clicks, then measure where the simulated link stops decoding, and then run the same link on a PlutoSDR. The packet has three parts, and you turn it in once, complete, before Lesson 13. **Part 1, the Prep**, is on your own before the period: run your `L12-cw-link.grc`, with the decoder you wrote for Assignment 12A, watch what the noise slider does, and work out the timing and settings Part 2 uses. **Part 2** is your own measurements in class. **Part 3, the Writeup**, explains them.
+Lesson 12 keyed, received, and decoded CW in one flowgraph. Today you first build a keyer yourself from standard blocks and see its key clicks, then measure where the simulated link stops decoding, and then run the same link on a PlutoSDR. The packet has three parts, and you turn it in once, complete, before Lesson 13. **Part 1, the Prep**, is on your own before the period: run your `L12-cw-link.grc`, with the decoder you wrote for Assignment 12, watch what the noise slider does, and work out the timing and settings Part 2 uses. **Part 2** is your own measurements in class. **Part 3, the Writeup**, explains them.
 
 Questions 1 to 5 run on your laptop and transmit nothing. Question 6 transmits at 915 MHz, into a cable unless I say otherwise, as the PlutoSDR frame below describes.
 ::::
@@ -42,7 +42,7 @@ Questions 1 to 5 run on your laptop and transmit nothing. Question 6 transmits a
 - Turn up the noise and watch the envelope and the text; find the decoder's windows in ms.
 :::
 
-Do the Prep before you arrive. Question 1 checks that your link flowgraph, with the decoder you wrote for Assignment 12A, runs and decodes on your laptop: if GRC reports an error, the L5 lesson page lists the install checks, and EI before class is the place to fix it. If your decoder doesn't work by class, ask me for one.
+Do the Prep before you arrive. Question 1 checks that your link flowgraph, with the decoder you wrote for Assignment 12, runs and decodes on your laptop: if GRC reports an error, the L5 lesson page lists the install checks, and EI before class is the place to fix it. If your decoder doesn't work by class, ask me for one.
 
 Question 2 is the arithmetic and watching the bench builds on: the dit, dah, and gap lengths at 13 WPM; your initials in Morse code, written as one 0 or 1 per unit, which is the list you type into your keyer in Question 3; what you see on the envelope plot and in the Received label as you raise the noise slider; the decoder's 2-unit and 5-unit boundaries in milliseconds at 20 WPM; and how far you can mistune the receiver before the tone leaves a 200 Hz filter.
 ::::
@@ -158,8 +158,8 @@ The Writeup is Question 7, in three parts. Part (a) describes what rising noise 
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L12_CW_blank.pdf" target="_blank" rel="noopener">Assignment 12B packet (PDF)</a>
-- <a class="doc-link" href="../../grc/L12-cw-link.grc" download>L12-cw-link.grc</a>: the whole CW link with sliders for the noise, filter, threshold, tuning, and both speeds, and an empty CW Decoder. Use your own copy, with the decoder you wrote for Assignment 12A. No hardware needed.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L12_CW_blank.pdf" target="_blank" rel="noopener">Assignment 12 packet (PDF)</a>
+- <a class="doc-link" href="../../grc/L12-cw-link.grc" download>L12-cw-link.grc</a>: the whole CW link with sliders for the noise, filter, threshold, tuning, and both speeds, and an empty CW Decoder. Use your own copy, with the decoder you wrote for Assignment 12. No hardware needed.
 - <a class="doc-link" href="../../grc/L12-cw-pluto.grc" download>L12-cw-pluto.grc</a>: the link on one PlutoSDR, transmitting at 915 MHz into a cable from its TX port to its RX port. Paste your decoder into its empty CW Decoder block. Needs a PlutoSDR.
 
 Tutorials this assignment follows:

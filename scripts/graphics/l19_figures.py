@@ -14,13 +14,12 @@
   L19-nmea       : the parts of one !AIVDM sentence.
   L19-fields     : the 168 bits of ECE TRAINER's position report.
   L19-cable      : two PlutoSDRs, a cable, and the receiver flowgraph.
-  L19-two-branches : the blocks of Assignment 19A.
 
 Color: navy and blue are the signal. A flag is purple and a stuffed 0 teal in
 L19-burst, -stuff, and -decode, as in viz/ais-bits.html. In L19-slots purple is
 one ship; in L19-tune the ships are purple and the Pluto's own spike teal; in
 L19-nmea and -fields the message ID is purple and the MMSI teal; in L19-cable
-purple transmits and teal receives; in L19-two-branches purple is new.
+purple transmits and teal receives.
 
 The GNU Radio screenshots are not generated here. L19-ais-rx, L19-ais-burst,
 and L19-ais-noise-* are L19-ais-rx.grc's own plots and labels under Xvfb at twice
@@ -297,21 +296,6 @@ def cable():
     write("L19-cable", fig)
 
 
-def two_branches():
-    fig, ax = plt.subplots(figsize=(6.2, 5.8)); ax.set_xlim(0, 10); ax.set_ylim(0, 9.4); ax.axis("off")
-    box(ax, 2.6, 7.9, 4.8, 1.2, "AIS Frames", NAVY)
-    box(ax, 0.1, 5.0, 4.5, 1.6, "Interpolating\nFIR Filter", NAVY)
-    box(ax, 0.1, 2.7, 4.5, 1.2, "Frequency Mod", NAVY)
-    box(ax, 5.4, 5.0, 4.5, 1.6, "Repeat", PURPLE)
-    box(ax, 5.4, 2.7, 4.5, 1.2, "Frequency Mod", PURPLE)
-    box(ax, 1.3, 0.2, 7.4, 1.2, "QT GUI Frequency Sink", PURPLE)
-    for x0, x1, c in ((4.0, 2.35, NAVY), (6.0, 7.65, PURPLE)):
-        arrow(ax, (x0, 7.88), (x1, 6.64), c)
-        arrow(ax, (x1, 4.98), (x1, 3.94), c)
-        arrow(ax, (x1, 2.68), (x1, 1.44), PURPLE)
-    write("L19-two-branches", fig)
-
-
 if __name__ == "__main__":
-    for f in (slots, tune, burst, stuff, nrzi_fig, gmsk, decode, nmea, fields, cable, two_branches):
+    for f in (slots, tune, burst, stuff, nrzi_fig, gmsk, decode, nmea, fields, cable):
         f()

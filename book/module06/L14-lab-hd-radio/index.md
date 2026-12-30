@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# Assignment 14B — HD Radio
+# Assignment 14 — HD Radio
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Build a sideband power meter, identify a station's configuration from a capture, and measure a live station on the PlutoSDR.
 
-Module 6: Waveform Applications & RF Reverse Engineering · Assignment 14B
+Module 6: Waveform Applications & RF Reverse Engineering · Assignment 14
 ::::
 
 ::::{frame} Learning Objectives
@@ -133,7 +133,7 @@ The Writeup is three questions. The first compares the live station with the les
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L14_HDRadio_blank.pdf" target="_blank" rel="noopener">Assignment 14B packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L14_HDRadio_blank.pdf" target="_blank" rel="noopener">Assignment 14 packet (PDF)</a>
 - `L14-lab-capture.sigmf-data` and `L14-lab-capture.sigmf-meta`, the assignment's simulated capture for Question 4: I post them here before class.
 - The Lesson 14 page has `L14-hd-test-tx.grc`, which writes the lesson's test file, and `L14-hd-find.grc`, to check your meter against after Question 3.
 - gr-hdradio, for the optional Question 6, is at <a href="https://github.com/livethisdream/gr-hdradio" target="_blank" rel="noopener">github.com/livethisdream/gr-hdradio</a>; its README covers installing it and nrsc5.

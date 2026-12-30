@@ -40,7 +40,7 @@ FSK and PAM from the flowgraph up: pulse shaping, matched filtering, and timing 
     <p>An FSK transmitter and receiver in GNU Radio. Objective 4.1.</p>
   </a>
   <a class="mt-card mt-lesson" href="L08-lab-fsk/index.html">
-    <span class="mt-kind">Assignment 8B</span>
+    <span class="mt-kind">Assignment 8</span>
     <h2>FSK</h2>
     <p>Send and receive data over an FSK link. Objective 4.1.</p>
   </a>
@@ -61,7 +61,7 @@ FSK and PAM from the flowgraph up: pulse shaping, matched filtering, and timing 
     <p>A PAM link that carries ASCII text end to end. Objective 4.4.</p>
   </a>
   <a class="mt-card mt-lesson" href="L10-lab-pam-link/index.html">
-    <span class="mt-kind">Assignment 10B</span>
+    <span class="mt-kind">Assignment 10</span>
     <h2>PAM Link</h2>
     <p>Send ASCII text over a PAM link, end to end. Objective 4.4.</p>
   </a>

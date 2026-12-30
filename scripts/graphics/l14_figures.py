@@ -23,8 +23,6 @@
                     Drawn to scale for fft_len 4096 and cp_len 224.
   L14-channel     : the channel's phase across one partition, the two reference
                     measurements, and the straight line between them. Schematic.
-  L14-one-column  : the assignment: one FFT a row, the item kept from each one,
-                    and each kept point compared with the one before it.
   L14-partition   : the same as L14-channel, with the partition's subcarriers above it, for the
                     reading text.
 
@@ -263,24 +261,6 @@ def partition():
     write("L14-partition", fig)
 
 
-def one_column():
-    fig, ax = plt.subplots(figsize=(6.2, 4.3)); ax.axis("off")
-    cols, rows, pick = 11, 5, 7
-    for i in range(rows):
-        y = rows - 1 - i
-        for c in range(cols):
-            on = c == pick
-            ax.add_patch(Rectangle((c, y + 0.12), 0.9, 0.62, fc=PURPLE if on else TINT, ec=PURPLE if on else RULE, lw=1))
-        ax.text(-0.25, y + 0.43, "symbol n" if i == 0 else f"n + {i}", ha="right", va="center", color=INK, fontsize=14)
-        if i:   # each kept point against the one before it
-            ax.annotate("", xy=(pick + 0.98, y + 0.5), xytext=(pick + 0.98, y + 1.4), zorder=5,
-                        arrowprops=dict(arrowstyle="<->", color=TEAL, lw=2.2, connectionstyle="arc3,rad=-0.55", shrinkA=0, shrinkB=0))
-    ax.text(pick + 0.45, rows + 0.02, "item 2048 + k", ha="center", va="bottom", color=PURPLE, fontsize=15)
-    ax.text(0, -0.1, "one row: the FFT's 4096 points for one symbol", ha="left", va="top", color=INK, fontsize=14)
-    ax.set_xlim(-2.6, cols + 0.2); ax.set_ylim(-0.75, rows + 0.6)
-    write("L14-one-column", fig)
-
-
 def slide_shots(raw: Path):
     """The 2x shots the slides use: trim the margins, stamp the simulated ones."""
     from PIL import Image, ImageChops, ImageDraw, ImageFont
@@ -418,7 +398,7 @@ def demod_shots(raw: Path):
 
 
 if __name__ == "__main__":
-    for draw in (hybrid, subcarriers, symbol, prefix, channel, partition, one_column):
+    for draw in (hybrid, subcarriers, symbol, prefix, channel, partition):
         draw()
     if len(sys.argv) > 1:
         raw = Path(sys.argv[1])

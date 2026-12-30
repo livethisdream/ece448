@@ -268,7 +268,7 @@ The classic setting is a length of 205 at 8 kHz. One block then lasts $205/8000 
 
 Each Goertzel bin is a band-pass filter read once per block. The figure plots the four row bins, with the 697 Hz bin in full and the main lobes of the other three. Each peaks at its own tone, and its main lobe is 78 Hz wide from null to null, so a neighboring row tone, 73 to 89 Hz away, falls past the null. Each neighboring tone, a dashed line, lands far down the other bins' curves, at least 19 dB, so the correct bin always measures the most energy.
 
-A longer block narrows the bins but needs a longer tone. A shorter block responds faster, so it accepts shorter bursts, and its wider bins accept tones farther off frequency. Assignment 13B changes the block length and watches both.
+A longer block narrows the bins but needs a longer tone. A shorter block responds faster, so it accepts shorter bursts, and its wider bins accept tones farther off frequency. Assignment 13 changes the block length and watches both.
 ::::
 
 ::::{frame} Goertzel Blocks Find the Digit
@@ -379,7 +379,7 @@ Lower the SNR and watch the spectrum fill with noise. Every number arrives down 
 
 On the air, radios send DTMF over narrowband FM. Amateur repeaters accept DTMF commands, and many handheld radios have a DTMF keypad. `L13-nfm-pluto.grc` receives it: type a channel that carries DTMF, such as a local 2 m repeater's output, into Channel; the course Plutos run in extended-frequency mode, 70 MHz to 6 GHz, so the 2 m band is in range. The PlutoSDR tunes 200 kHz below the channel at 1.536 MS/s, with its gain in slow-attack automatic mode, and a Frequency Xlating FIR Filter brings the channel to 0 Hz at 48 kHz. GNU Radio's **NBFM Receive** block demodulates it with a 5 kHz deviation setting, the amateur standard, and decimates the audio by 6 to the decoder's 8 kHz. The audio plays on the speaker and feeds the eight Goertzel bins and the DTMF Decoder, in the Wav File Source's place. The band and its waterfall help you find the channel, 200 kHz right of center. The flowgraph is compiled but not yet run on a live channel. The figure leaves out the Goertzel bins, the plots, and the variables.
 
-Nothing in this lesson transmits, and decoding is receive-only. In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. Assignment 13B uses a real acoustic signal instead: `L13-dtmf-mic.grc` decodes a phone's keypad tones from the laptop's microphone. It is compiled only and not yet tested with a real microphone.
+Nothing in this lesson transmits, and decoding is receive-only. In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. Assignment 13 uses a real acoustic signal instead: `L13-dtmf-mic.grc` decodes a phone's keypad tones from the laptop's microphone. It is compiled only and not yet tested with a real microphone.
 ::::
 
 ::::{frame} Downloads
@@ -419,66 +419,22 @@ Each DTMF key is one row tone plus one column tone. Goertzel blocks of length 20
 | Decoder | share, 6 dB winner, twist, three blocks | digits start to drop near 1 dB SNR |
 ::::
 
-::::{frame} Preparing for Assignment 13B
+::::{frame} Preparing for Assignment 13
 :class: read-only doc-links
 
-Part 1 of the Assignment 13B packet, the Prep, prepares you for Assignment 13B. Do it before class and bring it to class.
+Part 1 of the Assignment 13 packet, the Prep, prepares you for Assignment 13. Do it before class and bring it to class.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L13_DTMF_blank.pdf" target="_blank" rel="noopener">Assignment 13B packet (PDF)</a>
-- <a class="doc-link" href="../L13-lab-dtmf/index.html">Assignment 13B page</a>
-::::
-
-::::{frame} Assignment 13A: Open with a Code
-:::{present}
-<img src="../../viz/img/L13-lock-opens.png"
-     alt="The finished assignment running: the Number box and the Digits label both read 1776, and a time sink named Lock steps from 0 to 1 and stays there"
-     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;">
-:::
-:::{step} Choose two numbers for <a href="../../grc/L13-dtmf-link.grc" download>L13-dtmf-link.grc</a>: one that opens a lock, and one that closes it.
-:::
-:::{step} Change the DTMF Decoder block so it compares each finished number with your two codes.
-:::
-:::{step} Give the block an output: 1 while the lock is open, and 0 while it is closed.
-:::
-:::{step} Dial both codes, then numbers that are nearly your codes. Only the codes may move the lock.
-:::
-:::{takeaway}
-Upload your `.grc` to the autograder, then answer two questions about your lock.
-:::
-
-A repeater's owner turns it off by radio with a DTMF code, and a gate opens the same way. This assignment adds that last step to the link from class. It needs only your laptop.
-
-1. **Open the flowgraph.** Open `L13-dtmf-link.grc` and use File, Save As to make your own copy. Run it, type a number of your own into Number, press Enter, and watch the Digits label. Then stop it.
-2. **Choose your codes.** Add two Variable blocks with the IDs `open_code` and `close_code`. Give each one a number of your own, 4 to 8 keys long, as text in quotes, such as `'1776'`. Use the digits, `*`, `#`, and capital A to D, and make the two codes different.
-3. **Change the block.** Double-click the DTMF Decoder and press **Open in Editor**. The change is about ten lines, in three places:
-   - In `__init__()`, add two arguments at the end, `open_code=''` and `close_code=''`, and keep both in `self`. Also start a variable in `self` for the state of the lock, closed. The block has no output yet, so change `out_sig=None` to `out_sig=[np.float32]`.
-   - In `finish()`, which runs once, at the pause that ends each number, compare the number with your two codes right after the line that sets `self.shown`. Any other number leaves the lock as it was.
-   - In `work()`, before the `return`, fill `output_items[0]` with the state of the lock.
-
-   Save the file. If GRC marks the block in red, open its properties and read the error.
-4. **Connect the codes.** The block's properties now list Open_Code and Close_Code. Set them to `open_code` and `close_code`, with no quotes, because these are your two variables.
-5. **Show the lock.** Add a QT GUI Time Sink: Type Float, Name `"Lock"`, Number of Points 16000, Y min $-0.5$, and Y max 1.5. Connect the decoder's new output to it. It draws the last 2 s of the lock, below the spectrum.
-6. **Try to fool it.** Leave the SNR at 20 dB. Dial your open code, then your close code, and check that the lock follows within about 5 s. Then dial numbers that are nearly your codes: one with an extra key at the start, one with an extra key at the end, and one with a key missing. None of them should move the lock. Last, open the lock and dial something else, and check that it stays open.
-
-Keep the ID `dtmf_decoder` on the decoder, with the lock as its only output, and keep `number`, `snr_db`, `open_code`, and `close_code` as they are, because the autograder finds them by name. It reads your two codes from the variables and sets `number`, as you do when you type into Number.
-
-The assignment is two submissions on Gradescope, each graded 1 or 0:
-
-1. **Build.** Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, dials numbers, and tells you whether the lock did the right thing after each one. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
-2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
-   - Your lock opens a gate over a radio channel that anyone can receive. Someone with this lesson's receiver is listening the next time you open it. What can they do with what they heard, and would a longer code stop them? Describe one change to your block that would, and say what it makes harder for you.
-   - Noise drops one digit while you dial. Say what your lock does if that digit was in your open code, and if it was in your close code. Name something this lock could control where one of those two is dangerous, and describe a change that makes it safe.
-
-**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraph, write the code, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L13_DTMF_blank.pdf" target="_blank" rel="noopener">Assignment 13 packet (PDF)</a>
+- <a class="doc-link" href="../L13-lab-dtmf/index.html">Assignment 13 page</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- Assignment 13B builds the keypad, decodes a capture, finds the decoder's limits, and decodes a real phone.
+- Assignment 13 builds the keypad, decodes a capture, finds the decoder's limits, and decodes a real phone.
 - Lesson 14 receives HD Radio, a digital signal beside an FM station.
 :::
 
-Today we built a DTMF key from two Signal Sources, captured a number, and decoded it with eight Goertzel bins and four tests. Assignment 13B is the hands-on version of this lesson. You build the keypad from an empty canvas, decode a second capture whose number you do not know, watch where the decoder starts to miss digits as you change the noise, twist, timing, and block length, and decode the keypad tones of a real phone through the laptop's microphone.
+Today we built a DTMF key from two Signal Sources, captured a number, and decoded it with eight Goertzel bins and four tests. Assignment 13 is the hands-on version of this lesson. You build the keypad from an empty canvas, decode a second capture whose number you do not know, watch where the decoder starts to miss digits as you change the noise, twist, timing, and block length, and decode the keypad tones of a real phone through the laptop's microphone.
 
 Lesson 14 moves from audio back to RF with HD Radio, the digital broadcast that sits on either side of many FM stations.
 ::::

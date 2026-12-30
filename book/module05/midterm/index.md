@@ -125,7 +125,7 @@ Lesson 4 showed what happens when a signal is bigger than the ADC's range: the s
 - Each recovered flag is worth points.
 :::
 
-The second part is a set of recordings of unknown signals, which I release with the midterm. Each is a SigMF pair like Assignment 7B's test files: the samples in `.sigmf-data`, and the datatype, sample rate, and center frequency in `.sigmf-meta`. For each recording, find the signal, identify it, demodulate and decode it in GNU Radio, and recover its **flag**, a line of text. Each flag is worth points, and a flag counts only with its writeup. Some signals may be ones Module 6 covers in depth; the lesson pages on this site are yours to read ahead.
+The second part is a set of recordings of unknown signals, which I release with the midterm. Each is a SigMF pair like Assignment 7's test files: the samples in `.sigmf-data`, and the datatype, sample rate, and center frequency in `.sigmf-meta`. For each recording, find the signal, identify it, demodulate and decode it in GNU Radio, and recover its **flag**, a line of text. Each flag is worth points, and a flag counts only with its writeup. Some signals may be ones Module 6 covers in depth; the lesson pages on this site are yours to read ahead.
 ::::
 
 ::::{frame} Find, Demodulate, Decode
@@ -183,7 +183,7 @@ A flag without its writeup does not count. Partial work on an unsolved challenge
 
 - <a class="doc-link" href="../../grc/MT-foxhunt.grc" download>MT-foxhunt.grc</a>: the fox-hunt receiver. It needs a PlutoSDR in extended-frequency mode, so it was compiled under GNU Radio 3.10 but not run here on a radio.
 - I release the CTF recordings when the midterm opens. GRC 3.10 marks the SigMF Source (Minimal) block as deprecated and warns when the flowgraph loads; the warning is harmless.
-- The Assignment 7B page shows how to play a `.sigmf-data` file through a File Source; the SigMF Source (Minimal) does the same, and with either one you type in the sample rate from the `.sigmf-meta`.
+- The Assignment 7 page shows how to play a `.sigmf-data` file through a File Source; the SigMF Source (Minimal) does the same, and with either one you type in the sample rate from the `.sigmf-meta`.
 ::::
 
 ::::{frame} What's Next

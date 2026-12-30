@@ -376,7 +376,6 @@ Anyone may receive ADS-B. Transmitting it is another matter: 1090 MHz carries th
 - <a class="doc-link" href="../../grc/L18-adsb-tx.grc" download>L18-adsb-tx.grc</a>: the ADS-B Out generator. Writes `L18-adsb-sim.sigmf-data` and `.sigmf-meta`, 0.5 s (8 MB) of four simulated aircraft at 2 MS/s, then stops. Run it once. No hardware needed.
 - <a class="doc-link" href="../../grc/L18-adsb-tx-pluto.grc" download>L18-adsb-tx-pluto.grc</a>: the same generator, sent from a PlutoSDR at 915 MHz into a cable, or, if I say so, over the air at 915 MHz at low power. Runs until you stop it. Needs a PlutoSDR.
 - <a class="doc-link" href="../../grc/L18-adsb-rx.grc" download>L18-adsb-rx.grc</a>: the receiver, with the pulse plots, gr-adsb's Framer, Demod, and Decoder, the Aircraft Table, the Added noise and Framer threshold sliders, and a disabled PlutoSDR Source and AGC for live signals. Needs gr-adsb, which radioconda includes.
-- <a class="doc-link" href="../../notebooks/L18-read-a-callsign.ipynb" download>L18-read-a-callsign.ipynb</a>: the notebook for Assignment 18. Needs only Python.
 
 Put the flowgraphs in one folder and run the generator first; GRC runs a flowgraph from its own folder, so the receiver finds the recording there. The ADS-B Out and Aircraft Table blocks are Embedded Python Blocks saved inside the `.grc` files. If GRC marks the ADS-B blocks red, gr-adsb is missing: in the radioconda prompt, `mamba install gnuradio-adsb`, then restart GRC. GRC 3.10 marks the SigMF Source (Minimal) and SigMF Sink (Minimal) blocks as deprecated and shows a warning when the flowgraph loads; the warning is expected and harmless, and both blocks work.
 
@@ -407,65 +406,21 @@ ADS-B sends 112-bit messages on 1090 MHz as pulses: each bit is one 0.5 µs puls
 | Modules | gr-adsb, gr-air-modes | `gnuradio-adsb` in radioconda |
 ::::
 
-::::{frame} Preparing for Assignment 19B
+::::{frame} Preparing for Assignment 19
 :class: read-only doc-links
 
-Part 1 of the Assignment 19B packet, the Prep, prepares you for Assignment 19B. Do it before class and bring it to class.
+Part 1 of the Assignment 19 packet, the Prep, prepares you for Assignment 19. Do it before class and bring it to class.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSBAIS_blank.pdf" target="_blank" rel="noopener">Assignment 19B packet (PDF)</a>
-::::
-
-::::{frame} Assignment 18: Read a Callsign
-:class: figure-first
-
-:::{present}
-<img src="../../viz/img/L18-character.svg"
-     alt="The first six hex digits of the class message's ME field, 202CC3, written as 24 bits and grouped: 00100 is type code 4, 000 is the category, 001011 is 11, which is K, and 001100 is 12, which is L, and so on"
-     style="max-width: 1150px; max-height: 34vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;">
-:::
-:::{step} In class, gr-adsb read the callsigns. In <a href="../../notebooks/L18-read-a-callsign.ipynb" download>the notebook</a>, you write that step.
-:::
-:::{step} Read the <span class="q1">type code</span>. Only 1 to 4 have a callsign.
-:::
-:::{step} Read eight <span class="q2">characters</span>, 6 bits each, and look each one up in the table you are given.
-:::
-:::{step} Return the address and the callsign.
-:::
-:::{takeaway}
-Upload the notebook to the autograder, then answer two questions about what a message proves.
-:::
-
-In class, gr-adsb's Decoder did this for every message the Demod handed it: it checked the parity, read the type code, and turned an identification message into the callsign in our table. In this assignment you write the reading step, one Python function of about 15 lines. You do not need GNU Radio or a PlutoSDR for it, and every message you get has already passed its parity check.
-
-- <a class="doc-link" href="../../notebooks/L18-read-a-callsign.ipynb" download>L18-read-a-callsign.ipynb</a>: open it in your own Jupyter setup. It needs only Python, with nothing to install.
-- <a href="https://colab.research.google.com/github/livethisdream/ece448/blob/main/book/extras/notebooks/L18-read-a-callsign.ipynb" target="_blank" rel="noopener">Open it in Google Colab</a> if your setup is not working. Save a copy there before you close it.
-
-1. **Start from the message as bits.** The function is `read_callsign(message)`, and `message` is 28 hex digits, such as `'8D4840D6202CC371C32CE0576098'`. Its first line is done for you: it turns the message into a string of 112 characters, each `0` or `1`.
-2. **Read the type code.** It is bits 33 to 37, the first five bits of the ME field. If it is not 1, 2, 3, or 4, the message has no callsign, so return `None`.
-3. **Read the address.** It is hex digits 3 to 8 of the message, just as they are written.
-4. **Read the characters.** Skip the three category bits. The next 48 bits are eight characters, 6 bits each. Each 6 bits is a number from 0 to 63, and the table `CHARS` in the notebook turns that number into a letter, a digit, or a space. In the figure, 11 is K and 12 is L.
-5. **Return both.** A short callsign has spaces after it, so take those off. Return two strings, the address in capitals and then the callsign: `return address, callsign`. For the message above, that is `('4840D6', 'KLM1023')`.
-6. **Read the rest.** The notebook has six more messages from three simulated aircraft. Three of them carry a callsign, and the other three should give `None`.
-
-Keep the function's name, `read_callsign`, because the autograder finds it by name.
-
-The assignment is two submissions on Gradescope, each graded 1 or 0:
-
-1. **Build.** Save the notebook and upload the `.ipynb` file. An autograder hands `read_callsign` these messages and others like them, from more aircraft and with other type codes. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
-2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
-   - Your function never checks the parity. Suppose noise flips one bit of an identification message on its way to you. Describe one flip that you would notice in what your function returns, and one that you would not. What does that tell you about where the parity check belongs in the receiver?
-   - A message passes its parity check, and your function returns an address and a callsign. What do you now know about who sent it, and what don't you know? You have only your own Pluto at one window. Describe something you could watch over the next few minutes that would make you trust the message more, or less, and say how someone could still fool you.
-
-**Generative AI: Level 3** (syllabus, Generative AI). Write the code and the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSBAIS_blank.pdf" target="_blank" rel="noopener">Assignment 19 packet (PDF)</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
 - Lesson 19 decodes AIS, the ships' version of ADS-B.
-- Assignment 19B decodes live aircraft and a recording of ships.
+- Assignment 19 decodes live aircraft and a recording of ships.
 :::
 
 Today we built ADS-B messages as pulses, received them as power with a triggered plot, and decoded them with gr-adsb, whose blocks find the preamble, compare chip pairs, and check the parity. Lesson 19 turns to **AIS**, which does the same job for ships on VHF, with FM in place of pulses and a CRC in place of Mode S parity.
 
-Assignment 19B follows Lesson 19. You build an ADS-B receiver on the PlutoSDR yourself with gr-adsb, decode the aircraft overhead and compare them with a public flight tracker, then build an AIS receiver and decode a recording of ships.
+Assignment 19 follows Lesson 19. You build an ADS-B receiver on the PlutoSDR yourself with gr-adsb, decode the aircraft overhead and compare them with a public flight tracker, then build an AIS receiver and decode a recording of ships.
 ::::

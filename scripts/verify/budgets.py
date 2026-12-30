@@ -61,7 +61,7 @@ BEAT_EXCEPTIONS = {
 def beat_budget(lesson):
     """The beat budget for a page directory name such as 'L05-gnu-radio-intro' or 'L05-lab-first-flowgraphs'.
 
-    A lab page (any name with '-lab-', L18-L19-lab-adsb-ais included) gets
+    A lab page (any name with '-lab-', L19-lab-ais included) gets
     LAB_BEATS. None would mean no cap; check_density (copied from ECE 444)
     accepts it, though no 448 page uses it. The longest matching exception key
     wins, so "L05-lab" would outrank "L05".

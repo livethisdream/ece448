@@ -20,7 +20,6 @@
   L07-rds-name    : the eight characters of a station name, two to a group.
   L07-tune-offset : where to put the SDR's center: the DC spike outside the
                     channel filter.
-  L07-assignment  : two stations of one capture (also from --iq), one to each ear.
   L07-big-picture, L07-canvas-air : the L7 Lab's four blocks as a 2x2 grid
                     of the GRC canvases that scripts/graphics/lab_canvas.py
                     takes of the lab's own flowgraphs (L07-canvas-*), and the
@@ -277,29 +276,6 @@ def tune_offset():
     write("L07-tune-offset", fig)
 
 
-def assignment(iq):
-    f, p = psd(iq, 2.4e6, 2048); f = 100 + f / 1e3
-    fig = plt.figure(figsize=(6.4, 5.6)); ax = fig.add_axes([0.12, 0.56, 0.86, 0.42]); b = fig.add_axes([0.12, 0, 0.86, 0.45])
-    ax.plot(f, p, color=NAVY, lw=1.1)
-    for c, col in ((100.3, PURPLE), (99.5, TEAL)):
-        s = np.abs(f - c) < 0.13; ax.plot(f[s], p[s], color=col, lw=1.8)
-        ax.text(c, -13, f"{c}", ha="center", fontsize=15, color=col, fontweight="bold")
-    ax.text(1, 1, "Simulated", transform=ax.transAxes, ha="right", va="top", fontsize=12.5, color=GRAY, style="italic")
-    ax.set_xlim(98.9, 101.1); ax.set_ylim(-66, -5); ax.set_yticks([-60, -40, -20]); ax.set_ylabel("dB"); ax.set_xticks([99, 99.5, 100, 100.5, 101]); ax.set_xticklabels(["99", "99.5", "100", "100.5", "101"])
-    ax.set_xlabel("one capture, frequency (MHz)")
-    b.set_xlim(98.9, 101.1); b.set_ylim(-0.14, 1); b.axis("off")
-    b.add_patch(FancyBboxPatch((99.15, 0.66), 1.55, 0.2, boxstyle="round,pad=0,rounding_size=0.04", fc=TINT, ec=RULE, lw=1.4))
-    b.text(99.925, 0.755, "your flowgraph", ha="center", va="center", fontsize=15, color=INK)
-    for x in (99.5, 100.3):
-        b.add_patch(FancyArrowPatch((x, 1.0), (x, 0.87), arrowstyle="-|>", mutation_scale=16, lw=2, color=NAVY, clip_on=False))
-        b.add_patch(FancyArrowPatch((x, 0.65), (x, 0.5), arrowstyle="-|>", mutation_scale=16, lw=2, color=NAVY))
-        b.add_patch(FancyBboxPatch((x - 0.13, 0.12), 0.26, 0.34, boxstyle="round,pad=0,rounding_size=0.05", fc=TINT, ec=NAVY, lw=2.4))
-        b.text(x, 0.28, "?", ha="center", va="center", fontsize=20, color=NAVY, fontweight="bold")
-    for x, t in ((99.5, "left ear:\nStation"), (100.3, "right ear:\nStation 2")):
-        b.text(x, 0.07, t, ha="center", va="top", fontsize=14, color=INK, linespacing=1.15)
-    write("L07-assignment", fig)
-
-
 def air_picture():
     """The RDS receiver above the AM receiver, both on the PlutoSDR: one step picture."""
     from PIL import Image
@@ -334,6 +310,6 @@ if __name__ == "__main__":
             fn()
         if "--iq" in sys.argv:
             iq = np.fromfile(sys.argv[sys.argv.index("--iq") + 1], dtype=np.complex64, count=1_200_000)
-            channel(iq); assignment(iq)
+            channel(iq)
     if "--big-picture" in sys.argv:
         big_picture()

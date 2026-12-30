@@ -6,7 +6,7 @@ options:
     cmake_opt: ''
     comment: ''
     copyright: ''
-    description: 'Assignment 16B: the hopping FSK link through one PlutoSDR, TX port to RX
+    description: 'Assignment 16: the hopping FSK link through one PlutoSDR, TX port to RX
       port through a cable, at 915 MHz. A jammer tone added in software
       leaves the same TX port. Transmit only into the cable. Run only in simulation
       so far. Needs a PlutoSDR.'

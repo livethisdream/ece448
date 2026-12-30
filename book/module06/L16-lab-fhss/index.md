@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# Assignment 16B — Frequency Hopping
+# Assignment 16 — Frequency Hopping
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Hop a transmitter and keep a receiver on it.
 
-Module 6: Waveform Applications & RF Reverse Engineering · Assignment 16B
+Module 6: Waveform Applications & RF Reverse Engineering · Assignment 16
 ::::
 
 ::::{frame} Learning Objectives
@@ -156,7 +156,7 @@ The Writeup is Question 7, in three parts. Part (a) describes what happened to t
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L16_FHSS_blank.pdf" target="_blank" rel="noopener">Assignment 16B packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L16_FHSS_blank.pdf" target="_blank" rel="noopener">Assignment 16 packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L16-fhss-link.grc" download>L16-fhss-link.grc</a>: the whole hopping link with sliders for the noise, the jammer, the path delay, and the receiver's hop offset and timing error. No hardware needed.
 - <a class="doc-link" href="../../grc/L16-fhss-pluto.grc" download>L16-fhss-pluto.grc</a>: the link on one PlutoSDR, transmitting at 915 MHz into a cable from its TX port to its RX port. Needs a PlutoSDR.
 ::::

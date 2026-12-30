@@ -186,19 +186,21 @@ LESSONS = [
 # (module, anchor lesson slug, lab slug, toc title, synopsis[, lo_ids])
 # lo_ids defaults to the anchor lesson's objectives.
 LABS = [
-    (2, "L05-gnu-radio-intro", "L05-lab-first-flowgraphs", "Assignment 5B — First Flowgraphs", "Build, run, and inspect your first flowgraphs against a real capture."),
-    (3, "L06-am-simulation", "L06-lab-am-simulation", "Assignment 6B — AM Simulation", "Build an AM modulator and demodulator and check the audio against the source."),
-    (3, "L07-am-fm-receivers", "L07-lab-am-fm-receivers", "Assignment 7B — AM and FM Receivers", "Receive a live FM broadcast and decode its RDS data."),
-    (4, "L08-fsk", "L08-lab-fsk", "Assignment 8B — FSK", "Send and receive data over an FSK link."),
-    (4, "L10-ascii-pam", "L10-lab-pam-link", "Assignment 10B — PAM Link", "Send ASCII text over a PAM link, end to end."),
-    (5, "L11-custom-blocks", "L11-lab-custom-block", "Assignment 11B — Custom Block", "Write a custom block and use it in a working flowgraph."),
-    (6, "L12-cw", "L12-lab-cw", "Assignment 12B — CW", "Transmit, receive, and decode CW."),
-    (6, "L13-dtmf", "L13-lab-dtmf", "Assignment 13B — DTMF", "Decode DTMF tones from a capture."),
-    (6, "L14-hd-radio", "L14-lab-hd-radio", "Assignment 14B — HD Radio", "Find and demodulate an HD Radio signal."),
-    (6, "L15-mpsk", "L15-lab-mpsk", "Assignment 15B — mPSK", "Build an mPSK modem and close the loop on carrier and timing."),
-    (6, "L16-fhss", "L16-lab-fhss", "Assignment 16B — Frequency Hopping", "Hop a transmitter and keep a receiver on it."),
-    (6, "L17-rf-reverse-engineering", "L17-lab-rf-reverse-engineering", "Assignment 17B — RF Reverse Engineering", "Build an encoder for the classroom's fan remote and put it on the air."),
-    (6, "L19-ais", "L18-L19-lab-adsb-ais", "Assignment 19B — ADS-B and AIS", "Decode live ADS-B and a simulated AIS recording.", ["6.7", "6.8"]),
+    (2, "L05-gnu-radio-intro", "L05-lab-first-flowgraphs", "Assignment 5 — First Flowgraphs", "Build, run, and inspect your first flowgraphs against a real capture."),
+    (3, "L06-am-simulation", "L06-lab-am-simulation", "Assignment 6 — AM Simulation", "Build an AM modulator and demodulator and check the audio against the source."),
+    (3, "L07-am-fm-receivers", "L07-lab-am-fm-receivers", "Assignment 7 — AM and FM Receivers", "Receive a live FM broadcast and decode its RDS data."),
+    (4, "L08-fsk", "L08-lab-fsk", "Assignment 8 — FSK", "Send and receive data over an FSK link."),
+    (4, "L10-ascii-pam", "L10-lab-pam-link", "Assignment 10 — PAM Link", "Send ASCII text over a PAM link, end to end."),
+    (5, "L11-custom-blocks", "L11-lab-custom-block", "Assignment 11 — Custom Block", "Write a custom block and use it in a working flowgraph."),
+    (6, "L12-cw", "L12-lab-cw", "Assignment 12 — CW", "Transmit, receive, and decode CW."),
+    (6, "L13-dtmf", "L13-lab-dtmf", "Assignment 13 — DTMF", "Decode DTMF tones from a capture."),
+    (6, "L14-hd-radio", "L14-lab-hd-radio", "Assignment 14 — HD Radio", "Find and demodulate an HD Radio signal."),
+    (6, "L15-mpsk", "L15-lab-mpsk", "Assignment 15 — mPSK", "Build an mPSK modem and close the loop on carrier and timing."),
+    (6, "L16-fhss", "L16-lab-fhss", "Assignment 16 — Frequency Hopping", "Hop a transmitter and keep a receiver on it."),
+    (6, "L17-rf-reverse-engineering", "L17-lab-rf-reverse-engineering", "Assignment 17 — RF Reverse Engineering", "Build an encoder for the classroom's fan remote and put it on the air."),
+    (6, "L18-adsb", "L18-lab-adsb", "Assignment 18 — Track Aircraft", "Build an ADS-B receiver on the PlutoSDR and list the aircraft overhead."),
+    (6, "L19-ais", "L19-lab-ais", "Assignment 19 — Find the Ships", "Build an AIS receiver for a new recording and list the ships in it."),
+    (7, "L20-qam-ofdm", "L20-lab-ofdm-pluto", "Assignment 20 — OFDM on the Pluto", "Move the OFDM link from a simulated channel to a PlutoSDR."),
 ]
 
 # ---- Calendar events with pages of their own --------------------------------

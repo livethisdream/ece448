@@ -39,6 +39,11 @@ QAM and OFDM, then the self-defined final project: proposal, research, prototype
     <h2>QAM and OFDM</h2>
     <p>QAM and OFDM, and where each one is used. Objective 7.1.</p>
   </a>
+  <a class="mt-card mt-lesson" href="L20-lab-ofdm-pluto/index.html">
+    <span class="mt-kind">Assignment 20</span>
+    <h2>OFDM on the Pluto</h2>
+    <p>Move the OFDM link from a simulated channel to a PlutoSDR. Objective 7.1.</p>
+  </a>
   <a class="mt-card mt-lesson" href="final-project/index.html">
     <span class="mt-kind">Final Project</span>
     <h2>Final Project</h2>

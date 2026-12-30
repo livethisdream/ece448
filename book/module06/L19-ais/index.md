@@ -419,60 +419,21 @@ AIS sends HDLC frames at 9600 b/s on two VHF channels with GMSK. The receiver sh
 | Noise | frames fail the CRC; the squelch opens | the Added noise and Squelch sliders |
 ::::
 
-::::{frame} Preparing for Assignment 19B
+::::{frame} Preparing for Assignment 19
 :class: read-only doc-links
 
-Part 1 of the Assignment 19B packet, the Prep, gets you ready for Assignment 19B. Do it before class, and bring it with you.
+Part 1 of the Assignment 19 packet, the Prep, gets you ready for Assignment 19. Do it before class, and bring it with you.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSBAIS_blank.pdf" target="_blank" rel="noopener">Assignment 19B packet (PDF)</a>
-::::
-
-::::{frame} Assignment 19A: Take Out the Gaussian
-:::{present}
-<img src="../../viz/img/L19-two-branches.svg"
-     alt="A block diagram: AIS Frames feeds two branches; on the left, the Interpolating FIR Filter and the Frequency Mod already in the flowgraph; on the right, in purple, a new Repeat and a new Frequency Mod; both branches end in a new QT GUI Frequency Sink"
-     style="max-width: 600px; max-height: 54vh; width: 100%; display: block; margin: 0 auto;">
-:::
-:::{step} <a href="../../grc/L19-ais-tx.grc" download>L19-ais-tx.grc</a> makes channel A with a Gaussian filter.
-:::
-:::{step} You build a <span class="q1">second branch</span> from the same levels, with no filter.
-:::
-:::{step} One Frequency Sink shows both spectra.
-:::
-:::{step} Look 25 kHz away, where the next channel would be.
-:::
-:::{takeaway}
-Upload your `.grc` to the autograder, then answer two questions about your plot.
-:::
-
-The G in GMSK is one filter. This assignment shows what it does for a channel that has a neighbor. You add three blocks to the class transmitter, and you need only your laptop.
-
-1. **Open the flowgraph.** Open `L19-ais-tx.grc` and use File, Save As to make your own copy.
-2. **Let it keep running.** The Head stops the flowgraph after 4 s. Select it and press B to bypass it. Then select the SigMF Sink and press D to disable it, so you don't write over the recording.
-3. **Hold the levels.** Add a **Repeat** block with Type float and Interpolation `sps`. Connect the first output of AIS Frames to it, the same output that feeds channel A's Interpolating FIR Filter. The Repeat holds each level for 10 samples, as that filter does, but it doesn't round anything.
-4. **Modulate them.** Copy channel A's Frequency Mod, whose ID is `fm_a`, and paste it. Leave its Sensitivity alone, set its ID to `fm_msk`, and connect the Repeat to it. This branch is the same FSK without the Gaussian, which is called MSK.
-5. **Plot both.** Add a **QT GUI Frequency Sink** with ID `spectra`, Type Complex, Number of Inputs 2, FFT Size 32768, Average Medium, Y min −140, and Y max 0. Leave its Center Frequency at 0 and its Bandwidth at `samp_rate`. Connect `fm_a` to its first input and `fm_msk` to its second. In the Config tab, set the Line 1 Label to Gaussian and the Line 2 Label to No Gaussian. `fm_a` also stays connected to the Multiply.
-6. **Run it.** Wait about 15 s for the average to settle, and make the window taller if the plot is squeezed. Each spectrum covers about a third of a second, so it always has a few bursts in it. The tall line at 0 Hz is the plain carrier each branch makes between bursts, and both branches have it. A channel is 25 kHz wide, so this one ends at ±12.5 kHz, and its neighbors sit at ±25 kHz. Compare the two traces there. Then save the flowgraph.
-
-Leave the other blocks and variables as they are. The autograder finds `fm_a`, `fm_msk`, and `spectra` by their IDs.
-
-The assignment is two submissions on Gradescope, each graded 1 or 0:
-
-1. **Build.** Upload the `.grc` file. An autograder compiles it, runs it, and measures the signal from each branch. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
-2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
-   - Two ships send in the same slot. One is a few hundred meters from you, on the next channel up, and its transmitter has lost its Gaussian filter. The other is near the horizon, on the channel you are listening to. Use your plot to explain what your receiver gets. Could a sharper filter in your receiver fix it? Say why or why not.
-   - You design a new link at 9600 b/s. Its channels are 100 kHz apart, and its receivers are far away, where the signal is weak. Would you keep BT at 0.4, change it, or take the filter out? Support your answer with your plot and the AIS Bit Explorer, and say what would change your mind.
-
-**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraph and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSBAIS_blank.pdf" target="_blank" rel="noopener">Assignment 19 packet (PDF)</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- Assignment 19B decodes live aircraft and a recording of ships.
+- Assignment 19 decodes live aircraft and a recording of ships.
 - Lesson 20 turns to QAM and OFDM.
 :::
 
-In Assignment 19B you build both lessons' receivers yourself. You build an ADS-B front end and decode the aircraft overhead, and then build an AIS receiver from an empty canvas and decode a recording of ships whose sample rate and center frequency differ from today's, so the settings are yours to work out.
+In Assignment 19 you build both lessons' receivers yourself. You build an ADS-B front end and decode the aircraft overhead, and then build an AIS receiver from an empty canvas and decode a recording of ships whose sample rate and center frequency differ from today's, so the settings are yours to work out.
 
 Lesson 20 closes the course's signals with QAM and OFDM, which carry more bits per symbol than anything we have decoded so far.
 ::::

@@ -378,7 +378,7 @@ Every radioconda install has `gr_modtool`. CMake and its compiler take one more 
 
 Radioconda installs GNU Radio from conda-forge, and its `gnuradio-core` package includes `gr_modtool` on Linux, macOS, and Windows, where it is `gr_modtool.exe`. Radioconda has no CMake and no compiler, and the `project()` line of a module's top-level `CMakeLists.txt` declares C and C++, so CMake stops at that line without a compiler, even when the module has no C++. The package `gnuradio-build-deps`, installed with `conda install -c conda-forge gnuradio-build-deps`, adds CMake, Ninja, and a compiler. On Linux that compiler is complete. On macOS the conda compiler does not include Apple's SDK, which `xcode-select --install` provides; we have not tested this route on a Mac. On Windows, conda-forge's `gnuradio-build-deps` pulls in `vs2022_win-64`, which only locates an existing Visual Studio 2022 installation, so a Windows laptop also needs Microsoft's Visual Studio 2022 Build Tools, a large separate install; we have not tested this route either.
 
-A Windows laptop without them has two other routes. The first is WSL2 with Ubuntu 24.04: inside it, `sudo apt install gnuradio-dev cmake g++` installs GNU Radio 3.10.9 and a compiler, the module builds exactly as on Ubuntu, and WSLg runs GRC in a window; we have tested the Ubuntu 24.04 route but not WSL itself. The second needs nothing installed: `L11-keyed-carrier-epy.grc` has the same `energy_detector` class pasted into an Embedded Python Block, renamed `blk`, and runs identically. The block's code, its tests, and its YAML file move into a module unchanged on any Linux or macOS machine, such as a teammate's in Assignment 11B.
+A Windows laptop without them has two other routes. The first is WSL2 with Ubuntu 24.04: inside it, `sudo apt install gnuradio-dev cmake g++` installs GNU Radio 3.10.9 and a compiler, the module builds exactly as on Ubuntu, and WSLg runs GRC in a window; we have tested the Ubuntu 24.04 route but not WSL itself. The second needs nothing installed: `L11-keyed-carrier-epy.grc` has the same `energy_detector` class pasted into an Embedded Python Block, renamed `blk`, and runs identically. The block's code, its tests, and its YAML file move into a module unchanged on any Linux or macOS machine, such as a teammate's in Assignment 11.
 ::::
 
 ::::{frame} Use the Block Like Any Other
@@ -563,71 +563,25 @@ A block several flowgraphs need belongs in an out-of-tree module: `gr_modtool` w
 | Windows | CMake needs Visual Studio 2022 Build Tools | fallbacks: WSL2 Ubuntu, then an Embedded Python Block |
 ::::
 
-::::{frame} Preparing for Assignment 11B
+::::{frame} Preparing for Assignment 11
 :class: read-only doc-links
 
-Part 1 of the Assignment 11B packet is two entries in Table A, worked out before class. A step of Assignment 11B uses each one:
+Part 1 of the Assignment 11 packet is two entries in Table A, worked out before class. A step of Assignment 11 uses each one:
 
 | Part 1 entry | Method | Used in |
 | :-- | :-- | :-- |
 | The first bit of every printable ASCII character | Lesson 10's "Text to Bits": ASCII runs from 0 to 127 | Step 4 |
 | What your block keeps in `self` between calls of `work()` | "The work() Function" and "Key Length: Dit or Dah" | Step 6 |
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" target="_blank" rel="noopener">Assignment 11B packet (PDF)</a>
-- <a class="doc-link" href="../L11-lab-custom-block/index.html">Assignment 11B page</a>
-::::
-
-::::{frame} Assignment 11A: Follow the Noise
-:::{present}
-<img src="../../viz/img/L11-gain-low.png"
-     alt="The class flowgraph with a Receiver gain slider added, set to minus 20 dB. The Power plot shows the signal at minus 20 dB and the floor at minus 40 dB, both below the on level at minus 10 dB and the off level at minus 13 dB. The detected key stays at 0 while the sent key spells ECE"
-     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;">
-:::
-:::{step} Add a **Receiver gain** slider to <a href="../../grc/L11-keyed-carrier-epy.grc" download>L11-keyed-carrier-epy.grc</a>. At $-20$ dB the whole signal drops below both levels, and the key stays at 0.
-:::
-:::{step} Change the Energy Detector so it estimates the noise floor from the smallest recent power.
-:::
-:::{step} Measure the threshold up from that floor, in dB.
-:::
-:::{step} Check that the key matches the sent keying at gains of $-20$, 0, and $+20$ dB.
-:::
-:::{takeaway}
-Upload your `.grc` to the autograder, then answer two questions about your block.
-:::
-
-This assignment changes the block from class. It needs only your laptop, and no compiler, because the block is an Embedded Python Block.
-
-A fixed threshold works until the receiver's gain changes. Then the signal and the floor move together on the Power plot, and the threshold stays where it was. The distance from the floor to the signal does not change, so a threshold measured up from the floor keeps working.
-
-1. **Open the flowgraph.** Open `L11-keyed-carrier-epy.grc` and use File, Save As to make your own copy. Run it once to see the key follow the keying, then stop it.
-2. **Add the gain.** Add a QT GUI Range: ID `gain_db`, Label Receiver gain (dB), Default Value 0, Start $-20$, Stop 20, Step 1. Add a Multiply Const, from Math Operators in the block library, with IO Type complex and Constant `10**(gain_db/20)`. Put it between the Add block and the Throttle, so it changes the signal and the noise together, as a receiver's gain does. Set Y min to $-60$ and Y max to 30 on the time sink named Power, so the plot has room.
-3. **See the problem.** Run it, and move the gain slider, which appears below the plots, to $-20$ dB and then to $+20$ dB. Compare the detected key with the sent keying at each one, and work out from the Power plot why it is wrong.
-4. **Change the block.** Double-click the Energy Detector and press **Open in Editor**. The change is about five lines, in three places:
-   - In `__init__()`, make a place in `self` to keep the newest power outputs from one call of `work()` to the next.
-   - In `work()`, after the line that computes `power_db` and before the loop, add this call's outputs to the ones you kept, and drop the oldest. The smallest one left is your estimate of the noise floor. You choose how many to keep, so look at the lengths in "Timing the Key" before you pick a number.
-   - In the loop, compare each power with levels measured up from your floor, instead of with `self.threshold_db` alone.
-
-   Save the file. If GRC marks the block in red, open its properties and read the error.
-5. **Change the slider to match.** `threshold` now means dB above the floor, so give that slider the Label Above floor (dB), Default Value 10, Start 0, and Stop 30. The two dashed lines on the Power plot still draw the slider's own value, so they no longer mark the levels your block uses.
-6. **Check it.** With the noise at 0.1, the threshold at 10, and the hysteresis at 3, run at gains of $-20$, 0, and $+20$ dB. The key should match the sent keying at all three. It may take a moment to recover after you move the slider, but no more than 3 s.
-
-Keep the IDs `gain_db`, `noise`, `threshold`, and `hyst` on the four sliders and `epy_block_0` on the Energy Detector, and keep its two outputs in order, because the autograder finds them by name.
-
-The assignment is two submissions on Gradescope, each graded 1 or 0:
-
-1. **Build.** Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it, moves your gain slider, and tells you whether the key matched the sent keying. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
-2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
-   - Describe a signal that would fool your estimate of the noise floor. What would the key do, and what would you change in your block? Say what that change makes worse.
-   - Your new detector is an Embedded Python Block, and the one in `gr-ece448` still has a fixed threshold. Would you leave yours where it is or build it into the module? Say what would change your mind, and what a unit test for it should check.
-
-**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraph, write the code, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" target="_blank" rel="noopener">Assignment 11 packet (PDF)</a>
+- <a class="doc-link" href="../L11-lab-custom-block/index.html">Assignment 11 page</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- Assignment 11B writes the block that reads a recorded key, and the encoder that sends your own line in the same code.
+- Assignment 11 writes the block that reads a recorded key, and the encoder that sends your own line in the same code.
 - Lesson 12 receives Morse code from the timing of its key.
 :::
 
-Today we wrote a block, gave it a YAML file and a unit test, and installed it as a module. In Assignment 11B you write the block that reads a recorded key whose bits are in the lengths of its levels, not in samples at a fixed rate, and the encoder that sends your own line in the same code. Lesson 12, on CW, receives Morse code, whose receiver tells a dit from a dah by the timing of the key, as the Key Timer does.
+Today we wrote a block, gave it a YAML file and a unit test, and installed it as a module. In Assignment 11 you write the block that reads a recorded key whose bits are in the lengths of its levels, not in samples at a fixed rate, and the encoder that sends your own line in the same code. Lesson 12, on CW, receives Morse code, whose receiver tells a dit from a dah by the timing of the key, as the Key Timer does.
 ::::

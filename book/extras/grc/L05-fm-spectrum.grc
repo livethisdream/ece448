@@ -175,7 +175,7 @@ blocks:
     author: ''
     center_freq: freq
     comment: ''
-    description: Assignment 5B FM band capture
+    description: Assignment 5 FM band capture
     filename: fm_capture
     hw_info: PlutoSDR
     sample_rate: samp_rate

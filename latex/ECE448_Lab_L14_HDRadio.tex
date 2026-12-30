@@ -82,12 +82,12 @@
 % need to print key on top if this is the key
 \ifkey
 	\firstpageheader{}{\color{red}{ KEY}}{}
-	\runningheader{\thisclass\hspace{1pt} -- \thisterm }{Assignment 14B\hspace{1pt}\color{red}{ KEY}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\runningheader{\thisclass\hspace{1pt} -- \thisterm }{Assignment 14\hspace{1pt}\color{red}{ KEY}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
 	\firstpagefooter{}{}{}
 	\runningfooter{}{}{}
 \else
 	\firstpageheader{}{}{}
-	\runningheader{\thisclass \hspace{1pt} -- \thisterm }{Assignment 14B\hspace{1pt}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\runningheader{\thisclass \hspace{1pt} -- \thisterm }{Assignment 14\hspace{1pt}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
 	\firstpagefooter{}{}{}
 	\runningfooter{}{}{}
 \fi
@@ -107,7 +107,7 @@
 \begin{center}
 USAF ACADEMY \\
 DEPARTMENT OF ELECTRICAL AND COMPUTER ENGINEERING \\
-ASSIGNMENT 14B - HD RADIO \\
+ASSIGNMENT 14 - HD RADIO \\
 \textbf{Packet} \\
 \thisterm \\[4mm]
 \end{center}
@@ -124,7 +124,7 @@ demodulate an HD Radio signal.}
 
 \vspace{2pt}
 
-This packet is Assignment 14B, in three parts, and you turn it in once, complete,
+This packet is Assignment 14, in three parts, and you turn it in once, complete,
 before Lesson 15. Do \textbf{Part 1} on your own before class: run the sideband
 finder, change one test-file setting, and slide Inner subcarrier to see what it does. \textbf{Part 2} is your own
 measurements, recorded in class on your own laptop with a PlutoSDR. Do \textbf{Part 3}
@@ -142,7 +142,7 @@ captures came from GNU Radio flowgraphs, not from an antenna.
 
 The flowgraphs are on the L14 lesson page, \texttt{L14-hd-test-tx.grc} and
 \texttt{L14-hd-find.grc}, and the capture, \texttt{L14-lab-capture.sigmf-data} and its
-\texttt{.sigmf-meta}, which I post on the Assignment 14B page before the assignment. Both captures are
+\texttt{.sigmf-meta}, which I post on the Assignment 14 page before the assignment. Both captures are
 simulated SigMF pairs: unsigned 8-bit I and Q at 1,488,375 samples per second, the default
 format nrsc5 reads. Each meta file gives the datatype \texttt{cu8}, a sample rate of 1488375,
 and a center frequency of 100300000. GNU Radio's SigMF Source does not read \texttt{cu8}, so

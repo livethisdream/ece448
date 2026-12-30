@@ -203,7 +203,7 @@ A PSK receiver ignores the amplitude, because every point sits on the same circl
      alt="L20-qam-noise.grc, labeled Simulated channel, at noise amplitude 0.05 with the Receiver gain at 0.6: all three grids have shrunk toward the center; QPSK's points sit at about plus and minus 0.43, 16-QAM's outer points at about plus and minus 0.57, and 64-QAM's grid spans about plus and minus 0.65"
      style="max-width: 820px; width: 100%; display: block; margin: 0 auto 12px;">
 
-A real QAM receiver therefore runs an **AGC** to hold the level where the constellation expects it, as Assignment 15B's PlutoSDR flowgraph did, and its amplifiers have to stay out of compression, which would squeeze the outer points inward. Carrier recovery for QAM uses GNU Radio's **Constellation Receiver** block in place of the Costas Loop, and a final project that sends QAM over a radio would start there.
+A real QAM receiver therefore runs an **AGC** to hold the level where the constellation expects it, as Assignment 15's PlutoSDR flowgraph did, and its amplifiers have to stay out of compression, which would squeeze the outer points inward. Carrier recovery for QAM uses GNU Radio's **Constellation Receiver** block in place of the Costas Loop, and a final project that sends QAM over a radio would start there.
 ::::
 
 ::::{frame} Many Slow Subcarriers
@@ -465,50 +465,6 @@ More QAM points carry more bits but need a cleaner signal. OFDM splits a channel
 | Echo inside the guard | a ripple the equalizer removes | the text arrives |
 | Echo past the guard | leakage between symbols | the grid scatters |
 | Use cases | OFDM: Wi-Fi, LTE, 5G, DVB-T, ATSC 3.0, HD Radio; single carrier: cable, microwave links | |
-::::
-
-::::{frame} Assignment 20: Hold the Level
-:::{present}
-<img src="../../viz/img/L20-run-agc.png"
-     alt="The finished assignment running with the Receiver gain slider at 0.6: the QPSK points have shrunk to about plus and minus 0.42, and the 16-QAM points are still at plus and minus 0.32 and 0.95"
-     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;">
-:::
-:::{step} In <a href="../../grc/L20-qam-noise.grc" download>L20-qam-noise.grc</a>, the Receiver gain slider moves every point.
-:::
-:::{step} Add one **AGC** block to the 16-QAM row. Leave the QPSK and 64-QAM rows alone.
-:::
-:::{step} Set its Reference to 0.95, the average distance of the 16 points from the center.
-:::
-:::{step} Choose its Rate. It has to follow the slider and still leave the clusters small.
-:::
-:::{takeaway}
-Upload your `.grc` to the autograder, then answer two questions about your AGC.
-:::
-
-In class a gain of 0.6 made a 16-QAM receiver read every outer point wrong. You finish that receiver with one stock block, so the 16-QAM points stay on the grid wherever the slider goes. The assignment needs only your laptop.
-
-1. **Open the flowgraph.** Open `L20-qam-noise.grc` and use File, Save As to make your own copy. Run it and move the Receiver gain slider from 0.5 to 1.5. All three grids shrink and grow. Look at how wide the 16-QAM clusters are at a gain of 1, because you compare with them later. Then stop it.
-2. **Add the block.** Add an **AGC** block with the ID `agc` and the Type complex. It multiplies its input by a gain. After every sample, it compares the amplitude of its output with Reference, and changes the gain by Rate times the difference. Leave Gain and Max Gain at their defaults. Use AGC, not the AGC2 or AGC3 of Assignments 10B and 15B, which have two rates to set.
-3. **Decide where it goes.** The block corrects only what happens before it, and it sees only the signal that passes through it. Follow the 16-QAM row and find the place where it can undo the slider. Every arrow should be black.
-4. **Set the Reference to 0.95.** The AGC holds the average *amplitude* of its output at Reference. The 16 points sit at $\pm 0.32$ and $\pm 0.95$ on each axis: 4 are 0.45 from the center, 8 are 1.00, and 4 are 1.34. Their average is $(4 \times 0.45 + 8 \times 1.00 + 4 \times 1.34)/16 = 0.95$.
-5. **Choose the Rate.** Run it with the default Rate, move the slider from 1 to 0.5, and count the seconds until the points are back. Then make the Rate 1000 times larger, and look closely at the shape of the 16-QAM clusters. You need the second one for the first question. Choose a Rate between the two that passes step 6.
-6. **Check it.** Leave the noise at 0.05, and set the slider to 0.5, 1, and 1.5. Hold the cursor over a cluster to read its position. These three things should be true at each one:
-   - Within 3 s of moving the slider, the 16-QAM points are at $\pm 0.32$ and $\pm 0.95$. The average position of the outer ones is within 0.08 of 0.95.
-   - The 16-QAM clusters are less than twice as wide as they were in step 1 at a gain of 1.
-   - The QPSK and 64-QAM points still shrink and grow with the slider.
-
-   Then save the flowgraph.
-
-Leave the other blocks and variables as they are. The autograder finds `agc`, `rx_gain`, `noise`, and the three constellation sinks, `cs_qpsk`, `cs_qam16`, and `cs_qam64`, by name.
-
-The assignment is two submissions on Gradescope, each graded 1 or 0:
-
-1. **Build.** Upload the `.grc` file. An autograder compiles it, runs it, moves the slider, and tells you where your points landed and how wide the clusters are. You earn the 1 when every check in step 6 passes, and you can submit as many times as you like before the deadline.
-2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
-   - Describe what the large Rate in step 5 did to the 16-QAM clusters, and use the way the AGC changes its gain to explain it. If you put the same AGC with the same Rate in the QPSK row, would the same thing happen to its points? Say why.
-   - Your AGC sees amplitudes and knows nothing about the data. Suppose the transmitter sends only the four inner points for 10 s, and then all 16 again. What does your receiver show during those 10 s, what would a decoder read, and what happens when the outer points come back? Today's OFDM link does at least two things that would help. Name one, and say how it would help here.
-
-**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraph and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 ::::
 
 ::::{frame} What's Next

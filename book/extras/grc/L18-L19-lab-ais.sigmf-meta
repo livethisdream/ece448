@@ -4,7 +4,7 @@
     "core:sample_rate": 192000.0,
     "core:version": "1.0.0",
     "core:author": "ECE 448",
-    "core:description": "Simulated AIS for the Assignment 19B: not a real capture"
+    "core:description": "Simulated AIS for the Assignment 19: not a real capture"
   },
   "captures": [
     {

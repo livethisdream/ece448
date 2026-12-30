@@ -6,7 +6,7 @@ options:
     cmake_opt: ''
     comment: ''
     copyright: ''
-    description: 'Assignment 10B: the PAM link with no access code or header. The receiver
+    description: 'Assignment 10: the PAM link with no access code or header. The receiver
       groups the bits into bytes from wherever it starts; move the bit offset until
       the text reads.'
     gen_cmake: 'On'
