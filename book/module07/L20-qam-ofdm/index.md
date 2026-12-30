@@ -84,7 +84,12 @@ Lesson 15's PSK put every point on one circle, so only the phase carried data. *
 
 The plots come from `L20-qam-noise.grc` with almost no noise. Each modulation sends 8,000 symbols per second through the same RRC filter as Lesson 15, with $\alpha = 0.35$, so all three fill the same band, as the flowgraph's spectrum plot shows:
 
-$$(1 + \alpha) R_s = 1.35 \times 8 = 10.8\text{ kHz}$$
+$$
+\begin{aligned}
+(1 + \alpha) R_s &= 1.35 \times 8 \\
+&= 10.8\text{ kHz}
+\end{aligned}
+$$
 
 At the same symbol rate, 16-QAM carries twice the bits of QPSK and 64-QAM three times as many.
 ::::

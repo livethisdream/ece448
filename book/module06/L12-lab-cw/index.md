@@ -69,7 +69,7 @@ These come straight from Lesson 12 and the block settings. Everything else you f
 5. Add a **Moving Average**: type float, length 40, scale `1/40`. It averages the last 5 ms, which turns every edge into a 5 ms ramp. Connect the Throttle's output to its input. Its output is your shaped envelope.
 6. Add a **QT GUI Time Sink**: type float, 2 inputs, 32000 points, sample rate `samp_rate`. Connect the Throttle to input 0 and the Moving Average to input 1.
 7. Add a **QT GUI Frequency Sink**: type float, 2 inputs, FFT size 8192, bandwidth `samp_rate`, Y min $-140$, and Average left at None. Connect it the same way. Every arrow must be black.
-8. Run it. Screenshot the canvas for Question 3(a). Drag a box on the time sink to zoom in on one dit, measure its length, and screenshot it for Question 3(b). Right-click the frequency sink and choose Max Hold, wait a few seconds, and read the highest peak of each spectrum within 100 Hz of 1 kHz and of 2 kHz from 0 Hz, where a carrier would sit, for Question 3(c); the Moving Average has nulls exactly at multiples of 200 Hz.
+8. Run it. Screenshot the canvas for Question 3(a). Drag a box on the time sink to zoom in on one dit, measure its length, and screenshot it for Question 3(b). Click the frequency sink with the middle mouse button and choose Max Hold, wait a few seconds, and read the highest peak of each spectrum within 100 Hz of 1 kHz and of 2 kHz from 0 Hz, where a carrier would sit, for Question 3(c); the Moving Average has nulls exactly at multiples of 200 Hz.
 ::::
 
 ::::{frame} Part 2: The Receiver in Noise
