@@ -442,6 +442,24 @@ def l17():
     save(fig, "L17-hero.svg")
 
 
+def l18():
+    """Lesson 18, ADS-B: an aircraft (blue) sends its message as pulses, one a
+    bit, in the first half of the bit (purple) or the second (teal)."""
+    fig, ax = plt.subplots(figsize=(7.0, 6.0)); ax.axis("off"); ax.set_aspect("equal")
+    half = np.array([(0, 1), (.09, .82), (.1, .35), (.95, -.2), (.95, -.38), (.1, -.12), (.07, -.62), (.36, -.86), (.36, -1), (0, -.9)])
+    body = np.vstack([half, (half * (-1, 1))[::-1]])
+    a = np.radians(-62)
+    ax.fill(*(body @ np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]]) * 2.1 + (5.3, 6.4)).T, color=BLUE, lw=0)
+    for k in range(5):                                  # the wave spreading down from it
+        t = np.radians(np.linspace(228, 312, 80)); r = 2.5 + 0.62 * k
+        ax.plot(5.3 + r * np.cos(t), 6.4 + r * np.sin(t), color=to_rgba(BLUE, 0.75 - 0.13 * k), lw=5 - 0.6 * k, solid_capstyle="round")
+    for k, b in enumerate([1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1]):
+        ax.add_patch(FancyBboxPatch((0.9 * k + (0.06 if b else 0.49), -1.2), 0.32, 1.5, boxstyle="round,pad=0,rounding_size=0.1",
+                                    fc=PURPLE if b else TEAL, ec="none"))
+    ax.set_xlim(-0.2, 11); ax.set_ylim(-1.4, 8.6)
+    save(fig, "L18-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}

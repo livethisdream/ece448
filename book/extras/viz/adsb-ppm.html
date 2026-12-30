@@ -6,7 +6,8 @@
 <title>ADS-B Message Explorer — pulse-position modulation, fields, and parity</title>
 <style>
   :root { --navy:#004a85; --mid:#0067b9; --edge:#cddce9; --edge2:#b9d2e5; --bg:#f5f9fc;
-          --ink:#15202b; --ink3:#5b6573; --amber:#8a5a00; --red:#b01e24; --grn:#3f7d34; }
+          --ink:#15202b; --ink3:#5b6573; 
+          --purple:#8e3a80; }  /* purple: a bit read wrong, and the parity it fails */
   html,body { margin:0; padding:0; font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; }
   .app { display:flex; flex-direction:column; gap:8px; padding:12px; }
   canvas { display:block; box-sizing:border-box; width:100%; height:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
@@ -27,7 +28,7 @@
         border:1px solid var(--edge2); border-radius:6px; background:#eef4fa; }
   .ro .k { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink3); white-space:nowrap; }
   .ro .v { font-size:13px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--navy); overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-  .ro .v.bad { color:var(--red); } .ro .v.good { color:var(--grn); }
+  .ro .v.bad { color:var(--purple); }
 </style>
 </head>
 <body>
@@ -54,7 +55,7 @@
 
 <script>
 'use strict';
-// Three DF17 messages, as in L18-adsb-rx.grc's Mode S Decoder. The
+// Three DF17 messages, the kind L18-adsb-rx.grc decodes. The
 // identification message is the example from Sun's "The 1090 Megahertz
 // Riddle"; the other two are built by L18-adsb-tx.grc's ADS-B Out block for
 // the aircraft FALCON21. Each bit is two 0.5 us chips at 2 MS/s: pulse then
@@ -63,9 +64,9 @@
 const MSGS = ['8D4840D6202CC371C32CE0576098', '8DAE1F21584B9211ED3E2A84B7E7', '8DAE1F219900169EB8680056B311'];
 const PRE = [1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0];
 const SANS = 'Inter, system-ui, -apple-system, sans-serif';
-const C = { navy:'#004a85', mid:'#0067b9', rule:'#cddce9', ink3:'#5b6573', amber:'#8a5a00', red:'#b01e24', grn:'#3f7d34', gray:'#9aa5b1' };
+const C = { navy:'#004a85', mid:'#0067b9', rule:'#cddce9', ink3:'#5b6573', purple:'#8e3a80' };
 const CHARS = '#ABCDEFGHIJKLMNOPQRSTUVWXYZ##### ###############0123456789######';
-const FIELDS = [['DF', 0, 5, '#004a85'], ['CA', 5, 8, '#5b6573'], ['ICAO', 8, 32, '#8a5a00'], ['ME', 32, 88, '#3f7d34'], ['PI', 88, 112, '#b01e24']];
+const FIELDS = [['DF', 0, 5, '#004a85'], ['CA', 5, 8, '#5b6573'], ['ICAO', 8, 32, '#004a85'], ['ME', 32, 88, '#5b6573'], ['PI', 88, 112, '#004a85']];
 const $ = id => document.getElementById(id);
 let msg = 0, view = 0, seed = 1;
 
@@ -114,9 +115,9 @@ function update() {
   $('o-icao').textContent = val(rx.slice(8, 32)).toString(16).toUpperCase().padStart(6, '0');
   $('o-tc').textContent = describe(rx);
   const ne = wrong.filter(Boolean).length, e = $('o-err');
-  e.textContent = String(ne); e.className = 'v ' + (ne ? 'bad' : 'good');
+  e.textContent = String(ne); e.className = 'v ' + (ne ? 'bad' : '');
   const ok = remainder(rx) === 0, p = $('o-par');
-  p.textContent = ok ? 'passes' : 'fails: dropped'; p.className = 'v ' + (ok ? 'good' : 'bad');
+  p.textContent = ok ? 'passes' : 'fails: dropped'; p.className = 'v ' + (ok ? '' : 'bad');
 }
 
 function drawPulse(mag, rx, wrong) {
@@ -135,11 +136,11 @@ function drawPulse(mag, rx, wrong) {
   for (let i = 0; i < n; i++) { const x0 = X(i) + (view ? 0 : 1), x1 = X(i + 1) - (view ? 0 : 1); ctx.fillRect(x0, Y(mag[i]), Math.max(1, x1 - x0), bot - Y(mag[i])); }
   const nb = (n - 16) / 2;
   if (!view) {
-    for (let k = 0; k < nb; k++) txt(ctx, String(rx[k]), (X(16 + 2 * k) + X(18 + 2 * k)) / 2, bot + 12, 12, wrong[k] ? C.red : C.navy, 'center', true);
+    for (let k = 0; k < nb; k++) txt(ctx, String(rx[k]), (X(16 + 2 * k) + X(18 + 2 * k)) / 2, bot + 12, 12, wrong[k] ? C.purple : C.navy, 'center', true);
     txt(ctx, 'bits', X(8), bot + 12, 10.5, C.ink3, 'center', true);
   } else {
-    for (let k = 0; k < nb; k++) if (wrong[k]) { ctx.fillStyle = C.red; ctx.fillRect(X(16 + 2 * k), bot + 6, X(18 + 2 * k) - X(16 + 2 * k), 8); }
-    txt(ctx, 'wrong bits marked in red', X(16), bot + 10, 10.5, C.ink3, 'left', true);
+    for (let k = 0; k < nb; k++) if (wrong[k]) { ctx.fillStyle = C.purple; ctx.fillRect(X(16 + 2 * k), bot + 6, X(18 + 2 * k) - X(16 + 2 * k), 8); }
+    txt(ctx, 'wrong bits marked in purple', X(16), bot + 10, 10.5, C.ink3, 'left', true);
   }
   txt(ctx, 'time: ' + (n / 2) + ' µs shown', w - mR, bot + 28, 10.5, C.ink3, 'right');
 }
@@ -152,9 +153,10 @@ function drawFields(rx, wrong) {
   for (const [name, a, b, col] of FIELDS) {
     ctx.fillStyle = col; ctx.globalAlpha = 0.14; ctx.fillRect(X(a), y0, X(b) - X(a), y1 - y0); ctx.globalAlpha = 1;
     ctx.strokeStyle = col; ctx.strokeRect(X(a) + 0.5, y0 + 0.5, X(b) - X(a) - 1, y1 - y0 - 1);
-    txt(ctx, name, (X(a) + X(b)) / 2, (y0 + y1) / 2, 11, col, 'center', true);
+    if (X(b) - X(a) > 16)   // DF and CA are too narrow to label on a phone
+      txt(ctx, name, (X(a) + X(b)) / 2, (y0 + y1) / 2, 11, col, 'center', true);
     const v = rx.slice(a, b), hx = b - a >= 24 ? val(v.slice(0, Math.min(24, b - a))).toString(16).toUpperCase() + (b - a > 24 ? '…' : '') : String(val(v));
-    if (X(b) - X(a) > 40 || !narrow) txt(ctx, hx, (X(a) + X(b)) / 2, y1 + 12, 10.5, wrong.slice(a, b).some(Boolean) ? C.red : C.ink3, 'center');
+    if (X(b) - X(a) > 40 || !narrow) txt(ctx, hx, (X(a) + X(b)) / 2, y1 + 12, 10.5, wrong.slice(a, b).some(Boolean) ? C.purple : C.ink3, 'center');
   }
 }
 

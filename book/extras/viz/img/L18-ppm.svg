@@ -1,9 +1,9 @@
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="510.84pt" height="184.784781pt" viewBox="0 0 510.84 184.784781" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="761.511705pt" height="270.857406pt" viewBox="0 0 761.511705 270.857406" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-10-29T03:43:04.584176</dc:date>
+    <dc:date>2026-12-30T17:30:25.524905</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -18,407 +18,335 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 184.7 
-L 510.8 184.7 
-L 510.8 0 
-L 0 0 
-L 0 184.7 
+   <path d="M 0 270.857406
+L 761.511705 270.857406
+L 761.511705 0
+L 0 0
+L 0 270.857406
 z
 " style="fill: none"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 4.3 148.4 
-L 506.5 148.4 
-L 506.5 4.3 
-L 4.3 4.3 
-L 4.3 148.4 
+    <path d="M 4.32 220.536
+L 752.04 220.536
+L 752.04 4.32
+L 4.32 4.32
+L 4.32 220.536
 z
 " style="fill: none"/>
    </g>
-   <g id="FillBetweenPolyCollection_1">
-    <defs>
-     <path id="m01d7560262" d="M 10.2 -162.4 
-L 10.2 -66.3 
-L 249.4 -66.3 
-L 249.4 -162.4 
-L 249.4 -162.4 
-L 10.2 -162.4 
-z
-"/>
-    </defs>
-    <g clip-path="url(#pe455a914c8)">
-     <use xlink:href="#m01d7560262" x="0" y="184.784781" style="fill: #eef4fa"/>
-    </g>
+   <g id="line2d_1">
+    <path d="M 463.148182 218.496226
+L 463.148182 70.612642
+" clip-path="url(#pb8f75b29fe)" style="fill: none; stroke: #b9c8d8; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="FillBetweenPolyCollection_2">
-    <defs>
-     <path id="mba02ba2f8e" d="M 10.2 -141.4 
-L 10.2 -81.3 
-L 25.2 -81.3 
-L 25.2 -141.4 
-L 25.2 -141.4 
-L 10.2 -141.4 
-z
-"/>
-    </defs>
-    <g clip-path="url(#pe455a914c8)">
-     <use xlink:href="#mba02ba2f8e" x="0" y="184.784781" style="fill: #004a85"/>
-    </g>
+   <g id="line2d_2">
+    <path d="M 519.793636 218.496226
+L 519.793636 70.612642
+" clip-path="url(#pb8f75b29fe)" style="fill: none; stroke: #b9c8d8; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="FillBetweenPolyCollection_3">
-    <defs>
-     <path id="m0d7a8f320b" d="M 40.1 -141.4 
-L 40.1 -81.3 
-L 55.1 -81.3 
-L 55.1 -141.4 
-L 55.1 -141.4 
-L 40.1 -141.4 
-z
-"/>
-    </defs>
-    <g clip-path="url(#pe455a914c8)">
-     <use xlink:href="#m0d7a8f320b" x="0" y="184.784781" style="fill: #004a85"/>
-    </g>
+   <g id="line2d_3">
+    <path d="M 576.439091 218.496226
+L 576.439091 70.612642
+" clip-path="url(#pb8f75b29fe)" style="fill: none; stroke: #b9c8d8; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="FillBetweenPolyCollection_4">
-    <defs>
-     <path id="m7589940b5b" d="M 114.9 -141.4 
-L 114.9 -81.3 
-L 129.8 -81.3 
-L 129.8 -141.4 
-L 129.8 -141.4 
-L 114.9 -141.4 
-z
-"/>
-    </defs>
-    <g clip-path="url(#pe455a914c8)">
-     <use xlink:href="#m7589940b5b" x="0" y="184.784781" style="fill: #004a85"/>
-    </g>
+   <g id="line2d_4">
+    <path d="M 633.084545 218.496226
+L 633.084545 70.612642
+" clip-path="url(#pb8f75b29fe)" style="fill: none; stroke: #b9c8d8; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="FillBetweenPolyCollection_5">
-    <defs>
-     <path id="md3a56c5854" d="M 144.8 -141.4 
-L 144.8 -81.3 
-L 159.7 -81.3 
-L 159.7 -141.4 
-L 159.7 -141.4 
-L 144.8 -141.4 
-z
-"/>
-    </defs>
-    <g clip-path="url(#pe455a914c8)">
-     <use xlink:href="#md3a56c5854" x="0" y="184.784781" style="fill: #004a85"/>
-    </g>
+   <g id="line2d_5">
+    <path d="M 689.73 218.496226
+L 689.73 70.612642
+" clip-path="url(#pb8f75b29fe)" style="fill: none; stroke: #b9c8d8; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="FillBetweenPolyCollection_6">
-    <defs>
-     <path id="m31ba9ed284" d="M 249.4 -141.4 
-L 249.4 -81.3 
-L 264.3 -81.3 
-L 264.3 -141.4 
-L 264.3 -141.4 
-L 249.4 -141.4 
-z
-"/>
-    </defs>
-    <g clip-path="url(#pe455a914c8)">
-     <use xlink:href="#m31ba9ed284" x="0" y="184.784781" style="fill: #004a85"/>
-    </g>
+   <g id="line2d_6">
+    <path d="M 746.375455 218.496226
+L 746.375455 70.612642
+" clip-path="url(#pb8f75b29fe)" style="fill: none; stroke: #b9c8d8; stroke-width: 1.6; stroke-linecap: square"/>
    </g>
-   <g id="FillBetweenPolyCollection_7">
-    <defs>
-     <path id="mb52fc6c710" d="M 294.2 -141.4 
-L 294.2 -81.3 
-L 309.2 -81.3 
-L 309.2 -141.4 
-L 309.2 -141.4 
-L 294.2 -141.4 
+   <g id="patch_3">
+    <path d="M 9.984545 218.496226
+L 38.307273 218.496226
+L 38.307273 116.507547
+L 9.984545 116.507547
 z
-"/>
-    </defs>
-    <g clip-path="url(#pe455a914c8)">
-     <use xlink:href="#mb52fc6c710" x="0" y="184.784781" style="fill: #004a85"/>
-    </g>
+" clip-path="url(#pb8f75b29fe)" style="fill: #004a85; stroke: #004a85; stroke-linejoin: miter"/>
    </g>
-   <g id="FillBetweenPolyCollection_8">
-    <defs>
-     <path id="m4f369f31d5" d="M 324.1 -141.4 
-L 324.1 -81.3 
-L 339.1 -81.3 
-L 339.1 -141.4 
-L 339.1 -141.4 
-L 324.1 -141.4 
+   <g id="patch_4">
+    <path d="M 66.63 218.496226
+L 94.952727 218.496226
+L 94.952727 116.507547
+L 66.63 116.507547
 z
-"/>
-    </defs>
-    <g clip-path="url(#pe455a914c8)">
-     <use xlink:href="#m4f369f31d5" x="0" y="184.784781" style="fill: #004a85"/>
-    </g>
+" clip-path="url(#pb8f75b29fe)" style="fill: #004a85; stroke: #004a85; stroke-linejoin: miter"/>
    </g>
-   <g id="FillBetweenPolyCollection_9">
-    <defs>
-     <path id="m40c73ca4b6" d="M 354.0 -141.4 
-L 354.0 -81.3 
-L 369.0 -81.3 
-L 369.0 -141.4 
-L 369.0 -141.4 
-L 354.0 -141.4 
+   <g id="patch_5">
+    <path d="M 208.243636 218.496226
+L 236.566364 218.496226
+L 236.566364 116.507547
+L 208.243636 116.507547
 z
-"/>
-    </defs>
-    <g clip-path="url(#pe455a914c8)">
-     <use xlink:href="#m40c73ca4b6" x="0" y="184.784781" style="fill: #004a85"/>
-    </g>
+" clip-path="url(#pb8f75b29fe)" style="fill: #004a85; stroke: #004a85; stroke-linejoin: miter"/>
    </g>
-   <g id="FillBetweenPolyCollection_10">
-    <defs>
-     <path id="m13e8991ec9" d="M 369.0 -141.4 
-L 369.0 -81.3 
-L 383.9 -81.3 
-L 383.9 -141.4 
-L 383.9 -141.4 
-L 369.0 -141.4 
+   <g id="patch_6">
+    <path d="M 264.889091 218.496226
+L 293.211818 218.496226
+L 293.211818 116.507547
+L 264.889091 116.507547
 z
-"/>
-    </defs>
-    <g clip-path="url(#pe455a914c8)">
-     <use xlink:href="#m13e8991ec9" x="0" y="184.784781" style="fill: #004a85"/>
-    </g>
+" clip-path="url(#pb8f75b29fe)" style="fill: #004a85; stroke: #004a85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 463.148182 218.496226
+L 491.470909 218.496226
+L 491.470909 116.507547
+L 463.148182 116.507547
+z
+" clip-path="url(#pb8f75b29fe)" style="fill: #8e3a80; stroke: #8e3a80; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 548.116364 218.496226
+L 576.439091 218.496226
+L 576.439091 116.507547
+L 548.116364 116.507547
+z
+" clip-path="url(#pb8f75b29fe)" style="fill: #0b6b7d; stroke: #0b6b7d; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 604.761818 218.496226
+L 633.084545 218.496226
+L 633.084545 116.507547
+L 604.761818 116.507547
+z
+" clip-path="url(#pb8f75b29fe)" style="fill: #0b6b7d; stroke: #0b6b7d; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 661.407273 218.496226
+L 689.73 218.496226
+L 689.73 116.507547
+L 661.407273 116.507547
+z
+" clip-path="url(#pb8f75b29fe)" style="fill: #0b6b7d; stroke: #0b6b7d; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 689.73 218.496226
+L 718.052727 218.496226
+L 718.052727 116.507547
+L 689.73 116.507547
+z
+" clip-path="url(#pb8f75b29fe)" style="fill: #8e3a80; stroke: #8e3a80; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
-     <g id="line2d_1">
+     <g id="line2d_7">
       <defs>
-       <path id="m2b9d02ce4f" d="M 0 0 
-L 0 3.5 
+       <path id="md29da604be" d="M 0 0
+L 0 3.5
 " style="stroke: #5b6573; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m2b9d02ce4f" x="10.298571" y="148.464" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+       <use xlink:href="#md29da604be" x="9.984545" y="220.536" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
-      <text style="font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="10.298571" y="163.821422" transform="rotate(-0 10.298571 163.821422)">0</text>
+      <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="9.984545" y="240.452016" transform="rotate(-0 9.984545 240.452016)">0</text>
      </g>
     </g>
     <g id="xtick_2">
-     <g id="line2d_2">
+     <g id="line2d_8">
       <g>
-       <use xlink:href="#m2b9d02ce4f" x="40.191429" y="148.464" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+       <use xlink:href="#md29da604be" x="66.63" y="220.536" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
-      <text style="font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="40.191429" y="163.821422" transform="rotate(-0 40.191429 163.821422)">1</text>
+      <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="66.63" y="240.452016" transform="rotate(-0 66.63 240.452016)">1</text>
      </g>
     </g>
     <g id="xtick_3">
-     <g id="line2d_3">
+     <g id="line2d_9">
       <g>
-       <use xlink:href="#m2b9d02ce4f" x="70.084286" y="148.464" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+       <use xlink:href="#md29da604be" x="123.275455" y="220.536" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_3">
-      <text style="font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="70.084286" y="163.821422" transform="rotate(-0 70.084286 163.821422)">2</text>
+      <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="123.275455" y="240.452016" transform="rotate(-0 123.275455 240.452016)">2</text>
      </g>
     </g>
     <g id="xtick_4">
-     <g id="line2d_4">
+     <g id="line2d_10">
       <g>
-       <use xlink:href="#m2b9d02ce4f" x="99.977143" y="148.464" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+       <use xlink:href="#md29da604be" x="179.920909" y="220.536" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_4">
-      <text style="font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="99.977143" y="163.821422" transform="rotate(-0 99.977143 163.821422)">3</text>
+      <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="179.920909" y="240.452016" transform="rotate(-0 179.920909 240.452016)">3</text>
      </g>
     </g>
     <g id="xtick_5">
-     <g id="line2d_5">
+     <g id="line2d_11">
       <g>
-       <use xlink:href="#m2b9d02ce4f" x="129.87" y="148.464" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+       <use xlink:href="#md29da604be" x="236.566364" y="220.536" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_5">
-      <text style="font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="129.87" y="163.821422" transform="rotate(-0 129.87 163.821422)">4</text>
+      <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="236.566364" y="240.452016" transform="rotate(-0 236.566364 240.452016)">4</text>
      </g>
     </g>
     <g id="xtick_6">
-     <g id="line2d_6">
+     <g id="line2d_12">
       <g>
-       <use xlink:href="#m2b9d02ce4f" x="159.762857" y="148.464" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+       <use xlink:href="#md29da604be" x="293.211818" y="220.536" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_6">
-      <text style="font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="159.762857" y="163.821422" transform="rotate(-0 159.762857 163.821422)">5</text>
+      <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="293.211818" y="240.452016" transform="rotate(-0 293.211818 240.452016)">5</text>
      </g>
     </g>
     <g id="xtick_7">
-     <g id="line2d_7">
+     <g id="line2d_13">
       <g>
-       <use xlink:href="#m2b9d02ce4f" x="189.655714" y="148.464" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+       <use xlink:href="#md29da604be" x="349.857273" y="220.536" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_7">
-      <text style="font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="189.655714" y="163.821422" transform="rotate(-0 189.655714 163.821422)">6</text>
+      <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="349.857273" y="240.452016" transform="rotate(-0 349.857273 240.452016)">6</text>
      </g>
     </g>
     <g id="xtick_8">
-     <g id="line2d_8">
+     <g id="line2d_14">
       <g>
-       <use xlink:href="#m2b9d02ce4f" x="219.548571" y="148.464" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+       <use xlink:href="#md29da604be" x="406.502727" y="220.536" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_8">
-      <text style="font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="219.548571" y="163.821422" transform="rotate(-0 219.548571 163.821422)">7</text>
+      <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="406.502727" y="240.452016" transform="rotate(-0 406.502727 240.452016)">7</text>
      </g>
     </g>
     <g id="xtick_9">
-     <g id="line2d_9">
+     <g id="line2d_15">
       <g>
-       <use xlink:href="#m2b9d02ce4f" x="249.441429" y="148.464" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+       <use xlink:href="#md29da604be" x="463.148182" y="220.536" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_9">
-      <text style="font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="249.441429" y="163.821422" transform="rotate(-0 249.441429 163.821422)">8</text>
+      <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="463.148182" y="240.452016" transform="rotate(-0 463.148182 240.452016)">8</text>
      </g>
     </g>
     <g id="xtick_10">
-     <g id="line2d_10">
+     <g id="line2d_16">
       <g>
-       <use xlink:href="#m2b9d02ce4f" x="279.334286" y="148.464" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+       <use xlink:href="#md29da604be" x="519.793636" y="220.536" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_10">
-      <text style="font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="279.334286" y="163.821422" transform="rotate(-0 279.334286 163.821422)">9</text>
+      <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="519.793636" y="240.452016" transform="rotate(-0 519.793636 240.452016)">9</text>
      </g>
     </g>
     <g id="xtick_11">
-     <g id="line2d_11">
+     <g id="line2d_17">
       <g>
-       <use xlink:href="#m2b9d02ce4f" x="309.227143" y="148.464" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+       <use xlink:href="#md29da604be" x="576.439091" y="220.536" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_11">
-      <text style="font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="309.227143" y="163.821422" transform="rotate(-0 309.227143 163.821422)">10</text>
+      <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="576.439091" y="240.452016" transform="rotate(-0 576.439091 240.452016)">10</text>
      </g>
     </g>
     <g id="xtick_12">
-     <g id="line2d_12">
+     <g id="line2d_18">
       <g>
-       <use xlink:href="#m2b9d02ce4f" x="339.12" y="148.464" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+       <use xlink:href="#md29da604be" x="633.084545" y="220.536" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_12">
-      <text style="font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="339.12" y="163.821422" transform="rotate(-0 339.12 163.821422)">11</text>
+      <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="633.084545" y="240.452016" transform="rotate(-0 633.084545 240.452016)">11</text>
      </g>
     </g>
     <g id="xtick_13">
-     <g id="line2d_13">
+     <g id="line2d_19">
       <g>
-       <use xlink:href="#m2b9d02ce4f" x="369.012857" y="148.464" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+       <use xlink:href="#md29da604be" x="689.73" y="220.536" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_13">
-      <text style="font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="369.012857" y="163.821422" transform="rotate(-0 369.012857 163.821422)">12</text>
+      <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="689.73" y="240.452016" transform="rotate(-0 689.73 240.452016)">12</text>
      </g>
     </g>
     <g id="xtick_14">
-     <g id="line2d_14">
+     <g id="line2d_20">
       <g>
-       <use xlink:href="#m2b9d02ce4f" x="398.905714" y="148.464" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
+       <use xlink:href="#md29da604be" x="746.375455" y="220.536" style="fill: #5b6573; stroke: #5b6573; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_14">
-      <text style="font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="398.905714" y="163.821422" transform="rotate(-0 398.905714 163.821422)">13</text>
+      <text style="font-size: 17px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="746.375455" y="240.452016" transform="rotate(-0 746.375455 240.452016)">13</text>
      </g>
     </g>
     <g id="text_15">
-     <text style="font-size: 10px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #15202b" x="255.42" y="178.062438" transform="rotate(-0 255.42 178.062438)">time (µs)</text>
+     <text style="font-size: 18px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #15202b" x="378.18" y="262.213188" transform="rotate(-0 378.18 262.213188)">time (µs)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2"/>
-   <g id="line2d_15">
-    <path d="M 10.2 103.4 
-L 398.9 103.4 
-" clip-path="url(#pe455a914c8)" style="fill: none; stroke: #5b6573; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_16">
-    <path d="M 249.4 118.4 
-L 249.4 37.3 
-" clip-path="url(#pe455a914c8)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #cddce9"/>
-   </g>
-   <g id="line2d_17">
-    <path d="M 279.3 118.4 
-L 279.3 37.3 
-" clip-path="url(#pe455a914c8)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #cddce9"/>
-   </g>
-   <g id="line2d_18">
-    <path d="M 309.2 118.4 
-L 309.2 37.3 
-" clip-path="url(#pe455a914c8)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #cddce9"/>
-   </g>
-   <g id="line2d_19">
-    <path d="M 339.1 118.4 
-L 339.1 37.3 
-" clip-path="url(#pe455a914c8)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #cddce9"/>
-   </g>
-   <g id="line2d_20">
-    <path d="M 369.0 118.4 
-L 369.0 37.3 
-" clip-path="url(#pe455a914c8)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #cddce9"/>
-   </g>
    <g id="line2d_21">
-    <path d="M 398.9 118.4 
-L 398.9 37.3 
-" clip-path="url(#pe455a914c8)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #cddce9"/>
+    <path d="M 9.984545 53.274566
+L 460.315909 53.274566
+" clip-path="url(#pb8f75b29fe)" style="fill: none; stroke: #5b6573; stroke-width: 1.8; stroke-linecap: square"/>
    </g>
-   <g id="patch_3">
-    <path d="M 4.3 148.4 
-L 506.5 148.4 
+   <g id="line2d_22">
+    <path d="M 465.980455 53.274566
+L 746.375455 53.274566
+" clip-path="url(#pb8f75b29fe)" style="fill: none; stroke: #5b6573; stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_23">
+    <path d="M 9.984545 218.496226
+L 746.375455 218.496226
+" clip-path="url(#pb8f75b29fe)" style="fill: none; stroke: #5b6573; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 4.32 220.536
+L 752.04 220.536
 " style="fill: none; stroke: #5b6573; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_16">
-    <text style="font-size: 9px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="17.771786" y="36.392091" transform="rotate(-0 17.771786 36.392091)">0</text>
+    <text style="font-size: 18px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="24.145909" y="104.024234" transform="rotate(-0 24.145909 104.024234)">0</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 9px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="47.664643" y="36.392091" transform="rotate(-0 47.664643 36.392091)">1</text>
+    <text style="font-size: 18px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="80.791364" y="104.024234" transform="rotate(-0 80.791364 104.024234)">1</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 9px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="122.396786" y="36.392091" transform="rotate(-0 122.396786 36.392091)">3.5</text>
+    <text style="font-size: 18px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="222.405" y="104.024234" transform="rotate(-0 222.405 104.024234)">3.5</text>
    </g>
    <g id="text_19">
-    <text style="font-size: 9px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="152.289643" y="36.392091" transform="rotate(-0 152.289643 36.392091)">4.5</text>
+    <text style="font-size: 18px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="279.050455" y="104.024234" transform="rotate(-0 279.050455 104.024234)">4.5</text>
    </g>
    <g id="text_20">
-    <text style="font-weight: 700; font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #15202b" x="129.87" y="22.698422" transform="rotate(-0 129.87 22.698422)">preamble, 8 µs</text>
+    <text style="font-size: 23px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8e3a80" x="491.470909" y="102.823062" transform="rotate(-0 491.470909 102.823062)">1</text>
    </g>
    <g id="text_21">
-    <text style="font-weight: 700; font-size: 13px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8a5a00" x="264.387857" y="125.307953" transform="rotate(-0 264.387857 125.307953)">1</text>
+    <text style="font-size: 23px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #0b6b7d" x="548.116364" y="102.823062" transform="rotate(-0 548.116364 102.823062)">0</text>
    </g>
    <g id="text_22">
-    <text style="font-weight: 700; font-size: 13px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8a5a00" x="294.280714" y="125.307953" transform="rotate(-0 294.280714 125.307953)">0</text>
+    <text style="font-size: 23px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #0b6b7d" x="604.761818" y="102.823062" transform="rotate(-0 604.761818 102.823062)">0</text>
    </g>
    <g id="text_23">
-    <text style="font-weight: 700; font-size: 13px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8a5a00" x="324.173571" y="125.307953" transform="rotate(-0 324.173571 125.307953)">0</text>
+    <text style="font-size: 23px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #0b6b7d" x="661.407273" y="102.823062" transform="rotate(-0 661.407273 102.823062)">0</text>
    </g>
    <g id="text_24">
-    <text style="font-weight: 700; font-size: 13px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8a5a00" x="354.066429" y="125.307953" transform="rotate(-0 354.066429 125.307953)">0</text>
+    <text style="font-size: 23px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8e3a80" x="718.052727" y="102.823062" transform="rotate(-0 718.052727 102.823062)">1</text>
    </g>
    <g id="text_25">
-    <text style="font-weight: 700; font-size: 13px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8a5a00" x="383.959286" y="125.307953" transform="rotate(-0 383.959286 125.307953)">1</text>
+    <text style="font-size: 20px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #15202b" x="235.150227" y="40.310784" transform="rotate(-0 235.150227 40.310784)">preamble, 8 µs</text>
    </g>
    <g id="text_26">
-    <text style="font-weight: 700; font-size: 11px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #15202b" x="324.173571" y="22.698422" transform="rotate(-0 324.173571 22.698422)">data: 1 µs a bit</text>
-   </g>
-   <g id="text_27">
-    <text style="font-size: 10px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(404.884286 69.98568)">1 = pulse, quiet</text>
-    <text style="font-size: 10px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(404.884286 81.988414)">0 = quiet, pulse</text>
+    <text style="font-size: 20px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #15202b" x="606.177955" y="40.310784" transform="rotate(-0 606.177955 40.310784)">data, 1 µs a bit</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pe455a914c8">
-   <rect x="4.32" y="4.32" width="502.2" height="144.144"/>
+  <clipPath id="pb8f75b29fe">
+   <rect x="4.32" y="4.32" width="747.72" height="216.216"/>
   </clipPath>
  </defs>
-</svg>
+<style>@media screen and (prefers-color-scheme: dark){[style*="fill: #15202b"]{fill:#e6edf4 !important}[style*="stroke: #15202b"]{stroke:#e6edf4 !important}[style*="fill: #004a85"]{fill:#a5d3f8 !important}[style*="stroke: #004a85"]{stroke:#a5d3f8 !important}[style*="fill: #0067b9"]{fill:#5aaef0 !important}[style*="stroke: #0067b9"]{stroke:#5aaef0 !important}[style*="fill: #8e3a80"]{fill:#dda0d4 !important}[style*="stroke: #8e3a80"]{stroke:#dda0d4 !important}[style*="fill: #0b6b7d"]{fill:#62c6d8 !important}[style*="stroke: #0b6b7d"]{stroke:#62c6d8 !important}[style*="fill: #5b6573"]{fill:#a9b6c4 !important}[style*="stroke: #5b6573"]{stroke:#a9b6c4 !important}[style*="fill: #b9c8d8"]{fill:#4d637b !important}[style*="stroke: #b9c8d8"]{stroke:#4d637b !important}[style*="fill: #e4eef7"]{fill:#1e3c5a !important}[style*="stroke: #e4eef7"]{stroke:#1e3c5a !important}[style*="fill: #ffffff"]{fill:#14253d !important}[style*="stroke: #ffffff"]{stroke:#14253d !important}}</style></svg>
