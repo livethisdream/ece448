@@ -111,7 +111,7 @@ Try a problem on your own before you read its hint.
      alt="L12-cw-pluto.grc run in simulation, labeled SIMULATED on the figure, with a model of the cable in place of the PlutoSDR: the waterfall shows the keyed carrier at plus 5 kHz, the envelope sits near 0.64 during marks and near 0.01 between them, the red threshold line sits halfway at 0.33, and the Received label repeats USAFA ECE 448"
      style="max-width: 720px; width: 100%; display: block; margin: 12px auto;">
 
-The figure shows a working link. A model of the cable stands in for the radio, because I have run this flowgraph only in simulation. Your levels may differ a little from these, so set the threshold from your own envelope.
+The figure shows a working link. It is a simulation, with a model of the cable in place of the radio. Your levels may differ a little from these, so set the threshold from your own envelope.
 ::::
 
 ::::{frame} Brief
