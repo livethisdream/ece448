@@ -377,7 +377,7 @@ Single-carrier QAM serves channels with few echoes, such as cable TV and cable m
      alt="The received spectrum with an echo 8 samples late at level 0.5: deep ripples across the block. The labels read USAFA ECE 448: text over OFDM, and 2107 correct of 2107 received in 8 s"
      style="max-width: min(360px, 100%); width: auto; display: block; margin: 0 auto;">
 :::
-:::{step} Noise decides how many points. With this noise, 16-QAM loses most lines, and QPSK would not.
+:::{step} Noise decides how many points. With this noise, 16&#8209;QAM loses most lines, and QPSK would not.
 <img src="../../viz/img/L20-run-noise.png"
      alt="The points after the equalizer at noise amplitude 0.15 with no echo: the sixteen clouds touch. The labels show a line with wrong characters, and 335 correct of 2102 received in 8 s"
      style="max-width: min(360px, 100%); width: auto; display: block; margin: 0 auto;">
@@ -472,7 +472,7 @@ More QAM points carry more bits but need a cleaner signal. OFDM splits a channel
 :::
 :::{step} Add one **AGC** block to the 16-QAM row. Leave the QPSK and 64-QAM rows alone.
 :::
-:::{step} Choose its Reference, so the points land at 0.32 and 0.95.
+:::{step} Set its Reference to 0.95, the average distance of the 16 points from the center.
 :::
 :::{step} Choose its Rate. It has to follow the slider and still leave the clusters small.
 :::
@@ -483,12 +483,12 @@ Upload your `.grc` to the autograder, then answer two questions about your AGC.
 In class a gain of 0.6 made a 16-QAM receiver read every outer point wrong. You finish that receiver with one stock block, so the 16-QAM points stay on the grid wherever the slider goes. The assignment needs only your laptop.
 
 1. **Open the flowgraph.** Open `L20-qam-noise.grc` and use File, Save As to make your own copy. Run it and move the Receiver gain slider from 0.5 to 1.5. All three grids shrink and grow. Look at how wide the 16-QAM clusters are at a gain of 1, because you compare with them later. Then stop it.
-2. **Add the block.** Add an **AGC** block with the ID `agc` and the Type complex. It multiplies its input by a gain. After every sample, it compares the amplitude of its output with Reference, and changes the gain by Rate times the difference. Leave Gain and Max Gain at their defaults. Assignments 10B and 15B used AGC2 and AGC3, which have two rates, an attack rate and a decay rate. You may use one of those if you prefer, with the same ID.
+2. **Add the block.** Add an **AGC** block with the ID `agc` and the Type complex. It multiplies its input by a gain. After every sample, it compares the amplitude of its output with Reference, and changes the gain by Rate times the difference. Leave Gain and Max Gain at their defaults. Use AGC, not the AGC2 or AGC3 of Assignments 10B and 15B, which have two rates to set.
 3. **Decide where it goes.** The block corrects only what happens before it, and it sees only the signal that passes through it. Follow the 16-QAM row and find the place where it can undo the slider. Every arrow should be black.
-4. **Work out the Reference.** The AGC block holds the average *amplitude* of its output at Reference. That is not the average power, which is 1 for our 16-QAM. The 16 points sit at $\pm 0.32$ and $\pm 0.95$ on each axis. Find how far each one is from the center, and average the 16 distances. The default, 1, puts the points a little too far out. For AGC3 this average is only a starting point, and you adjust it until the points land.
+4. **Set the Reference to 0.95.** The AGC holds the average *amplitude* of its output at Reference. The 16 points sit at $\pm 0.32$ and $\pm 0.95$ on each axis: 4 are 0.45 from the center, 8 are 1.00, and 4 are 1.34. Their average is $(4 \times 0.45 + 8 \times 1.00 + 4 \times 1.34)/16 = 0.95$.
 5. **Choose the Rate.** Run it with the default Rate, move the slider from 1 to 0.5, and count the seconds until the points are back. Then make the Rate 1000 times larger, and look closely at the shape of the 16-QAM clusters. You need the second one for the first question. Choose a Rate between the two that passes step 6.
 6. **Check it.** Leave the noise at 0.05, and set the slider to 0.5, 1, and 1.5. Hold the cursor over a cluster to read its position. These three things should be true at each one:
-   - Within 3 s of moving the slider, the 16-QAM points are at $\pm 0.32$ and $\pm 0.95$. The average position of the outer ones is within 0.03 of 0.95.
+   - Within 3 s of moving the slider, the 16-QAM points are at $\pm 0.32$ and $\pm 0.95$. The average position of the outer ones is within 0.08 of 0.95.
    - The 16-QAM clusters are less than twice as wide as they were in step 1 at a gain of 1.
    - The QPSK and 64-QAM points still shrink and grow with the slider.
 
