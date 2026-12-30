@@ -194,7 +194,7 @@ $$0.6 \times 0.95 = \class{q1}{0.57}$$
 :::{step} Every outer point is now read as an inner one. QPSK still works, because its points stay in their quadrants.
 :::
 :::{takeaway}
-A QAM receiver runs an **AGC** to hold the level where the constellation expects it. Assignment 20 adds one.
+A QAM receiver runs an **AGC** to hold the level where the constellation expects it.
 :::
 
 A PSK receiver ignores the amplitude, because every point sits on the same circle, but a QAM receiver cannot, because its points differ in amplitude. The **Receiver gain** slider in `L20-qam-noise.grc` scales the received points, as a receiver with the wrong level would, and the figure sets it to 0.6. QPSK's points shrink but stay in their quadrants, so a QPSK decoder still reads every one. 16-QAM's outer points move from $\pm 0.95$ to about $\pm 0.57$, inside the lines at $\pm 0.63$ that separate outer points from inner ones, so a decoder that expects the full-size grid reads every outer point as an inner one.
@@ -430,6 +430,15 @@ A Pluto streams about 4 MS/s continuously over USB 2.0, and a Wi-Fi channel is 2
 As in every lesson, receiving is unrestricted and transmitting is not; nothing in this lesson transmits.
 ::::
 
+::::{frame} Preparing for Assignment 20
+:class: read-only doc-links
+
+In Assignment 20 you put `L20-ofdm-link.grc` on your PlutoSDR and send your own message through a cable. The brief is one page, with no steps to follow. Read it before we start, and run the class flowgraph on your own laptop first, so you know what a working link looks like.
+
+- <a class="doc-link" href="../../labs/ECE448_Lab_L20_OFDMPluto_blank.pdf" target="_blank" rel="noopener">Assignment 20 brief (PDF)</a>
+- <a class="doc-link" href="../L20-lab-ofdm-pluto/index.html">Assignment 20 page</a>
+::::
+
 ::::{frame} Downloads
 :class: read-only doc-links
 
@@ -469,9 +478,11 @@ More QAM points carry more bits but need a cleaner signal. OFDM splits a channel
 
 ::::{frame} What's Next
 :::{present}
-- The final project starts now: pick a signal, write success criteria, and build it.
-- Today's two flowgraphs are starting points for a QAM or OFDM project, and so is your AGC.
+- In Assignment 20 you put today's OFDM link on your PlutoSDR and send your own message.
+- Then the final project starts: pick a signal, write success criteria, and build it.
 :::
 
-L20 is the last lesson of the course. The rest of Module 7 is the final project, in which you choose a signal to build, receive, or decode, write the success criteria we will grade it against, and demonstrate it working. Every lesson's flowgraphs are starting points, and today's two are a direct route into a project on a modern waveform: send a file over `L20-ofdm-link.grc` through a PlutoSDR and a cable, with TX attenuation at 30 dB or more and an AGC like the one you just added, add a 64-QAM payload by copying the `qam64` Constellation Object from `L20-qam-noise.grc` into `payload_mod`, or measure the spectrum of the Wi-Fi and LTE bands around the Academy.
+In Assignment 20 you take the simulated channel out of `L20-ofdm-link.grc` and put your PlutoSDR and a cable in its place. You send your own message at 915 MHz, and work out what the radio does to the signal that the simulated channel did not.
+
+L20 is the last lesson of the course. The rest of Module 7 is the final project, in which you choose a signal to build, receive, or decode, write the success criteria we will grade it against, and demonstrate it working. Every lesson's flowgraphs are starting points. From today's, you could send 64-QAM on the subcarriers by copying the `qam64` Constellation Object from `L20-qam-noise.grc` into `payload_mod`, or compare the Wi-Fi and LTE signals around the Academy.
 ::::
