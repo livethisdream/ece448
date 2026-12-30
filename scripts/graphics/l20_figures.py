@@ -15,11 +15,14 @@
   L20-band-wifi, L20-band-lte, L20-band-hd : what the PlutoSDR's spectrum shows
                      for a Wi-Fi channel, an LTE carrier, and an HD Radio
                      station. Simulated here from random QPSK subcarriers
+  L20-lab-job      : Assignment 20's job: the class link, with a PlutoSDR and a
+                     cable where the simulated channel was
 
 Color: on L20-level, purple is an outer point and teal the line it crossed; on
 the carriers, purple is the smeared part of a symbol; on L20-spacing, purple is
 the subcarrier we read and teal its center; on L20-guard, purple is the guard
-and teal the FFT window; on the bands, purple is the OFDM signal. Navy is the
+and teal the FFT window; on the bands, purple is the OFDM signal;
+on L20-lab-job, purple is what the cadet puts in. Navy is the
 rest of the signal.
 
 The GNU Radio screenshots (L20-chain-*.png, L20-points-*.png, L20-noise-*.png,
@@ -29,7 +32,7 @@ density, in GNU Radio's own colors, from L20-qam-noise.grc and
 L20-ofdm-link.grc with the other controls and plots hidden. In L20-chain-* most
 blocks are left out and the rest are moved closer together, and a block name
 GRC shows in red because its neighbor is left out is drawn in black, as in the
-whole flowgraph. L20-run-agc is the finished assignment. L20-grc-*, L20-qam-*,
+whole flowgraph. L20-grc-*, L20-qam-*,
 and L20-ofdm-* are the whole windows.
 
 The retired deck keeps its own older copies in book/extras/slides; this script
@@ -217,5 +220,26 @@ def band():
           [(-198, -129, -16, "69 kHz"), (129, 198, -16, "69 kHz")], [-200, 0, 200], -52)
 
 
+def lab_job():
+    from matplotlib.patches import FancyBboxPatch
+    fig, ax = plt.subplots(figsize=(11.0, 5.4))
+    ax.set_xlim(0, 15.4); ax.set_ylim(0.2, 7.8); ax.axis("off")
+    arrow = dict(arrowstyle="-|>,head_width=0.35,head_length=0.6", color=PURPLE, lw=2.4, shrinkA=0, shrinkB=0)
+
+    def box(x, y, w, s, col, **kw):
+        ax.add_patch(FancyBboxPatch((x, y), w, 2.0, boxstyle="round,pad=0,rounding_size=0.25", fc=kw.get("fc", TINT), ec=col, lw=2.2, ls=kw.get("ls", "-")))
+        ax.text(x + w / 2, y + 1.0, s, ha="center", va="center", color=kw.get("tc", INK), fontsize=22, linespacing=1.25)
+    box(0.2, 5.4, 4.2, "OFDM\ntransmitter", NAVY)
+    box(5.6, 5.4, 4.2, "simulated\nchannel", GRAY, fc="white", ls=(0, (4, 3)), tc=GRAY)
+    box(11.0, 5.4, 4.2, "OFDM\nreceiver", NAVY)
+    box(0.2, 1.6, 4.2, "PlutoSDR\nTX", PURPLE)
+    box(11.0, 1.6, 4.2, "PlutoSDR\nRX", PURPLE)
+    ax.annotate("", xy=(2.3, 3.64), xytext=(2.3, 5.4), arrowprops=arrow)
+    ax.annotate("", xy=(13.1, 5.36), xytext=(13.1, 3.6), arrowprops=arrow)
+    ax.plot([4.4, 11.0], [2.6, 2.6], color=PURPLE, lw=5, solid_capstyle="butt")
+    ax.text(7.7, 2.95, "cable, 915 MHz", ha="center", va="bottom", color=INK, fontsize=21)
+    write("L20-lab-job", fig)
+
+
 if __name__ == "__main__":
-    level(); carriers(); spacing(); guard(); band()
+    level(); carriers(); spacing(); guard(); band(); lab_job()
