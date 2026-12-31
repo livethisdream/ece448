@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# Assignment 14B — HD Radio
+# Assignment 14 — HD Radio
 
 ::::{frame}
 :class: title-frame
@@ -11,9 +11,9 @@ frame_view: true
 
 <div class="title-rule"></div>
 
-Build a sideband power meter, identify a station's configuration from a capture, and measure a live station on the PlutoSDR.
+Demodulate one digital subcarrier of a real station, and find HD Radio on the air.
 
-Module 6: Waveform Applications & RF Reverse Engineering · Assignment 14B
+Module 6: Waveform Applications & RF Reverse Engineering · Assignment 14
 ::::
 
 ::::{frame} Learning Objectives
@@ -23,127 +23,99 @@ Module 6: Waveform Applications & RF Reverse Engineering · Assignment 14B
 </ol>
 ::::
 
-::::{frame} From Lesson to Bench
+::::{frame} Your Job
 :::{present}
-- **Prep:** change one test-file setting and read the finder.
-- **Bench:** build a sideband meter, identify a capture's configuration, and measure a live station.
-- **Writeup:** explain what you saw and what it tells you about each station.
+<img src="../../viz/img/L14-lab-job.svg"
+     alt="Four stages joined by arrows: the spectrum of an HD Radio station, with one purple subcarrier marked in the upper digital sideband; a box labeled class flowgraph; a teal box labeled your blocks; and an empty constellation plot with a question mark, labeled what it sends"
+     style="max-width: 900px; width: 100%; display: block; margin: 0 auto;">
 :::
-
-Lesson 14 found the HD Radio sidebands in a simulated test file and measured them with `L14-hd-find.grc`. Today you build the sideband meter yourself from an empty canvas, use it on a second capture whose configuration you do not know, and then point it at a live station with the PlutoSDR. Last, if you have gr-hdradio installed, you can play the station live with `L14-hd-rx.grc`; that step is optional. The packet has three parts, and you turn it in once, complete, before Lesson 15. You do **Part 1, the Prep**, on your own before the period, record **Part 2**'s measurements in class, and explain them in **Part 3, the Writeup**.
-
-Nothing in this assignment transmits. The PlutoSDR only receives, because your meter has no transmit block, and both captures came from GNU Radio flowgraphs, not from an antenna.
-::::
-
-::::{frame} Part 1: Before the Period
 :::{present}
-- Change one setting in `L14-hd-test-tx.grc`, run it, and read the finder.
-- Slide the finder's Inner subcarrier and watch the readings.
+- Start from the class flowgraph.
+- Pull out <span class="q1">one subcarrier</span>, and plot what it sends.
+- Use a few <span class="q2">standard blocks</span>.
+- Then find a live station with your PlutoSDR.
 :::
 
-Do the Prep before you arrive. Put both flowgraphs from the Lesson 14 page in one folder. Question 1 has you open `L14-hd-test-tx.grc`, change the Variable `upper_dbc` from −23 to −18, run it once to write `L14-hd-test.sigmf-data` and `L14-hd-test.sigmf-meta`, and then run `L14-hd-find.grc` and record what its three meters read; if GRC reports an error, the L5 lesson page lists the install checks.
+In class, `L14-hd-demod.grc` separated KUT into its subcarriers and plotted hundreds of them on top of one another. In the assignment you follow one. Choose a data subcarrier, and add the blocks that turn it from one point per symbol into clear clusters on a plot of its own. A slider picks the subcarrier while the flowgraph runs, and the same blocks have to work on a reference subcarrier too.
 
-Question 2 uses the same run: slide the finder's **Inner subcarrier** from 356 down to 280, one step at a time, and record what the meters do at each step. Part 2 uses the same slider on a capture whose configuration you do not know.
+Build it from standard GNU Radio blocks, with no new Python. Everything the class flowgraph already does stays as it is.
+
+Then go on the air. Find a local station that carries HD Radio, and show its digital sidebands with `L14-hd-find.grc` and your PlutoSDR. For a bonus, demodulate one of that station's subcarriers with your flowgraph.
+
+Nothing in this assignment transmits.
 ::::
 
-::::{frame} Expected Numbers
+::::{frame} What You Turn In
 :::{present}
-| Check | Expected |
-| :-- | :-- |
-| Your meter on the Question 1 file | matches the lesson's finder |
-| Hybrid sideband edges | about 129.4 and 198.4 kHz from the center |
-| A sideband on the display | at least 10 dB above the floor |
+A two-page report and your flowgraph:
+
+1. **The receiver**, antenna to plot.
+2. **The proof**: a data subcarrier and a reference.
+3. **The live station**.
+4. **What didn't work**.
+5. **The edge of coverage**: analog and digital.
 :::
 
-Your meter should match the finder's readings on the same file within 0.1 dB; a larger difference means a filter setting or a center frequency is off. The assignment capture comes from a different station, and you identify its configuration from its spectrum and its meter readings.
+Write it for an engineer who knows GNU Radio and has never looked at HD Radio.
+
+1. **The receiver.** Follow your subcarrier from the station's antenna to your plot. Say what each stage does to the signal, the class's as well as yours, and why the receiver needs it.
+2. **The proof.** Show your plot for one data subcarrier of KUT and for the reference nearest to it. Say what each one sends, and how the plot shows it.
+3. **The live station.** Name the station and its frequency, include a screenshot of its digital sidebands, and say how you know that they are HD Radio. If you try the bonus, show that plot here.
+4. **What didn't work.** Describe at least one wrong turn and how you found out.
+5. **The edge of coverage.** One FM channel carries the same program, HD1, in analog and in digital at once, while HD2 is digital only. Describe what a listener hears on each one while driving out of range, and explain why. Then say what the station and its listeners gain from sending HD1 both ways.
+
+Include a screenshot of your blocks, and end with a documentation statement. Attach your `.grc` file to the report, and also upload it to the autograder.
+
+The assignment is graded 1 or 0. It earns the 1 when all five parts are there, your evidence supports what you say, and your flowgraph passes the autograder. You may revise it after my feedback. The bonus doesn't change the 1.
 ::::
 
-::::{frame} Part 2: Build the Meter
-:class: read-only
-
-1. Start GRC and choose File, New, QT GUI, and save the new flowgraph in the folder that holds `L14-hd-test.sigmf-data`. Do not open `L14-hd-find.grc`; build the meter yourself.
-2. Set `samp_rate` to 1488375. Add Variables `df` = `1488375 / 4096`, `outer` = `546`, `sb_center` = `(inner + outer) / 2 * df`, `sb_half` = `((outer - inner) / 2 + 0.5) * df`, `decim` = `6`, and `avg_len` = `int(0.2 * samp_rate / decim)`. Add a **QT GUI Entry** with ID `fc`, label Center (Hz), type real, and default value `100.3e6`, a **QT GUI Range** with ID `rx_gain`, label Pluto RX gain (dB), from 0 to 70 in steps of 1, default 30, and a **QT GUI Range** with ID `inner`, label Inner subcarrier, type int, from 280 to 356 in steps of 19, default 356.
-3. Read the file: a **File Source** (type byte, file `'L14-hd-test.sigmf-data'` with the quotes, repeat Yes), a **Throttle** (byte, `2 * samp_rate`), **UChar To Float**, **Add Const** (float, −127.5), **Multiply Const** (float, `1 / 128`), **Deinterleave** (float, 2 streams), and **Float To Complex**. The meta file names the datatype `cu8`, which GNU Radio's SigMF Source does not read, so a byte File Source reads the data file.
-4. On the Float To Complex output, add a **QT GUI Frequency Sink**: complex, FFT size 4096, center frequency `fc`, bandwidth `samp_rate`, average Medium, Y axis from −110 to −10.
-5. Add two **Low-pass Filter Taps** variables at `samp_rate`: `host_taps` with cutoff `100e3` and transition `10e3`, and `sb_taps` with cutoff `sb_half` and transition `2e3`.
-6. Add three **Frequency Xlating FFT Filters**, each with decimation `decim` and sample rate `samp_rate`: the host with taps `host_taps` and center 0, the upper sideband with `sb_taps` and center `sb_center`, and the lower sideband with `sb_taps` and center `-sb_center`. Connect Float To Complex to all three.
-7. After each filter add **Complex to Mag^2**, a **Moving Average** (float, length `avg_len`, scale `1 / avg_len`), **Keep 1 in N** (float, N `avg_len // 10`), and **Log10** (n = 10).
-8. Add three **Subtract** blocks (float): upper minus host, lower minus host, and upper minus lower, each taking the Log10 outputs. Connect them to a **QT GUI Number Sink** with 3 inputs, minimum −40, maximum 0, and labels Upper and Lower in dBc and Upper minus lower in dB. Every arrow must be black.
-9. Run it on the file you wrote in Question 1, wait 5 s, and record the three readings and a screenshot for Question 3.
-::::
-
-::::{frame} Part 2: The Capture
-:class: read-only
-
-1. Stop your meter and change the File Source's file to `'L14-lab-capture.sigmf-data'`. The File Source reads the file only when the flowgraph starts.
-2. Change the frequency sink's FFT size to 8192 and run it. Drag a box around one edge of a sideband on the frequency sink to zoom in, read the edge's frequency in MHz, and right-click to zoom back out. Do the same for the inner and outer edge of each sideband, for Question 4(a).
-3. Record the meter readings with Inner subcarrier at 356 for Question 4(b).
-4. If the inner edges sit closer to the host than 129.4 kHz, slide Inner subcarrier down one step at a time until the readings stop rising, and record the setting and the readings there.
-5. Read the Upper minus lower meter for Question 4(c).
-6. Find the other station in the capture, give its offset from the center, and say whether it carries HD Radio, for Question 4(d).
-::::
-
-::::{frame} Part 2: A Live Station
-:class: read-only
-
-<img src="../../viz/img/L14-hd-find.png"
-     alt="The L14 sideband finder on the lesson's test file, labeled Simulated: L14 test file, for comparison: meters at minus 23.02 and minus 23.05 dBc and 0.02 dB upper minus lower, two flat shelves beside the host on the spectrum, and two straight bands on the waterfall"
-     style="max-width: 640px; width: 100%; display: block; margin: 0 auto 12px;">
-
-The figure shows the lesson's simulated test file; a live station's host is rougher, and its shelves may stand closer to the floor. We have compiled this step but not yet tested it on a live station, so expect to adjust the gain.
-
-1. Add a **PlutoSDR Source** to your meter: IIO context URI `ip:192.168.2.1`, LO frequency `int(fc)`, sample rate `samp_rate`, RF bandwidth `samp_rate`, gain mode Manual, and manual gain `rx_gain`, with the rest at their defaults. Connect it to the frequency sink and the three filters. Then select the File Source and the six blocks after it, through Float To Complex, and press D to disable all seven; GRC will not run with both sources connected.
-2. Plug in the PlutoSDR with an antenna on its RX port; the course Plutos run in extended-frequency mode, so the FM band is in range. Run your meter and type each strong station's frequency in hertz into Center in turn, using the station list at hdradio.com, and stop at one with two flat shelves beside it.
-3. Raise the gain until the shelves stand at least 10 dB above the floor, but lower it if the floor rises everywhere or copies of other stations appear.
-4. Record the station, its sideband edges, and both meter readings, with a screenshot, for Question 5. If its inner edges sit closer to the host than 129.4 kHz, slide Inner subcarrier down until the readings stop rising before you record them.
-5. Lower the Pluto RX gain slider in steps and watch the shelves and the readings as the floor rises toward them, for Question 5(c).
-::::
-
-::::{frame} Part 2: Decoding with gr-hdradio (Optional)
-:class: read-only
-
-This part is optional, and Question 6 does not count toward the grade. It uses `L14-hd-rx.grc` from the lesson, which needs gr-hdradio and nrsc5; neither is part of radioconda, so install both first, as the lesson's Setting Up gr-hdradio frame describes. Use your own laptop or one I provide. These steps follow the lesson; we have not yet run them on a live station in this course.
-
-1. Open `L14-hd-rx.grc` and switch it to the PlutoSDR as the lesson describes: disable the File Source and the six blocks after it, enable the PlutoSDR Source, and type your station's frequency in MHz into Center. Set Pluto RX gain near 30 dB.
-2. Run it. The receiver takes a few seconds to synchronize, then plays HD1. Record the station name and the song title and artist that it prints, and which programs (HD1 to HD4) the station carries, from the Program chooser, for Question 6(a).
-3. Lower Pluto RX gain a few dB at a time until the audio stops. Record the lowest gain at which it still plays. Close `L14-hd-rx.grc`, run your meter or `L14-hd-find.grc` on the Pluto at that gain, and record how high the shelves stand above the floor, for Question 6(b).
-::::
-
-::::{frame} No Shelves?
-:class: read-only
-
-:::{admonition} If the meters read below −40 dBc or the shelves never appear
-:class: tip
-For a file, check that the file name in the File Source is in quotes, that the file sits in the same folder as the flowgraph, and that the File Source's type is byte, not complex. If the shelves appear but a meter reads wrong, check the sign of each filter's center frequency, that the two dBc Subtract blocks take the host on their second input, and that the third takes the lower sideband on its second input. For a live station, check that the PlutoSDR Source's sample rate is `samp_rate`, its LO frequency is `int(fc)`, and its gain mode is Manual, that you have centered on the station, and that the station carries HD Radio at all; many do not. Shelves of unequal height can mean the station runs one sideband weaker than the other; a missing shelf usually means a weak signal or a neighbor covering it.
-:::
-::::
-
-::::{frame} Part 3: After Class
+::::{frame} Before You Upload
 :::{present}
-- Compare the live station with the test file and say what each difference means.
-- Explain how the capture's spectrum identified its configuration.
-- Explain why nrsc5 cannot decode the lesson's test file.
+- Your slider's ID is `subcarrier`, and it runs from −546 to 546.
+- The block that feeds your plot has the ID `compare`.
+- The class blocks still run.
+- The PlutoSDR Source is off.
 :::
 
-The Writeup is three questions. The first compares the live station with the lesson's test file, its edges, the height of its shelves, and whether its two sides match, and says what each difference tells you about the station. The second explains how the assignment capture's edges and meter readings identified its configuration, and why a station would choose it. The third lists what nrsc5 needs from a signal that the lesson's test file does not provide.
+The autograder plays a station of its own through your flowgraph, moves your slider, and looks at the points that come out of `compare`. It finds your slider and that block by name, so type both IDs exactly as shown. The slider is a QT GUI Range with its Type set to int, and the plot is a QT GUI Constellation Sink. `compare` has to put out one complex point at a time, not a vector.
+
+Leave the FFT block connected to NRSC-5 Subcarriers. If you tried the bonus, turn the File Source and the six blocks after it back on before you upload.
+
+Upload one `.grc` file, and not the recording. The autograder tells you what it measured, you need all 30 of its points, and you can submit as many times as you like before the deadline.
 ::::
 
-::::{frame} Packet
+::::{frame} If You're Stuck
+:class: read-only
+
+Try a problem on your own before you read its hint.
+
+- **I don't know where to start.** Get one subcarrier out first, with its number typed into a block. For every symbol, the FFT block puts out 4096 points, one for each subcarrier, and you want one of the 4096. Add the slider after that works.
+- **My arrow from the FFT block is red.** The FFT block puts out a whole symbol as one vector, and your block probably expects single points. Look for a block that changes one into the other.
+- **My points are almost at zero.** You are probably reading an empty subcarrier. The FFT block has Shift set to Yes, so subcarrier 0 is in the middle of its 4096 points, not at the start.
+- **My points make a ring.** The channel and the leftover tuning error turn the subcarrier's phase a little with every symbol. The references have the same problem, and "22 Spikes Are the References" in Lesson 14 shows how the class receiver removes it.
+- **Every subcarrier gives me the same single cluster.** Look at what reaches the two inputs of your comparison, and ask whether they are different symbols.
+- **I can't find my plot, or it is empty.** It may be below the class plots, so scroll down. The points may also be much larger than the ones in the class plots, so turn on Autoscale.
+- **I see the station on the air, but no flat bands beside it.** Many stations don't carry HD Radio, so start from the station list at hdradio.com. Then move the antenna to a window, and try the gain both higher and lower.
+- **Bonus: the wrong kind of subcarrier shows up.** The PlutoSDR's tuning error can move every subcarrier by the same whole number. The class flowgraph shows that number. The bonus has been run only on a simulated station, so expect to troubleshoot it.
+::::
+
+::::{frame} Brief
 :class: read-only doc-links
 
-**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraph and write the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L14_HDRadio_blank.pdf" target="_blank" rel="noopener">Assignment 14B packet (PDF)</a>
-- `L14-lab-capture.sigmf-data` and `L14-lab-capture.sigmf-meta`, the assignment's simulated capture for Question 4: I post them here before class.
-- The Lesson 14 page has `L14-hd-test-tx.grc`, which writes the lesson's test file, and `L14-hd-find.grc`, to check your meter against after Question 3.
-- gr-hdradio, for the optional Question 6, is at <a href="https://github.com/livethisdream/gr-hdradio" target="_blank" rel="noopener">github.com/livethisdream/gr-hdradio</a>; its README covers installing it and nrsc5.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L14_HDRadio_blank.pdf" target="_blank" rel="noopener">Assignment 14 brief (PDF)</a>: this page on one sheet.
+- <a class="doc-link" href="../../grc/L14-hd-demod.grc" download>L14-hd-demod.grc</a>: the class flowgraph you start from. Save your own copy.
+- <a class="doc-link" href="https://github.com/theori-io/nrsc5/raw/master/support/sample.xz" download>sample.xz</a> and <a class="doc-link" href="../../grc/L14-kut.sigmf-meta" download>L14-kut.sigmf-meta</a>: the KUT recording from class. Unpack `sample.xz` with `xz -d` or 7-Zip, rename the result `L14-kut.sigmf-data`, and keep both files in the same folder as your flowgraph.
+- <a class="doc-link" href="../../grc/L14-hd-find.grc" download>L14-hd-find.grc</a>: the finder from class, for the live station.
+- <a href="https://hdradio.com/stations/" target="_blank" rel="noopener">hdradio.com station list</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- Lesson 15 recovers the carrier phase and symbol timing of mPSK.
+- Lesson 15 recovers a carrier's phase and symbol timing with no prefix and no references.
 - Lesson 20 returns to OFDM, with QAM on each subcarrier.
 :::
 
-Keep your meter. Lesson 15 builds the carrier and timing recovery that nrsc5 performs on every HD Radio subcarrier, for a single mPSK carrier. Lesson 20 returns to OFDM, with QAM in place of QPSK on each subcarrier.
+Turn in your report before Lesson 15. HD Radio sends a cyclic prefix and references to help its receiver. A single mPSK carrier has neither, so Lesson 15's receiver recovers the phase and the timing from the data itself.
 ::::

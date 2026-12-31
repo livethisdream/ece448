@@ -442,6 +442,62 @@ def l17():
     save(fig, "L17-hero.svg")
 
 
+def l18():
+    """Lesson 18, ADS-B: an aircraft (blue) sends its message as pulses, one a
+    bit, in the first half of the bit (purple) or the second (teal)."""
+    fig, ax = plt.subplots(figsize=(7.0, 6.0)); ax.axis("off"); ax.set_aspect("equal")
+    half = np.array([(0, 1), (.09, .82), (.1, .35), (.95, -.2), (.95, -.38), (.1, -.12), (.07, -.62), (.36, -.86), (.36, -1), (0, -.9)])
+    body = np.vstack([half, (half * (-1, 1))[::-1]])
+    a = np.radians(-62)
+    ax.fill(*(body @ np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]]) * 2.1 + (5.3, 6.4)).T, color=BLUE, lw=0)
+    for k in range(5):                                  # the wave spreading down from it
+        t = np.radians(np.linspace(228, 312, 80)); r = 2.5 + 0.62 * k
+        ax.plot(5.3 + r * np.cos(t), 6.4 + r * np.sin(t), color=to_rgba(BLUE, 0.75 - 0.13 * k), lw=5 - 0.6 * k, solid_capstyle="round")
+    for k, b in enumerate([1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1]):
+        ax.add_patch(FancyBboxPatch((0.9 * k + (0.06 if b else 0.49), -1.2), 0.32, 1.5, boxstyle="round,pad=0,rounding_size=0.1",
+                                    fc=PURPLE if b else TEAL, ec="none"))
+    ax.set_xlim(-0.2, 11); ax.set_ylim(-1.4, 8.6)
+    save(fig, "L18-hero.svg")
+
+
+def l19():
+    """Lesson 19, AIS: eight bursts' smoothed frequency, one above the other,
+    like a sea; two ships (purple and teal) stand out from the rest."""
+    fig, ax = plt.subplots(figsize=(7.4, 5.8)); ax.axis("off")
+    rng = np.random.default_rng(7)
+    sps, n = 24, 15
+    t = np.arange(4 * sps) - 0.5 * (4 * sps - 1)
+    g = np.exp(-(np.pi * 0.4 * np.sqrt(2 / np.log(2)) * t / sps) ** 2)
+    for r in range(8):
+        lv = np.repeat(rng.choice([-1.0, 1.0], n + 8), sps)
+        y = np.convolve(lv, g / g.sum(), "same")[4 * sps:-4 * sps]
+        x = np.arange(y.size) / sps
+        col, a = (PURPLE, 0.95) if r == 2 else (TEAL, 0.95) if r == 5 else (BLUE, 0.35 + 0.07 * r)
+        ax.plot(x, 0.42 * y - 1.18 * r, color=to_rgba(col, a), lw=5.5, solid_capstyle="round", solid_joinstyle="round")
+    ax.set_xlim(-0.3, n + 0.3); ax.set_ylim(-9.0, 0.8)
+    save(fig, "L19-hero.svg")
+
+
+def l20():
+    """Lesson 20, QAM and OFDM: subcarriers side by side, each one zero at the
+    others' centers, and above three of them the 16-QAM point each carries."""
+    fig, ax = plt.subplots(figsize=(7.4, 6.4)); ax.axis("off")
+    x = np.linspace(-4.6, 4.6, 1200)
+    cols = {-2.5: BLUE, -0.0: PURPLE, 2.5: TEAL}
+    for k in np.arange(-3.75, 3.76, 1.25):
+        col = cols.get(k)
+        ax.plot(x, 2.5 * np.sinc((x - k) / 1.25), color=col or to_rgba(BLUE, 0.4), lw=5 if col else 2.4,
+                solid_capstyle="round", zorder=3 if col else 1)
+    for (c, col), pick in zip(cols.items(), ((3, 2), (0, 3), (2, 0))):
+        for i in range(4):
+            for j in range(4):
+                on = (i, j) == pick
+                ax.plot(c + 0.52 * (i - 1.5), 4.55 + 0.52 * (j - 1.5), "o", ms=19 if on else 10, mew=0,
+                        color=col if on else to_rgba(col, 0.32))
+    ax.set_xlim(-4.6, 4.6); ax.set_ylim(-0.9, 5.7)
+    save(fig, "L20-hero.svg")
+
+
 if __name__ == "__main__":
     FIGS = {k.upper(): f for k, f in list(globals().items())
             if k[0] == "l" and k[1:].isdigit()}

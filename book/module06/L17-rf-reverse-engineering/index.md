@@ -456,7 +456,7 @@ The last step puts the encoder on a radio. `L17-fan-tx-pluto.grc` is the simulat
 
 You transmit into a cable, or, if I say so, over the air at 915 MHz at low power, and only when the lesson says to. The one exception is the real fan in our classroom: there you may transmit on the fan remote's own frequency. Don't transmit on it anywhere else, not in your room, at home, or at another fan. 915 MHz is in the U.S. 902 to 928 MHz ISM band; the remote's 350 MHz is an FCC Part 15 frequency, not an ISM band. The TX attenuation slider opens at 60 dB and cannot go below 30 dB; connect an antenna to this flowgraph only for the classroom fan, or when I say so.
 
-The 2025 class ended by operating the fan, and this one does too. I go first: I turn on the light from my own encoder, over the air, a few meters from the fan, at the lowest power that still works it. The Hunter remote is not our Simulated one, so it has its own carrier, chip length, and bits. We decode its capture together in class, with the same steps. In Assignment 17B you build the encoder for it and transmit, and the bonus is turning on the light yourself. Start at 60 dB of attenuation, lower it a little at a time until the light responds, and stop the flowgraph as soon as it does. The fan answers a transmitter it has never seen, which is the point of the lesson: a fixed code has no way to tell the two apart. The cadet Pluto flowgraphs have been compiled but not run on a radio, so Assignment 17B is their first run on hardware.
+The 2025 class ended by operating the fan, and this one does too. I go first: I turn on the light from my own encoder, over the air, a few meters from the fan, at the lowest power that still works it. The Hunter remote is not our Simulated one, so it has its own carrier, chip length, and bits. We decode its capture together in class, with the same steps. In Assignment 17 you build the encoder for it and transmit, and the bonus is turning on the light yourself. Start at 60 dB of attenuation, lower it a little at a time until the light responds, and stop the flowgraph as soon as it does. The fan answers a transmitter it has never seen, which is the point of the lesson: a fixed code has no way to tell the two apart. The cadet Pluto flowgraphs have been compiled but not run on a radio, so Assignment 17 is their first run on hardware.
 ::::
 
 ::::{frame} Downloads
@@ -465,7 +465,7 @@ The 2025 class ended by operating the fan, and this one does too. I go first: I 
 - <a class="doc-link" href="../../grc/L17-fan-remote.sigmf-data" download>L17-fan-remote.sigmf-data</a> and <a class="doc-link" href="../../grc/L17-fan-remote.sigmf-meta" download>L17-fan-remote.sigmf-meta</a>: the Simulated fan remote, one press of each button, 200 kS/s centered at 350 MHz, 3.9 MB. Keep the two files in the same folder.
 - <a class="doc-link" href="../../grc/L17-sigmf-view.grc" download>L17-sigmf-view.grc</a>: a SigMF recording's spectrum and waterfall, a carrier-offset slider, and the envelope after the shift. Set `rec`, `samp_rate`, and `fc` from the meta file. No hardware needed.
 - <a class="doc-link" href="../../grc/L17-chips.grc" download>L17-chips.grc</a>: a SigMF recording's envelope after the shift, with an envelope gain, a threshold, and the Chip Reader, which prints one line of chips per burst. Set `rec`, `samp_rate`, and `fc` from the meta file. No hardware needed.
-- <a class="doc-link" href="../../grc/L17-decode.grc" download>L17-decode.grc</a>: the Chip Reader on the fan remote's recording, with a noise slider and an empty Button Decoder, which you write in the assignment. Needs the recording in the same folder. No hardware needed.
+- <a class="doc-link" href="../../grc/L17-decode.grc" download>L17-decode.grc</a>: the Chip Reader on the fan remote's recording, with a noise slider and an empty Button Decoder, which you can write to name each button. Needs the recording in the same folder. No hardware needed.
 - <a class="doc-link" href="../../grc/L17-fan-tx-sim.grc" download>L17-fan-tx-sim.grc</a>: the encoder with a button chooser and a noise slider, recording to `my-fan-remote.sigmf-data`. No hardware needed.
 - <a class="doc-link" href="../../grc/L17-encoder.grc" download>L17-encoder.grc</a>: the encoder as a hier block, L17 OOK Encoder. Press Generate once to install it.
 - <a class="doc-link" href="../../grc/L17-fan-remote-gen.grc" download>L17-fan-remote-gen.grc</a>: the flowgraph that made the recording. No hardware needed.
@@ -497,63 +497,21 @@ Reverse engineering runs in five steps: find the carrier, identify the modulatio
 | Noise | watch the chips and the check | bad frames fail the check |
 ::::
 
-::::{frame} Preparing for Assignment 17B
+::::{frame} Preparing for Assignment 17
 :class: read-only doc-links
 
-In Assignment 17B you build an encoder for our classroom's Hunter remote and transmit it. The brief is one page, with no steps to follow. Read it before we start, and bring the protocol we worked out in class: the carrier, the chip length, how chips make a bit, the word for each button, and how many frames one press sends.
+In Assignment 17 you build an encoder for our classroom's Hunter remote and transmit it. The brief is one page, with no steps to follow. Read it before we start, and bring the protocol we worked out in class: the carrier, the chip length, how chips make a bit, the word for each button, and how many frames one press sends.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">Assignment 17B brief (PDF)</a>
-::::
-
-::::{frame} Assignment 17A: Name the Button
-:::{present}
-<img src="../../viz/img/L17-buttons.png"
-     alt="The finished assignment running, labeled Simulated: the envelope of one frame, the line Last burst: 46 chips: 1101001101001001101101001001001001101101101101, pause 2560 samples, and below it the Buttons label, Fan Off x6, Low x6, Medium x6, High x6, Light x6"
-     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;">
-:::
-:::{step} In <a href="../../grc/L17-decode.grc" download>L17-decode.grc</a> the Button Decoder is empty. The chips arrive, but no name comes out.
-:::
-:::{step} Put back the last off chips, so a frame has 48 again. Group them in threes and read 16 bits.
-:::
-:::{step} Ignore a frame whose check is wrong.
-:::
-:::{step} Return the button's name, six times a press.
-:::
-:::{step} Add noise until some frames are lost. No wrong name should appear.
-:::
-:::{takeaway}
-Upload your `.grc` to the autograder, then answer two questions about your decoder.
-:::
-
-In class we read the fan remote's chips by hand. You write the last step in Python, about 15 lines, so the flowgraph names the button itself. The assignment needs only your laptop.
-
-1. **Open the flowgraph.** Download `L17-decode.grc`, `L17-fan-remote.sigmf-data`, and `L17-fan-remote.sigmf-meta` into one folder, and run the flowgraph. It is `L17-chips.grc` with the settings already made. The Last burst label shows the chips, and the Buttons label stays at "(none yet)".
-2. **Open the block.** Double-click the Button Decoder and choose Open in Editor. You write one function, `decode()`. The block calls it once for each burst and hands it `chips`, a line of text such as `'110100110'`, but longer. Return the button's name, or return `None` to ignore the burst. The table `BUTTONS` turns the four command bits into a name, so `BUTTONS['0001']` is `'Light'`. The rest of the block is finished: it counts the names you return and shows the last five presses.
-3. **Put back the off chips.** The Chip Reader ends a line at its last on chip, so a frame of 48 chips arrives as 46 or 47. Add 0s to the end until there are 48. If a burst has more than 48, it is not a frame, so ignore it.
-4. **Read the bits.** Take the chips three at a time. A `110` is a 1, and a `100` is a 0. If any group is something else, ignore the whole frame.
-5. **Check the frame.** The first eight bits are the address, the next four the command, and the last four the check. Every bit of the check should be the opposite of the same bit of the command. If one isn't, ignore the frame.
-6. **Name the button.** Return its name from `BUTTONS`. If the command is not in the table, return `None`. Run the flowgraph through a full loop of the recording. The label should go through Light, Fan Off, Low, Medium, and High, and count to x6 for each one.
-7. **Add noise.** Move the Noise added slider to 0.65. Some presses now count fewer than six frames, because your decoder ignores the ones it can't trust. The names should still be right.
-
-Keep the block's name, Button Decoder, and its ID, `decoder`. Keep the function names `decode()` and `text()` and the IDs `rec` and `noise`. The autograder finds them by name.
-
-The assignment is two submissions on Gradescope, each graded 1 or 0:
-
-1. **Build.** Save the flowgraph and upload the `.grc` file. An autograder compiles it, runs it on this recording and on others from the same remote, and hands `decode()` good frames and damaged ones. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
-2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
-   - On a noisy day, all six frames of a press arrive, each with one group that is neither `110` nor `100`, in a different place each time. Your decoder ignores all six. Describe how it could work out the button from those same six frames. Then describe a case where your new version shows the wrong button, or none, and this one gets it right.
-   - The house next door has the same model of remote, but it sends a different address. What does your decoder show when that remote sends High, and what does the check do about it? Describe how a real fan's receiver could learn which address to obey, and say what happens in your scheme if both houses end up with the same one.
-
-**Generative AI: Level 3** (syllabus, Generative AI). Write the decoder and the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">Assignment 17 brief (PDF)</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- In Assignment 17B you build the encoder for our classroom's fan and transmit.
+- In Assignment 17 you build the encoder for our classroom's fan and transmit.
 - Lessons 18 and 19 decode signals whose formats are published: ADS-B and AIS.
 :::
 
-In Assignment 17B you take the Hunter protocol we decode in class and build its encoder from standard blocks. You send it at 915 MHz through a cable to a second PlutoSDR, and check that the chips that arrive match the remote's. The bonus is turning on the light.
+In Assignment 17 you take the Hunter protocol we decode in class and build its encoder from standard blocks. You send it at 915 MHz through a cable to a second PlutoSDR, and check that the chips that arrive match the remote's. The bonus is turning on the light.
 
 Lessons 18 and 19 receive aircraft and ship transponders. Their formats are public standards, so there the work is building and running the receiver rather than discovering the format.
 ::::

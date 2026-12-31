@@ -44,7 +44,7 @@ Module 3: Analog Modulation · Lesson 7
 The same flowgraph then receives a live station. After that we build an AM receiver and compare AM and FM in the same noise.
 :::
 
-In Assignment 5B you recorded a few seconds of the FM band to `fm_capture.sigmf-data`, with its sample rate and center frequency in `fm_capture.sigmf-meta`. The figure is a recording of the same kind: 2.4 million complex samples per second around 100.0 MHz, holding a station at 100.3 MHz and a weaker one at 99.5 MHz. It came from a GNU Radio flowgraph rather than an antenna, so the figure carries a "Simulated" label. The station at 100.3 MHz carries a two-tone message, the L6 message of 1 kHz and 2.5 kHz, and its name, "ECE 448", in RDS data.
+In Assignment 5 you recorded a few seconds of the FM band to `fm_capture.sigmf-data`, with its sample rate and center frequency in `fm_capture.sigmf-meta`. The figure is a recording of the same kind: 2.4 million complex samples per second around 100.0 MHz, holding a station at 100.3 MHz and a weaker one at 99.5 MHz. It came from a GNU Radio flowgraph rather than an antenna, so the figure carries a "Simulated" label. The station at 100.3 MHz carries a two-tone message, the L6 message of 1 kHz and 2.5 kHz, and its name, "ECE 448", in RDS data.
 
 By the end of the lesson we will turn that file into audio, read the station's name out of it, and then point the same flowgraph at the live band. We will also build an AM receiver for the aircraft band and compare AM and FM in the same noise.
 
@@ -480,7 +480,7 @@ That trade is why broadcast FM and aircraft radios chose differently. A broadcas
 :::
 :::{step} Set SDR center a few hundred kHz from the station, so the <span class="q1">DC spike</span> stays outside the <span class="q2">channel filter</span>.
 :::
-:::{step} Set RF gain to the gain you chose in Assignment 5B, and note the call sign you hear.
+:::{step} Set RF gain to the gain you chose in Assignment 5, and note the call sign you hear.
 :::
 :::{takeaway}
 Receiving is unrestricted, and these flowgraphs only receive.
@@ -488,7 +488,7 @@ Receiving is unrestricted, and these flowgraphs only receive.
 
 Before decoding anything on the air, find the station and hear it. Run the Lesson 5 flowgraph, `L05-fm-spectrum.grc`, on the PlutoSDR and drag across 88 to 108 MHz; a strong station is a tall stripe about 200 kHz wide on the waterfall. Stop it, since only one flowgraph can stream from the Pluto at a time. Open `L07-wbfm-rx.grc`, disable the SigMF Source, enable the PlutoSDR Source, and run it with Station set to that frequency and SDR center a few hundred kilohertz away. The station plays.
 
-The offset keeps the center of the band out of the channel filter. The center is where the PlutoSDR's DC tracking acts and where any offset it leaves behind sits, so a shift under about 100 kHz puts both inside the channel, where they show up as distortion or hum. Set the RF gain slider to the gain you chose for weak stations in Step 12 of Assignment 5B.
+The offset keeps the center of the band out of the channel filter. The center is where the PlutoSDR's DC tracking acts and where any offset it leaves behind sits, so a shift under about 100 kHz puts both inside the channel, where they show up as distortion or hum. Set the RF gain slider to the gain you chose for weak stations in Step 12 of Assignment 5.
 
 Write down the frequency and the call sign the station gives at the top of the hour, or the one the FCC lists for that frequency in your area. That name is the check that the RDS flowgraph decodes the station correctly. RDS needs a stronger signal than the audio does, because its 57 kHz subcarrier sits where the multiplex noise is highest. If the station name never appears, raise the gain or choose a stronger station before changing the flowgraph.
 
@@ -531,68 +531,29 @@ Put every file in one folder; GRC runs a flowgraph from its own folder, so the r
 | AM vs. FM | same power, same noise | | output SNR meters | FM cleaner until the noise breaks it up |
 ::::
 
-::::{frame} Preparing for Assignment 7B
+::::{frame} Preparing for Assignment 7
 :class: read-only doc-links
 
-Part 1 of the Assignment 7B packet is two settings you work out before class. A step of Assignment 7B uses each one:
+Part 1 of the Assignment 7 packet is two settings you work out before class. A step of Assignment 7 uses each one:
 
 | Part 1 entry | Method on this page | Used in |
 | :-- | :-- | :-- |
-| Table A: the Quadrature Demod gain for Assignment 7B's decimation | "Frequency Is a Change in Angle" | Step 5 |
+| Table A: the Quadrature Demod gain for Assignment 7's decimation | "Frequency Is a Change in Angle" | Step 5 |
 | Table A: the ATIS frequency of an airport you can receive | "Tune the SDR Off the Station" | Step 17 |
 
 Run `L07-fm-test-tx.grc` and `L07-am-test-tx.grc` once before the period too, as "Get Audio from One Station" describes: Step 3 plays the FM test file, and the room's network may not let you download during class.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L07_AMFMReceivers_blank.pdf" target="_blank" rel="noopener">Assignment 7B packet (PDF)</a>
-- <a class="doc-link" href="../L07-lab-am-fm-receivers/index.html">Assignment 7B page</a>
-::::
-
-::::{frame} Assignment 7A: Hear Two Stations
-:::{present}
-<img src="../../viz/img/L07-assignment.svg"
-     alt="The capture, labeled Simulated, with a station at 99.5 MHz in teal and one at 100.3 MHz in purple. Both go into a box labeled your flowgraph, and one signal comes out for each ear, marked with a question mark: Station for the left ear, Station 2 for the right"
-     style="max-width: 540px; width: 100%; object-fit: contain; display: block; margin: 0 auto;">
-:::
-:::{step} Run <a href="../../grc/L07-fm-test-tx.grc" download>L07-fm-test-tx.grc</a> once. Then save your own copy of <a href="../../grc/L07-wbfm-rx.grc" download>L07-wbfm-rx.grc</a>.
-:::
-:::{step} Add a second station setting, and copy each block that the second station needs one of its own.
-:::
-:::{step} Give the Audio Sink two inputs. The first is the left ear, and the second is the right.
-:::
-:::{step} Run it with headphones, and listen to one ear at a time.
-:::
-:::{takeaway}
-Upload your `.grc` to the autograder, then answer two questions about what you heard and saw.
-:::
-
-This assignment changes the receiver from class so that it receives both stations of the test file at the same time, one in each ear. It needs your laptop and headphones, and no radio.
-
-1. **Make the recording.** Put `L07-fm-test-tx.grc` and `L07-wbfm-rx.grc` in one folder. Run `L07-fm-test-tx.grc` once if you have not already. It stops on its own and leaves `L07-fm-test.sigmf-data`, 76.8 MB, in that folder.
-2. **Copy the receiver.** Open `L07-wbfm-rx.grc` and use File, Save As to save your own copy in the same folder. Run it, check that you hear station 100.3 MHz, and stop it.
-3. **Add a second station setting.** Add a QT GUI Entry with ID `station2_mhz`, Type Float, Label Station 2 (MHz), and Default Value 99.5. Type the ID exactly as shown, and leave the ID `station_mhz` as it is, because the autograder sets both stations by name. If you copy the class box, clear its **GUI Hint**, because GRC refuses two controls in the same place.
-4. **Copy blocks.** Decide which blocks the second station needs one of its own, and which the two stations can share. To copy several blocks, drag a box around them on the canvas, press Ctrl+C, and press Ctrl+V. The copies keep the wires between them. They can land on top of other blocks, so drag them to open space before you click anything else.
-5. **Tune the second chain.** Connect the source to it, and change the one setting that decides which station it receives.
-6. **Send each station to its own ear.** Open the Audio Sink and set Num Inputs to 2. Connect the first station's audio to the top input, `in0`, which is the left ear, and the second station's to `in1`, which is the right ear.
-7. **Show both on one plot.** Open the QT GUI Frequency Sink named Audio after de-emphasis, set Number of Inputs to 2, and connect the second station's audio to its new input at the same point in the chain as the first.
-8. **Run it.** Start with the volume low. Listen to each ear alone, then to both. Swap the two frequencies in the Station boxes while it runs, and listen again.
-
-The assignment is two submissions on Gradescope, each graded 1 or 0:
-
-1. **Build.** Save the flowgraph and upload the `.grc` file, without the recording. An autograder compiles it, plays a test recording of its own through your SigMF Source, changes the two stations, and tells you what it measured in each ear. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
-2. **Explain.** Answer each question in a few sentences, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
-   - You want a third station at 101.5 MHz. Can your flowgraph receive it from this recording? Why or why not?
-   - On your audio plot, the tone in one ear is taller than the tones in the other. Does that tell you which station is stronger? Explain from your plots and from what each block in the chain does.
-
-**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraph and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L07_AMFMReceivers_blank.pdf" target="_blank" rel="noopener">Assignment 7 packet (PDF)</a>
+- <a class="doc-link" href="../L07-lab-am-fm-receivers/index.html">Assignment 7 page</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- Assignment 7B plays your L5 capture, then receives live FM, RDS, and ATIS.
+- Assignment 7 plays your L5 capture, then receives live FM, RDS, and ATIS.
 - Lesson 8 sends bits by switching frequency: FSK.
 :::
 
-Today we built a broadcast FM receiver, added an RDS decoder to it, built an AM receiver for the aircraft band, and watched what FM's extra bandwidth does as the noise goes up. Assignment 7B is the hands-on version: play your own L5 capture through the receiver, receive a live station and its RDS name, receive an ATIS broadcast, and turn the noise up on AM and FM yourself.
+Today we built a broadcast FM receiver, added an RDS decoder to it, built an AM receiver for the aircraft band, and watched what FM's extra bandwidth does as the noise goes up. Assignment 7 is the hands-on version: play your own L5 capture through the receiver, receive a live station and its RDS name, receive an ATIS broadcast, and turn the noise up on AM and FM yourself.
 
 Lesson 8 moves from analog to digital modulation. Its first signal, frequency-shift keying, is FM with a message that takes only two values, so its receiver uses the same quadrature demodulator as today's.
 ::::

@@ -102,10 +102,12 @@ lesson order.
 - **The old reveal.js decks** are listed on `book/materials.md` and come off a
   lesson's page when it converts (Neil, 2026-12-26).
 - **Assignments** (Neil, 2026-12-26): "every lesson will bring an assignment
-  associated with finishing what we started, or modifying it." It is an
-  "Assignment: ..." step frame just before "What's Next"; see `project/ROADMAP.md`.
-  From the L3 and L5 pilot on, it is two Gradescope submissions: *Build*, a
-  file an autograder checks, and *Explain*, two critical thinking questions.
+  associated with finishing what we started, or modifying it." Every
+  lesson after L1 has exactly one. L2, L3, L4, and L9 have theirs as an
+  "Assignment N: ..." step frame just before "What's Next"; L3, L4, and L9 are
+  two Gradescope submissions, *Build*, a file an autograder checks, and
+  *Explain*, two critical thinking questions. Every other lesson's assignment
+  has its own page, and gets no second one in the lesson.
 - **Lab pages** take the shell, the title page, and the colors, and otherwise
   follow the lab rules below.
 
@@ -133,10 +135,11 @@ are puzzles to diagnose and fix, never sweeps to tabulate. This leads every
 lab rule below; details in `project/ROADMAP.md`, "Labs are puzzles".
 
 **Everything is an assignment** (Neil, 2026-12-30: "Let's just call everything
-an assignment"). A cadet never reads "lab". The assignment in a lesson is A and
-the former lab is B when a lesson has both (Assignment 12A, Assignment 12B);
-with one, it is just Assignment 9. Each counts once in the 25%, graded 1 or 0. "Lab"
-stays in file names, URLs, scripts, and these notes, where it means a B assignment.
+an assignment"). A cadet never reads "lab". **One assignment per lesson, with the
+lesson's number, 2 to 20, and no letters** (Neil, same day: "Feels like we just
+miscounted"). It builds or recovers the whole signal, never "niche aspects" of
+it. Each counts once in the 25%, graded 1 or 0. "Lab"
+stays in file names, URLs, scripts, and these notes, where it means an assignment with its own page.
 
 **Structure comes off in stages** (Neil, 2026-12-30: the old L17 Lab was
 "overstructured"): L5-L8 are guided, L10-L11 give a goal and checkpoints, and

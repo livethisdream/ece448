@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# Assignment 10B — PAM Link
+# Assignment 10 — PAM Link
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Get your own line across a PlutoSDR at 915 MHz with the course's PAM chain, and fix what a real radio does to it.
 
-Module 4: Digital Modulation · Assignment 10B
+Module 4: Digital Modulation · Assignment 10
 ::::
 
 ::::{frame} Learning Objectives
@@ -151,7 +151,7 @@ This frame collects every box you filled in on this page. Your entries stay in t
 ::::{frame} Packet
 :class: read-only doc-links
 
-The Assignment 10B packet is one submission, turned in complete before Lesson 11:
+The Assignment 10 packet is one submission, turned in complete before Lesson 11:
 
 1. Part 1, Predict (individual, before class): your line of text in Table A and the two shaded cells in Table B, with your reasoning attached.
 2. Part 2, Measure (in class, on your own laptop and PlutoSDR): the white Measured cells of Table B, and Figures 1 to 4.
@@ -159,7 +159,7 @@ The Assignment 10B packet is one submission, turned in complete before Lesson 11
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L10_PAMLink_blank.pdf" target="_blank" rel="noopener">Assignment 10B packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L10_PAMLink_blank.pdf" target="_blank" rel="noopener">Assignment 10 packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L10-pam-pluto.grc" download>L10-pam-pluto.grc</a>: the link on one PlutoSDR at 915 MHz, from its TX port to its RX port.
 - <a class="doc-link" href="../../grc/L10-pam-sim.grc" download>L10-pam-sim.grc</a>: the same link with a simulated channel in place of the radio, for No Hardware?.
 ::::

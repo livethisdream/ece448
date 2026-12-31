@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# Assignment 15B — mPSK
+# Assignment 15 — mPSK
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Build a carrier-recovery loop, turn up the noise until each constellation breaks, find the Costas Loop's limits, and send QPSK through a PlutoSDR.
 
-Module 6: Waveform Applications & RF Reverse Engineering · Assignment 15B
+Module 6: Waveform Applications & RF Reverse Engineering · Assignment 15
 ::::
 
 ::::{frame} Learning Objectives
@@ -154,7 +154,7 @@ The Writeup is Question 8, in three parts. Part (a) explains, in words, why the 
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L15_MPSK_blank.pdf" target="_blank" rel="noopener">Assignment 15B packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L15_MPSK_blank.pdf" target="_blank" rel="noopener">Assignment 15 packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L15-psk-link.grc" download>L15-psk-link.grc</a>: the whole mPSK text link with sliders for the noise amplitude, frequency offset, channel phase, and clock error, and a variable that turns differential coding on or off. No hardware needed.
 - <a class="doc-link" href="../../grc/L15-psk-pluto.grc" download>L15-psk-pluto.grc</a>: the link on one PlutoSDR, transmitting at 915 MHz into a cable from its TX port to its RX port. Needs a PlutoSDR.
 ::::

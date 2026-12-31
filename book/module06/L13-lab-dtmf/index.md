@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# Assignment 13B — DTMF
+# Assignment 13 — DTMF
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Build a DTMF keypad, decode a capture whose number you do not know, find where the decoder fails, and decode a real phone.
 
-Module 6: Waveform Applications & RF Reverse Engineering · Assignment 13B
+Module 6: Waveform Applications & RF Reverse Engineering · Assignment 13
 ::::
 
 ::::{frame} Learning Objectives
@@ -43,7 +43,7 @@ Nothing in this assignment transmits. Bring a phone whose keypad plays tones, an
 - Run `L13-dtmf-link.grc` and lower the SNR until digits drop.
 :::
 
-Do the Prep before you arrive. Put every file from the Lesson 13 and Assignment 13B pages in one folder. Question 1 checks that the receiver opens, runs, and reads 7195550148 from `L13-capture.wav`; if GRC reports an error, the L5 lesson page lists the install checks.
+Do the Prep before you arrive. Put every file from the Lesson 13 and Assignment 13 pages in one folder. Question 1 checks that the receiver opens, runs, and reads 7195550148 from `L13-capture.wav`; if GRC reports an error, the L5 lesson page lists the install checks.
 
 Question 2 sets up the bench. Look up the two tones of each key in a number you choose, and work out the block time $N/f_s$ and the bin spacing $f_s/N$ at the two other block lengths Part 2 uses. Then open `L13-dtmf-link.grc`, lower the SNR slider a step at a time, and record where the Numbers label first shows a number missed or wrong.
 ::::
@@ -157,7 +157,7 @@ The Writeup is three questions. The first compares where the decoder started to 
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L13_DTMF_blank.pdf" target="_blank" rel="noopener">Assignment 13B packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L13_DTMF_blank.pdf" target="_blank" rel="noopener">Assignment 13 packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L13-lab-capture.wav" download>L13-lab-capture.wav</a>: the assignment's synthetic capture, a number you decode in Question 4.
 - <a class="doc-link" href="../../grc/L13-dtmf-mic.grc" download>L13-dtmf-mic.grc</a>: the receiver on the laptop's microphone. Needs a microphone. Compiled only; not yet tested with a real microphone.
 - The Lesson 13 page has `L13-dtmf-rx.grc`, `L13-dtmf-link.grc`, `L13-capture.wav`, and the keypad flowgraph to check your build against after Question 3.

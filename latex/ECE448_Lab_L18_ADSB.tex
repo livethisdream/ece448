@@ -1,0 +1,162 @@
+\documentclass{exam}
+
+\newif\ifA
+\newif\ifkey
+\newif\ifprintselected   % required by exam_config's \ansbox
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% SET THESE IF VARIABLES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Lab name -- labs are named by the lesson they belong to, never by a
+% sequential lab number (Neil, 2026-10-12): this is the L18 Lab.
+\def\labLesson{18}
+
+% is this the key or not?
+\ifdefined\iskey
+	\ifnum\iskey=1
+		\keytrue
+	\else
+		\keyfalse
+	\fi
+\else
+	%% Pick one manually
+	\keyfalse % if this is NOT the key
+%	\keytrue     % if this IS the key
+\fi
+
+% set up the header and footer - change for every term
+\ifdefined\thisTermIn
+	\def\thisterm{\thisTermIn}
+\else
+	\def\thisterm{Spring 2027}
+\fi
+%
+\def\thisclass{ECE 448}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% END SET THESE IF VARIABLES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% packages and shortcuts
+\input{myPackages_gr}
+\usepackage[hidelinks, linkcolor=red]{hyperref}
+\input{myShortcuts}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+%% exam class customization
+\input{exam_config}
+\input{ece448_fonts}   % Barlow body text (needs lualatex)
+\input{ece448_genai}   % \genailab, the generative AI level
+\printselectedfalse      % full worked solutions in the key, not answers-only
+\CorrectChoiceEmphasis{\color{red}}
+\SolutionEmphasis{\color{red}}
+\renewcommand\questionlabel{\textbf{\thequestion.}}
+\renewcommand{\thepartno}{\alph{partno}}
+\renewcommand{\partlabel}{(\thepartno)}
+
+% Fillable table cell: blank in the student copy, the expected value in red on
+% the KEY. Fixed-width centered columns keep the blank cells writable.
+\newcolumntype{K}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\kv}[1]{\ifkey{\color{red}#1}\fi\rule[-0.10in]{0pt}{0.34in}}
+
+% Answers are not in this public file. Every solution, \kv value, and \ansbox
+% value is \keysol{<id>}, defined in the private ECE448-faculty repo at
+% lab-keys/src/ECE448_Lab_L18_ADSB_solutions.tex; build_lab.sh puts that
+% folder on TEXINPUTS (KEYDIR) for the KEY. A KEY build without it stops.
+\long\def\defkeysol#1#2{\expandafter\long\expandafter\def\csname keysol@#1\endcsname{#2}}
+\def\keysol#1{\ifcsname keysol@#1\endcsname\csname keysol@#1\endcsname\fi}
+\ifkey
+	\IfFileExists{ECE448_Lab_L18_ADSB_solutions.tex}%
+		{\input{ECE448_Lab_L18_ADSB_solutions}}%
+		{\errmessage{KEY build needs ECE448_Lab_L18_ADSB_solutions.tex from ECE448-faculty/lab-keys/src (set KEYDIR)}}
+\fi
+
+% print the answers if this is the key
+\ifkey
+	\printanswers % if this IS the key
+\else
+	\noprintanswers  %if this is NOT the key
+\fi
+
+% print the header and footer
+% need to print key on top if this is the key
+\ifkey
+	\firstpageheader{}{\color{red}{ KEY}}{}
+	\runningheader{\thisclass\hspace{1pt} -- \thisterm }{Assignment 18\hspace{1pt}\color{red}{ KEY}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\firstpagefooter{}{}{}
+	\runningfooter{}{}{}
+\else
+	\firstpageheader{}{}{}
+	\runningheader{\thisclass \hspace{1pt} -- \thisterm }{Assignment 18\hspace{1pt}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\firstpagefooter{}{}{}
+	\runningfooter{}{}{}
+\fi
+
+\runningheadrule
+
+
+\begin{document}
+\pagestyle{headandfoot}   % exam class
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% title block
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{center}
+USAF ACADEMY \\
+DEPARTMENT OF ELECTRICAL AND COMPUTER ENGINEERING \\
+ASSIGNMENT 18 - TRACK AIRCRAFT \\
+\textbf{Brief} \\
+\thisterm \\[4mm]
+\end{center}
+
+\fullwidth{\textbf{Learning Objective 6.7: } I can receive and decode ADS-B messages from
+aircraft transponders.}
+
+\textbf{Your job.} In class we read a simulated recording of four aircraft. Now listen to the real
+ones over Colorado Springs. Build an ADS-B receiver on your PlutoSDR, list the aircraft you hear, and
+check your list against a public flight tracker. Start from an empty canvas. gr-adsb's three blocks do
+the decoding, and you may copy the Aircraft Table, with its Function Probes and labels, from
+\texttt{L18-adsb-rx.grc}. The chain in front of them, from the antenna to the pulses, is yours to build
+and to set. Let it run for at least 10 minutes with a view of the sky, and look up your aircraft while
+they are still flying.
+
+\textbf{What you turn in.} A short report, about two pages, before Lesson 19. Write it for an
+engineer who has a PlutoSDR and has never seen an ADS-B receiver.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \textbf{The receiver.} Follow one message from the antenna to your table, and say what each block
+does to it. Say how you chose the RX gain and the Framer threshold.
+\item \textbf{The aircraft.} List up to five aircraft you decoded, with the tracker's values beside
+yours and a screenshot of your running window. Explain where the two disagree, and why the tracker
+shows aircraft that you never heard.
+\item \textbf{What didn't work.} At least one wrong turn, and how you found out.
+\item \textbf{The trust.} Anyone can hear these messages, and nobody signs them. A new aircraft appears
+in your table, close and low. With only your own receiver, say what you could check before you believed
+its position, and how a careful forger would pass your check.
+\end{enumerate}
+Attach your \texttt{.grc} file, include a screenshot of the flowgraph, and end with a documentation
+statement.
+
+\textbf{Grading.} 1 or 0. It earns the 1 when all four parts are there and your evidence supports
+what you say. You may revise it after my feedback.
+
+\textbf{On the air.} Receive only at 1090 MHz. Never transmit there, because aircraft use it to avoid
+each other.
+
+\textbf{No aircraft?} Try a second place first. Then finish with the class recording, or with your own
+simulated aircraft from \texttt{L18-adsb-tx-pluto.grc} at 915 MHz, and say which one you used. Send your
+own only while I am in the room, through a cable to a second PlutoSDR and with no antenna. Start at 60 dB
+of TX attenuation, and never go below 30 dB.
+
+\textbf{Stuck?} The Assignment 18 page has hints. Try the problem first.
+
+\textbf{Generative AI:} Level 3. Build the flowgraphs, write the code, and write the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make
+your own fixes. Your report contains nothing AI wrote.
+
+\ifkey
+\newpage
+{\color{red}\keysol{grader}}
+\fi
+
+\end{document}

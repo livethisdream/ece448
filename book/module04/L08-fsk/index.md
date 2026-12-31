@@ -439,10 +439,10 @@ FSK sends each bit as one of two tones. The transmitter is a Frequency Mod block
 | Access code | marks the start of each packet | 64 bits, 2 errors allowed |
 ::::
 
-::::{frame} Preparing for Assignment 8B
+::::{frame} Preparing for Assignment 8
 :class: read-only doc-links
 
-Part 1 of the Assignment 8B packet is three predictions you work out before class. Assignment 8B then decodes a recording whose tones and symbol rate you read yourself, with the methods below:
+Part 1 of the Assignment 8 packet is three predictions you work out before class. Assignment 8 then decodes a recording whose tones and symbol rate you read yourself, with the methods below:
 
 | Part 1 entry or assignment step | Method on this page | Used in |
 | :-- | :-- | :-- |
@@ -452,68 +452,19 @@ Part 1 of the Assignment 8B packet is three predictions you work out before clas
 | The receive filter's band | "The Bandwidth of FSK" and "The Receiver Has Three Steps" | Step 5 |
 | The Quadrature Demod gain | "Turn Tones into Levels" | Step 6 |
 
-Download the recording from the Assignment 8B page before the period.
+Download the recording from the Assignment 8 page before the period.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L08_FSK_blank.pdf" target="_blank" rel="noopener">Assignment 8B packet (PDF)</a>
-- <a class="doc-link" href="../L08-lab-fsk/index.html">Assignment 8B page</a>
-::::
-
-::::{frame} Assignment 8A: Double the Speed
-:::{present}
-<img src="../../viz/img/L08-link-clean.png"
-     alt="The starting point, L08-fsk-link.grc running at 1000 baud and noise voltage 0.3: the received spectrum, the eye diagram, the received line of text, and the count of correct lines"
-     style="max-width: 680px; width: 100%; display: block; margin: 0 auto;">
-:::
-:::{step} Put your own message in <a href="../../grc/L08-fsk-link.grc" download>L08-fsk-link.grc</a> and get it back at 1000 baud.
-:::
-:::{step} Work out on paper what has to change for 2000 baud, and what does not.
-:::
-:::{step} Change a second copy to 2000 baud, check the canvas against your paper, and get the text back.
-:::
-:::{step} Raise the noise until one version still works and the other does not.
-:::
-:::{takeaway}
-Upload both `.grc` files to the autograder, then answer two questions about what you saw.
-:::
-
-This assignment changes the link from class so it sends text twice as fast. It needs only your laptop.
-
-1. **Send your own message.** Open `L08-fsk-link.grc` and use File, Save As to make a copy named `L08-1000.grc`. Change the value of the `msg` Variable to a line of your own, 20 to 40 characters long, plain letters, numbers, and punctuation, inside the quotes. Run it at the starting noise of 0.5 and check that the **Received** label shows your line and the **Lines** label counts every one as correct.
-2. **Work it out on paper.** You want 2000 baud, with the same sample rate and the same tones, $\pm 1$ kHz. Copy this table and fill in the last three columns before you change the flowgraph:
-
-   | Setting | At 1000 baud | At 2000 baud | Changes? | Why |
-   | :-- | :-: | :-: | :-: | :-- |
-   | Samples per symbol | 32 | | | |
-   | Frequency Mod sensitivity | 0.196 | | | |
-   | Modulation index $h$ | 2 | | | |
-   | Bandwidth $B$ | 4 kHz | | | |
-   | Low Pass Filter cutoff | 2 kHz | | | |
-   | Quadrature Demod gain | 5.09 | | | |
-   | Moving Average length | 32 | | | |
-
-3. **Change the speed.** Save a second copy as `L08-2000.grc`. Decide which one Variable sets the speed, and change it. GRC works out every block's settings again and shows them on the canvas. Compare them with your table. Where they disagree, open the block, read the expression in that setting, and find out which one is right. The canvas does not show $h$ or $B$.
-4. **Get the text back.** Run it at a noise of 0.5. Every line should be correct. If the **Received** label says it is waiting for a packet, the transmitter and the receiver do not agree on the speed.
-5. **Raise the noise.** Run the two versions one at a time, each from a noise of 0.5. Raise the **Noise voltage** slider by 0.1, wait 20 s, and read the **Lines** label; it starts its count over each time the slider moves. Find a setting where one version still gets most of its lines right and the other gets most of them wrong. Take a screenshot of each version at that setting, with its **Lines** label showing.
-
-Leave the IDs of the class blocks and Variables as they are, because the autograder finds them by name.
-
-The assignment is two submissions on Gradescope, each graded 1 or 0:
-
-1. **Build.** Save both flowgraphs and upload `L08-1000.grc` and `L08-2000.grc` together. An autograder compiles and runs each one, and tells you the speed and tones it measured and how many lines of text came back correct. You earn the 1 when every check passes, and you can submit as many times as you like before the deadline.
-2. **Explain.** Answer each question in a few sentences, with your table and your two screenshots as evidence, and include a documentation statement that covers both submissions. You earn the 1 when both answers show that you understand it, and you may revise them after my feedback.
-   - You double the speed again, to 4000 baud. What fails first, and what would you change?
-   - In the time it takes to send a line once at 1000 baud, you can send it twice at 2000 baud. At the noise setting in your screenshots, which would you choose? Would you choose the same at a lower noise setting?
-
-**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraph and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L08_FSK_blank.pdf" target="_blank" rel="noopener">Assignment 8 packet (PDF)</a>
+- <a class="doc-link" href="../L08-lab-fsk/index.html">Assignment 8 page</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- Assignment 8B decodes a recording whose tones and baud you find yourself, then fixes the decoder when a frequency offset stops it.
+- Assignment 8 decodes a recording whose tones and baud you find yourself, then fixes the decoder when a frequency offset stops it.
 - Lesson 9 sends bits as amplitudes instead of frequencies: PAM.
 :::
 
-Today we built an FSK transmitter from a Frequency Mod block, a receiver from a filter, a quadrature demodulator, and a slicer, and a packet format that lets the receiver find each line of text. Assignment 8B is the hands-on version: read the tones and the symbol rate off a recording from a transmitter like today's, build a decoder with those settings and recover its message, then shift the recording by a hidden frequency offset, find out from the spectrum and the eye why the text stops, and retune the decoder until it comes back.
+Today we built an FSK transmitter from a Frequency Mod block, a receiver from a filter, a quadrature demodulator, and a slicer, and a packet format that lets the receiver find each line of text. Assignment 8 is the hands-on version: read the tones and the symbol rate off a recording from a transmitter like today's, build a decoder with those settings and recover its message, then shift the recording by a hidden frequency offset, find out from the spectrum and the eye why the text stops, and retune the decoder until it comes back.
 
 Lesson 9 changes what carries the bits. Pulse-amplitude modulation (PAM) sends each symbol as a pulse of a chosen height, and Lesson 10 sends ASCII text over it. Its receiver ends the same way as today's, with symbol timing and a slicer.
 ::::

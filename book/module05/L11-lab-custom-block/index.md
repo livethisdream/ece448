@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# Assignment 11B — Custom Block
+# Assignment 11 — Custom Block
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Work out a keyed recording's code, write the block that reads it, and write the encoder that sends your own line.
 
-Module 5: Custom Blocks & Midterm · Assignment 11B
+Module 5: Custom Blocks & Midterm · Assignment 11
 ::::
 
 ::::{frame} Learning Objectives
@@ -27,7 +27,7 @@ Module 5: Custom Blocks & Midterm · Assignment 11B
 ::::{frame} The Big Picture
 :::{present}
 <img src="../../viz/img/L11-big-picture.png"
-     alt="Assignment 11B's three blocks, top to bottom: L11-lab-rx.grc in GNU Radio Companion, with a File Source, Throttle, Energy Detector, two time sinks, the sliders, and a Key Decoder whose work() is empty (Steps 1 to 8); the gr-l11lab files the module steps edit (Steps 9 to 14); and L11-lab-link.grc, with a Key Encoder whose make_key() is empty, noise, and the same receiver (Steps 15 to 18)."
+     alt="Assignment 11's three blocks, top to bottom: L11-lab-rx.grc in GNU Radio Companion, with a File Source, Throttle, Energy Detector, two time sinks, the sliders, and a Key Decoder whose work() is empty (Steps 1 to 8); the gr-l11lab files the module steps edit (Steps 9 to 14); and L11-lab-link.grc, with a Key Encoder whose make_key() is empty, noise, and the same receiver (Steps 15 to 18)."
      style="max-width: 760px; width: 100%; display: block; margin: 0 auto;">
 :::
 
@@ -121,7 +121,7 @@ Each key sends two characters after a long silence. In some keys the length of e
 11. **Fill in the YAML file.** In `grc/l11lab_key_decoder.block.yml`, give the block the label Key Decoder, a `make` template with both arguments, an `int` parameter for each, and one `float` input, as in Lesson 11's "The Block's YAML File".
 12. **Write the test.** In `python/l11lab/qa_key_decoder.py`, replace the template's test with one that builds the key for a short word of your own in the assignment's code, at the key's own rate, runs it from a Vector Source into your block, and checks `last_line()`. End the key with a silence longer than your gap, so your block knows the line has ended.
 13. **Build and test.** Build, run `ctest --output-on-failure`, and install, as in Lesson 11's "Build, Test, and Install", then restart GRC, which reads its block library only when it starts. Paste your test's key lines and the `ctest` output as Figure 3.
-14. **Swap it in.** In `L11-lab-rx.grc`, disable the Embedded Key Decoder, add your **Key Decoder** from the Assignment 11B category of the block library, and set its ID to `decoder`: the Function Probe behind the Received label reads the block with that ID. Connect the key to it and run, and the line arrives as before. If the block is missing from the library, check that you installed from the same radioconda prompt that runs GRC.
+14. **Swap it in.** In `L11-lab-rx.grc`, disable the Embedded Key Decoder, add your **Key Decoder** from the Assignment 11 category of the block library, and set its ID to `decoder`: the Function Probe behind the Received label reads the block with that ID. Connect the key to it and run, and the line arrives as before. If the block is missing from the library, check that you installed from the same radioconda prompt that runs GRC.
 ::::
 
 ::::{frame} Send Your Own Line
@@ -166,7 +166,7 @@ This frame collects every box you filled in on this page. Your entries stay in t
 ::::{frame} Packet
 :class: read-only doc-links
 
-The Assignment 11B packet is one submission, turned in complete by the Gradescope date, before the midterm:
+The Assignment 11 packet is one submission, turned in complete by the Gradescope date, before the midterm:
 
 1. Part 1, Predict (individual, before class): the two shaded entries, with your reasoning.
 2. Part 2, Measure (in class, on your own laptop): the white cells of Tables A and B, and Figures 1 to 4.
@@ -174,7 +174,7 @@ The Assignment 11B packet is one submission, turned in complete by the Gradescop
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" target="_blank" rel="noopener">Assignment 11B packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" target="_blank" rel="noopener">Assignment 11 packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L11-lab-remote.sigmf-data" download>L11-lab-remote.sigmf-data</a> and <a class="doc-link" href="../../grc/L11-lab-remote.sigmf-meta" download>L11-lab-remote.sigmf-meta</a>, the recording you decode
 - <a class="doc-link" href="../../grc/L11-lab-rx.grc" download>L11-lab-rx.grc</a>: the receiver, with the Key Decoder's `work()` empty
 - <a class="doc-link" href="../../grc/L11-lab-link.grc" download>L11-lab-link.grc</a>: the link, with the Key Encoder's `make_key()` and the Key Decoder's `work()` empty

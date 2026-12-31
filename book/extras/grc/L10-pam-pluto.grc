@@ -6,7 +6,7 @@ options:
     cmake_opt: ''
     comment: ''
     copyright: ''
-    description: 'Assignment 10B: the PAM text link through one PlutoSDR, transmitting at
+    description: 'Assignment 10: the PAM text link through one PlutoSDR, transmitting at
       915 MHz into a cable from TX to RX. Transmit only into the cable.'
     gen_cmake: 'On'
     gen_linking: dynamic

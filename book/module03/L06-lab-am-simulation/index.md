@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# Assignment 6B — AM Simulation
+# Assignment 6 — AM Simulation
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Build an AM modulator and demodulator and check the audio against the source.
 
-Module 3: Analog Modulation · Assignment 6B
+Module 3: Analog Modulation · Assignment 6
 ::::
 
 ::::{frame} Learning Objectives
@@ -27,7 +27,7 @@ Module 3: Analog Modulation · Assignment 6B
 ::::{frame} The Big Picture
 :::{present}
 <img src="../../viz/img/L06-big-picture.png"
-     alt="Assignment 6B's three blocks as GNU Radio Companion canvases in a two-by-two grid: the DSB-AM flowgraph you build (Steps 1 to 10), L06-dsb-sc.grc (Steps 11 to 14), and L06-ssb.grc (Steps 15 to 17), each with the assignment's message; the fourth panel lists Figures 1 to 3 and the two Table B readings."
+     alt="Assignment 6's three blocks as GNU Radio Companion canvases in a two-by-two grid: the DSB-AM flowgraph you build (Steps 1 to 10), L06-dsb-sc.grc (Steps 11 to 14), and L06-ssb.grc (Steps 15 to 17), each with the assignment's message; the fourth panel lists Figures 1 to 3 and the two Table B readings."
      style="max-width: 900px; width: 100%; display: block; margin: 0 auto;">
 :::
 
@@ -140,7 +140,7 @@ This frame collects every box you filled in on this page. Your entries stay in t
 ::::{frame} Packet
 :class: read-only doc-links
 
-The Assignment 6B packet is one submission, turned in complete before Lesson 7:
+The Assignment 6 packet is one submission, turned in complete before Lesson 7:
 
 1. Part 1, Predict (individual, before class): the shaded Predicted cells of Tables A and B, with your work for one row of each attached.
 2. Part 2, Measure (in class, on your own laptop): the white Measured cells of Table B, and Figures 1 to 3.
@@ -148,7 +148,7 @@ The Assignment 6B packet is one submission, turned in complete before Lesson 7:
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L06_AMSimulation_blank.pdf" target="_blank" rel="noopener">Assignment 6B packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L06_AMSimulation_blank.pdf" target="_blank" rel="noopener">Assignment 6 packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L06-dsb-sc.grc" download>L06-dsb-sc.grc</a> and <a class="doc-link" href="../../grc/L06-ssb.grc" download>L06-ssb.grc</a>
 ::::
 

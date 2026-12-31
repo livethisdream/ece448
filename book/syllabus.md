@@ -165,13 +165,12 @@ learn it late than not at all.
 
 ### Assignments
 
-Every assignment is graded **1 or 0**, and every one counts the same. They come
-in two kinds. When a lesson has both, they share its number, like Assignment 12A
-and Assignment 12B.
+Every lesson after the first has one assignment, with the lesson's number. Each
+is graded **1 or 0**, and every one counts the same. They come in three kinds.
 
-**Finish what we started in class.** You complete or change the flowgraph from
-the lesson on your own laptop. From Lesson 3 on, there are two submissions on
-Gradescope, and the assignment earns its 1 when both do:
+**Finish what we started in class** (Assignments 2, 3, 4, and 9). You finish or
+change something from the lesson on your own laptop. Assignments 3, 4, and 9 are
+two submissions on Gradescope, and the assignment earns its 1 when both do:
 
 - **Build**: you upload your notebook or flowgraph, and an autograder checks it.
   It earns the 1 when every check passes, and you can resubmit as many times as
@@ -180,8 +179,8 @@ Gradescope, and the assignment earns its 1 when both do:
   earns the 1 when both answers show that you understand what you built, and you
   may revise them after my feedback.
 
-**Build a radio.** These are longer, and we start them together in class. The
-early ones are guided by a packet with three parts:
+**Build it with a packet.** These are longer, and we start them together in
+class. The packet guides you through three parts:
 
 - **Part 1, Predict**: on your own, before class. You predict what Part 2 will
   show.
@@ -190,10 +189,9 @@ early ones are guided by a packet with three parts:
   data, graded on your claim, your evidence, your reasoning, and your
   uncertainty.
 
-Some later ones replace the packet with a one-page brief and a **report**. The
-brief gives you the goal, and you decide how to get there. The report describes
-your work, backs up what you found, and includes your flowgraphs. Assignment 17B
-is the first one.
+**Build it from a brief** (Assignments 12, 14, and 17 to 20). A one-page brief
+gives you the goal, and you decide how to get there. You turn in a **report**
+that describes your work, backs up what you found, and includes your flowgraphs.
 
 ### Midterm
 
@@ -375,7 +373,7 @@ responsible for the accuracy of anything you submit.
 ## Course schedule
 
 Lessons are topics, not class periods: a lesson takes as many periods as it
-needs, and its assignments follow. Dates will follow the Spring 2027
+needs, and its assignment follows. Dates will follow the Spring 2027
 academic calendar.
 
 ### Module 1 — Foundations of Detection & Link Budgets
@@ -392,33 +390,33 @@ academic calendar.
 | :-: | :- | :- |
 | L4 | [SDR Introduction](module02/L04-sdr-introduction/index.md) | 2.1, 2.2 |
 | L5 | [GNU Radio Introduction](module02/L05-gnu-radio-intro/index.md) | 2.3, 2.4 |
-| Assignment 5B | [First Flowgraphs](module02/L05-lab-first-flowgraphs/index.md) | 2.3, 2.4 |
+| Assignment 5 | [First Flowgraphs](module02/L05-lab-first-flowgraphs/index.md) | 2.3, 2.4 |
 
 ### Module 3 — Analog Modulation
 
 | Lesson | Topic | Objectives |
 | :-: | :- | :- |
 | L6 | [AM Simulation](module03/L06-am-simulation/index.md) | 3.1, 3.2 |
-| Assignment 6B | [AM Simulation](module03/L06-lab-am-simulation/index.md) | 3.1, 3.2 |
+| Assignment 6 | [AM Simulation](module03/L06-lab-am-simulation/index.md) | 3.1, 3.2 |
 | L7 | [AM and FM Receivers](module03/L07-am-fm-receivers/index.md) | 3.3, 3.4 |
-| Assignment 7B | [AM and FM Receivers](module03/L07-lab-am-fm-receivers/index.md) | 3.3, 3.4 |
+| Assignment 7 | [AM and FM Receivers](module03/L07-lab-am-fm-receivers/index.md) | 3.3, 3.4 |
 
 ### Module 4 — Digital Modulation
 
 | Lesson | Topic | Objectives |
 | :-: | :- | :- |
 | L8 | [FSK](module04/L08-fsk/index.md) | 4.1 |
-| Assignment 8B | [FSK](module04/L08-lab-fsk/index.md) | 4.1 |
+| Assignment 8 | [FSK](module04/L08-lab-fsk/index.md) | 4.1 |
 | L9 | [PAM Theory](module04/L09-pam-theory/index.md) | 4.2, 4.3 |
 | L10 | [ASCII over PAM](module04/L10-ascii-pam/index.md) | 4.4 |
-| Assignment 10B | [PAM Link](module04/L10-lab-pam-link/index.md) | 4.4 |
+| Assignment 10 | [PAM Link](module04/L10-lab-pam-link/index.md) | 4.4 |
 
 ### Module 5 — Custom Blocks & Midterm
 
 | Lesson | Topic | Objectives |
 | :-: | :- | :- |
 | L11 | [Out-of-Tree Modules and Custom Blocks](module05/L11-custom-blocks/index.md) | 5.1, 5.2 |
-| Assignment 11B | [Custom Block](module05/L11-lab-custom-block/index.md) | 5.1, 5.2 |
+| Assignment 11 | [Custom Block](module05/L11-lab-custom-block/index.md) | 5.1, 5.2 |
 |  | [Midterm — Fox Hunt and CTF](module05/midterm/index.md) | 5.3, 5.4 |
 
 ### Module 6 — Waveform Applications & RF Reverse Engineering
@@ -426,26 +424,28 @@ academic calendar.
 | Lesson | Topic | Objectives |
 | :-: | :- | :- |
 | L12 | [CW](module06/L12-cw/index.md) | 6.1 |
-| Assignment 12B | [CW](module06/L12-lab-cw/index.md) | 6.1 |
+| Assignment 12 | [CW](module06/L12-lab-cw/index.md) | 6.1 |
 | L13 | [DTMF](module06/L13-dtmf/index.md) | 6.2 |
-| Assignment 13B | [DTMF](module06/L13-lab-dtmf/index.md) | 6.2 |
+| Assignment 13 | [DTMF](module06/L13-lab-dtmf/index.md) | 6.2 |
 | L14 | [HD Radio](module06/L14-hd-radio/index.md) | 6.3 |
-| Assignment 14B | [HD Radio](module06/L14-lab-hd-radio/index.md) | 6.3 |
+| Assignment 14 | [HD Radio](module06/L14-lab-hd-radio/index.md) | 6.3 |
 | L15 | [mPSK](module06/L15-mpsk/index.md) | 6.4 |
-| Assignment 15B | [mPSK](module06/L15-lab-mpsk/index.md) | 6.4 |
+| Assignment 15 | [mPSK](module06/L15-lab-mpsk/index.md) | 6.4 |
 | L16 | [Frequency Hopping](module06/L16-fhss/index.md) | 6.5 |
-| Assignment 16B | [Frequency Hopping](module06/L16-lab-fhss/index.md) | 6.5 |
+| Assignment 16 | [Frequency Hopping](module06/L16-lab-fhss/index.md) | 6.5 |
 | L17 | [RF Reverse Engineering](module06/L17-rf-reverse-engineering/index.md) | 6.6 |
-| Assignment 17B | [RF Reverse Engineering](module06/L17-lab-rf-reverse-engineering/index.md) | 6.6 |
+| Assignment 17 | [RF Reverse Engineering](module06/L17-lab-rf-reverse-engineering/index.md) | 6.6 |
 | L18 | [ADS-B](module06/L18-adsb/index.md) | 6.7 |
+| Assignment 18 | [Track Aircraft](module06/L18-lab-adsb/index.md) | 6.7 |
 | L19 | [AIS](module06/L19-ais/index.md) | 6.8 |
-| Assignment 19 | [ADS-B and AIS](module06/L18-L19-lab-adsb-ais/index.md) | 6.7, 6.8 |
+| Assignment 19 | [Find the Ships](module06/L19-lab-ais/index.md) | 6.8 |
 
 ### Module 7 — Final Project
 
 | Lesson | Topic | Objectives |
 | :-: | :- | :- |
 | L20 | [QAM and OFDM](module07/L20-qam-ofdm/index.md) | 7.1 |
+| Assignment 20 | [OFDM on the Pluto](module07/L20-lab-ofdm-pluto/index.md) | 7.1 |
 |  | [Final Project](module07/final-project/index.md) | 7.2, 7.3, 7.4 |
 
 ## Textbooks & materials

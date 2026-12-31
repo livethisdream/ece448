@@ -2,7 +2,7 @@
 frame_view: true
 ---
 
-# Assignment 8B — FSK
+# Assignment 8 — FSK
 
 ::::{frame}
 :class: title-frame
@@ -13,7 +13,7 @@ frame_view: true
 
 Decode an FSK recording whose tones and baud you find yourself, then find out why a frequency offset stops your decoder and fix it.
 
-Module 4: Digital Modulation · Assignment 8B
+Module 4: Digital Modulation · Assignment 8
 ::::
 
 ::::{frame} Learning Objectives
@@ -26,7 +26,7 @@ Module 4: Digital Modulation · Assignment 8B
 ::::{frame} The Big Picture
 :::{present}
 <img src="../../viz/img/L08-big-picture.png"
-     alt="Assignment 8B's three blocks as GNU Radio Companion canvases: the flowgraph that reads the recording (Steps 1 to 4) beside the decoder you build (Steps 5 to 11), and below it the same decoder with a Signal Source and a Multiply that add an offset (Steps 12 to 16)."
+     alt="Assignment 8's three blocks as GNU Radio Companion canvases: the flowgraph that reads the recording (Steps 1 to 4) beside the decoder you build (Steps 5 to 11), and below it the same decoder with a Signal Source and a Multiply that add an offset (Steps 12 to 16)."
      style="max-width: 860px; width: 100%; display: block; margin: 0 auto;">
 :::
 
@@ -151,7 +151,7 @@ This frame collects every box you filled in on this page. Your entries stay in t
 ::::{frame} Packet
 :class: read-only doc-links
 
-The Assignment 8B packet is one submission, turned in complete before Lesson 9:
+The Assignment 8 packet is one submission, turned in complete before Lesson 9:
 
 1. Part 1, Predict (individual, before class): the three shaded cells in Table B, with your reasoning attached.
 2. Part 2, Measure (in class, on your own laptop): the white Measured cells of Tables A and B, and Figures 1 to 4.
@@ -159,7 +159,7 @@ The Assignment 8B packet is one submission, turned in complete before Lesson 9:
 
 **Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L08_FSK_blank.pdf" target="_blank" rel="noopener">Assignment 8B packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L08_FSK_blank.pdf" target="_blank" rel="noopener">Assignment 8 packet (PDF)</a>
 - <a class="doc-link" href="../../grc/L08-lab-unknown.sigmf-data" download>L08-lab-unknown.sigmf-data</a> and <a class="doc-link" href="../../grc/L08-lab-unknown.sigmf-meta" download>L08-lab-unknown.sigmf-meta</a>, the recording you decode
 ::::
 

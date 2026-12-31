@@ -15,8 +15,6 @@
                   hop away from the jammer's channel and on a hop to it, and
                   one cycle of 8 hops with the jammed one marked. Drawn, not
                   measured.
-  L16-jammed-sequence : one cycle of hops with a jammer parked on channel 2 and
-                  the jammed hop left open, for the assignment.
 
 Color, the same in every figure and in fhss-explorer.html: navy is the
 transmitter's signal, teal is the receiver, and purple is the jammer.
@@ -182,27 +180,8 @@ def jammed():
     write("L16-jam-cycle", fig)
 
 
-def jammed_sequence():
-    jam = 2
-    fig, ax = plt.subplots(figsize=(6.0, 4.7))
-    grid(ax, 8)
-    ax.set_ylim(-0.5, 7.6)
-    ax.set_xticks([h + 0.5 for h in range(8)], [str(h) for h in range(8)])
-    ax.set_xlabel("hop in the cycle", fontsize=16)
-    ax.add_patch(Rectangle((0, jam - 0.42), 8, 0.84, fc=PURPLE, ec="none", alpha=0.3))
-    for h, c in enumerate(SEQ):
-        if c != jam:
-            ax.add_patch(Rectangle((h + 0.1, c - 0.32), 0.8, 0.64, fc=NAVY, ec="none"))
-        else:
-            ax.add_patch(Rectangle((h + 0.1, c - 0.32), 0.8, 0.64, fc="#ffffff", ec=PURPLE, lw=2, ls=(0, (3, 2))))
-            ax.text(h + 0.5, c - 0.03, "?", ha="center", va="center", color=PURPLE, fontsize=19, fontweight="bold")
-    ax.text(5.9, jam, "jammer", ha="center", va="center", color=PURPLE, fontsize=17)
-    write("L16-jammed-sequence", fig)
-
-
 if __name__ == "__main__":
     who()
     hop_frame()
     acquire()
     jammed()
-    jammed_sequence()
