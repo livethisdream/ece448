@@ -417,7 +417,7 @@ academic calendar.
 | Lesson | Topic | Objectives |
 | :-: | :- | :- |
 | L11 | [Out-of-Tree Modules and Custom Blocks](module05/L11-custom-blocks/index.md) | 5.1, 5.2 |
-| Assignment 11 | [Custom Block](module05/L11-lab-custom-block/index.md) | 5.1, 5.2 |
+| Assignment 11 | [Signal Gate](module05/L11-lab-custom-block/index.md) | 5.1, 5.2 |
 |  | [Midterm — Fox Hunt and CTF](module05/midterm/index.md) | 5.3, 5.4 |
 
 ### Module 6 — Waveform Applications & RF Reverse Engineering
