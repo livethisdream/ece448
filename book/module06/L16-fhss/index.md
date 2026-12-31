@@ -371,7 +371,7 @@ We measured the link headless at noise amplitude 1, with two noise seeds at each
 
 A jammer as strong as the signal stops a fixed-channel link completely, while the hopping link still delivers 7 packets in 8. To take every hop, the jammer has to cover all 8 channels with the same strength on each. Spreading one tone's power over 8 channels did nothing: eight weaker tones, of amplitude 0.354, whose powers add up to one tone of amplitude 1, blocked no packets. Eight tones of amplitude 1 took every hop.
 
-The sync channel is the weak point. With the jammer on channel 7 from the start, Hop Sync never saw the power jump and never locked. Turned on after the receiver locked, the same jammer took only its 1 hop in 8, but a receiver that later lost lock would park on the jammed channel and never lock again. A real system protects acquisition too; Assignment 16 asks how.
+The sync channel is the weak point. With the jammer on channel 7 from the start, Hop Sync never saw the power jump and never locked. Turned on after the receiver locked, the same jammer took only its 1 hop in 8, but a receiver that later lost lock would park on the jammed channel and never lock again. A real system has to protect acquisition too.
 ::::
 
 ::::{frame} Hop with a PlutoSDR
@@ -382,7 +382,7 @@ The sync channel is the weak point. With the jammer on channel 7 from the start,
      alt="Two parts of the L16 PlutoSDR flowgraph in GNU Radio Companion. Transmit: a Rational Resampler up by 8, and a PlutoSDR Sink at 915 MHz and 1.024 MS/s. Receive: a PlutoSDR Source at 915 MHz, a Rational Resampler down by 8, an AGC3, and Hop Sync"
      style="max-width: 1150px; max-height: 34vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;">
 :::
-:::{step} Assignment 16 sends this link from the Pluto's TX port to its RX port, by cable.
+:::{step} `L16-fhss-pluto.grc` sends this link from the Pluto's TX port to its RX port, by cable.
 :::
 :::{step} Rational Resamplers take the 128&nbsp;kHz stream up to 1.024&nbsp;MS/s and back down.
 :::
@@ -391,11 +391,11 @@ The sync channel is the weak point. With the jammer on channel 7 from the start,
 :::{step} All eight channels fit inside the Pluto's sample rate, so the radio never retunes.
 :::
 
-Assignment 16 moves this link onto a PlutoSDR at 915 MHz. The transmit half ends at a PlutoSDR Sink instead of the channel, with a jammer tone added in software before it, and the receive half starts at a PlutoSDR Source, with the same Hop Sync and FSK receiver. As in L10 and L12, a Rational Resampler raises the 128 kHz stream by 8, to 1.024 MS/s, on the way out and lowers it on the way in, and an **AGC** holds the received level steady. The radio adds a delay of its own between the TX and RX ports, which Hop Sync finds the same way it finds the simulated path delay.
+`L16-fhss-pluto.grc` moves this link onto a PlutoSDR at 915 MHz, and I run it in class as a demonstration. The transmit half ends at a PlutoSDR Sink instead of the channel, with a jammer tone added in software before it, and the receive half starts at a PlutoSDR Source, with the same Hop Sync and FSK receiver. As in L10 and L12, a Rational Resampler raises the 128 kHz stream by 8, to 1.024 MS/s, on the way out and lowers it on the way in, and an **AGC** holds the received level steady. The radio adds a delay of its own between the TX and RX ports, which Hop Sync finds the same way it finds the simulated path delay.
 
 All eight channels lie within ±40 kHz, inside the 1.024 MS/s the Pluto samples, so the hopping happens in software and the Pluto's own synthesizer never changes frequency. A hopper whose channels span more than its sample rate, such as SINCGARS over 58 MHz, retunes its synthesizer at every hop, and the time the synthesizer takes to settle limits its hop rate.
 
-In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. Nothing in this lesson transmits; Assignment 16 transmits from the Pluto's TX port through a cable into its own RX port. We have run the PlutoSDR flowgraph only in simulation, with a model of the cable in place of the radio, so Assignment 16 is its first run on hardware. The figure shows the blocks around the PlutoSDR Sink and Source and leaves out the rest.
+In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. This demonstration transmits only into the cable between the Pluto's own TX and RX ports, with the TX attenuation at 60 dB to start and never below 30 dB, because the RX input is rated to only a few dBm. Run it only while I am in the room. The figure shows the blocks around the PlutoSDR Sink and Source and leaves out the rest.
 ::::
 
 ::::{frame} Downloads
@@ -403,8 +403,9 @@ In class we transmit only into a cable, into a shielded enclosure, or at very lo
 
 - <a class="doc-link" href="../../grc/L16-fhss-tx.grc" download>L16-fhss-tx.grc</a>: the hopping FSK transmitter, with a slider for the hop key, a waterfall, and the hop frequency over time. No hardware needed.
 - <a class="doc-link" href="../../grc/L16-fhss-link.grc" download>L16-fhss-link.grc</a>: the whole link, with sliders for the noise, the jammer, the path delay, and the receiver's hop offset and timing error, waterfalls before and after Hop Sync, and the received text. No hardware needed.
+- <a class="doc-link" href="../../grc/L16-fhss-pluto.grc" download>L16-fhss-pluto.grc</a>: the class demonstration, the same link on one PlutoSDR, with a cable from its TX port to its RX port and no antenna. Needs a PlutoSDR.
 
-Open a `.grc` file from GRC's File menu, or run `gnuradio-companion L16-fhss-link.grc` from the radioconda prompt. Hop Sync and the Text Sink are Embedded Python Blocks, saved inside the `.grc` file; double-click one and choose Open in Editor to read its code. The number of channels, `nch`, the guard bytes, `guard`, and the receiver's key, `rx_key`, are variables you can edit on the canvas. The Assignment 16 page has the PlutoSDR version of the link.
+Open a `.grc` file from GRC's File menu, or run `gnuradio-companion L16-fhss-link.grc` from the radioconda prompt. Hop Sync and the Text Sink are Embedded Python Blocks, saved inside the `.grc` file; double-click one and choose Open in Editor to read its code. The number of channels, `nch`, the guard bytes, `guard`, and the receiver's key, `rx_key`, are variables you can edit on the canvas.
 
 The GNU Radio wiki has no frequency-hopping tutorial, so this lesson follows the tutorials whose blocks it uses:
 - <a href="https://wiki.gnuradio.org/index.php?title=Frequency_Shifting" target="_blank" rel="noopener">Frequency Shifting</a>, for the hop synthesizer and de-hopper: multiply by a complex tone.
@@ -433,18 +434,18 @@ A hopper sends each packet on a new channel in a keyed order. A receiver with th
 ::::{frame} Preparing for Assignment 16
 :class: read-only doc-links
 
-Part 1 of the Assignment 16 packet, the Prep, prepares you for Assignment 16. Do it before class and bring it to class.
+In Assignment 16 you get a recording of a different hopper, and nobody gives you its order. You read the hops from the recording, then build a receiver that follows them. Read the brief before you leave class, so that you can ask me about it. The two frames you will use most are Hop the Transmitter, for the hop synthesizer, and Undo Each Hop.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L16_FHSS_blank.pdf" target="_blank" rel="noopener">Assignment 16 packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L16_FHSS_blank.pdf" target="_blank" rel="noopener">Assignment 16 brief (PDF)</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- Assignment 16 builds a hopper and a de-hopper, measures jamming and sync, and runs the link on a PlutoSDR.
+- In Assignment 16 you follow a hopper whose order you don't know, and read its message.
 - Lesson 17 takes an unknown signal from spectrum to bits.
 :::
 
-Assignment 16 is the hands-on version of this lesson. You build a hop synthesizer and a de-hopper from standard blocks on an empty canvas, measure how many packets get through as the jammer, the number of channels, and the receiver's timing change, and then send the hopping link through a PlutoSDR and a cable.
+In class both ends made the same list from the same key. In Assignment 16 you have no key, only a recording: you find the channels, the hop time, and the order yourself, then build the receiver that hops with them.
 
 Lesson 17 turns to RF reverse engineering: capturing an unknown signal and working out its modulation, its symbol rate, and its bits. A hopper is one of the harder signals to reverse engineer, because a receiver parked on one channel sees only one hop in $N$.
 ::::
