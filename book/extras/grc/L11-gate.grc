@@ -6,13 +6,14 @@ options:
     cmake_opt: ''
     comment: ''
     copyright: ''
-    description: 'Assignment 11: your own line in the assignment''s code, in noise, into the Energy
-      Detector and a Key Decoder. No hardware; transmits nothing.'
+    description: 'Assignment 11: Morse "ECE" in noise, through a Signal Gate whose
+      work() is yours to write. The Power plot is Lesson 11''s Energy Detector, for
+      setting the two levels.'
     gen_cmake: 'On'
     gen_linking: dynamic
     generate_options: qt_gui
     hier_block_src_path: '.:'
-    id: L11_lab_link
+    id: L11_gate
     max_nouts: '0'
     output_language: python
     placement: (0,0)
@@ -23,8 +24,8 @@ options:
     run_options: prompt
     sizing_mode: fixed
     thread_safe_setters: ''
-    title: Assignment 11 - Link
-    window_size: (1060,800)
+    title: Assignment 11 - Signal Gate
+    window_size: (1060,720)
   states:
     bus_sink: false
     bus_source: false
@@ -34,11 +35,11 @@ options:
     state: enabled
 
 blocks:
-- name: decim
+- name: avg
   id: variable
   parameters:
     comment: ''
-    value: '12'
+    value: '128'
   states:
     bus_sink: false
     bus_source: false
@@ -50,15 +51,15 @@ blocks:
   id: variable_qtgui_range
   parameters:
     comment: ''
-    gui_hint: 0,1,1,1
+    gui_hint: 0,2,1,1
     label: Hysteresis (dB)
     min_len: '200'
     orient: QtCore.Qt.Horizontal
     rangeType: float
     start: '0'
-    step: '0.5'
+    step: '0.1'
     stop: '10'
-    value: '3'
+    value: '1.5'
     widget: counter_slider
   states:
     bus_sink: false
@@ -67,31 +68,19 @@ blocks:
     coordinate: [720, 8]
     rotation: 0
     state: enabled
-- name: msg
-  id: variable
-  parameters:
-    comment: ''
-    value: '''Your line here'''
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [176, 76]
-    rotation: 0
-    state: enabled
 - name: noise
   id: variable_qtgui_range
   parameters:
     comment: ''
-    gui_hint: 0,2,1,1
+    gui_hint: 0,0,1,1
     label: Noise amplitude
     min_len: '200'
     orient: QtCore.Qt.Horizontal
     rangeType: float
     start: '0'
     step: '0.01'
-    stop: '0.5'
-    value: '0.12'
+    stop: '1.5'
+    value: '0.5'
     widget: counter_slider
   states:
     bus_sink: false
@@ -100,43 +89,11 @@ blocks:
     coordinate: [400, 8]
     rotation: 0
     state: enabled
-- name: rx_label
-  id: variable_qtgui_label
-  parameters:
-    comment: ''
-    formatter: 'lambda x: '':  '' + x'
-    gui_hint: 3,0,1,3
-    label: Received
-    type: string
-    value: rx_text
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1500, 680]
-    rotation: 0
-    state: enabled
-- name: rx_text
-  id: variable_function_probe
-  parameters:
-    block_id: decoder
-    comment: ''
-    function_args: ''
-    function_name: last_line
-    poll_rate: '4'
-    value: '''(nothing decoded)'''
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1320, 680]
-    rotation: 0
-    state: enabled
 - name: samp_rate
   id: variable
   parameters:
     comment: ''
-    value: '24000'
+    value: '32000'
   states:
     bus_sink: false
     bus_source: false
@@ -148,21 +105,45 @@ blocks:
   id: variable_qtgui_range
   parameters:
     comment: ''
-    gui_hint: 0,0,1,1
+    gui_hint: 0,1,1,1
     label: Threshold (dB)
     min_len: '200'
     orient: QtCore.Qt.Horizontal
     rangeType: float
-    start: '-30'
-    step: '0.5'
-    stop: '10'
-    value: '-20'
+    start: '-15'
+    step: '0.1'
+    stop: '5'
+    value: '-2.5'
     widget: counter_slider
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate: [560, 8]
+    rotation: 0
+    state: enabled
+- name: unit
+  id: variable
+  parameters:
+    comment: ''
+    value: int(samp_rate * 1.2 / wpm)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [272, 8]
+    rotation: 0
+    state: enabled
+- name: wpm
+  id: variable
+  parameters:
+    comment: ''
+    value: '18'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [176, 76]
     rotation: 0
     state: enabled
 - name: analog_const_source_x_0
@@ -179,7 +160,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1040, 160]
+    coordinate: [1040, 80]
     rotation: 0
     state: enabled
 - name: analog_const_source_x_1
@@ -196,7 +177,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1040, 250]
+    coordinate: [1040, 160]
     rotation: 0
     state: enabled
 - name: analog_noise_source_x_0
@@ -215,7 +196,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [540, 400]
+    coordinate: [540, 420]
     rotation: 0
     state: enabled
 - name: analog_sig_source_x_0
@@ -223,9 +204,9 @@ blocks:
   parameters:
     affinity: ''
     alias: ''
-    amp: '0.5'
+    amp: '1'
     comment: ''
-    freq: '2000'
+    freq: '1000'
     maxoutbuf: '0'
     minoutbuf: '0'
     offset: '0'
@@ -239,6 +220,42 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [200, 300]
+    rotation: 0
+    state: enabled
+- name: blocks_add_const_vxx_0
+  id: blocks_add_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    const: '2.7'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [700, 740]
+    rotation: 0
+    state: enabled
+- name: blocks_add_const_vxx_1
+  id: blocks_add_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    const: '6'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1200, 480]
     rotation: 0
     state: enabled
 - name: blocks_add_xx_0
@@ -257,6 +274,38 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [720, 300]
+    rotation: 0
+    state: enabled
+- name: blocks_complex_to_real_0
+  id: blocks_complex_to_real
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1040, 480]
+    rotation: 0
+    state: enabled
+- name: blocks_complex_to_real_1
+  id: blocks_complex_to_real
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 580]
     rotation: 0
     state: enabled
 - name: blocks_float_to_complex_0
@@ -293,6 +342,41 @@ blocks:
     coordinate: [540, 260]
     rotation: 0
     state: enabled
+- name: blocks_null_sink_0
+  id: blocks_null_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    bus_structure_sink: '[[0,],]'
+    comment: ''
+    num_inputs: '1'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1400, 300]
+    rotation: 0
+    state: enabled
+- name: blocks_repeat_0
+  id: blocks_repeat
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    interp: unit
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [200, 236]
+    rotation: 0
+    state: enabled
 - name: blocks_throttle2_0
   id: blocks_throttle2
   parameters:
@@ -314,67 +398,27 @@ blocks:
     coordinate: [840, 300]
     rotation: 0
     state: enabled
-- name: decoder
-  id: epy_block
+- name: blocks_vector_source_x_0
+  id: blocks_vector_source_x
   parameters:
-    _source_code: "\"\"\"Key Decoder: reads the Energy Detector's key and shows the\
-      \ line of text\nit carries. The Received label reads last_line() through a Function\
-      \ Probe.\n\nwork() is yours to write (Assignment 11, Steps 5 to 8). Add any parameters\
-      \ you\nneed to __init__(); GRC shows each one in the block's properties.\"\"\
-      \"\n\nimport numpy as np\nfrom gnuradio import gr\n\n\nclass blk(gr.sync_block):\n\
-      \    def __init__(self):\n        gr.sync_block.__init__(self, name='Key Decoder',\
-      \ in_sig=[np.float32], out_sig=None)\n        self.line = '(nothing decoded)'\n\
-      \n    def work(self, input_items, output_items):\n        key = input_items[0]\n\
-      \        # Turn the key into text here, and set self.line when a line ends.\n\
-      \        return len(key)\n\n    def last_line(self):\n        return self.line\n"
     affinity: ''
     alias: ''
-    comment: 'work() is empty: you write it'
+    comment: ''
     maxoutbuf: '0'
     minoutbuf: '0'
+    repeat: 'True'
+    tags: '[gr.tag_utils.python_to_tag((0, pmt.intern("ece"), pmt.PMT_T, pmt.intern("src")))]'
+    type: float
+    vector: '[1,0,0,0, 1,1,1,0,1,0,1,1,1,0,1,0,0,0, 1,0,0,0,0,0,0,0]'
+    vlen: '1'
   states:
-    _io_cache: ('Key Decoder', 'blk', [], [('0', 'float', 1)], [], '', [])
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1320, 560]
-    rotation: 0
-    state: enabled
-- name: encoder
-  id: epy_block
-  parameters:
-    _source_code: "\"\"\"Key Encoder: sends the line msg in the assignment's code as a key,\
-      \ over and\nover: 1 while the carrier is on, 0 while it is off.\n\nmake_key()\
-      \ is yours to write (Assignment 11, Step 16). Set Samples per unit to the\nnumber\
-      \ of 24 kHz samples in one unit of the code you worked out.\"\"\"\n\nimport\
-      \ numpy as np\nfrom gnuradio import gr\n\n\nclass blk(gr.sync_block):\n    def\
-      \ __init__(self, msg='Your line here', samples_per_unit=1):\n        gr.sync_block.__init__(self,\
-      \ name='Key Encoder', in_sig=None, out_sig=[np.float32])\n        units = self.make_key(msg)\
-      \ or [0]\n        self.key = np.repeat(np.array(units, dtype=np.float32), max(1,\
-      \ int(samples_per_unit)))\n        self.i = 0\n\n    def make_key(self, msg):\n\
-      \        # Return the key for msg plus its newline, one entry per unit, ending\n\
-      \        # with the silence that separates two sendings.\n        return []\n\
-      \n    def work(self, input_items, output_items):\n        out = output_items[0]\n\
-      \        idx = (self.i + np.arange(len(out))) % len(self.key)\n        out[:]\
-      \ = self.key[idx]\n        self.i = (self.i + len(out)) % len(self.key)\n  \
-      \      return len(out)\n"
-    affinity: ''
-    alias: ''
-    comment: 'make_key() is empty: you write it'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    msg: msg
-    samples_per_unit: '1'
-  states:
-    _io_cache: ('Key Encoder', 'blk', [('msg', "'Your line here'"), ('samples_per_unit',
-      '1')], [], [('0', 'float', 1)], '', [])
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate: [8, 220]
     rotation: 0
     state: enabled
-- name: energy
+- name: energy_detector
   id: epy_block
   parameters:
     _source_code: "\"\"\"Energy Detector, pasted into an Embedded Python Block. The\
@@ -405,7 +449,7 @@ blocks:
     affinity: ''
     alias: ''
     comment: ''
-    decim: decim
+    decim: avg
     hysteresis_db: hyst
     maxoutbuf: '0'
     minoutbuf: '0'
@@ -424,7 +468,20 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1040, 390]
+    coordinate: [1040, 240]
+    rotation: 0
+    state: enabled
+- name: import_0
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: import pmt
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 140]
     rotation: 0
     state: enabled
 - name: qtgui_time_sink_x_0
@@ -458,7 +515,7 @@ blocks:
     ctrlpanel: 'False'
     entags: 'False'
     grid: 'False'
-    gui_hint: 1,0,1,3
+    gui_hint: 2,0,1,3
     label1: Power
     label10: Signal 10
     label2: On level
@@ -482,8 +539,8 @@ blocks:
     marker9: '-1'
     name: '"Power"'
     nconnections: '3'
-    size: '1000'
-    srate: samp_rate / decim
+    size: int(26 * unit / avg)
+    srate: samp_rate / avg
     stemplot: 'False'
     style1: '1'
     style10: '1'
@@ -498,11 +555,11 @@ blocks:
     tr_chan: '0'
     tr_delay: '0'
     tr_level: '0.0'
-    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_mode: qtgui.TRIG_MODE_TAG
     tr_slope: qtgui.TRIG_SLOPE_POS
-    tr_tag: '""'
+    tr_tag: '"ece"'
     type: float
-    update_time: '0.10'
+    update_time: '0.1'
     width1: '2'
     width10: '1'
     width2: '1'
@@ -514,14 +571,14 @@ blocks:
     width8: '1'
     width9: '1'
     ylabel: Power
-    ymax: '5'
-    ymin: '-40'
+    ymax: '6'
+    ymin: '-14'
     yunit: dB
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1320, 180]
+    coordinate: [1400, 160]
     rotation: 0
     state: enabled
 - name: qtgui_time_sink_x_1
@@ -543,8 +600,8 @@ blocks:
     axislabels: 'True'
     color1: blue
     color10: dark blue
-    color2: black
-    color3: green
+    color2: dark green
+    color3: black
     color4: black
     color5: cyan
     color6: magenta
@@ -555,11 +612,11 @@ blocks:
     ctrlpanel: 'False'
     entags: 'False'
     grid: 'False'
-    gui_hint: 2,0,1,3
-    label1: Key
+    gui_hint: 1,0,1,3
+    label1: In, shifted up
     label10: Signal 10
-    label2: Sent + 1.5
-    label3: Signal 3
+    label2: Out
+    label3: Sent, shifted up
     label4: Signal 4
     label5: Signal 5
     label6: Signal 6
@@ -577,10 +634,10 @@ blocks:
     marker7: '-1'
     marker8: '-1'
     marker9: '-1'
-    name: '"Key"'
-    nconnections: '1'
-    size: '1000'
-    srate: samp_rate / decim
+    name: '"In and Out"'
+    nconnections: '3'
+    size: 26 * unit
+    srate: samp_rate
     stemplot: 'False'
     style1: '1'
     style10: '1'
@@ -595,30 +652,63 @@ blocks:
     tr_chan: '0'
     tr_delay: '0'
     tr_level: '0.0'
-    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_mode: qtgui.TRIG_MODE_TAG
     tr_slope: qtgui.TRIG_SLOPE_POS
-    tr_tag: '""'
+    tr_tag: '"ece"'
     type: float
-    update_time: '0.10'
-    width1: '2'
+    update_time: '0.1'
+    width1: '1'
     width10: '1'
-    width2: '2'
-    width3: '1'
+    width2: '1'
+    width3: '2'
     width4: '1'
     width5: '1'
     width6: '1'
     width7: '1'
     width8: '1'
     width9: '1'
-    ylabel: Key
-    ymax: '1.25'
-    ymin: '-0.25'
+    ylabel: Amplitude
+    ymax: '8.5'
+    ymin: '-2.5'
     yunit: ''
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1320, 440]
+    coordinate: [1400, 640]
+    rotation: 0
+    state: enabled
+- name: signal_gate
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"Signal Gate: passes the signal while one is there, and outputs\
+      \ zeros while\nit isn't.\n\nwork() is yours to write. For now it copies its\
+      \ input to its output, so the\nOut trace is the same as the In trace.\"\"\"\n\
+      \nimport numpy as np\nfrom gnuradio import gr\n\n\nclass blk(gr.sync_block):\n\
+      \    def __init__(self, avg=128, threshold_db=-2.5, hysteresis_db=1.5):\n  \
+      \      gr.sync_block.__init__(self,\n            name='Signal Gate',\n     \
+      \       in_sig=[np.complex64],\n            out_sig=[np.complex64])\n      \
+      \  self.avg = avg                          # samples to average\n        self.threshold_db\
+      \ = threshold_db        # the on level\n        self.hysteresis_db = hysteresis_db\
+      \      # the off level is this far below it\n\n    def work(self, input_items,\
+      \ output_items):\n        output_items[0][:] = input_items[0]\n        return\
+      \ len(output_items[0])\n"
+    affinity: ''
+    alias: ''
+    avg: avg
+    comment: ''
+    hysteresis_db: hyst
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    threshold_db: threshold
+  states:
+    _io_cache: ('Signal Gate', 'blk', [('avg', '128'), ('threshold_db', '-2.5'), ('hysteresis_db',
+      '1.5')], [('0', 'complex', 1)], [('0', 'complex', 1)], '', ['avg', 'hysteresis_db',
+      'threshold_db'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1040, 560]
     rotation: 0
     state: enabled
 
@@ -627,14 +717,22 @@ connections:
 - [analog_const_source_x_1, '0', qtgui_time_sink_x_0, '2']
 - [analog_noise_source_x_0, '0', blocks_add_xx_0, '1']
 - [analog_sig_source_x_0, '0', blocks_multiply_xx_0, '1']
+- [blocks_add_const_vxx_0, '0', qtgui_time_sink_x_1, '2']
+- [blocks_add_const_vxx_1, '0', qtgui_time_sink_x_1, '0']
 - [blocks_add_xx_0, '0', blocks_throttle2_0, '0']
+- [blocks_complex_to_real_0, '0', blocks_add_const_vxx_1, '0']
+- [blocks_complex_to_real_1, '0', qtgui_time_sink_x_1, '1']
 - [blocks_float_to_complex_0, '0', blocks_multiply_xx_0, '0']
 - [blocks_multiply_xx_0, '0', blocks_add_xx_0, '0']
-- [blocks_throttle2_0, '0', energy, '0']
-- [encoder, '0', blocks_float_to_complex_0, '0']
-- [energy, '0', qtgui_time_sink_x_0, '0']
-- [energy, '1', decoder, '0']
-- [energy, '1', qtgui_time_sink_x_1, '0']
+- [blocks_repeat_0, '0', blocks_add_const_vxx_0, '0']
+- [blocks_repeat_0, '0', blocks_float_to_complex_0, '0']
+- [blocks_throttle2_0, '0', blocks_complex_to_real_0, '0']
+- [blocks_throttle2_0, '0', energy_detector, '0']
+- [blocks_throttle2_0, '0', signal_gate, '0']
+- [blocks_vector_source_x_0, '0', blocks_repeat_0, '0']
+- [energy_detector, '0', qtgui_time_sink_x_0, '0']
+- [energy_detector, '1', blocks_null_sink_0, '0']
+- [signal_gate, '0', blocks_complex_to_real_1, '0']
 
 metadata:
   file_format: 1
