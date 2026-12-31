@@ -203,7 +203,7 @@ A PSK receiver ignores the amplitude, because every point sits on the same circl
      alt="L20-qam-noise.grc, labeled Simulated channel, at noise amplitude 0.05 with the Receiver gain at 0.6: all three grids have shrunk toward the center; QPSK's points sit at about plus and minus 0.43, 16-QAM's outer points at about plus and minus 0.57, and 64-QAM's grid spans about plus and minus 0.65"
      style="max-width: 820px; width: 100%; display: block; margin: 0 auto 12px;">
 
-A real QAM receiver therefore runs an **AGC** to hold the level where the constellation expects it, as Assignment 15's PlutoSDR flowgraph did, and its amplifiers have to stay out of compression, which would squeeze the outer points inward. Carrier recovery for QAM uses GNU Radio's **Constellation Receiver** block in place of the Costas Loop, and a final project that sends QAM over a radio would start there.
+A real QAM receiver therefore runs an **AGC** to hold the level where the constellation expects it, as Lesson 15's PlutoSDR flowgraph did, and its amplifiers have to stay out of compression, which would squeeze the outer points inward. Carrier recovery for QAM uses GNU Radio's **Constellation Receiver** block in place of the Costas Loop, and a final project that sends QAM over a radio would start there.
 ::::
 
 ::::{frame} Many Slow Subcarriers

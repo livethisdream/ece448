@@ -268,7 +268,7 @@ The classic setting is a length of 205 at 8 kHz. One block then lasts $205/8000 
 
 Each Goertzel bin is a band-pass filter read once per block. The figure plots the four row bins, with the 697 Hz bin in full and the main lobes of the other three. Each peaks at its own tone, and its main lobe is 78 Hz wide from null to null, so a neighboring row tone, 73 to 89 Hz away, falls past the null. Each neighboring tone, a dashed line, lands far down the other bins' curves, at least 19 dB, so the correct bin always measures the most energy.
 
-A longer block narrows the bins but needs a longer tone. A shorter block responds faster, so it accepts shorter bursts, and its wider bins accept tones farther off frequency. Assignment 13 changes the block length and watches both.
+A longer block narrows the bins but needs a longer tone. A shorter block responds faster, so it accepts shorter bursts, and its wider bins accept tones farther off frequency. Change N in the DTMF Explorer, a few frames below, and watch both.
 ::::
 
 ::::{frame} Goertzel Blocks Find the Digit
@@ -379,7 +379,7 @@ Lower the SNR and watch the spectrum fill with noise. Every number arrives down 
 
 On the air, radios send DTMF over narrowband FM. Amateur repeaters accept DTMF commands, and many handheld radios have a DTMF keypad. `L13-nfm-pluto.grc` receives it: type a channel that carries DTMF, such as a local 2 m repeater's output, into Channel; the course Plutos run in extended-frequency mode, 70 MHz to 6 GHz, so the 2 m band is in range. The PlutoSDR tunes 200 kHz below the channel at 1.536 MS/s, with its gain in slow-attack automatic mode, and a Frequency Xlating FIR Filter brings the channel to 0 Hz at 48 kHz. GNU Radio's **NBFM Receive** block demodulates it with a 5 kHz deviation setting, the amateur standard, and decimates the audio by 6 to the decoder's 8 kHz. The audio plays on the speaker and feeds the eight Goertzel bins and the DTMF Decoder, in the Wav File Source's place. The band and its waterfall help you find the channel, 200 kHz right of center. The flowgraph is compiled but not yet run on a live channel. The figure leaves out the Goertzel bins, the plots, and the variables.
 
-Nothing in this lesson transmits, and decoding is receive-only. In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. Assignment 13 uses a real acoustic signal instead: `L13-dtmf-mic.grc` decodes a phone's keypad tones from the laptop's microphone. It is compiled only and not yet tested with a real microphone.
+Nothing in this lesson transmits, and decoding is receive-only. In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. Assignment 13 does: you build the transmitter that dials a number to this receiver, through a cable at 915 MHz.
 ::::
 
 ::::{frame} Downloads
@@ -422,19 +422,19 @@ Each DTMF key is one row tone plus one column tone. Goertzel blocks of length 20
 ::::{frame} Preparing for Assignment 13
 :class: read-only doc-links
 
-Part 1 of the Assignment 13 packet, the Prep, prepares you for Assignment 13. Do it before class and bring it to class.
+Today's receivers turn tones back into a number. In Assignment 13 you build the other half, a transmitter that dials a number over the radio. Before you start, run `L13-dtmf-link.grc`, shorten its tones and gaps until digits drop, and note what the decoder needs in order to hear each key. The brief is one page.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L13_DTMF_blank.pdf" target="_blank" rel="noopener">Assignment 13 packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L13_DTMF_blank.pdf" target="_blank" rel="noopener">Assignment 13 brief (PDF)</a>
 - <a class="doc-link" href="../L13-lab-dtmf/index.html">Assignment 13 page</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- Assignment 13 builds the keypad, decodes a capture, finds the decoder's limits, and decodes a real phone.
+- Assignment 13 dials a number over the radio, from a transmitter you build.
 - Lesson 14 receives HD Radio, a digital signal beside an FM station.
 :::
 
-Today we built a DTMF key from two Signal Sources, captured a number, and decoded it with eight Goertzel bins and four tests. Assignment 13 is the hands-on version of this lesson. You build the keypad from an empty canvas, decode a second capture whose number you do not know, watch where the decoder starts to miss digits as you change the noise, twist, timing, and block length, and decode the keypad tones of a real phone through the laptop's microphone.
+Today we built a DTMF key from two Signal Sources, captured a number, and decoded it with eight Goertzel bins and four tests. In Assignment 13 you build the transmitter: you type a number, press Dial, and today's narrowband FM receiver reads it back.
 
-Lesson 14 moves from audio back to RF with HD Radio, the digital broadcast that sits on either side of many FM stations.
+Lesson 14 stays on the radio with HD Radio, the digital broadcast that sits on either side of many FM stations.
 ::::

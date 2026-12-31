@@ -115,7 +115,7 @@ Lesson 4 showed what happens when a signal is bigger than the ADC's range: the s
 - **Where the fox was**: the building and room or spot, a photo of where it sits, and the time you found it.
 - **Two screenshots** of the receiver window: **far**, when you first saw the fox, and **near**, beside it. Each shows the waterfall, the readouts, and the RX gain.
 - **A bearing log** of at least four bearings: the time, where you stood, the compass bearing to the fox, the Peak reading in dBFS, and the RX gain.
-- **Two or three sentences** on what worked: where the body null helped, and where the gain or reflections fooled you.
+- **What worked**: where the body null helped, and where the gain or reflections fooled you.
 ::::
 
 ::::{frame} Capture the Flag
@@ -158,7 +158,7 @@ For each challenge you solve:
 
 - **The flag**, exactly as you recovered it.
 - **A screenshot of your flowgraph** in GRC, with the display or text output that shows the flag.
-- **How you identified the signal**, in a few sentences: what the waterfall, spectrum, or time sink showed, which modulation that pointed to, and the settings you chose (offset, decimation, symbol rate, and the like).
+- **How you identified the signal**: what the waterfall, spectrum, or time sink showed, which modulation that pointed to, and the settings you chose (offset, decimation, symbol rate, and the like).
 
 A flag without its writeup does not count. Partial work on an unsolved challenge, such as a correct identification and a demodulated signal that you could not decode, is worth reporting; it can earn partial credit.
 ::::

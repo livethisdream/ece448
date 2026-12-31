@@ -189,7 +189,7 @@ class. The packet guides you through three parts:
   data, graded on your claim, your evidence, your reasoning, and your
   uncertainty.
 
-**Build it from a brief** (Assignments 12, 14, and 17 to 20). A one-page brief
+**Build it from a brief** (Assignments 12 to 20). A one-page brief
 gives you the goal, and you decide how to get there. You turn in a **report**
 that describes your work, backs up what you found, and includes your flowgraphs.
 
@@ -426,13 +426,13 @@ academic calendar.
 | L12 | [CW](module06/L12-cw/index.md) | 6.1 |
 | Assignment 12 | [CW](module06/L12-lab-cw/index.md) | 6.1 |
 | L13 | [DTMF](module06/L13-dtmf/index.md) | 6.2 |
-| Assignment 13 | [DTMF](module06/L13-lab-dtmf/index.md) | 6.2 |
+| Assignment 13 | [Dial by Radio](module06/L13-lab-dtmf/index.md) | 6.2 |
 | L14 | [HD Radio](module06/L14-hd-radio/index.md) | 6.3 |
 | Assignment 14 | [HD Radio](module06/L14-lab-hd-radio/index.md) | 6.3 |
 | L15 | [mPSK](module06/L15-mpsk/index.md) | 6.4 |
-| Assignment 15 | [mPSK](module06/L15-lab-mpsk/index.md) | 6.4 |
+| Assignment 15 | [Read an Unknown Signal](module06/L15-lab-mpsk/index.md) | 6.4 |
 | L16 | [Frequency Hopping](module06/L16-fhss/index.md) | 6.5 |
-| Assignment 16 | [Frequency Hopping](module06/L16-lab-fhss/index.md) | 6.5 |
+| Assignment 16 | [Hunt the Hopper](module06/L16-lab-fhss/index.md) | 6.5 |
 | L17 | [RF Reverse Engineering](module06/L17-rf-reverse-engineering/index.md) | 6.6 |
 | Assignment 17 | [RF Reverse Engineering](module06/L17-lab-rf-reverse-engineering/index.md) | 6.6 |
 | L18 | [ADS-B](module06/L18-adsb/index.md) | 6.7 |

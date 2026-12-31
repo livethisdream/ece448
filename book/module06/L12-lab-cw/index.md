@@ -62,7 +62,7 @@ It finds things by name, so keep the block's ID, `epy_block_1`, the function nam
 
 ::::{frame} What You Turn In
 :::{present}
-A two-page report, with your flowgraphs:
+A report, with your flowgraphs:
 
 1. **The decoder**, and how it works.
 2. **The proof**: your own line, through the PlutoSDR.

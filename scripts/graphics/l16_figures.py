@@ -15,12 +15,15 @@
                   hop away from the jammer's channel and on a hop to it, and
                   one cycle of 8 hops with the jammed one marked. Drawn, not
                   measured.
+  L16-lab-job   : Assignment 16: the class link, the interferer the cadet builds
+                  that stops its text, and the escape that gets the text through.
 
-Color, the same in every figure and in fhss-explorer.html: navy is the
-transmitter's signal, teal is the receiver, and purple is the jammer.
+Color, the same in every lesson figure and in fhss-explorer.html: navy is the
+transmitter's signal, teal is the receiver, and purple is the jammer. In
+L16-lab-job, purple is what the cadet builds: the interferer and the escape.
 
-The GNU Radio screenshots (L16-grc-*.png, L16-tx-hops.png, L16-link-*.png,
-L16-pluto-sim.png) are not generated here: they are GNU Radio's own windows
+The GNU Radio screenshots (L16-grc-*.png, L16-tx-hops.png, L16-link-*.png)
+are not generated here: they are GNU Radio's own windows
 under Xvfb (see CLAUDE.md, "Flowgraphs") at twice the usual pixel density
 (GDK_SCALE=2 for GRC, QT_SCALE_FACTOR=2 for a running flowgraph), in GNU Radio's
 own colors. L16-grc-tx, L16-grc-rx, and L16-grc-radio show part of
@@ -28,8 +31,7 @@ L16-fhss-tx.grc, L16-fhss-link.grc, and L16-fhss-pluto.grc, with the blocks
 moved closer together; the titles GRC turns red when a block's neighbors are
 left out are drawn black, as they are in the whole flowgraph. The running
 windows show only the controls, plots, and labels the slide uses, so the type
-reads from the back of a room. L16-grc-link, L16-grc-pluto, and L16-pluto-sim
-are the L16 Lab's.
+reads from the back of a room.
 
 The retired deck keeps its own older copies in book/extras/slides/fig; this
 script does not write there.
@@ -48,7 +50,8 @@ import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import Rectangle  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
+from matplotlib.patches import FancyBboxPatch, Rectangle  # noqa: E402
 
 from svg_font_stack import apply_font_stack  # noqa: E402
 
@@ -180,8 +183,31 @@ def jammed():
     write("L16-jam-cycle", fig)
 
 
+def lab_job():
+    fig, ax = plt.subplots(figsize=(11.0, 5.2)); ax.set_xlim(0, 16.2); ax.set_ylim(-0.3, 5.4); ax.axis("off")
+    def card(x, y, w, h, t, col, fc=TINT, fs=20):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.18", fc=fc, ec=col, lw=2.4))
+        ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", color=INK, fontsize=fs, linespacing=1.25)
+    def to(a, b, col=GRAY):
+        ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="-|>,head_width=0.4,head_length=0.8", color=col, lw=2.4, shrinkA=0, shrinkB=0))
+    # attack row
+    card(0.2, 3.3, 3.5, 1.6, "the class\nlink", NAVY)
+    card(5.6, 3.3, 3.7, 1.6, "your\ninterferer", PURPLE)
+    card(11.6, 3.3, 4.2, 1.6, "its text\nstops", NAVY)
+    to((3.76, 4.1), (5.56, 4.1)); to((9.36, 4.1), (11.56, 4.1), PURPLE)
+    ax.text(10.4, 4.35, "finds it", ha="center", va="bottom", color=PURPLE, fontsize=15)
+    # escape row
+    card(0.2, 0.5, 3.5, 1.6, "the link +\nyour escape", PURPLE)
+    card(5.6, 0.5, 3.7, 1.6, "your\ninterferer", PURPLE)
+    card(11.6, 0.5, 4.2, 1.6, "its text\ngets through", NAVY)
+    to((3.76, 1.3), (5.56, 1.3), PURPLE); to((9.36, 1.3), (11.56, 1.3), PURPLE)
+    ax.text(10.4, 1.55, "misses", ha="center", va="bottom", color=PURPLE, fontsize=15)
+    write("L16-lab-job", fig)
+
+
 if __name__ == "__main__":
     who()
     hop_frame()
     acquire()
     jammed()
+    lab_job()

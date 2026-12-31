@@ -6,7 +6,7 @@ options:
     cmake_opt: ''
     comment: ''
     copyright: ''
-    description: 'Assignment 15: the L15 mPSK text link through one PlutoSDR at 915 MHz,
+    description: 'L15: the mPSK text link through one PlutoSDR at 915 MHz,
       from its TX port to its RX port through a cable.
       Never connect an antenna, and never set TX attenuation below 30 dB. Transmit
       only into the cable.'

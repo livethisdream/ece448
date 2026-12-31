@@ -95,8 +95,6 @@
 \runningheadrule
 
 
-
-
 \begin{document}
 \pagestyle{headandfoot}   % exam class
 
@@ -107,325 +105,58 @@
 \begin{center}
 USAF ACADEMY \\
 DEPARTMENT OF ELECTRICAL AND COMPUTER ENGINEERING \\
-ASSIGNMENT 13 - DTMF \\
-\textbf{Packet} \\
+ASSIGNMENT 13 - DIAL BY RADIO \\
+\textbf{Brief} \\
 \thisterm \\[4mm]
 \end{center}
-
-\vspace{-4pt}
-\textbf{Name:} \rule[-2pt]{2.6in}{0.4pt} \hfill
-\textbf{Section:} \rule[-2pt]{0.9in}{0.4pt} \hfill
-\textbf{Date:} \rule[-2pt]{1.1in}{0.4pt}
-
-\vspace{4pt}
 
 \fullwidth{\textbf{Learning Objective 6.2: } I can decode DTMF tones from a captured audio
 signal.}
 
-\vspace{2pt}
+\textbf{Your job.} In class, \texttt{L13-nfm-pluto.grc} listened for DTMF on a narrowband FM channel, but we
+had nothing to call it with. Build the transmitter. It takes the number you type, turns it into tones, puts
+them on an FM carrier, and sends them from your PlutoSDR at 915 MHz to that same receiver, whose Digits label
+reads the number back. One press of Dial sends the number one time, whether you tap the button or hold it
+down. Only one flowgraph can stream from a Pluto at a time, so add your transmitter to the receiver's
+flowgraph.
 
-This packet is Assignment 13, in three parts, and you turn it in once, complete,
-before Lesson 14. Do \textbf{Part 1} on your own before class: run the receiver
-and the link, and work out the block settings you will use at the bench. \textbf{Part 2} is your own
-measurements, recorded in class on your own laptop. Do \textbf{Part 3} on your own after
-class: explain what you saw, and answer the analysis questions.
+\textbf{What you may copy.} Any block from any class flowgraph. The DTMF Dialer in \texttt{L13-dtmf-link.grc}
+is a good place to start, but it dials without stopping, so change it or write your own. No class flowgraph
+turns audio into narrowband FM for the Pluto. That part, with its settings, is yours.
 
-\textbf{Grading.} One submission, graded against Objective 6.2 on the course's
-1 / 0 scale, with revision allowed under course policy. Paste screenshots where a
-question asks for one.
+\textbf{What you turn in.} A report, as long as it needs to be, before Lesson 14. Write it for an engineer who
+knows GNU Radio but not DTMF.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \textbf{The transmitter.} Follow one key from the Number box to the TX port, and say what each block
+does to it. Explain how the receiver decided your settings: the tone and gap lengths, the level of the tones,
+the deviation, and each sample rate. Say how your dialer knows to send the number only once.
+\item \textbf{The proof.} Dial two different numbers without stopping the flowgraph, each at least seven digits
+long and with the same digit twice in a row somewhere. Show a screenshot after each call, with the Number box,
+the Digits label, and the Numbers label, which should count one more.
+\item \textbf{What didn't work.} At least one wrong turn, and how you found out.
+\item \textbf{The repeater.} Suppose an amateur repeater shuts down when it hears the right DTMF code on its
+input. Who else could shut it down, and what would they need? Describe a change to the system that would stop
+them, and what it would ask of the people who are allowed to use it. Then explain why DTMF sends two tones for
+each key, when 16 single tones would have been simpler. The same repeater carries voices all day.
+\end{enumerate}
+Attach your \texttt{.grc} file, include a screenshot of the flowgraph, and end with a documentation statement.
 
-\genailab
+\textbf{Grading.} 1 or 0. It earns the 1 when all four parts are there and your evidence supports what you say.
+You may revise it after my feedback.
 
-\textbf{Transmitting.} Nothing in this assignment transmits. Question 7 uses your phone's
-speaker and your laptop's microphone.
+\textbf{On the air.} Transmit only while I am in the room, at 915 MHz, from the PlutoSDR's TX port through a
+cable to its own RX port, with no antenna. Start at 60 dB of TX attenuation, and never go below 30 dB. Type
+915 MHz into the PlutoSDR Sink itself, because the receiver's Channel box opens on 146.52 MHz.
 
-The flowgraphs are on the L13 lesson page, \texttt{L13-dtmf-rx.grc},
-\texttt{L13-dtmf-link.grc}, and \texttt{L13-dtmf-keypad.grc}, and on the Assignment 13 page,
-\texttt{L13-dtmf-mic.grc}, with the captures \texttt{L13-capture.wav} and
-\texttt{L13-lab-capture.wav}. Both captures are synthetic: \texttt{L13-dtmf-capture.grc}
-dialed them and added noise. Every number below assumes the flowgraphs' settings:
-$f_s = 8$ kHz, Goertzel blocks of $N = 205$ samples unless a question changes $N$, and the
-decoder's rules from the lesson: the best row and column bins hold 35\% of a block's
-energy, each beats its group by 6 dB, the twist is within $-10$ to $+6$ dB, and three
-blocks in a row agree.
+\textbf{Stuck?} The Assignment 13 page has hints. Try the problem first.
 
-\begin{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{| c | c | c | c | c |}
-\hline
- & 1209 Hz & 1336 Hz & 1477 Hz & 1633 Hz \\\hline
-697 Hz & 1 & 2 & 3 & A \\\hline
-770 Hz & 4 & 5 & 6 & B \\\hline
-852 Hz & 7 & 8 & 9 & C \\\hline
-941 Hz & * & 0 & \# & D \\\hline
-\end{tabular}
-\end{center}
+\textbf{Generative AI:} Level 3. Build the flowgraph and write the report yourself. You may then ask an AI
+tool for feedback, such as help finding a bug, and make your own fixes. Your report contains nothing AI wrote.
 
-\begin{questions}
-
-\fullwidth{\large\textbf{Part 1: Prep} \normalsize(individual, before class)}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\question \textbf{Run the receiver.} Put every L13 file in one folder. Open
-\texttt{L13-dtmf-rx.grc} in GRC and run it on \texttt{L13-capture.wav}, the default.
-
-\begin{parts}
-
-	\begin{minipage}[t]{0.58\linewidth}
-		\part After about 10 s, record the Digits and Numbers labels.
-		\begin{solution}[0.5in]\keysol{sol1}\end{solution}
-	\end{minipage}\hfill%
-	\begin{minipage}[t]{0.37\linewidth}
-		\raggedleft \vspace{12pt}
-		\ansbox[1.6in]{\keysol{ans1}}
-	\end{minipage}
-
-	\part Paste a screenshot of the running flowgraph's window.
-		\begin{solution}[1.0in]\keysol{sol2}\end{solution}
-
-\end{parts}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ifkey
 \newpage
-\question \textbf{Settings and a first look at noise.}
-
-\begin{parts}
-
-	\part Choose a number of at least seven digits that ends in \#, such as a voicemail
-	code. Write each key's row and column frequency from the grid.
-		\begin{solution}[0.8in]\keysol{sol3}\end{solution}
-
-	\begin{minipage}[t]{0.58\linewidth}
-		\part The bench changes the Goertzel Length $N$. Find the block time $N/f_s$ and the
-		bin spacing $f_s/N$, which is also the distance to the first null, for $N = 102$ and $N = 410$. For each, say whether a 50 ms tone
-		can fill a whole block.
-		\begin{solution}[1.2in]\keysol{sol4}\end{solution}
-	\end{minipage}\hfill%
-	\begin{minipage}[t]{0.37\linewidth}
-		\raggedleft \vspace{12pt}
-		102: \ansbox[1.3in]{\keysol{ans2}}
-
-		\vspace{4pt}
-		410: \ansbox[1.3in]{\keysol{ans3}}
-	\end{minipage}
-
-	\begin{minipage}[t]{0.58\linewidth}
-		\part Open and run \texttt{L13-dtmf-link.grc}. Set the Twist slider to $-6$ dB, so
-		the column tone arrives weaker. Then lower the SNR slider from 20 dB, 1 dB at a time,
-		waiting about 15 s at each step. Record the SNR at which the Numbers label first shows
-		a number missed or wrong, and describe what the spectrum looks like there.
-		\begin{solution}[1.2in]\keysol{sol5}\end{solution}
-	\end{minipage}\hfill%
-	\begin{minipage}[t]{0.37\linewidth}
-		\raggedleft \vspace{12pt}
-		SNR \ansbox[1.1in]{\keysol{ans4}}
-	\end{minipage}
-
-\end{parts}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newpage
-\fullwidth{\large\textbf{Part 2: Measurements} \normalsize(in class)}
-
-\question \textbf{Build the keypad and its bins.} Start GRC with an empty canvas. Do not open
-\texttt{L13-dtmf-keypad.grc}: build the keypad yourself as the assignment page lists, then add the
-receiver's eight Goertzel bins.
-
-\begin{parts}
-
-	\part Paste a screenshot of your flowgraph on the GRC canvas and of its spectrum with
-	one key held. Every connection must be black, not red.
-		\begin{solution}[1.6in]\keysol{sol6}\end{solution}
-
-	\part For three keys, read both spectrum peaks and compare them with the grid.
-
-	\begin{center}
-	\renewcommand{\arraystretch}{1.25}
-	\begin{tabular}{| l | K{1.1in} | K{1.1in} | K{1.1in} |}
-	\hline
-	Key & & & \\\hline
-	Row peak (Hz) & & & \\\hline
-	Column peak (Hz) & & & \\\hline
-	\end{tabular}
-	\end{center}
-
-		\begin{solution}[0.5in]\keysol{sol7}\end{solution}
-
-	\part Add the eight Goertzel bins and the DTMF Decoder to your keypad, as the assignment page
-	lists. Hold one key and paste a screenshot of both time sinks. Which traces rise, and how
-	high?
-		\begin{solution}[1.4in]\keysol{sol8}\end{solution}
-
-	\part Press each key of your Question 2(a) number. Record the keys the decoder reports,
-	and say whether they match.
-		\begin{solution}[0.7in]\keysol{sol9}\end{solution}
-
-\end{parts}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newpage
-\question \textbf{Decode the assignment capture.} Run \texttt{L13-dtmf-rx.grc} on
-\texttt{L13-lab-capture.wav}, as the assignment page lists.
-
-\begin{parts}
-
-	\begin{minipage}[t]{0.58\linewidth}
-		\part Record the number and paste a screenshot.
-		\begin{solution}[1.2in]\keysol{sol10}\end{solution}
-	\end{minipage}\hfill%
-	\begin{minipage}[t]{0.37\linewidth}
-		\raggedleft \vspace{12pt}
-		\ansbox[1.6in]{\keysol{ans5}}
-	\end{minipage}
-
-	\begin{minipage}[t]{0.58\linewidth}
-		\part Read the row and column peak heights. Which group arrives weaker, and about
-		what fraction of the other group's height does it reach?
-		\begin{solution}[1.0in]\keysol{sol11}\end{solution}
-	\end{minipage}\hfill%
-	\begin{minipage}[t]{0.37\linewidth}
-		\raggedleft \vspace{12pt}
-		row \ansbox[1.0in]{\keysol{ans6}}
-
-		\vspace{4pt}
-		column \ansbox[1.0in]{\keysol{ans7}}
-
-		\vspace{4pt}
-		weaker \ansbox[1.0in]{\keysol{ans8}}
-	\end{minipage}
-
-	\begin{minipage}[t]{0.58\linewidth}
-		\part Find the time from one dialing to the next and estimate the time per key,
-		tone plus gap.
-		\begin{solution}[1.0in]\keysol{sol12}\end{solution}
-	\end{minipage}\hfill%
-	\begin{minipage}[t]{0.37\linewidth}
-		\raggedleft \vspace{12pt}
-		period \ansbox[1.0in]{\keysol{ans9}}
-
-		\vspace{4pt}
-		per key \ansbox[1.0in]{\keysol{ans10}}
-	\end{minipage}
-
-\end{parts}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newpage
-\question \textbf{The decoder's limits.} Run \texttt{L13-dtmf-link.grc} as the assignment page
-lists. At each setting, wait about 30 s and record the Numbers label as correct of
-decoded. A count of 0 of 0 means that no number decoded.
-
-\begin{parts}
-
-	\part Twist, with all 16 keys as the number:
-
-	\begin{center}
-	\renewcommand{\arraystretch}{1.25}
-	\begin{tabular}{| l | K{0.42in} | K{0.42in} | K{0.42in} | K{0.42in} | K{0.42in} | K{0.42in} | K{0.42in} | K{0.42in} |}
-	\hline
-	Twist (dB) & $-11$ & $-10$ & $-9$ & $-8$ & $+4$ & $+5$ & $+6$ & $+7$ \\\hline
-	Correct & \kv{\keysol{kv1}} & \kv{\keysol{kv2}} & \kv{\keysol{kv3}} & \kv{\keysol{kv4}} & \kv{\keysol{kv5}} & \kv{\keysol{kv6}} & \kv{\keysol{kv7}} & \kv{\keysol{kv8}} \\\hline
-	\end{tabular}
-	\end{center}
-
-		\begin{solution}[0.4in]\keysol{sol13}\end{solution}
-
-	\part Tone length, with 60 ms gaps:
-
-	\begin{center}
-	\renewcommand{\arraystretch}{1.25}
-	\begin{tabular}{| l | K{0.62in} | K{0.62in} | K{0.62in} | K{0.62in} | K{0.62in} | K{0.62in} |}
-	\hline
-	Tone (ms) & 25 & 28 & 30 & 33 & 35 & 40 \\\hline
-	Correct & \kv{\keysol{kv9}} & \kv{\keysol{kv10}} & \kv{\keysol{kv11}} & \kv{\keysol{kv12}} & \kv{\keysol{kv13}} & \kv{\keysol{kv14}} \\\hline
-	\end{tabular}
-	\end{center}
-
-		\begin{solution}[0.4in]\keysol{sol14}\end{solution}
-
-	\part Gap length, with 60 ms tones:
-
-	\begin{center}
-	\renewcommand{\arraystretch}{1.25}
-	\begin{tabular}{| l | K{0.62in} | K{0.62in} | K{0.62in} | K{0.62in} | K{0.62in} | K{0.62in} |}
-	\hline
-	Gap (ms) & 10 & 15 & 20 & 25 & 30 & 40 \\\hline
-	Correct & \kv{\keysol{kv15}} & \kv{\keysol{kv16}} & \kv{\keysol{kv17}} & \kv{\keysol{kv18}} & \kv{\keysol{kv19}} & \kv{\keysol{kv20}} \\\hline
-	\end{tabular}
-	\end{center}
-
-		\begin{solution}[0.6in]\keysol{sol15}\end{solution}
-
-\end{parts}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newpage
-\question \textbf{Block length.} Change the Variable \texttt{N} in
-\texttt{L13-dtmf-link.grc} as the assignment page lists, and record the Numbers label.
-
-\begin{center}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{| l | l | K{1.3in} |}
-\hline
-$N$ & Setting & Correct \\\hline
-102 & 22 ms tones, 60 ms gaps & \kv{\keysol{kv21}} \\\hline
-102 & 25 ms tones, 60 ms gaps & \kv{\keysol{kv22}} \\\hline
-102 & 30 ms tones, 60 ms gaps & \kv{\keysol{kv23}} \\\hline
-102 & 50 ms tones, $+1.5$\% error & \kv{\keysol{kv24}} \\\hline
-102 & 50 ms tones, $+2.5$\% error & \kv{\keysol{kv25}} \\\hline
-102 & 50 ms tones, $+3.5$\% error & \kv{\keysol{kv26}} \\\hline
-410 & 50 ms tones and gaps & \kv{\keysol{kv27}} \\\hline
-410 & 100 ms tones, $+0.5$\% error & \kv{\keysol{kv28}} \\\hline
-410 & 100 ms tones, $+1.0$\% error & \kv{\keysol{kv29}} \\\hline
-\end{tabular}
-\end{center}
-
-	\begin{solution}[0.8in]\keysol{sol16}\end{solution}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newpage
-\question \textbf{A real phone.} Run \texttt{L13-dtmf-mic.grc} as the assignment page lists.
-
-\begin{parts}
-
-	\part Record the number you pressed and the Digits label, and paste a screenshot of the
-	window while you press one key.
-		\begin{solution}[1.5in]\keysol{sol17}\end{solution}
-
-	\part Press keys as fast as you can. What does the decoder miss?
-		\begin{solution}[0.9in]\keysol{sol18}\end{solution}
-
-	\part Talk, whistle, or play music near the microphone. Record any false digits.
-		\begin{solution}[0.9in]\keysol{sol19}\end{solution}
-
-\end{parts}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newpage
-\fullwidth{\large\textbf{Part 3: Writeup} \normalsize(individual, after class)}
-
-\question \textbf{Analysis.}
-
-\begin{parts}
-
-	\part Lesson 13 says DTMF tones last 40 ms or longer and gaps 20 ms or longer, and the
-	decoder's twist test allows $-10$ to $+6$ dB. Compare each with what you saw in
-	Question 5. Where does the decoder start to miss digits, and why there?
-		\begin{solution}[1.5in]\keysol{sol20}\end{solution}
-
-	\part Use Question 6 to explain what a shorter and a longer Goertzel block gain and
-	lose, and why $N = 205$ is the usual choice at 8 kHz.
-		\begin{solution}[1.5in]\keysol{sol21}\end{solution}
-
-	\part Compare the phone with the synthetic captures, and propose one change to the
-	decoder for a noisy room.
-		\begin{solution}[1.5in]\keysol{sol22}\end{solution}
-
-\end{parts}
-
-\end{questions}
-
-\vspace{1.0em}
-\noindent\textbf{Documentation:} \rule[-2pt]{0.6\linewidth}{0.4pt}
+{\color{red}\keysol{grader}}
+\fi
 
 \end{document}

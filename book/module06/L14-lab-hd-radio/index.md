@@ -47,7 +47,7 @@ Nothing in this assignment transmits.
 
 ::::{frame} What You Turn In
 :::{present}
-A two-page report and your flowgraph:
+A report and your flowgraph:
 
 1. **The receiver**, antenna to plot.
 2. **The proof**: a data subcarrier and a reference.
