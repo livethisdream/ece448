@@ -35,7 +35,7 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
 
 <ol class="lo-list" style="--module: '6'; counter-reset: lo 4">
   <li>I can implement FHSS transmission and reception, including hop-sequence synchronization.</li>
-  <li>I can perform RF reverse engineering on an unknown signal: identify its modulation, symbol rate, and payload structure.</li>
+  <li>I can perform RF reverse engineering on an unknown signal: identify its modulation, symbol rate, and payload structure, and transmit a signal its receiver accepts.</li>
   <li>I can receive and decode ADS-B messages from aircraft transponders.</li>
   <li>I can receive and decode AIS messages from marine vessels.</li>
 </ol>

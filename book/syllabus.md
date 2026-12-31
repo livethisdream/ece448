@@ -120,7 +120,7 @@ mastery-based portion of the grade.
 | 6.3 | I can describe how HD Radio works and demodulate an HD Radio signal. |
 | 6.4 | I can implement an mPSK modulator and demodulator (BPSK, QPSK, 8PSK) and recover carrier and symbol timing. |
 | 6.5 | I can implement FHSS transmission and reception, including hop-sequence synchronization. |
-| 6.6 | I can perform RF reverse engineering on an unknown signal: identify its modulation, symbol rate, and payload structure. |
+| 6.6 | I can perform RF reverse engineering on an unknown signal: identify its modulation, symbol rate, and payload structure, and transmit a signal its receiver accepts. |
 | 6.7 | I can receive and decode ADS-B messages from aircraft transponders. |
 | 6.8 | I can receive and decode AIS messages from marine vessels. |
 

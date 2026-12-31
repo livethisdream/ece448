@@ -19,7 +19,7 @@ Module 6: Waveform Applications & RF Reverse Engineering · Assignment 17
 ::::{frame} Learning Objectives
 
 <ol class="lo-list" style="--module: '6'; counter-reset: lo 5">
-  <li>I can perform RF reverse engineering on an unknown signal: identify its modulation, symbol rate, and payload structure.</li>
+  <li>I can perform RF reverse engineering on an unknown signal: identify its modulation, symbol rate, and payload structure, and transmit a signal its receiver accepts.</li>
 </ol>
 ::::
 
