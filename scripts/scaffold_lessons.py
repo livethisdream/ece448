@@ -69,7 +69,7 @@ LO_TEXT = {
     "5.3": "I can find a hidden transmitter in a fox hunt using a PlutoSDR, an antenna, and GNU Radio.",
     "5.4": "I can solve capture-the-flag challenges that require finding, capturing, demodulating, and decoding unknown signals with GNU Radio.",
     "6.1": "I can transmit and receive CW (Morse) using GNU Radio and decode a received CW stream.",
-    "6.2": "I can decode DTMF tones from a captured audio signal.",
+    "6.2": "I can send DTMF tones and decode them from a captured audio signal.",
     "6.3": "I can describe how HD Radio works and demodulate an HD Radio signal.",
     "6.4": "I can implement an mPSK modulator and demodulator (BPSK, QPSK, 8PSK) and recover carrier and symbol timing.",
     "6.5": "I can implement FHSS transmission and reception, including hop-sequence synchronization.",

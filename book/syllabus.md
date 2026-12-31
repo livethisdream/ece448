@@ -116,7 +116,7 @@ mastery-based portion of the grade.
 | LO | Description |
 | :-: | :- |
 | 6.1 | I can transmit and receive CW (Morse) using GNU Radio and decode a received CW stream. |
-| 6.2 | I can decode DTMF tones from a captured audio signal. |
+| 6.2 | I can send DTMF tones and decode them from a captured audio signal. |
 | 6.3 | I can describe how HD Radio works and demodulate an HD Radio signal. |
 | 6.4 | I can implement an mPSK modulator and demodulator (BPSK, QPSK, 8PSK) and recover carrier and symbol timing. |
 | 6.5 | I can implement FHSS transmission and reception, including hop-sequence synchronization. |
