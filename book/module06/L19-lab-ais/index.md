@@ -44,7 +44,7 @@ The recording is simulated, made by a GNU Radio flowgraph and not captured from 
 
 ::::{frame} What You Turn In
 :::{present}
-A two-page report, with your flowgraph:
+A report, with your flowgraph:
 
 1. **The receiver**, and how you found its settings.
 2. **The ships**, and how you know you have them all.

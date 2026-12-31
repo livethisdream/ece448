@@ -58,7 +58,7 @@ Your interferer reads the link's signal inside the flowgraph, so it hears every 
 
 ::::{frame} What You Turn In
 :::{present}
-A two-page report, with your flowgraphs:
+A report, with your flowgraphs:
 
 1. **The interferer**, and how fast it finds a hop.
 2. **The interference**: the text, before and after.

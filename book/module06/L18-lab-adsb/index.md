@@ -44,7 +44,7 @@ Let it run for at least 10 minutes with a view of the sky, and look up your airc
 
 ::::{frame} What You Turn In
 :::{present}
-A two-page report, with your flowgraph:
+A report, with your flowgraph:
 
 1. **The receiver**, block by block.
 2. **The aircraft**, beside the tracker's.

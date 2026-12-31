@@ -43,7 +43,7 @@ The job is done when your message arrives, line after line, and the Lines label 
 
 ::::{frame} What You Turn In
 :::{present}
-A two-page report, with your flowgraph:
+A report, with your flowgraph:
 
 1. **The link**: what you put in, and why.
 2. **The proof**: your message, received.

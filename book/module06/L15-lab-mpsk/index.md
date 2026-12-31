@@ -61,7 +61,7 @@ The bits use the class link's Gray map and differential coding for whichever mod
 
 ::::{frame} What You Turn In
 :::{present}
-A two-page report, with your flowgraph:
+A report, with your flowgraph:
 
 1. **The signal**, and how you know what it is.
 2. **The receiver**, and the message.

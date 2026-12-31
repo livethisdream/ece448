@@ -45,7 +45,7 @@ You may copy any block from any class flowgraph. The receiver needs only a new c
 
 ::::{frame} What You Turn In
 :::{present}
-A two-page report, with your flowgraph:
+A report, with your flowgraph:
 
 1. **The transmitter**, and why you chose its settings.
 2. **The proof**: two numbers, sent by radio.

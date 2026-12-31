@@ -51,7 +51,7 @@ I will post the capture here before class. It is the one we decode in class, a S
 
 ::::{frame} What You Turn In
 :::{present}
-A three-page report, with your flowgraphs:
+A report, with your flowgraphs:
 
 1. **The protocol** you built to.
 2. **The encoder**, block by block.
@@ -62,7 +62,7 @@ A three-page report, with your flowgraphs:
 
 Write it for an engineer who has never seen this remote and wants to build one that works the same fan.
 
-1. **The protocol.** Give everything a transmitter has to get right, in half a page. We worked it out together, so state it and don't re-derive it.
+1. **The protocol.** Give everything a transmitter has to get right. We worked it out together, so state it and don't re-derive it.
 2. **The encoder.** Follow one button through your flowgraph, from its bits to the antenna port, and say what each block does. Explain how it sends one press and stops.
 3. **The proof.** Send your signal from one PlutoSDR to another at 915 MHz, and show the chips that arrive beside the capture's, for at least two buttons. Compare the pause between frames too.
 4. **What didn't work.** Describe at least one wrong turn and how you found out.

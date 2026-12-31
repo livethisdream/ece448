@@ -176,7 +176,9 @@ budget; the lab follows it.
   of it (Neil, 2026-12-30). File names keep "lab".
 - **An open lab (L12-L20) is a one-page brief and a report** (Neil,
   2026-12-30), not a packet: the goal, the capture, what to turn in, hints
-  under "If You're Stuck", and the transmit rules. No steps, tables, Part 1, or
+  under "If You're Stuck", and the transmit rules. Never give a page or sentence
+  count for the report ("It'll take as many as needed", Neil, 2026-12-31); an
+  earlier, fill-in assignment may set a length. No steps, tables, Part 1, or
   Predict First widget. The L17 Lab is the model, and it overrides the packet
   rules below.
 - **The lab page has cadets predict first.** Keep it as short as it can be,

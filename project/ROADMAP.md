@@ -302,6 +302,9 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     goal and a few checkpoints, with no block-by-block steps. L12-L20 are a
     one-page brief and a report, graded 1 or 0 against the brief's short list:
     no Part 1, no tables, no steps, hints on the page under "If You're Stuck".
+    **No page or sentence count on an open report, the midterm, or the final
+    project** (Neil, 2026-12-31: "It'll take as many as needed"). The earlier,
+    more structured assignments are fill-in, so they may set a length.
     Safety rules for transmitting stay as steps. The L17 Lab is the model;
     the rest of 12 to 20 follow it since 2026-12-31. Where this conflicts with a lab rule
     below, this wins for an open lab.

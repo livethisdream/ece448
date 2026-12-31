@@ -124,7 +124,7 @@ The prototype update reports what works so far. Show the flowgraphs or code you 
 - An IEEE-quality report and a five-minute presentation with a live demonstration.
 :::
 
-The final report brings the four earlier milestones together. Say what you accomplished and what you did not, measured against your own success levels. Confirm the functionality with evidence: the live demonstration, screenshots, and the recordings and flowgraphs that produced them. Close with the lessons you learned and the work you would do next. The report is IEEE quality, typically 7 to 10 pages. The presentation is five minutes and includes the live demonstration.
+The final report brings the four earlier milestones together. Say what you accomplished and what you did not, measured against your own success levels. Confirm the functionality with evidence: the live demonstration, screenshots, and the recordings and flowgraphs that produced them. Close with the lessons you learned and the work you would do next. The report is IEEE quality and as long as it needs to be. The presentation is five minutes and includes the live demonstration.
 ::::
 
 ::::{frame} Defending Your Trade-Offs
@@ -196,7 +196,7 @@ The project is individual. Document any outside help as usual (syllabus, Documen
 :class: read-only
 
 - **Milestones 1 to 4:** each one as a section of your report, submitted on Gradescope by the date on the course schedule.
-- **Final report:** the full report on Gradescope, IEEE quality, typically 7 to 10 pages.
+- **Final report:** the full report on Gradescope, IEEE quality.
 - **Documentation:** every milestone and the final report carry a documentation statement (syllabus, Documentation). For generative AI, name the tool, and say what you gave it, which parts it drafted, and what you changed. Keep the transcripts until final grades are in.
 - **Code:** your flowgraphs and scripts in a GitHub repository, linked from the report.
 - **Evidence:** screenshots and, where the project records or receives signals, the SigMF recordings (`.sigmf-data` and `.sigmf-meta`) the results come from.
