@@ -105,7 +105,7 @@
 \begin{center}
 USAF ACADEMY \\
 DEPARTMENT OF ELECTRICAL AND COMPUTER ENGINEERING \\
-ASSIGNMENT 16 - FOLLOW THE HOPPER \\
+ASSIGNMENT 16 - HUNT THE HOPPER \\
 \textbf{Brief} \\
 \thisterm \\[4mm]
 \end{center}
@@ -113,41 +113,47 @@ ASSIGNMENT 16 - FOLLOW THE HOPPER \\
 \fullwidth{\textbf{Learning Objective 6.5: } I can implement FHSS transmission and reception, including
 hop-sequence synchronization.}
 
-\textbf{Your job.} In class both ends of the link made the same hop sequence from the same key. Here is a
-recording of a different hopper, and you don't have its key. Find its channels, its hop time, and its
-order. Then build a receiver that hops with it, and read its message. Start from an empty canvas. You
-may copy the FSK receiver from \texttt{L16-fhss-link.grc}, from its Low Pass Filter to its Repack Bits.
-Don't use Hop Sync or its code. The part that finds and follows the hops is yours to build from standard
-blocks.
+\textbf{Your job.} In class the hopping link won: a jammer parked on one channel took only 1 hop in 8.
+Change sides. First build a jammer that listens to the link, finds the channel it is on right now, and
+puts a tone there before the packet gets through---a follower. Then change the transmitter and receiver,
+keeping the hopping, so the text gets past your own follower again. The idea is a race, between how fast
+your jammer finds a hop and how long the link stays on it. The whole class flowgraph, Hop Sync included,
+is yours to use and to change.
 
-\textbf{The recording.} \texttt{L16-unknown-hopper.sigmf-data} and \texttt{.sigmf-meta}, on the
-Assignment 16 page. Each hop carries one packet, and its contents are the same kind as in class: FSK at
-1000 baud with a 1 kHz deviation, the same access code and header, and 2 guard bytes at each end. The
-recording runs for about 12 seconds, and its end joins its beginning, so the hops stay in step when it
-repeats. It is simulated, not captured from an antenna.
+\textbf{The rules of the fight.} Your jammer's tone is no stronger than the link's own signal, so you
+cannot drown the whole band. It switches on only after the Receiver label reads ``locked''. And because
+you have one PlutoSDR, your jammer reads the link's transmit stream inside the flowgraph and leaves the
+same antenna port, which gives it perfect ears; say so in your report, and say what a real jammer across
+the room would lose.
 
-\textbf{What you turn in.} A short report, about two pages, before Lesson 17. Write it for an engineer
-who has a recording of some other hopper and wants to follow it.
+\textbf{Where it runs.} Build and test with no radio in \texttt{L16-fhss-link.grc}. For the proof, run
+\texttt{L16-fhss-pluto.grc} with your jammer and escape added, through a cable from the Pluto's TX port
+to its own RX port.
+
+\textbf{What you turn in.} A short report, about two pages, before Lesson 17. Write it for an engineer who
+runs a hopping link and wants to know whether hopping is enough.
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item \textbf{The hopper.} Give its channels, its hop time, and its repeating order. Show the plots you
-read them from, and say how you know the order repeats.
-\item \textbf{The receiver.} Follow one hop from the recording to the bits, and say what each block does
-to it. Explain how you lined your hops up with the transmitter's, and why they stay lined up.
-\item \textbf{The message.} Give the whole text. Then keep your receiver on one channel, and show what
-it reads.
-\item \textbf{What didn't work.} At least one wrong turn, and how you found out.
-\item \textbf{The protection.} You read this hopper's order from a recording, with no key. Say what its
-hopping still protects it from, and what it doesn't. Then say what the transmitter would have to change
-so that you couldn't follow it, and what its own receiver would need after that change.
+\item \textbf{The jammer.} Follow the signal through it: how it finds the hop the link is on, and how long
+that takes. Give the hop time it has to beat.
+\item \textbf{The attack.} Show the Received and Packets labels with your jammer off and then on. The text
+has to stop.
+\item \textbf{The escape.} Name the one change you made to the link, keep it modest, and explain why it
+gets the text past a follower that still hears every hop. Show the Received and Packets labels with the
+jammer on.
+\item \textbf{What didn't work.} At least one attack or escape that failed, and how you found out.
+\item \textbf{The rematch.} What would your jammer need to beat the escape? And for each step your escape
+took, what did the link give up to take it?
 \end{enumerate}
-Attach your \texttt{.grc} file, include a screenshot of the flowgraph and one of the running window, and
-end with a documentation statement.
+Attach your \texttt{.grc} files, include a screenshot of each, and end with a documentation statement.
 
-\textbf{Grading.} 1 or 0. It earns the 1 when all five parts are there and your evidence supports
-what you say. You may revise it after my feedback.
+\textbf{Grading.} 1 or 0. It earns the 1 when all five parts are there and your evidence supports what you
+say. You may revise it after my feedback.
 
-\textbf{On the air.} Nothing in this assignment transmits.
+\textbf{On the air.} For the proof, cable the Pluto's TX port to its own RX port, no antenna, at 915 MHz.
+Start at 60 dB of TX attenuation, and never go below 30 dB. Never jam over the air, not even at low power:
+deliberately interfering with a radio link is a federal crime, and the cable keeps your jammer where it
+belongs. Transmit only while I am in the room.
 
 \textbf{Stuck?} The Assignment 16 page has hints. Try the problem first.
 

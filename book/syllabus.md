@@ -432,7 +432,7 @@ academic calendar.
 | L15 | [mPSK](module06/L15-mpsk/index.md) | 6.4 |
 | Assignment 15 | [Read an Unknown Signal](module06/L15-lab-mpsk/index.md) | 6.4 |
 | L16 | [Frequency Hopping](module06/L16-fhss/index.md) | 6.5 |
-| Assignment 16 | [Follow the Hopper](module06/L16-lab-fhss/index.md) | 6.5 |
+| Assignment 16 | [Hunt the Hopper](module06/L16-lab-fhss/index.md) | 6.5 |
 | L17 | [RF Reverse Engineering](module06/L17-rf-reverse-engineering/index.md) | 6.6 |
 | Assignment 17 | [RF Reverse Engineering](module06/L17-lab-rf-reverse-engineering/index.md) | 6.6 |
 | L18 | [ADS-B](module06/L18-adsb/index.md) | 6.7 |

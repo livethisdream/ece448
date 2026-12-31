@@ -371,7 +371,7 @@ We measured the link headless at noise amplitude 1, with two noise seeds at each
 
 A jammer as strong as the signal stops a fixed-channel link completely, while the hopping link still delivers 7 packets in 8. To take every hop, the jammer has to cover all 8 channels with the same strength on each. Spreading one tone's power over 8 channels did nothing: eight weaker tones, of amplitude 0.354, whose powers add up to one tone of amplitude 1, blocked no packets. Eight tones of amplitude 1 took every hop.
 
-The sync channel is the weak point. With the jammer on channel 7 from the start, Hop Sync never saw the power jump and never locked. Turned on after the receiver locked, the same jammer took only its 1 hop in 8, but a receiver that later lost lock would park on the jammed channel and never lock again. A real system has to protect acquisition too.
+The sync channel is the weak point. With the jammer on channel 7 from the start, Hop Sync never saw the power jump and never locked. Turned on after the receiver locked, the same jammer took only its 1 hop in 8, but a receiver that later lost lock would park on the jammed channel and never lock again. A real system has to protect acquisition too; Assignment 16 pushes on exactly these weak points.
 ::::
 
 ::::{frame} Hop with a PlutoSDR
@@ -434,18 +434,18 @@ A hopper sends each packet on a new channel in a keyed order. A receiver with th
 ::::{frame} Preparing for Assignment 16
 :class: read-only doc-links
 
-In Assignment 16 you get a recording of a different hopper, and nobody gives you its order. You read the hops from the recording, then build a receiver that follows them. Read the brief before you leave class, so that you can ask me about it. The two frames you will use most are Hop the Transmitter, for the hop synthesizer, and Undo Each Hop.
+In Assignment 16 you change sides. In class a jammer stuck on one channel lost to the hopping; now you build a jammer that finds each hop and jumps on it, until the link stops, and then you change the link so its text gets through anyway. Read the brief before you leave class, so that you can ask me about it. The frames you will use most are Jam One Channel, Jammer Sweep, and Wait for Hop 0.
 
 - <a class="doc-link" href="../../labs/ECE448_Lab_L16_FHSS_blank.pdf" target="_blank" rel="noopener">Assignment 16 brief (PDF)</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- In Assignment 16 you follow a hopper whose order you don't know, and read its message.
+- In Assignment 16 you jam this link, then change it to beat your own jammer.
 - Lesson 17 takes an unknown signal from spectrum to bits.
 :::
 
-In class both ends made the same list from the same key. In Assignment 16 you have no key, only a recording: you find the channels, the hop time, and the order yourself, then build the receiver that hops with them.
+In class a jammer on one channel lost to the hopping. In Assignment 16 you build a jammer that follows the hops, strong enough to stop the link, and then you find the change that gets the text through it again.
 
 Lesson 17 turns to RF reverse engineering: capturing an unknown signal and working out its modulation, its symbol rate, and its bits. A hopper is one of the harder signals to reverse engineer, because a receiver parked on one channel sees only one hop in $N$.
 ::::

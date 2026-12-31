@@ -109,8 +109,8 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L16-lab-fhss/index.html">
     <span class="mt-kind">Assignment 16</span>
-    <h2>Follow the Hopper</h2>
-    <p>Find the order of a hopping transmitter, and build the receiver that follows it. Objective 6.5.</p>
+    <h2>Hunt the Hopper</h2>
+    <p>Build a jammer that beats the hopping link, then change the link to beat your jammer. Objective 6.5.</p>
   </a>
   <a class="mt-card mt-lesson" href="L17-rf-reverse-engineering/index.html">
     <span class="mt-kind">Lesson · L17</span>

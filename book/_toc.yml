@@ -95,7 +95,7 @@ parts:
       - file: module06/L16-fhss/index
         title: "L16 — Frequency Hopping"
       - file: module06/L16-lab-fhss/index
-        title: "Assignment 16 — Follow the Hopper"
+        title: "Assignment 16 — Hunt the Hopper"
       - file: module06/L17-rf-reverse-engineering/index
         title: "L17 — RF Reverse Engineering"
       - file: module06/L17-lab-rf-reverse-engineering/index
