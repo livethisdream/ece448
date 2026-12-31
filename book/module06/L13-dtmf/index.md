@@ -21,7 +21,7 @@ Module 6: Waveform Applications & RF Reverse Engineering · Lesson 13
 ::::{frame} Learning Objectives
 
 <ol class="lo-list" style="--module: '6'; counter-reset: lo 1">
-  <li>I can decode DTMF tones from a captured audio signal.</li>
+  <li>I can send DTMF tones and decode them from a captured audio signal.</li>
 </ol>
 ::::
 

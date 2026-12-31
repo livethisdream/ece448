@@ -25,7 +25,7 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
 
 <ol class="lo-list" style="--module: '6'">
   <li>I can transmit and receive CW (Morse) using GNU Radio and decode a received CW stream.</li>
-  <li>I can decode DTMF tones from a captured audio signal.</li>
+  <li>I can send DTMF tones and decode them from a captured audio signal.</li>
   <li>I can describe how HD Radio works and demodulate an HD Radio signal.</li>
   <li>I can implement an mPSK modulator and demodulator (BPSK, QPSK, 8PSK) and recover carrier and symbol timing.</li>
 </ol>
@@ -35,7 +35,7 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
 
 <ol class="lo-list" style="--module: '6'; counter-reset: lo 4">
   <li>I can implement FHSS transmission and reception, including hop-sequence synchronization.</li>
-  <li>I can perform RF reverse engineering on an unknown signal: identify its modulation, symbol rate, and payload structure.</li>
+  <li>I can perform RF reverse engineering on an unknown signal: identify its modulation, symbol rate, and payload structure, and transmit a signal its receiver accepts.</li>
   <li>I can receive and decode ADS-B messages from aircraft transponders.</li>
   <li>I can receive and decode AIS messages from marine vessels.</li>
 </ol>
