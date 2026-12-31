@@ -15,12 +15,15 @@
                   hop away from the jammer's channel and on a hop to it, and
                   one cycle of 8 hops with the jammed one marked. Drawn, not
                   measured.
+  L16-lab-job   : Assignment 16: part of its recording's waterfall, the
+                  receiver, the message.
 
-Color, the same in every figure and in fhss-explorer.html: navy is the
-transmitter's signal, teal is the receiver, and purple is the jammer.
+Color, the same in every lesson figure and in fhss-explorer.html: navy is the
+transmitter's signal, teal is the receiver, and purple is the jammer. In
+L16-lab-job, purple is the part the cadet builds.
 
-The GNU Radio screenshots (L16-grc-*.png, L16-tx-hops.png, L16-link-*.png,
-L16-pluto-sim.png) are not generated here: they are GNU Radio's own windows
+The GNU Radio screenshots (L16-grc-*.png, L16-tx-hops.png, L16-link-*.png)
+are not generated here: they are GNU Radio's own windows
 under Xvfb (see CLAUDE.md, "Flowgraphs") at twice the usual pixel density
 (GDK_SCALE=2 for GRC, QT_SCALE_FACTOR=2 for a running flowgraph), in GNU Radio's
 own colors. L16-grc-tx, L16-grc-rx, and L16-grc-radio show part of
@@ -28,8 +31,7 @@ L16-fhss-tx.grc, L16-fhss-link.grc, and L16-fhss-pluto.grc, with the blocks
 moved closer together; the titles GRC turns red when a block's neighbors are
 left out are drawn black, as they are in the whole flowgraph. The running
 windows show only the controls, plots, and labels the slide uses, so the type
-reads from the back of a room. L16-grc-link, L16-grc-pluto, and L16-pluto-sim
-are the L16 Lab's.
+reads from the back of a room.
 
 The retired deck keeps its own older copies in book/extras/slides/fig; this
 script does not write there.
@@ -48,7 +50,8 @@ import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import Rectangle  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
+from matplotlib.patches import FancyBboxPatch, Rectangle  # noqa: E402
 
 from svg_font_stack import apply_font_stack  # noqa: E402
 
@@ -180,8 +183,27 @@ def jammed():
     write("L16-jam-cycle", fig)
 
 
+def lab_job():
+    x = np.fromfile(ROOT / "book/extras/grc/L16-unknown-hopper.sigmf-data", np.complex64)[64000:64000 + 1024 * 128]
+    s = np.abs(np.fft.fftshift(np.fft.fft(x.reshape(-1, 512) * np.hanning(512), axis=1), axes=1)) ** 2
+    s = 10 * np.log10(s.reshape(64, 4, 128, 4).max(axis=(1, 3)) + 1e-12)
+    cm = LinearSegmentedColormap.from_list("w", ["#ffffff", "#dbe8f3", "#5a9bd0", "#002b50"])
+    fig, ax = plt.subplots(figsize=(11.0, 5.0)); ax.set_xlim(0, 15.4); ax.set_ylim(0.4, 7.4); ax.axis("off")
+    ax.imshow(s, cmap=cm, aspect="auto", extent=(0.2, 5.2, 1.9, 6.5), vmin=np.percentile(s, 60), vmax=s.max(), interpolation="nearest")
+    ax.add_patch(Rectangle((0.2, 1.9), 5.0, 4.6, fill=False, ec=NAVY, lw=2.2))
+    ax.text(2.7, 6.75, "the recording", ha="center", va="bottom", color=INK, fontsize=21)
+    ax.text(2.7, 1.6, "Simulated", ha="center", va="top", color=GRAY, fontsize=18)
+    for x0, t, col in ((6.6, "your\nreceiver", PURPLE), (11.8, "the\nmessage?", NAVY)):
+        ax.add_patch(FancyBboxPatch((x0, 3.1), 3.5, 2.2, boxstyle="round,pad=0,rounding_size=0.18", fc=TINT, ec=col, lw=2.2))
+        ax.text(x0 + 1.75, 4.2, t, ha="center", va="center", color=INK, fontsize=22, linespacing=1.25)
+    for a, b in ((5.25, 6.56), (10.1, 11.76)):
+        ax.annotate("", xy=(b, 4.2), xytext=(a, 4.2), arrowprops=dict(arrowstyle="-|>,head_width=0.35,head_length=0.7", color=GRAY, lw=2, shrinkA=0, shrinkB=0))
+    write("L16-lab-job", fig)
+
+
 if __name__ == "__main__":
     who()
     hop_frame()
     acquire()
     jammed()
+    lab_job()
