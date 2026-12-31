@@ -67,8 +67,8 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
 <div class="module-toc">
   <a class="mt-card mt-lesson" href="L13-lab-dtmf/index.html">
     <span class="mt-kind">Assignment 13</span>
-    <h2>DTMF</h2>
-    <p>Decode DTMF tones from a capture. Objective 6.2.</p>
+    <h2>Dial by Radio</h2>
+    <p>Build a transmitter that dials a number over the radio. Objective 6.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="L14-hd-radio/index.html">
     <span class="mt-kind">Lesson · L14</span>

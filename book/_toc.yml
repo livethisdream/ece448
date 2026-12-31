@@ -83,7 +83,7 @@ parts:
       - file: module06/L13-dtmf/index
         title: "L13 — DTMF"
       - file: module06/L13-lab-dtmf/index
-        title: "Assignment 13 — DTMF"
+        title: "Assignment 13 — Dial by Radio"
       - file: module06/L14-hd-radio/index
         title: "L14 — HD Radio"
       - file: module06/L14-lab-hd-radio/index

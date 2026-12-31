@@ -257,9 +257,9 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     | L10 PAM | Both, over the air | take the course's working PAM chain and get your line across on the PlutoSDR at 915 MHz, low power over the air if I say so, or by cable loopback (Neil: "we have a robust chain. Doing it over the air would be good, but loopback would be ok too") |
     | L11 Custom block | Both | write the block that makes a broken chain work |
     | L12 CW | Receiver | write the CW decoder, then copy your own line through a PlutoSDR (Neil, 2026-12-29: "I was thinking just build a decoder") |
-    | L13 DTMF | Receiver | pull the digits out of the hidden recording |
+    | L13 Dial by Radio | Transmitter | dial a number once per press over narrowband FM, and read it back on the class receiver |
     | L14 HD Radio | Receiver | demodulate one digital subcarrier of KUT, then find a live station's sidebands |
-    | L15 mPSK | Both | a PSK link end to end, carrier and timing recovery included |
+    | L15 Read an Unknown Signal | Receiver | work out a PSK recording's modulation, symbol rate, and carrier, and read its message |
     | L16 FHSS | Receiver | follow the hops and recover the message |
     | L17 Reverse engineering | Transmitter | the class decodes a real capture of the classroom's Hunter remote together; the lab builds its encoder and transmits it to a second Pluto (Neil, 2026-12-30: "The idea is not to decode, but to encode and transmit. We'll do the decode in class"); bonus, turn the light on, sent on the fan's own frequency at very low power, in the classroom and nowhere else: the one exception to the 915 MHz rule (Neil, 2026-12-29) |
     | L18 Track Aircraft | Receiver | build the ADS-B receiver and list the aircraft overhead |
@@ -625,7 +625,7 @@ since they follow this structure. Two changes:
 - **L11 Windows route:** WSL2 with Ubuntu 24.04 first, then an Embedded
   Python Block, then a teammate's laptop. Open for Neil.
 - **Bench checks for Neil:** L12's PlutoSDR cable link across 30-89 dB, and
-  L13's microphone flowgraph with a real phone.
+  the finished Assignment 13 flowgraph on a Pluto.
 - **Next batch:** L14 to L16.
 
 ## Lesson threads, fourth batch and fidelity passes (2026-10-21)

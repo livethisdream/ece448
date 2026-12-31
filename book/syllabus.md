@@ -426,7 +426,7 @@ academic calendar.
 | L12 | [CW](module06/L12-cw/index.md) | 6.1 |
 | Assignment 12 | [CW](module06/L12-lab-cw/index.md) | 6.1 |
 | L13 | [DTMF](module06/L13-dtmf/index.md) | 6.2 |
-| Assignment 13 | [DTMF](module06/L13-lab-dtmf/index.md) | 6.2 |
+| Assignment 13 | [Dial by Radio](module06/L13-lab-dtmf/index.md) | 6.2 |
 | L14 | [HD Radio](module06/L14-hd-radio/index.md) | 6.3 |
 | Assignment 14 | [HD Radio](module06/L14-lab-hd-radio/index.md) | 6.3 |
 | L15 | [mPSK](module06/L15-mpsk/index.md) | 6.4 |

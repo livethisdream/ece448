@@ -193,7 +193,7 @@ LABS = [
     (4, "L10-ascii-pam", "L10-lab-pam-link", "Assignment 10 — PAM Link", "Send ASCII text over a PAM link, end to end."),
     (5, "L11-custom-blocks", "L11-lab-custom-block", "Assignment 11 — Custom Block", "Write a custom block and use it in a working flowgraph."),
     (6, "L12-cw", "L12-lab-cw", "Assignment 12 — CW", "Transmit, receive, and decode CW."),
-    (6, "L13-dtmf", "L13-lab-dtmf", "Assignment 13 — DTMF", "Decode DTMF tones from a capture."),
+    (6, "L13-dtmf", "L13-lab-dtmf", "Assignment 13 — Dial by Radio", "Build a transmitter that dials a number over the radio."),
     (6, "L14-hd-radio", "L14-lab-hd-radio", "Assignment 14 — HD Radio", "Find and demodulate an HD Radio signal."),
     (6, "L15-mpsk", "L15-lab-mpsk", "Assignment 15 — Read an Unknown Signal", "Work out what a PSK signal is, build the receiver, and read its message."),
     (6, "L16-fhss", "L16-lab-fhss", "Assignment 16 — Frequency Hopping", "Hop a transmitter and keep a receiver on it."),
