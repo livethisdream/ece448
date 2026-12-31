@@ -2,16 +2,16 @@
 frame_view: true
 ---
 
-# Assignment 11 — Custom Block
+# Assignment 11 — Signal Gate
 
 ::::{frame}
 :class: title-frame
 
-<h1 class="frame-title">Custom Block</h1>
+<h1 class="frame-title">Signal Gate</h1>
 
 <div class="title-rule"></div>
 
-Work out a keyed recording's code, write the block that reads it, and write the encoder that sends your own line.
+Write a block that passes a signal when one is there, and outputs zeros when it isn't.
 
 Module 5: Custom Blocks & Midterm · Assignment 11
 ::::
@@ -24,176 +24,149 @@ Module 5: Custom Blocks & Midterm · Assignment 11
 </ol>
 ::::
 
-::::{frame} The Big Picture
+::::{frame} Your Job
 :::{present}
-<img src="../../viz/img/L11-big-picture.png"
-     alt="Assignment 11's three blocks, top to bottom: L11-lab-rx.grc in GNU Radio Companion, with a File Source, Throttle, Energy Detector, two time sinks, the sliders, and a Key Decoder whose work() is empty (Steps 1 to 8); the gr-l11lab files the module steps edit (Steps 9 to 14); and L11-lab-link.grc, with a Key Encoder whose make_key() is empty, noise, and the same receiver (Steps 15 to 18)."
-     style="max-width: 760px; width: 100%; display: block; margin: 0 auto;">
+<img src="../../viz/img/L11-lab-job.svg"
+     alt="A keyed tone with noise around it goes into a box marked your gate, in purple. The same tone comes out, with a flat line at zero where there was only noise."
+     style="max-width: 900px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{present}
+- The Energy Detector tells us when a signal is there.
+- Write a <span class="q1">gate</span> that uses that decision on the signal itself.
+- Then put it in a module of your own.
 :::
 
-Steps 1 to 4 run `L11-lab-rx.grc` on `L11-lab-remote.sigmf-data`, a simulated on-off keyed transmitter at 915 MHz that sends one line of text four times, and read the code it uses off the Energy Detector's key. Steps 5 to 8 write the `work()` of the flowgraph's Key Decoder, an Embedded Python Block, until the line comes through. Steps 9 to 14 move the block into a module of your own with a unit test. Steps 15 to 18 write the transmitter's half, a Key Encoder that sends your own line in the same code, and get that line through noise to your block. Your Part 1 answers go with Steps 4 and 6, the entries go in Tables A and B of the packet, and the screenshots go in Figures 1 to 4.
+Start from the Energy Detector we wrote in class. It already measures the power and decides on or off, but it never passes the signal along.
+
+One thing changes. The Energy Detector is a decimator: it takes in many samples and makes one output. Your gate is a sync block. A complex sample goes in, and a complex sample comes out, at the same rate. The next block in a receiver then gets the same signal it always did, without the noise in between.
+
+GNU Radio has a block that does nearly this job, the **Power Squelch**, and we use it in Lesson 19. Run it beside yours if you want something to compare with.
 ::::
 
-::::{frame} Predict First
-:class: viz-frame
-
-:::{depth}
-Each key sends two characters after a long silence. In some keys the length of each mark carries the bit and every space is short; in others every mark is short and the length of the space after it carries the bit. Choose where you think the bit is and which length is a 0, then press **Show the bytes**. Changing the key or either choice hides the answer again. Each kind of key appears once with a short 0 and once with a long 0, and the assignment's lengths are different, so the same reasoning finds the assignment's 0 and the widget does not. A wrong choice reads as characters outside ASCII, the symptom Step 8 names.
-:::
-
+::::{frame} What You Start With
 :::{present}
-<iframe src="../../viz/key-code-predict.html"
-        width="100%" height="390"
-        style="border: 1px solid #cddce9; border-radius: 6px;"
-        loading="lazy"
-        title="A key: choose whether the mark or the space carries the bit and which length is a 0, then show the bits and the text">
-</iframe>
+<img src="../../viz/img/L11-gate-start.png"
+     alt="The starter flowgraph running. The top plot has three traces: In, a keyed tone in noise; Sent, the keying; and Out, which matches In. The lower plot is the power, about 1 dB in the marks and minus 6 dB between them, with the on level and the off level between the two."
+     style="max-width: min(560px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;">
 :::
+:::{present}
+- `L11-gate.grc` sends "ECE" in noise.
+- Its Signal Gate only copies In to Out, for now.
+- You write its `work()`.
+:::
+
+The Signal Gate is an Embedded Python Block. It already has the Energy Detector's three settings: the number of samples to average, the threshold, and the hysteresis. The sliders at the top of the window set the last two. When your gate works, Out goes flat between the marks.
+
+The Power plot comes from the Energy Detector itself, so you can see the two levels against the signal and the noise. They open at values that work.
 ::::
 
-::::{frame} Run the Broken Chain
+::::{frame} Checkpoints
 :::{present}
-- Run `L11-lab-rx.grc` on the recording: the key comes through, the text does not.
-- Freeze and zoom the key, and read the lengths of its marks and spaces.
-- Work out which part carries the bits, and which length is a 0.
-:::
-:::{present}
-<img src="../../viz/img/L11-canvas-rx.png"
-     alt="L11-lab-rx.grc in GNU Radio Companion: File Source on L11-lab-remote.sigmf-data, Throttle, and the Energy Detector, whose power output goes to a time sink with the on and off levels and whose key output goes to a second time sink and to the Key Decoder"
-     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
+1. **The gate works** in `L11-gate.grc`. Out has every mark, and a flat line between them.
+2. **The gate is yours to reuse.** It runs from your own module, `gr-gate`, and passes a short test you wrote.
 :::
 
-1. **Run the chain.** Put `L11-lab-remote.sigmf-data`, `L11-lab-remote.sigmf-meta`, and `L11-lab-rx.grc` from the Packet frame in one folder, open the flowgraph in GRC, and run it. The Energy Detector is the Lesson 11 block, here as an Embedded Python Block so the flowgraph runs on any laptop. The Received label stays at "(nothing decoded)".
-2. **Check the key.** Every burst on the Power plot should be one mark on the Key plot. If the key stays on or misses bursts, set the **Threshold (dB)** slider halfway between the floor and the bursts, as in Lesson 11's "Setting the Levels".
-3. **Read the lengths.** Middle-click the Key plot and choose **Stop** to freeze it, then drag a box to zoom in on a few dozen marks; the time axis is in milliseconds. Read the length of each kind of mark and each kind of space, including the long silence between two sendings of the line. Paste a screenshot of the zoomed key as Figure 1.
+Finish the first checkpoint before you start the second. A block is much quicker to fix inside GRC than inside a module.
 
-    <div class="rec" data-lab="L11">
-    <label>Step 3: Mark lengths you see (ms) <input data-field="a.marks"></label>
-    <label>Step 3: Space lengths you see (ms) <input data-field="a.spaces"></label>
-    </div>
-4. **Work out the code.** Decide whether the mark or the space carries the bit, and use your Part 1 answer about the first bit of every character to decide which length is a 0. Count bits from the end of the long silence, eight per character, to find where each character starts.
-
-    <div class="rec" data-lab="L11">
-    <label>Step 4: What carries a 0 (text) <input data-field="a.zero"></label>
-    </div>
+For the second, your test needs to check two things: zeros come out when only noise goes in, and the signal comes out when a signal goes in. Then swap your module's block into `L11-gate.grc` and run it again. The next frame has the commands.
 ::::
 
-::::{frame} Write the Decoder
-:::{present}
-- Turn the lengths into key samples at the key's own rate.
-- Write `work()`: a bit from each length, eight bits per character.
-- Recover the line; screenshot your code beside the running window.
-:::
-:::{present}
-<img src="../../viz/img/L11-decoder-props.png"
-     alt="The Key Decoder's properties dialog in GNU Radio Companion once boundary and gap are arguments of __init__(): an Open in Editor button and Boundary and Gap fields, here holding placeholder zeros"
-     style="max-width: 480px; width: 100%; display: block; margin: 0 auto;">
-:::
-
-5. **Choose the limits.** The key runs at `samp_rate / decim` samples per second, so convert your Step 3 lengths to key samples. Choose a **boundary** that splits the two lengths of the part that carries the bit, and a **gap**, longer than any length inside a line and shorter than the silence between lines, that tells your block a line has ended.
-
-    <div class="rec" data-lab="L11">
-    <label>Step 5: Boundary and gap (key samples) <input data-field="a.bnd"></label>
-    </div>
-6. **Write work().** Double-click the Key Decoder and press **Open in Editor**. Add `boundary` and `gap` to `__init__()` as arguments. Write `work()` so it counts how long the key holds each level, decides one bit each time the part that carries a bit ends, builds each character from eight bits, most significant first, and sets `self.line` when a line ends. Keep in `self` everything your Part 1 list says must survive from one call of `work()` to the next. Save, and enter your Step 5 values in the block's properties, where GRC now shows the two arguments.
-7. **Recover the line.** Run the flowgraph. The Received label shows the line once the first sending ends, about 1.4 s in; the line ends with a newline, byte 10, as in Lesson 10. Record the line, and paste a screenshot of your `work()` beside the running window as Figure 2.
-
-    <div class="rec" data-lab="L11">
-    <label>Step 7: The recovered line (text) <input data-field="a.msg"></label>
-    </div>
-8. **Fix the decoder if the text is wrong.** Characters that are all outside ASCII point to the bit decision, since a reversed decision puts a 1 first and makes every byte 128 or more. Characters that go wrong from some point on, or one bit too many or too few at the end of a line, point to where your block starts a character or counts bits. Nothing at all points to the gap or to the code that sets `self.line`. A Python error appears in GRC's console at the bottom of the window, with the line number.
-::::
-
-::::{frame} Put It in a Module
-:::{present}
-- Make `gr-l11lab` with `gr_modtool`, and add a sink block, `key_decoder`.
-- Move your class in, fill in the YAML file, and write a unit test.
-- Build, test, install, and swap your block into the receiver.
-:::
-:::{present}
-<img src="../../viz/img/L11-lab-tree.svg"
-     alt="The gr-l11lab files the steps edit: grc/l11lab_key_decoder.block.yml in Step 11; python/l11lab/key_decoder.py in Step 10; qa_key_decoder.py in Step 12; python/l11lab/CMakeLists.txt, whose gr_python_install line must list key_decoder.py, in Step 10; and build/ for cmake, ctest, and install in Step 13"
-     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
-:::
-
-9. **Make the module.** On a Windows laptop without WSL2, do Steps 9 to 14 on another cadet's Linux, macOS, or WSL2 laptop and note it on the Documentation line. In a new folder at the radioconda prompt, run `gr_modtool newmod l11lab`, `cd gr-l11lab`, and `gr_modtool add -t sink -l python key_decoder`. Give your name as the copyright holder and your two arguments with their Step 5 values as the argument list, and answer yes when `gr_modtool` asks whether to add Python QA code.
-10. **Move the class in.** Copy your class from the Embedded Python Block into `python/l11lab/key_decoder.py`, named `key_decoder` instead of `blk`, and check that the `gr_python_install(FILES ...)` line of `python/l11lab/CMakeLists.txt` lists `key_decoder.py`, as Lesson 11's "The Module Tree" warns. Without it, the module installs without your block and Python reports a `ModuleNotFoundError`.
-11. **Fill in the YAML file.** In `grc/l11lab_key_decoder.block.yml`, give the block the label Key Decoder, a `make` template with both arguments, an `int` parameter for each, and one `float` input, as in Lesson 11's "The Block's YAML File".
-12. **Write the test.** In `python/l11lab/qa_key_decoder.py`, replace the template's test with one that builds the key for a short word of your own in the assignment's code, at the key's own rate, runs it from a Vector Source into your block, and checks `last_line()`. End the key with a silence longer than your gap, so your block knows the line has ended.
-13. **Build and test.** Build, run `ctest --output-on-failure`, and install, as in Lesson 11's "Build, Test, and Install", then restart GRC, which reads its block library only when it starts. Paste your test's key lines and the `ctest` output as Figure 3.
-14. **Swap it in.** In `L11-lab-rx.grc`, disable the Embedded Key Decoder, add your **Key Decoder** from the Assignment 11 category of the block library, and set its ID to `decoder`: the Function Probe behind the Received label reads the block with that ID. Connect the key to it and run, and the line arrives as before. If the block is missing from the library, check that you installed from the same radioconda prompt that runs GRC.
-::::
-
-::::{frame} Send Your Own Line
-:::{present}
-- Put your module's block in `L11-lab-link.grc`.
-- Write the Key Encoder's `make_key()` to send your own line in the assignment's code.
-- The link adds noise: diagnose why the line does not arrive, and fix it.
-:::
-:::{present}
-<img src="../../viz/img/L11-canvas-link.png"
-     alt="L11-lab-link.grc in GNU Radio Companion: a Key Encoder feeds Float To Complex and a Multiply with a Signal Source to make the keyed carrier; a Noise Source and Add put it in noise; a Throttle feeds the Energy Detector, whose outputs go to the power and key time sinks and to the Key Decoder"
-     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
-:::
-
-15. **Open the link.** Open `L11-lab-link.grc`, disable its Embedded Key Decoder, and add your Key Decoder with ID `decoder` and your Step 5 values, as in Step 14.
-16. **Write the encoder.** Double-click the **Key Encoder** and open it in the editor. Write `make_key()` so it returns the key for `msg` and its newline, one entry per unit of your code, 1 for a mark and 0 for a space, ending with the silence between sendings. Set **Samples per unit** to the number of 24 kHz samples in one unit of your code, set the `msg` variable to a line of your own, up to 40 characters, and run it.
-17. **Diagnose.** With the **Noise amplitude** slider where it opens, your line does not arrive. Use the Power and Key plots to work out why, and paste a screenshot of the window, with your `make_key()` beside it, as the left pane of Figure 4.
-18. **Fix it.** Change what your diagnosis points to, in the sliders or in your block, until the Received label shows your line on every sending you watch for 20 s, with no garbled line between. Record what you changed, and paste a screenshot as the right pane of Figure 4.
-
-    <div class="rec" data-lab="L11">
-    <label>Step 18: What brought your line through (text) <input data-field="b.fix"></label>
-    </div>
-::::
-
-::::{frame} No Hardware?
+::::{frame} Making the Module
 :class: read-only
 
-:::{admonition} This assignment needs no radio
-:class: tip
-Every flowgraph here runs on your laptop from the recording or from a simulated link, and nothing transmits, so a missing or broken PlutoSDR does not matter today.
-:::
+Lesson 11 has the details. This is the short version, from the radioconda prompt.
+
+1. **Make the module and the block.** Answer the questions it asks, and say yes to the Python QA code, which is your test.
+
+    ```sh
+    gr_modtool newmod gate
+    cd gr-gate
+    gr_modtool add -t sync -l python signal_gate
+    ```
+
+    When it asks for the argument list, give it this:
+
+    ```python
+    avg=128, threshold_db=-2.5, hysteresis_db=1.5
+    ```
+2. **Fill in the three files.** Your class goes in `python/gate/signal_gate.py`, renamed from `blk` to `signal_gate`. Your test goes in `python/gate/qa_signal_gate.py`. The labels, parameters, ports, and callbacks go in `grc/gate_signal_gate.block.yml`.
+3. **Check the file list.** Open `python/gate/CMakeLists.txt` and find the `gr_python_install` line. It has to read `FILES __init__.py signal_gate.py`. Some versions of GNU Radio leave your file out.
+4. **Build, test, and install.**
+
+    ```sh
+    mkdir build && cd build
+    cmake -G Ninja \
+      -DCMAKE_INSTALL_PREFIX=${CONDA_PREFIX} \
+      -DCMAKE_PREFIX_PATH=${CONDA_PREFIX} ..
+    cmake --build .
+    ctest --output-on-failure
+    cmake --install .
+    ```
+
+    On Ubuntu's own GNU Radio, use `cmake ..`, `make`, `ctest --output-on-failure`, and `sudo make install`.
+5. **Restart GRC.** It reads its list of blocks only when it starts.
+
+These problems can take an evening to find:
+
+- **The test passes, but the flowgraph stops with `ModuleNotFoundError`.** Your file is missing from the list in step 3. The test uses the build folder, so it can't catch this.
+- **You fixed the code, and nothing changed.** Run `cmake --build .` again before `ctest`, and install again before you run GRC.
+- **The test ends in `Segmentation fault`.** Give your block a name before you connect it: `gate = signal_gate(...)`, then connect `gate`. Without the name, Python deletes the block while GNU Radio is still using it.
+- **The block isn't in GRC's list.** Restart GRC, and start it from the same prompt you installed from.
+- **The sliders do nothing.** The YAML file needs a callback for each one, and your class needs the function that the callback calls.
+- **You have Windows and no WSL2.** The build needs a compiler. Do the first checkpoint on your laptop. Then build your module on another cadet's Linux, Mac, or WSL2 laptop, and say so in your documentation statement.
 ::::
 
-::::{frame} Your Part 2 Entries
+::::{frame} What You Turn In
+:::{present}
+A report, with your flowgraph and your module:
+
+1. **The gate**, and how it works.
+2. **The proof**: both checkpoints.
+3. **What didn't work**.
+4. **One dit**: what your gate does to it.
+:::
+
+Write it for an engineer who uses GNU Radio but has never written a block.
+
+1. **The gate.** Follow the signal through your `work()`, from the samples that come in to the samples that go out. Say what your block has to remember from one call of `work()` to the next, and why.
+2. **The proof.** Show the running flowgraph with your gate in it, the `ctest` output, and the flowgraph again with the block from your module. Say what your test checks.
+3. **What didn't work.** Describe at least one wrong turn and how you found out.
+4. **One dit.** Zoom in on a single dit until you can see where it starts and ends in all three traces. Compare Out with In and Sent, and explain each difference you find. Then suppose the next block needs the whole dit, and nothing but the dit. Describe how you would change your gate, and what that change does to the rest of the receiver.
+
+Attach your `.grc` file and a zip of your `gr-gate` folder, without its `build` folder. End with a documentation statement. The assignment is graded 1 or 0. It earns the 1 when all four parts are there and your evidence supports what you say, and you may revise it after my feedback.
+::::
+
+::::{frame} If You're Stuck
 :class: read-only
 
-This frame collects every box you filled in on this page. Your entries stay in this browser only, saved as you type. **Download my packet** writes them into the Measured cells of the blank packet and saves the PDF. The download locks every field, the Predicted cells included, so type your Part 1 answers into your own copy of the packet first, then use **Fill my own copy** and choose that file: the page keeps your answers and adds your entries beside them. Paste Figures 1 to 4 and write Part 3 in your copy, or on the printout, and upload one PDF to Gradescope. **Export entries** saves a small backup file you can **Import** on another laptop.
+Try a problem on your own before you read its hint.
 
-<div class="rec-summary" data-lab="L11" data-pdf="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" data-file="ECE448_L11_Lab"></div>
+- **I don't know where to start.** Make `work()` output all zeros, and check that Out goes flat. Then pass the signal only when the power is high. The Energy Detector's `work()` shows how to measure the power and how to use the two levels.
+- **I pasted in the Energy Detector, and GRC won't run.** It outputs floats, one for every 128 samples. The gate has to output complex samples, one for each sample that comes in.
+- **`reshape` stops with an error.** GNU Radio gives `work()` whatever number of samples is ready, and that number may not divide by 128. Either keep a running average that you update with every sample, or look up `set_output_multiple()`.
+- **Out comes in tiny pieces.** The power of one noise sample jumps around a lot. Look at how many samples you use for each decision.
+- **Out opens and closes in the wrong places, and they change every time.** A call of `work()` can end anywhere, even in the middle of a mark. Look for something in a local variable that belongs in `self`.
+- **Out is always open, or never opens.** Look at the Power plot. The on level and the off level both have to sit between the marks and the noise. If you moved the noise slider, move them too.
+- **Out has junk in it where it should be flat.** GNU Radio reuses the output's memory. Set every output sample, including the zeros.
+- **How do I zoom in?** Drag a box around one dit on the In and Out plot. Middle-click the plot and choose Stop to freeze it first.
 ::::
 
-::::{frame} Packet
+::::{frame} Brief
 :class: read-only doc-links
 
-The Assignment 11 packet is one submission, turned in complete by the Gradescope date, before the midterm:
+**Generative AI: Level 3** (syllabus, Generative AI). Write the block, the test, and the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-1. Part 1, Predict (individual, before class): the two shaded entries, with your reasoning.
-2. Part 2, Measure (in class, on your own laptop): the white cells of Tables A and B, and Figures 1 to 4.
-3. Part 3, Analyze (individual, after class): three prompts, each answered from your own tables, code, and figures.
-
-**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
-
-- <a class="doc-link" href="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" target="_blank" rel="noopener">Assignment 11 packet (PDF)</a>
-- <a class="doc-link" href="../../grc/L11-lab-remote.sigmf-data" download>L11-lab-remote.sigmf-data</a> and <a class="doc-link" href="../../grc/L11-lab-remote.sigmf-meta" download>L11-lab-remote.sigmf-meta</a>, the recording you decode
-- <a class="doc-link" href="../../grc/L11-lab-rx.grc" download>L11-lab-rx.grc</a>: the receiver, with the Key Decoder's `work()` empty
-- <a class="doc-link" href="../../grc/L11-lab-link.grc" download>L11-lab-link.grc</a>: the link, with the Key Encoder's `make_key()` and the Key Decoder's `work()` empty
-::::
-
-::::{frame} For Part 3
-:class: read-only
-
-Do Part 3 after class, with your tables, code, and figures beside you. It asks about three things:
-
-1. How your block in Figure 2 turns the key in Figure 1 into characters, what it does when a mark or space spans two calls of `work()`, and what your test in Figure 3 leaves unchecked.
-2. Whether the receivers of Lessons 8 and 10 could have read the key in Figure 1, and what your block does differently.
-3. The two panes of Figure 4: what kept your line from arriving, and where the fix belongs.
-
-I grade each answer on a claim, the evidence from your own tables, code, and figures, the reasoning that connects them, and the uncertainty in your readings.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" target="_blank" rel="noopener">Assignment 11 brief (PDF)</a>: this page on one sheet.
+- <a class="doc-link" href="../../grc/L11-gate.grc" download>L11-gate.grc</a>: the starter flowgraph, with the Signal Gate's `work()` for you to write. No hardware needed.
+- <a class="doc-link" href="../../grc/L11-gr-ece448.zip" download>L11-gr-ece448.zip</a>: the module from class, with the Energy Detector, its YAML file, and its test.
+- GNU Radio wiki: <a class="doc-link" href="https://wiki.gnuradio.org/index.php/Embedded_Python_Block" target="_blank" rel="noopener">Embedded Python Block</a>.
 ::::
 
 ::::{frame} What's Next
-:class: read-only
+:::{present}
+- Lesson 12 receives Morse code.
+- Its assignment is another block: one that turns the key into text.
+:::
 
-Lesson 12 receives Morse code, another key whose meaning is in its timing.
+Turn in your report before Lesson 12, and keep your module. The block you write for Assignment 12 also makes its decisions as the samples come in, and it also has to remember things from one call of `work()` to the next.
 ::::

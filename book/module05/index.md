@@ -41,8 +41,8 @@ Out-of-tree modules and custom Python blocks, then the midterm: a fox hunt for a
   </a>
   <a class="mt-card mt-lesson" href="L11-lab-custom-block/index.html">
     <span class="mt-kind">Assignment 11</span>
-    <h2>Custom Block</h2>
-    <p>Write a custom block and use it in a working flowgraph. Objectives 5.1, 5.2.</p>
+    <h2>Signal Gate</h2>
+    <p>Write a gate that passes a signal and blocks the noise, and put it in your own module. Objectives 5.1, 5.2.</p>
   </a>
   <a class="mt-card mt-lesson" href="midterm/index.html">
     <span class="mt-kind">Midterm</span>

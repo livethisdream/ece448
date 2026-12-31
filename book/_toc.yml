@@ -59,7 +59,7 @@ parts:
       - file: module04/L10-ascii-pam/index
         title: "L10 — ASCII over PAM"
       - file: module04/L10-lab-pam-link/index
-        title: "Assignment 10 — PAM Link"
+        title: "Assignment 10 — PAM, End to End"
 
   - caption: Module 5 — Custom Blocks & Midterm
     chapters:
@@ -68,7 +68,7 @@ parts:
       - file: module05/L11-custom-blocks/index
         title: "L11 — Out-of-Tree Modules and Custom Blocks"
       - file: module05/L11-lab-custom-block/index
-        title: "Assignment 11 — Custom Block"
+        title: "Assignment 11 — Signal Gate"
       - file: module05/midterm/index
         title: "Midterm — Fox Hunt and CTF"
 

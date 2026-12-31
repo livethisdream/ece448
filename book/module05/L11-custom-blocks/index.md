@@ -566,22 +566,24 @@ A block several flowgraphs need belongs in an out-of-tree module: `gr_modtool` w
 ::::{frame} Preparing for Assignment 11
 :class: read-only doc-links
 
-Part 1 of the Assignment 11 packet is two entries in Table A, worked out before class. A step of Assignment 11 uses each one:
+In Assignment 11 you write a gate: a block that passes a signal when one is there, and outputs zeros when it isn't. You start from today's Energy Detector, and these frames help the most:
 
-| Part 1 entry | Method | Used in |
-| :-- | :-- | :-- |
-| The first bit of every printable ASCII character | Lesson 10's "Text to Bits": ASCII runs from 0 to 127 | Step 4 |
-| What your block keeps in `self` between calls of `work()` | "The work() Function" and "Key Length: Dit or Dah" | Step 6 |
+- "The Energy Detector" and "The work() Function" measure the power and decide on or off.
+- "Block Types and Sample Counts" shows the difference between a decimator, like the Energy Detector, and a sync block, like your gate.
+- "Set the Two Levels" shows where the on level and the off level go.
+- "Make a Module with gr_modtool" through "Build and Install the Module" turn a finished block into a module. Install the build tools from "On Your Laptop" before you need them.
 
-- <a class="doc-link" href="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" target="_blank" rel="noopener">Assignment 11 packet (PDF)</a>
+Start here:
+
 - <a class="doc-link" href="../L11-lab-custom-block/index.html">Assignment 11 page</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" target="_blank" rel="noopener">Assignment 11 brief (PDF)</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- Assignment 11 writes the block that reads a recorded key, and the encoder that sends your own line in the same code.
+- In Assignment 11 you write a gate that passes a signal and blocks the noise around it.
 - Lesson 12 receives Morse code from the timing of its key.
 :::
 
-Today we wrote a block, gave it a YAML file and a unit test, and installed it as a module. In Assignment 11 you write the block that reads a recorded key whose bits are in the lengths of its levels, not in samples at a fixed rate, and the encoder that sends your own line in the same code. Lesson 12, on CW, receives Morse code, whose receiver tells a dit from a dah by the timing of the key, as the Key Timer does.
+Today we wrote a block, gave it a YAML file and a unit test, and installed it as a module. In Assignment 11 you write a block that passes a signal when one is there and outputs zeros when it isn't, and you put it in a module of your own. Lesson 12, on CW, receives Morse code, whose receiver tells a dit from a dah by the timing of the key, as the Key Timer does.
 ::::

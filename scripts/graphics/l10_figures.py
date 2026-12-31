@@ -21,12 +21,10 @@
                    labeled so on the figure. Build with
                    python3 scripts/graphics/l10_figures.py --carrier DIR, where
                    DIR holds s300_<sink>.png and s1100_<sink>.png.
-  L10-cabling    : the L10 Lab's two hookups: the PlutoSDR's TX port through an
-                   SMA cable to its RX port, with TX attenuation at 30 dB or more, and
-                   the over-the-air version with an antenna on each port.
-  L10-big-picture: the running window of L10-pam-pluto.grc, the one flowgraph
-                   every step of the L10 Lab runs, as a map of its controls and
-                   displays, each marked with the procedure blocks that use it.
+  L10-lab-job    : Assignment 10: the link end to end, with what the cadet
+                   changes in purple.
+  L10-lab-delay  : Assignment 10: bits delayed by part of a symbol and by a whole one.
+  L10-lab-pulses : Assignment 10: the four pulses, from the taps on the page.
 
 Color, the same in L10-packet, L10-search, and the packet explorer: purple is
 the access code, teal the header, navy the text. In the L10-slip and L10-fail
@@ -201,75 +199,72 @@ def fails():
         write(name, fig)
 
 
-def big_picture():
-    """The running window of L10-pam-pluto.grc as a map: each control and display, with
-    chips for the procedure blocks that use it."""
+def lab_job():
     from matplotlib.patches import FancyBboxPatch
-    img = ROOT / "book/extras/viz/img"
-    blocks = [("Steps 1-4", NAVY), ("Steps 5-6", PURPLE), ("Steps 7-9", TEAL), ("Steps 10-13", GRAY)]
-    # (label, kind, x, y, w, h, block indices); the window's grid, top to bottom.
-    tiles = [("Pluto TX attenuation (dB)", "slider", 0, 5.6, 5, 0.8, [0, 3]),
-             ("Pluto RX gain (dB)", "slider", 5, 5.6, 5, 0.8, [3]),
-             ("Polarity", "switch", 0, 4.8, 5, 0.8, [0, 1, 2]),
-             ("TX oscillator", "switch", 5, 4.8, 5, 0.8, [2, 3]),
-             ("RX tuning (Hz)", "slider", 0, 4.0, 10, 0.8, [2, 3]),
-             ("Received spectrum", "plot", 0, 2.2, 5, 1.8, [0, 2, 3]),
-             ("Received samples", "plot", 5, 2.2, 5, 1.8, [0, 3]),
-             ("Before carrier recovery", "plot", 0, 0.4, 5, 1.8, [0, 2]),
-             ("After carrier recovery", "plot", 5, 0.4, 5, 1.8, [0, 1, 2]),
-             ("Received and Lines labels", "label", 0, -0.4, 10, 0.8, [0, 1, 2, 3])]
-    fig, ax = plt.subplots(figsize=(10, 7.6))
-    ax.set_xlim(-0.1, 10.1); ax.set_ylim(-0.55, 7.25); ax.axis("off")
-    for i, (name, col) in enumerate(blocks):
-        x = 0.1 + 2.5 * i
-        ax.add_patch(FancyBboxPatch((x, 6.75), 2.2, 0.36, boxstyle="round,pad=0.02,rounding_size=0.12", fc=to_rgba(col, 0.12), ec=col, lw=1.6))
-        ax.text(x + 1.1, 6.93, f"{i + 1}  {name}", ha="center", va="center", color=INK, fontsize=11, fontweight="bold")
-    fill = {"slider": "#f5f9fc", "switch": "#f5f9fc", "plot": "#fbfdff", "label": "#f5f9fc"}
-    for name, kind, x, y, w, h, use in tiles:
-        ax.add_patch(FancyBboxPatch((x + 0.08, y + 0.06), w - 0.16, h - 0.12,
-                                    boxstyle="round,pad=0.0,rounding_size=0.08", fc=fill[kind], ec=EDGE, lw=1.4))
-        ty = y + h - 0.3 if kind == "plot" else y + h / 2
-        ax.text(x + 0.3, ty, name, ha="left", va="center", color=INK, fontsize=11.5,
-                fontweight="bold" if kind != "label" else "normal")
-        for j, k in enumerate(use):
-            cx = x + w - 0.35 - 0.42 * (len(use) - 1 - j)
-            ax.add_patch(plt.Circle((cx, ty), 0.15, fc=to_rgba(blocks[k][1], 0.12), ec=blocks[k][1], lw=1.6))
-            ax.text(cx, ty, str(k + 1), ha="center", va="center", color=INK, fontsize=10, fontweight="bold")
-        if kind == "plot":
-            ax.plot([x + 0.4, x + w - 0.4], [y + 0.45, y + 0.45], color=EDGE, lw=1)
-            ax.plot([x + 0.4, x + 0.4], [y + 0.45, y + h - 0.55], color=EDGE, lw=1)
+    fig, ax = plt.subplots(figsize=(11.0, 3.9)); ax.set_xlim(0, 16.4); ax.set_ylim(-0.1, 5.6); ax.axis("off")
+
+    def card(x, y, w, h, t, col=NAVY, fs=20):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.2", fc="white", ec=col, lw=2.4))
+        ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", color=INK, fontsize=fs, linespacing=1.25)
+
+    def to(a, b, col=NAVY):
+        ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="-|>,head_width=0.35,head_length=0.6", color=col, lw=2.4, shrinkA=0, shrinkB=0))
+    y, h = 3.2, 2.0
+    for x, w, t in ((0.1, 2.0, "your\nline"), (2.9, 3.3, "PAM\ntransmitter"), (6.9, 2.6, "channel"), (10.4, 3.0, "PAM\nreceiver"), (14.3, 2.0, "your\nline")):
+        card(x, y, w, h, t)
+    for a, b in ((2.1, 2.9), (6.2, 6.9), (9.5, 10.4), (13.4, 14.3)):
+        to((a, y + h / 2), (b, y + h / 2))
+    for x, t in ((4.5, "pulse,\nlevels"), (8.2, "delay,\nnoise"), (11.9, "pulse,\nlevels")):
+        ax.text(x, 0.75, t, ha="center", va="center", color=PURPLE, fontsize=20, linespacing=1.2)
+        to((x, 1.6), (x, y - 0.08), PURPLE)
+    write("L10-lab-job", fig)
+
+
+def lab_pulses():
+    sps = 8
+    t = np.arange(-44, 45) / sps; a = 0.35                     # the class link's 11-symbol RRC
+    with np.errstate(divide="ignore", invalid="ignore"):
+        r = (np.sin(np.pi * t * (1 - a)) + 4 * a * t * np.cos(np.pi * t * (1 + a))) / (np.pi * t * (1 - (4 * a * t) ** 2))
+    r[t == 0] = 1 - a + 4 * a / np.pi
+    shapes = [("rectangle", [1] * sps), ("triangle,\none symbol", [1, 2, 3, 4, 4, 3, 2, 1]),
+              ("triangle,\ntwo symbols", [1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1]), ("root-raised\ncosine", r)]
+    fig, axs = plt.subplots(1, 4, figsize=(11.6, 3.5), sharey=True)
+    for ax, (name, p) in zip(axs, shapes):
+        p = np.array(p, float); p *= np.sqrt(sps / np.sum(p ** 2)); n = len(p)
+        x = (np.arange(n) - (n - 1) / 2) / sps
+        for k in np.arange(-2.5, 3):
+            ax.axvline(k, color=GRAY, lw=1.0, alpha=0.45)
+        ax.axhline(0, color=GRAY, lw=1.2)
+        if name == "rectangle":
+            x, p = np.array([-0.5, -0.5, 0.5, 0.5]), np.array([0, 1, 1, 0.0])
+        elif n < 20:
+            half = 0.5 if n == 8 else 1.0
+            x, p = np.array([-half, 0, half]), np.array([0, p.max() * (4.5 / 4 if n == 8 else 1), 0])
+        ax.plot(x, p, color=PURPLE, lw=3)
+        ax.set_xlim(-2.5, 2.5); ax.set_ylim(-0.4, 1.9); ax.set_yticks([])
+        ax.set_xticks([-2, -1, 0, 1, 2]); ax.tick_params(length=0, labelsize=15, colors=INK)
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+        ax.set_title(name, fontsize=18, color=INK, linespacing=1.15)
+    fig.supxlabel("time, in symbols", fontsize=17, color=INK, y=0.0)
     fig.tight_layout()
-    fig.savefig(img / "L10-big-picture.png", dpi=110, facecolor="white")
-    plt.close(fig)
-    print("wrote L10-big-picture.png")
+    write("L10-lab-pulses", fig)
 
 
-def cabling():
-    """The PlutoSDR cabled TX to RX, and with two antennas."""
-    from matplotlib.patches import FancyBboxPatch
-    img = ROOT / "book/extras/viz/img"
-    fig, axs = plt.subplots(1, 2, figsize=(10, 3.4))
-    for ax, title in zip(axs, ["Every lab day: cable", "Only when I say so: over the air"]):
-        ax.set_xlim(0, 10); ax.set_ylim(0, 5); ax.axis("off")
-        ax.set_title(title, color=INK, fontsize=12.5, fontweight="bold", loc="left")
-        ax.add_patch(FancyBboxPatch((1.0, 0.4), 8.0, 1.6, boxstyle="round,pad=0.05,rounding_size=0.25",
-                                    fc="#eef4fa", ec=NAVY, lw=1.6))
-        ax.text(5.0, 1.0, "PlutoSDR", ha="center", va="center", color=NAVY, fontsize=13, fontweight="bold")
-        for x, lab in ((2.4, "TX"), (7.6, "RX")):
-            ax.add_patch(Rectangle((x - 0.3, 2.0), 0.6, 0.45, fc=GRAY, ec=INK, lw=1))
-            ax.text(x, 1.65, lab, ha="center", va="center", color=INK, fontsize=12, fontweight="bold")
-    ax = axs[0]
-    ax.plot([2.4, 2.4, 7.6, 7.6], [2.45, 4.2, 4.2, 2.45], color=INK, lw=2.4, solid_capstyle="round")
-    ax.text(5.0, 4.5, "SMA cable", ha="center", va="center", color=GRAY, fontsize=10.5)
-    ax.text(5.0, 3.2, "TX attenuation\n30 dB or more", ha="center", va="center", color=PURPLE, fontsize=11.5, fontweight="bold")
-    ax = axs[1]
-    for x in (2.4, 7.6):
-        ax.plot([x, x], [2.45, 4.4], color=INK, lw=3.0, solid_capstyle="round")
-    ax.text(5.0, 3.6, "TX attenuation\n60 dB or more", ha="center", va="center", color=PURPLE, fontsize=11.5, fontweight="bold")
-    fig.tight_layout(w_pad=3)
-    fig.savefig(img / "L10-cabling.png", dpi=110, facecolor="white")
-    plt.close(fig)
-    print("wrote L10-cabling.png")
+def lab_delay():
+    bits, sps = [1, 0, 1, 1, 0], 8
+    fig, axs = plt.subplots(3, 1, figsize=(7.6, 4.6), sharex=True)
+    for ax, (d, name) in zip(axs, ((0, "as sent"), (3, "3 samples late"), (8, "8 samples late"))):
+        col = PURPLE if d else NAVY
+        for k in range(8):
+            ax.axvline(k, color=GRAY, lw=1.0, alpha=0.5)
+        y = np.repeat([2 * b - 1 for b in bits], 2); x = np.repeat(np.arange(6), 2)[1:-1] + d / sps
+        ax.plot(x, y, color=col, lw=3)
+        for i, b in enumerate(bits):
+            ax.text(i + 0.5 + d / sps, 0, str(b), ha="center", va="center", color=INK, fontsize=17)
+        ax.text(-0.15, 0, name, ha="right", va="center", color=col if d else INK, fontsize=17)
+        ax.set_xlim(-2.6, 7); ax.set_ylim(-1.5, 1.5); ax.axis("off")
+    write("L10-lab-delay", fig)
 
 
 def carrier(shots: Path):
@@ -306,11 +301,7 @@ def carrier(shots: Path):
 
 if __name__ == "__main__":
     import sys
-    if "--cabling" in sys.argv:
-        cabling()
-    elif "--carrier" in sys.argv:
+    if "--carrier" in sys.argv:
         carrier(Path(sys.argv[sys.argv.index("--carrier") + 1]))
-    elif "--big-picture" in sys.argv:
-        big_picture()
     else:
-        ascii_bits(); slips(); packet(); search(); fails()
+        ascii_bits(); slips(); packet(); search(); fails(); lab_job(); lab_pulses(); lab_delay()

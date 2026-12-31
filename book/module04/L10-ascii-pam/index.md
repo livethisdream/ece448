@@ -72,7 +72,7 @@ Our line is 30 characters and a newline: 31 bytes, or 248 bits.
 
 **ASCII** assigns each letter, digit, and punctuation mark a number from 0 to 127, and a computer stores each one in a byte. The figure starts with 'U', which is 0x55, or 01010101 in binary. In GNU Radio, the Python expression `list(msg.encode()) + [10]` in a **Vector Source** turns the message into its bytes and adds a newline, byte 10, to mark the end of the line.
 
-**Unpack K Bits** with K = 8 splits each byte into 8 bits, most significant bit (MSB) first, and **Chunks to Symbols** maps each bit to a level, 0 to $-1$ and 1 to $+1$, as in Lesson 9. The same text goes out as 4-PAM with Unpack K Bits at K = 2 and a four-level table, two bits per symbol. Our message, `USAFA ECE 448: ASCII over PAM.`, is 30 characters, so with the newline it is 31 bytes, or 248 bits. At 4 kbaud that is 62 ms of signal.
+**Unpack K Bits** with K = 8 splits each byte into 8 bits, most significant bit (MSB) first, and **Chunks to Symbols** maps each bit to a level, 0 to $-1$ and 1 to $+1$, as in Lesson 9. The same text goes out as 4-PAM with a Repack Bits block, from 8 bits to 2, in place of Unpack K Bits, and a four-level table, two bits per symbol. Our message, `USAFA ECE 448: ASCII over PAM.`, is 30 characters, so with the newline it is 31 bytes, or 248 bits. At 4 kbaud that is 62 ms of signal.
 ::::
 
 ::::{frame} One Bit Late Ruins the Text
@@ -337,7 +337,7 @@ Every setting at the transmitter has a partner at the receiver, and the link wor
 | Wrong `sps` | no packets |
 | Wrong access code | no packets |
 
-An inverted signal turns every 1 into a 0, so the access code never matches and nothing arrives; this happens on a real radio, where the carrier phase can flip the sign, and Assignment 10 handles it. Reading bytes LSB first finds every packet but reverses every byte, so 'U', 01010101, becomes 10101010, 0xAA. A wrong `sps` or access code stops the search entirely. Try the first two in the explorer above. The transmitter's levels must match too: send unipolar levels, `[0, 1]`, instead of $\pm 1$, and the 0 level sits on the slicer's threshold, so noise decides those bits at random and no packet is found.
+An inverted signal turns every 1 into a 0, so the access code never matches and nothing arrives; this happens on a real radio, where the carrier phase can flip the sign, and the Polarity switch in the PlutoSDR flowgraph turns it back. Reading bytes LSB first finds every packet but reverses every byte, so 'U', 01010101, becomes 10101010, 0xAA. A wrong `sps` or access code stops the search entirely. Try the first two in the explorer above. The transmitter's levels must match too: send unipolar levels, `[0, 1]`, instead of $\pm 1$, and the 0 level sits on the slicer's threshold, so noise decides those bits at random and no packet is found.
 ::::
 
 ::::{frame} Send It Through a PlutoSDR
@@ -345,7 +345,7 @@ An inverted signal turns every 1 into a 0, so the access code never matches and 
 
 :::{present}
 <img src="../../viz/img/L10-grc-pluto.png"
-     alt="The radio blocks of Assignment 10's flowgraph in GNU Radio Companion. Top row: a Rational Resampler by 32 feeds the PlutoSDR Sink at 915 MHz; the PlutoSDR Source at 915 MHz feeds a Rational Resampler down by 32 and an AGC2. Bottom row: the matched filter, Symbol Sync, Costas Loop, Complex To Real, a Multiply Const for the polarity, and the Binary Slicer"
+     alt="The radio blocks of L10-pam-pluto.grc in GNU Radio Companion. Top row: a Rational Resampler by 32 feeds the PlutoSDR Sink at 915 MHz; the PlutoSDR Source at 915 MHz feeds a Rational Resampler down by 32 and an AGC2. Bottom row: the matched filter, Symbol Sync, Costas Loop, Complex To Real, a Multiply Const for the polarity, and the Binary Slicer"
      style="max-width: 1200px; max-height: 45vh; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} The radio needs a faster stream, so we resample by 32 on the way out and back on the way in.
@@ -356,11 +356,11 @@ $$\small 32\ \text{kHz} \times 32 = 1.024\ \text{MS/s}$$
 :::{step} The **Costas Loop** removes the carrier's phase. The Multiply Const after it is the Polarity switch.
 :::
 
-Assignment 10 moves this link onto a PlutoSDR. The transmit half ends at a PlutoSDR Sink at 915 MHz instead of the resampler, and the receive half starts at a PlutoSDR Source, with the same matched filter, Symbol Sync, slicer, and access-code search. A 32 kHz baseband stream is too slow for the radio, so a Rational Resampler raises it by 32, to 1.024 MS/s, on the way out and lowers it again on the way in.
+`L10-pam-pluto.grc` moves this link onto a PlutoSDR. The transmit half ends at a PlutoSDR Sink at 915 MHz instead of the resampler, and the receive half starts at a PlutoSDR Source, with the same matched filter, Symbol Sync, slicer, and access-code search. A 32 kHz baseband stream is too slow for the radio, so a Rational Resampler raises it by 32, to 1.024 MS/s, on the way out and lowers it again on the way in.
 
 An **AGC** (automatic gain control) scales whatever arrives to a fixed level, so the constellation keeps its size whether the signal is strong or weak. Too weak a signal sinks toward the noise floor, and the AGC raises the noise with it; too strong a signal drives the Pluto's samples to their limit of ±1, where the tops flatten, which is **clipping**.
 
-A radio also adds something the simulation did not have: the carrier's phase at the receiver is unknown. A **Costas Loop**, which Lesson 15 explains, locks to it, but it can lock upside down, which inverts every bit, so the Assignment 10 flowgraph has a polarity switch. In class we transmit only at 915 MHz, into a cable that runs straight from TX to RX, or at low power over the air when I say so. Nothing in this lesson transmits.
+A radio also adds something the simulation did not have: the carrier's phase at the receiver is unknown. A **Costas Loop**, which Lesson 15 explains, locks to it, but it can lock upside down, which inverts every bit, so this flowgraph has a polarity switch. In class we transmit only at 915 MHz, into a cable that runs straight from TX to RX, or at low power over the air when I say so. Nothing in this lesson transmits.
 ::::
 
 ::::{frame} Carrier Recovery
@@ -378,7 +378,7 @@ A radio also adds something the simulation did not have: the carrier's phase at 
 A 2-PAM symbol and its negative look alike to the loop, so it settles on either one.
 :::
 
-The figures come from running `L10-pam-sim.grc`, Assignment 10's link with a simulated channel in place of the radio, at Polarity normal. Each one shows the constellation after Symbol Sync, the constellation after the Costas Loop, and whether the line arrived. With the transmitter and receiver on one frequency, the carrier phase between them is a fixed, unknown angle, so the two clusters sit on a line tilted by that angle, and the Costas Loop measures the angle and turns the line onto the I axis.
+The figures come from running `L10-pam-sim.grc`, the same link with a simulated channel in place of the radio, at Polarity normal. Each one shows the constellation after Symbol Sync, the constellation after the Costas Loop, and whether the line arrived. With the transmitter and receiver on one frequency, the carrier phase between them is a fixed, unknown angle, so the two clusters sit on a line tilted by that angle, and the Costas Loop measures the angle and turns the line onto the I axis.
 
 A 2-PAM symbol and its negative look alike to the loop, so it settles on whichever direction along the axis the start phase is nearer. The two runs differ only in that start phase: the constellations look the same, but the second run locked upside down and nothing arrives until the Polarity switch flips it. Each start draws a new phase, so about half of them come out upside down.
 ::::
@@ -445,25 +445,19 @@ Each line goes out as bits in a packet behind an access code. The receiver slice
 ::::{frame} Preparing for Assignment 10
 :class: read-only doc-links
 
-Part 1 of the Assignment 10 packet is a line of text of your own and two predictions, worked out before class. A step of Assignment 10 uses each one:
+In Assignment 10 you build this link end to end, send your own line, and then investigate what the text depends on: delay, the number of levels, and the shape of the pulse. Read the brief before you start, and Act 4 of the reading, which gives the rule every pulse has to follow.
 
-| Part 1 entry | Method on this page | Used in |
-| :-- | :-- | :-- |
-| Table A: your line, on one line | "Text to Bits" | Step 2 |
-| Table B: how many of four restarts need Polarity inverted | "Carrier Recovery" | Step 6 |
-| Table B: the RX tuning that brings the line back | "A Frequency Offset Spins It" | Step 9 |
-
-- <a class="doc-link" href="../../labs/ECE448_Lab_L10_PAMLink_blank.pdf" target="_blank" rel="noopener">Assignment 10 packet (PDF)</a>
+- <a class="doc-link" href="../../labs/ECE448_Lab_L10_PAMLink_blank.pdf" target="_blank" rel="noopener">Assignment 10 brief (PDF)</a>
 - <a class="doc-link" href="../L10-lab-pam-link/index.html">Assignment 10 page</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- Assignment 10 sends your line through a PlutoSDR and fixes what the radio does to it.
+- In Assignment 10 you build this link and find out what its text depends on.
 - Lesson 11 writes a custom block like the Text Sink.
 :::
 
-Assignment 10 is the hands-on version of this lesson. You send your own line through a PlutoSDR at 915 MHz with this link, and you fix what a real radio does to it: a Costas Loop that locks upside down, an oscillator error between the two ends, and a signal too weak or too strong.
+Assignment 10 is the hands-on version of this lesson. You send your own line from one end of the link to the other, change the delay, the levels, and the pulse to see what the text survives, and then send it through a PlutoSDR.
 
 Module 5 starts with Lesson 11, on out-of-tree modules and custom blocks. The Text Sink that displayed every line today is a small Python block, and Lesson 11 shows how to write one, package it, and use it like any other block in GRC.
 ::::

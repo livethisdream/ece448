@@ -37,7 +37,7 @@ Module 6: Waveform Applications & RF Reverse Engineering · Assignment 12
 
 The CW Decoder in your two flowgraphs is empty, and you write it. Everything else works already. Start in `L12-cw-link.grc`, which simulates the radio and needs only your laptop. Once your decoder copies the message there, paste its code into the empty CW Decoder in `L12-cw-pluto.grc` and send a line of your own through a real radio.
 
-In Assignment 11 you wrote a decoder for a different code. The same way of working applies here.
+In Assignment 11 you wrote a gate that opens and closes with the signal. This block is written the same way: it takes in samples as they arrive, and it remembers what it needs from one call of `work()` to the next.
 ::::
 
 ::::{frame} What Your Decoder Does

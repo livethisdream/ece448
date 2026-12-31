@@ -504,10 +504,10 @@ The assignment is two submissions on Gradescope, each graded 1 or 0:
 :::{present}
 - Lesson 10 sends ASCII text over this PAM link.
 - It adds bytes to bits, a frame marker, and a slicer back to bits.
-- Assignment 10 runs the link over real radios.
+- Assignment 10 builds the link and tests its limits.
 :::
 
 Today's receiver ends with one clean sample per symbol, and we decide the nearest level. Lesson 10 builds the rest of a working link around today's flowgraph. Text becomes bytes and bytes become bits before the Chunks to Symbols block; after Symbol Sync, a **Binary Slicer** turns each sample back into a bit; and because a receiver that starts listening mid-message cannot tell where one byte ends and the next begins, the transmitter adds a known marker that the receiver searches for.
 
-Assignment 10 then moves the link from simulation to radios, where the noise and the clock error come from real hardware. Before Lesson 10, run both L9 flowgraphs, and be able to find the symbol rate that fits a given channel and the `sps` that a sample rate gives.
+In Assignment 10 you build that link yourself, find out what its text depends on, and then send a line through a PlutoSDR, where the noise and the clock error come from real hardware. Before Lesson 10, run both L9 flowgraphs, and be able to find the symbol rate that fits a given channel and the `sps` that a sample rate gives.
 ::::
