@@ -260,7 +260,7 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     | L13 Dial by Radio | Transmitter | dial a number once per press over narrowband FM, and read it back on the class receiver |
     | L14 HD Radio | Receiver | demodulate one digital subcarrier of KUT, then find a live station's sidebands |
     | L15 Read an Unknown Signal | Receiver | work out a PSK recording's modulation, symbol rate, and carrier, and read its message |
-    | L16 FHSS | Receiver | follow the hops and recover the message |
+    | L16 Follow the Hopper | Receiver | read an unknown hopper's channels, hop time, and order from a recording, and build the receiver that follows it |
     | L17 Reverse engineering | Transmitter | the class decodes a real capture of the classroom's Hunter remote together; the lab builds its encoder and transmits it to a second Pluto (Neil, 2026-12-30: "The idea is not to decode, but to encode and transmit. We'll do the decode in class"); bonus, turn the light on, sent on the fan's own frequency at very low power, in the classroom and nowhere else: the one exception to the 915 MHz rule (Neil, 2026-12-29) |
     | L18 Track Aircraft | Receiver | build the ADS-B receiver and list the aircraft overhead |
     | L19 Find the Ships | Receiver | work out a new AIS recording's settings and list its ships |
@@ -299,12 +299,11 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     protocol, create an encoder/decoder, turn on the light (maybe as a bonus).
     Your deliverable is a report that describes your work and includes the
     flowgraph'"; "stages sounds right"). L5-L8 stay guided. L10-L11 give a
-    goal and a few checkpoints, with no block-by-block steps. L12-L19 are a
+    goal and a few checkpoints, with no block-by-block steps. L12-L20 are a
     one-page brief and a report, graded 1 or 0 against the brief's short list:
     no Part 1, no tables, no steps, hints on the page under "If You're Stuck".
     Safety rules for transmitting stay as steps. The L17 Lab is the model;
-    12, 14, 18, 19, and 20 follow it since 2026-12-30, and 13, 15, and 16 keep
-    their packets until Neil says. Where this conflicts with a lab rule
+    the rest of 12 to 20 follow it since 2026-12-31. Where this conflicts with a lab rule
     below, this wins for an open lab.
   - **Labs to bring in line:** L8's offset-limit steps become a diagnose-and-fix
     step; L10 becomes a puzzle (recover your line through the PlutoSDR, and
