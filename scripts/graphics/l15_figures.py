@@ -8,13 +8,16 @@
                      symbol instant. Simulated here, with a little noise.
   L15-costas       : the Costas Loop as a block diagram: rotate, find the
                      phase error, filter it, and update the phase estimate
+  L15-lab-job      : Assignment 15: the spectrum of its recording, the receiver,
+                     the message
   L15-diff         : the QPSK indexes a transmitter sends and the ones a
                      receiver locked one point off decides, with the changes
                      between them
 
 Color: on the map, purple is the phase index and teal is the bits; on the loop,
 purple is the phase error and teal is the frequency estimate; on L15-diff,
-purple is the change from one index to the next. Navy is the signal.
+purple is the change from one index to the next. On L15-lab-job, purple is the
+part the cadet builds. Navy is the signal.
 
 The GNU Radio screenshots (L15-chain-*.png, L15-run-*.png, L15-points-*.png,
 L15-chan-*.png, L15-echo-*.png, L15-noise-*.png) are not generated here: they
@@ -25,7 +28,6 @@ and the rest are moved closer together, and a block name GRC shows in red
 because its neighbor is left out is drawn in black, as in the whole flowgraph.
 The others are L15-psk-tx.grc, L15-psk-link.grc, or L15-psk-multipath.grc with
 the other controls and plots hidden, so the type reads from the back of a room.
-L15-grc-link, L15-grc-pluto, and L15-pluto-sim are the L15 Lab's.
 
 The retired deck keeps its own older copies in book/extras/slides/fig; this
 script does not write there.
@@ -45,7 +47,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-from matplotlib.patches import FancyBboxPatch  # noqa: E402
+from matplotlib.patches import FancyBboxPatch, Rectangle  # noqa: E402
 
 from svg_font_stack import apply_font_stack  # noqa: E402
 
@@ -181,8 +183,31 @@ def diff():
     write("L15-diff", fig)
 
 
+def lab_job():
+    x = np.fromfile(ROOT / "book/extras/grc/L15-unknown-psk.sigmf-data", np.complex64)[:600 * 512]
+    s = np.mean(np.abs(np.fft.fftshift(np.fft.fft(x.reshape(-1, 512) * np.blackman(512), axis=1), axes=1)) ** 2, axis=0)
+    s = 10 * np.log10(s)
+    s = 2.3 + 3.6 * (s - np.median(s)) / (s.max() - np.median(s))
+    fig, ax = plt.subplots(figsize=(11.0, 5.0))
+    ax.set_xlim(0, 15.4)
+    ax.set_ylim(0.4, 7.4)
+    ax.axis("off")
+    ax.add_patch(Rectangle((0.2, 1.9), 5.0, 4.6, fc="none", ec=NAVY, lw=2.2))
+    ax.plot(np.linspace(0.25, 5.15, 512), s, color=BLUE, lw=2)
+    ax.text(2.7, 6.75, "an unknown PSK signal", ha="center", va="bottom", color=INK, fontsize=21)
+    ax.text(2.7, 1.6, "Simulated", ha="center", va="top", color=GRAY, fontsize=18)
+    for x0, t, col in ((6.6, "your\nreceiver", PURPLE), (11.8, "the\nmessage?", NAVY)):
+        ax.add_patch(FancyBboxPatch((x0, 3.1), 3.5, 2.2, boxstyle="round,pad=0,rounding_size=0.18", fc=TINT, ec=col, lw=2.2))
+        ax.text(x0 + 1.75, 4.2, t, ha="center", va="center", color=INK, fontsize=22, linespacing=1.25)
+    for a, b in ((5.25, 6.56), (10.1, 11.76)):
+        ax.annotate("", xy=(b, 4.2), xytext=(a, 4.2), arrowprops=dict(
+            arrowstyle="-|>,head_width=0.35,head_length=0.6", color=GRAY, lw=2, shrinkA=0, shrinkB=0))
+    write("L15-lab-job", fig)
+
+
 if __name__ == "__main__":
     map_8psk()
     timing()
     costas()
     diff()
+    lab_job()
