@@ -195,7 +195,7 @@ LABS = [
     (6, "L12-cw", "L12-lab-cw", "Assignment 12 — CW", "Transmit, receive, and decode CW."),
     (6, "L13-dtmf", "L13-lab-dtmf", "Assignment 13 — DTMF", "Decode DTMF tones from a capture."),
     (6, "L14-hd-radio", "L14-lab-hd-radio", "Assignment 14 — HD Radio", "Find and demodulate an HD Radio signal."),
-    (6, "L15-mpsk", "L15-lab-mpsk", "Assignment 15 — mPSK", "Build an mPSK modem and close the loop on carrier and timing."),
+    (6, "L15-mpsk", "L15-lab-mpsk", "Assignment 15 — Read an Unknown Signal", "Work out what a PSK signal is, build the receiver, and read its message."),
     (6, "L16-fhss", "L16-lab-fhss", "Assignment 16 — Frequency Hopping", "Hop a transmitter and keep a receiver on it."),
     (6, "L17-rf-reverse-engineering", "L17-lab-rf-reverse-engineering", "Assignment 17 — RF Reverse Engineering", "Build an encoder for the classroom's fan remote and put it on the air."),
     (6, "L18-adsb", "L18-lab-adsb", "Assignment 18 — Track Aircraft", "Build an ADS-B receiver on the PlutoSDR and list the aircraft overhead."),

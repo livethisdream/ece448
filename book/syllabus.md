@@ -430,7 +430,7 @@ academic calendar.
 | L14 | [HD Radio](module06/L14-hd-radio/index.md) | 6.3 |
 | Assignment 14 | [HD Radio](module06/L14-lab-hd-radio/index.md) | 6.3 |
 | L15 | [mPSK](module06/L15-mpsk/index.md) | 6.4 |
-| Assignment 15 | [mPSK](module06/L15-lab-mpsk/index.md) | 6.4 |
+| Assignment 15 | [Read an Unknown Signal](module06/L15-lab-mpsk/index.md) | 6.4 |
 | L16 | [Frequency Hopping](module06/L16-fhss/index.md) | 6.5 |
 | Assignment 16 | [Frequency Hopping](module06/L16-lab-fhss/index.md) | 6.5 |
 | L17 | [RF Reverse Engineering](module06/L17-rf-reverse-engineering/index.md) | 6.6 |

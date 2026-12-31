@@ -93,8 +93,8 @@ CW, DTMF, HD Radio, mPSK, frequency hopping, ADS-B, and AIS, each built or decod
   </a>
   <a class="mt-card mt-lesson" href="L15-lab-mpsk/index.html">
     <span class="mt-kind">Assignment 15</span>
-    <h2>mPSK</h2>
-    <p>Build an mPSK modem and close the loop on carrier and timing. Objective 6.4.</p>
+    <h2>Read an Unknown Signal</h2>
+    <p>Work out what a PSK signal is, build the receiver, and read its message. Objective 6.4.</p>
   </a>
   <a class="mt-card mt-lesson" href="L16-fhss/index.html">
     <span class="mt-kind">Lesson · L16</span>

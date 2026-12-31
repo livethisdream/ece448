@@ -91,7 +91,7 @@ parts:
       - file: module06/L15-mpsk/index
         title: "L15 — mPSK"
       - file: module06/L15-lab-mpsk/index
-        title: "Assignment 15 — mPSK"
+        title: "Assignment 15 — Read an Unknown Signal"
       - file: module06/L16-fhss/index
         title: "L16 — Frequency Hopping"
       - file: module06/L16-lab-fhss/index
