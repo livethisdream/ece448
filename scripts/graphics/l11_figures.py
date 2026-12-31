@@ -19,11 +19,9 @@
                      samples per second: each mark's length in key samples,
                      the 120-sample boundary between a dit and a dah, and a
                      call of work() that ends inside a dah.
-  L11-lab-tree     : the gr-l11lab files the L11 Lab edits (Steps 9-12), with
-                     a PNG copy for the lab's Big Picture.
-  L11-big-picture  : the L11 Lab's blocks: the receiver canvas, the module
-                     steps, and the link canvas (from scripts/graphics/lab_canvas.py),
-                     with what the cadet records. Run with --big-picture.
+  L11-lab-job      : Assignment 11's job: a keyed tone in noise goes into the
+                     cadet's Signal Gate, in purple, and comes out with zeros
+                     between the marks. A sketch, not a run.
 
 Color, the same in every figure: navy is the signal and the block's own output;
 purple is what the slide points at (our block and its files, the on level, a
@@ -32,21 +30,22 @@ dah), and teal is the second thing to tell apart (the off level, a dit).
 It also writes book/extras/grc/L11-gr-ece448.zip from the module tree beside
 it, so the download and the tree on GitHub are the same files.
 
-The GNU Radio screenshots (L11-grc-*.png, L11-keyed-*.png, L11-gain-low.png)
+The GNU Radio screenshots (L11-grc-*.png, L11-keyed-*.png, L11-gate-start.png)
 are not generated here: they are GNU Radio's own windows under Xvfb at twice
 the usual pixel density (GDK_SCALE=2 for GRC, QT_SCALE_FACTOR=2 for a running
 flowgraph), with gr-ece448 installed, in GNU Radio's own colors. In
 L11-grc-keyed and L11-grc-ook the blocks are moved closer together and the
 variables are cropped off. L11-keyed-* are L11-keyed-carrier.grc in a narrow
 window with its sliders hidden and each plot 225 px tall, so the type reads
-from the back of a room. L11-gain-low is L11-keyed-carrier-epy.grc, sized the
-same way, with the assignment's gain_db slider added and set to -20 dB.
+from the back of a room.
+L11-gate-start is L11-gate.grc as a cadet downloads it, its work() still
+empty, with the sliders cropped off.
 
 The retired deck keeps its own older copies in book/extras/slides/fig; this
 script does not write there.
 
-    python3 scripts/graphics/l11_figures.py             # the lesson, and the zip
-    python3 scripts/graphics/l11_figures.py --lab       # L11-lab-tree
+    python3 scripts/graphics/l11_figures.py             # every figure, and the zip
+    python3 scripts/graphics/l11_figures.py --lab       # L11-lab-job alone
 """
 
 from __future__ import annotations
@@ -270,59 +269,26 @@ def key_timing():
     write("L11-key-timing", fig)
 
 
-def lab_tree():
-    rows = [
-        (0, "gr-l11lab/", INK, "gr_modtool newmod l11lab"),
-        (1, "grc/", INK, ""),
-        (2, "l11lab_key_decoder.block.yml", NAVY, "Step 11: label, make, parameters, input"),
-        (1, "python/l11lab/", INK, ""),
-        (2, "key_decoder.py", NAVY, "Step 10: your class, renamed key_decoder"),
-        (2, "qa_key_decoder.py", NAVY, "Step 12: your unit test"),
-        (2, "CMakeLists.txt", PURPLE, "Step 10: gr_python_install lists key_decoder.py"),
-        (1, "build/", GRAY, "Step 13: cmake, ctest, install"),
-    ]
-    fig, ax = plt.subplots(figsize=(8.4, 2.9))
-    n = len(rows)
-    ax.set_xlim(0, 10)
-    ax.set_ylim(-0.4, n)
-    ax.axis("off")
-    for k, (ind, name, col, note) in enumerate(rows):
-        y = n - 1 - k
-        x = 0.15 + 0.42 * ind
-        if ind:
-            ax.plot([x - 0.3, x - 0.3, x - 0.08], [y + 0.5, y, y], color=RULE, lw=1.2)
-        ax.text(x, y, name, ha="left", va="center", family=MONO, fontsize=10.5, color=col,
-                fontweight="bold" if col in (NAVY, PURPLE) else "normal")
-        if note:
-            ax.text(5.0, y, note, ha="left", va="center", fontsize=10, color=PURPLE if col == PURPLE else GRAY)
-    fig.savefig(OUT / "L11-lab-tree.png", dpi=110, bbox_inches="tight", facecolor="white")
-    write("L11-lab-tree", fig)
-
-
-def big_picture():
-    """The lab's three blocks in a row: receiver canvas, module files, link canvas."""
-    img = ROOT / "book/extras/viz/img"
-    fig, axs = plt.subplots(3, 1, figsize=(11, 10), gridspec_kw={"height_ratios": [1.0, 0.75, 1.0]})
-    for ax, (name, title) in zip(axs, [
-            ("L11-chain-rx", "Steps 1-8: run the broken chain, write the Key Decoder"),
-            ("L11-lab-tree", "Steps 9-14: put it in a module, gr-l11lab"),
-            ("L11-chain-link", "Steps 15-18: write the Key Encoder, send your own line")]):
-        ax.imshow(plt.imread(img / f"{name}.png")); ax.axis("off")
-        ax.set_title(title, color=INK, fontsize=15, fontweight="bold", loc="left")
-    fig.tight_layout(h_pad=1.5)
-    fig.savefig(img / "L11-big-picture.png", dpi=100, bbox_inches="tight", facecolor="white")
-    plt.close(fig)
-    print("wrote L11-big-picture.png")
+def lab_job():
+    """The assignment in one picture: noise everywhere going in, zeros between the marks coming out."""
+    rng = np.random.default_rng(448)
+    key = np.repeat([0, 1, 0, 1, 1, 1, 0], 150)
+    x = key * np.cos(2 * np.pi * np.arange(key.size) / 15) + 0.3 * rng.normal(size=key.size)
+    fig, ax = canvas(11.0, 2.9)
+    for x0, y in ((0.1, x), (7.2, x * key)):
+        ax.plot(x0 + 3.7 * np.arange(key.size) / key.size, 1.7 + 0.5 * y, color=NAVY, lw=1.1)
+    box(ax, 4.5, 1.05, 2.0, 1.3, "your gate", PURPLE, fs=21)
+    arrow(ax, (3.95, 1.7), (4.45, 1.7)); arrow(ax, (6.55, 1.7), (7.05, 1.7))
+    ax.text(1.95, 0.3, "a signal in noise", ha="center", va="center", color=INK, fontsize=20)
+    ax.text(9.05, 0.3, "the signal, or zeros", ha="center", va="center", color=INK, fontsize=20)
+    write("L11-lab-job", fig)
 
 
 if __name__ == "__main__":
     import sys
     if "--lab" in sys.argv:
-        lab_tree()
-        raise SystemExit
-    if "--big-picture" in sys.argv:
-        big_picture()
+        lab_job()
         raise SystemExit
     for f in (where_code_lives, oot_tree, block_types, energy_steps, reshape_rows, hysteresis_test, key_timing,
-              module_zip):
+              lab_job, module_zip):
         f()
