@@ -53,14 +53,16 @@ You have three checkpoints:
      style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{present}
-- Put a Delay block in the channel.
-- Delay by part of a symbol, then by whole symbols.
-- The text still arrives. **What saved it?**
+- Take out Symbol Sync and the access code.
+- Set two delays by hand until your text reads.
+- Put each block back. **Which delay did it replace?**
 :::
 
-One symbol is 8 samples, so a delay of 3 samples moves the signal by part of a symbol and a delay of 8 moves it by one whole bit. Try both kinds. The text should survive every delay you choose, which means something in the receiver is fixing each one.
+The link in Mathys's paper has no Symbol Sync and no access code, so someone has to set two delays by hand. A **sample delay**, 0 to 7 samples, picks the moment inside each symbol to sample. A **symbol delay**, 0 to 7 bits, finds where each character starts.
 
-Find out which block fixes which kind of delay by doing without it. To do without Symbol Sync, put a **Keep 1 in N** block in its place, which takes every eighth sample and never adjusts. To do without the access code, use `L10-pam-raw.grc` from class, which has none.
+Build that receiver first. Start from `L10-pam-raw.grc`, which has no access code. Its Bit offset slider is the symbol delay. Replace Symbol Sync with a **Delay** block, set by a slider of your own, and a **Keep 1 in N** block that takes every eighth sample. Then find the settings that make your line readable.
+
+Now put Symbol Sync back, and see which slider you no longer need. Do the same with the access code, in the link you built. Finish by putting a Delay block in the channel of that link and trying delays of 3 samples and of 8. Explain why your text doesn't care, and when a link would still need a delay set by hand.
 ::::
 
 ::::{frame} Investigate the Levels
@@ -145,7 +147,7 @@ Try a problem on your own before you read its hint.
 - **My 4-PAM transmitter sends the wrong symbols.** Each byte holds four 2-bit symbols. **Repack Bits**, from 8 bits to 2, takes them apart in order. The access code and header go through it too.
 - **The Binary Slicer gives me only two values.** It knows only one threshold, at zero. Scale and shift the samples so your four levels land on 0, 1, 2, and 3, and **Float To UChar** rounds each one to the nearest. Noise can push a sample past the ends, so think about what should happen to a 3.6. Then turn each 2-bit symbol back into bits, in the order you sent them.
 - **I can't see why one pulse breaks the link.** Turn the noise to 0. If the eye still doesn't open, noise isn't the problem. Look at where each pulse is after the matched filter when its neighbors are being sampled. The paper gives the rule in its Act 4.
-- **The text is wrong with Keep 1 in N, whatever I do.** It may be sampling at the edge of the eye. Try every delay from 0 to 7.
+- **The text never reads with both delays by hand.** Both have to be right at the same time. Hold the sample delay still and try all eight bit offsets, then move the sample delay by 2 and try them again. The eye shows you where to sample.
 - **Nothing arrives through the PlutoSDR.** Switch **Polarity**. The Costas Loop can lock upside down, as we saw in Lesson 10, and it can do so again each time you start.
 ::::
 
@@ -175,7 +177,7 @@ If your PlutoSDR doesn't work, use `L10-pam-sim.grc`, the same link with a simul
 - <a class="doc-link" href="../../grc/L10-pam-raw.grc" download>L10-pam-raw.grc</a>: the class link without an access code.
 - <a class="doc-link" href="../../grc/L10-pam-pluto.grc" download>L10-pam-pluto.grc</a>: the link on one PlutoSDR.
 - <a class="doc-link" href="../../grc/L10-pam-sim.grc" download>L10-pam-sim.grc</a>: the same link with a simulated radio.
-- <a class="doc-link" href="../../legacy/L14-ascii-pam.pdf" target="_blank" rel="noopener">Mathys (2016)</a>: the reading. Act 2 is on pulses, and Act 4 is on matched filters.
+- <a class="doc-link" href="../../legacy/L14-ascii-pam.pdf" target="_blank" rel="noopener">Mathys (2016)</a>: the reading. Act 1 has the symbol delay, Act 2 has the pulses and the sample delay, and Act 4 has the matched filter.
 ::::
 
 ::::{frame} What's Next
