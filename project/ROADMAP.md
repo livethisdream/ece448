@@ -254,8 +254,8 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     | L6 AM | Both | build the AM, DSB-SC, and SSB transmitters and their receivers; recover the message |
     | L7 AM/FM receivers | Receiver | get audio and the station name out of broadcast FM |
     | L8 FSK | Receiver | decode Neil's recording, tones and baud unknown |
-    | L10 PAM | Both, over the air | take the course's working PAM chain and get your line across on the PlutoSDR at 915 MHz, low power over the air if I say so, or by cable loopback (Neil: "we have a robust chain. Doing it over the air would be good, but loopback would be ok too") |
-    | L11 Custom block | Both | write the block that makes a broken chain work |
+    | L10 PAM | Both, end to end | get your own line across the PAM link in software, investigate delay, 2-PAM against 4-PAM, and four pulses with their matched filters (rectangle, two triangles, RRC), then send it over a cable loopback (Neil, 2026-12-31: "The PAM assignment was to get it working end-to-end over a loopback"; "an investigation of some of the relevant factors... Delay, noise tolerance vs pam levels"; "different kinds of matched filters... triangle should work too") |
+    | L11 Custom block | Both | write a signal detect gate, first as an Embedded Python Block and then in a module (Neil, 2026-12-31: "a simple on ramp. Going into a made up protocol seems like a lot for a first cut at a custom block") |
     | L12 CW | Receiver | write the CW decoder, then copy your own line through a PlutoSDR (Neil, 2026-12-29: "I was thinking just build a decoder") |
     | L13 Dial by Radio | Transmitter | dial a number once per press over narrowband FM, and read it back on the class receiver |
     | L14 HD Radio | Receiver | demodulate one digital subcarrier of KUT, then find a live station's sidebands |
@@ -309,8 +309,7 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     the rest of 12 to 20 follow it since 2026-12-31. Where this conflicts with a lab rule
     below, this wins for an open lab.
   - **Labs to bring in line:** L8's offset-limit steps become a diagnose-and-fix
-    step; L10 becomes a puzzle (recover your line through the PlutoSDR, and
-    work out why it sometimes arrives inverted); L5-L7 get a light pass; L11-L18
+    step; L10 is PAM end to end (rewritten 2026-12-31); L5-L7 get a light pass; L11-L18
     are written to this rule from the start.
 - **Labs follow 444's lab rules; no practice sets (Neil, 2026-11-21).** ECE
   444 settled its lab rules between 2026-11-08 and 11-17 (its CLAUDE.md,

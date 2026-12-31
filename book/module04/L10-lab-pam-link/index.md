@@ -2,16 +2,16 @@
 frame_view: true
 ---
 
-# Assignment 10 — PAM Link
+# Assignment 10 — PAM, End to End
 
 ::::{frame}
 :class: title-frame
 
-<h1 class="frame-title">PAM Link</h1>
+<h1 class="frame-title">PAM, End to End</h1>
 
 <div class="title-rule"></div>
 
-Get your own line across a PlutoSDR at 915 MHz with the course's PAM chain, and fix what a real radio does to it.
+Get your own line across a PAM link, then change the link to see what its text depends on.
 
 Module 4: Digital Modulation · Assignment 10
 ::::
@@ -23,161 +23,166 @@ Module 4: Digital Modulation · Assignment 10
 </ol>
 ::::
 
-::::{frame} The Big Picture
+::::{frame} Your Job
 :::{present}
-<img src="../../viz/img/L10-big-picture.png"
-     alt="A map of the running window of L10-pam-pluto.grc, the one flowgraph every step runs, with numbered chips for the four procedure blocks: 1, Steps 1 to 4; 2, Steps 5 and 6; 3, Steps 7 to 9; 4, Steps 10 to 13. Pluto TX attenuation: 1 and 4. Pluto RX gain: 4. Polarity: 1, 2, and 3. TX oscillator: 3 and 4. RX tuning: 3 and 4. Received spectrum: 1, 3, and 4. Received samples: 1 and 4. Before carrier recovery: 1 and 3. After carrier recovery: 1, 2, and 3. Received and Lines labels: all four."
-     style="max-width: 720px; width: 100%; display: block; margin: 0 auto;">
+<img src="../../viz/img/L10-lab-job.svg"
+     alt="A loop in five boxes. Your line goes into a PAM transmitter, then a channel with delay and noise, then a PAM receiver, and your line comes out. In purple, what you change: the pulse and the levels at both the transmitter and the receiver, and the delay and noise in the channel"
+     style="max-width: 900px; width: 100%; display: block; margin: 0 auto;">
+:::
+:::{present}
+1. Get your line across in a software loopback.
+2. <span class="q1">Change</span> the delay, the levels, and the pulse.
+3. Send your line through your PlutoSDR.
 :::
 
-Every step runs `L10-pam-pluto.grc`, the link from Lesson 10 on one PlutoSDR at 915 MHz, and the map shows which controls and displays of its window each block of steps uses. The radio connects through a cable from its TX port to its RX port, or over the air at low power when I say so. Steps 1 to 4 send your own line and watch the constellation before and after carrier recovery. Steps 5 and 6 restart the link and note which Polarity setting delivers the line each time. Steps 7 to 9 switch on a TX oscillator error the flowgraph draws at random and does not show, find it on the spectrum, and retune the receiver. Steps 10 to 12 drop the signal toward the noise floor, then overload the receiver, and Step 13 disconnects the radio. Your Part 1 line goes into Step 2, your Part 1 predictions go with Steps 6 and 9, what you work out goes in Table B of the packet, and the screenshots go in Figures 1 to 4.
+In class we built the PAM transmitter in `L10-pam-tx.grc` and followed a line of text through the receiver. Now build the whole link for yourself. Start from the transmitter, add noise and the receiver, and send a line of your own. `L10-pam-link.grc` is there to compare with when yours doesn't work.
+
+Once the text arrives, you have a link worth experimenting on. Investigate three things: delay, the number of levels, and the shape of the pulse. For each one, write down what you expect before you run it, then change one thing at a time and explain what you see. You don't need tables of readings. Show the eye and the text, before and after.
+
+You have three checkpoints:
+
+1. **Your line loops back in software**, at the noise setting the class link starts with, 0.3.
+2. **Your line arrives over 4-PAM**, at both ends of the same link.
+3. **Your line arrives through your PlutoSDR**, by cable, with a pulse other than the root-raised cosine.
 ::::
 
-::::{frame} Predict First
-:class: viz-frame
-
-:::{depth}
-Choose a run, read where its signal sits on the received spectrum, and set the My Prediction slider to the RX tuning you think brings it back to 0. **Show the retune** stays off until you move the slider, and choosing another run or moving the slider hides the answer again. The three runs sit closer to 0 than the TX oscillator error of Step 7 ever does, so none of them is a setting you record.
-:::
-
+::::{frame} Investigate the Delay
 :::{present}
-<iframe src="../../viz/pam-retune-predict.html"
-        width="100%" height="493"
-        style="border: 1px solid #cddce9; border-radius: 6px;"
-        loading="lazy"
-        title="Read a PAM signal's offset on the received spectrum, predict the RX tuning that recenters it, then show the retune">
-</iframe>
-:::
-::::
-
-::::{frame} Send Your Line
-:::{present}
-- Cable TX straight to RX, or antennas if I say so.
-- Put your Part 1 line in `msg` and run `L10-pam-pluto.grc`.
-- Check the spectrum and both constellations; get the line to arrive.
-:::
-:::{present}
-<img src="../../viz/img/L10-cabling.png"
-     alt="The two hookups: on every assignment day, the PlutoSDR's TX port connects through an SMA cable to its RX port; only when I say so, an antenna goes on each port instead, with TX attenuation at 60 dB or more"
+<img src="../../viz/img/L10-lab-delay.svg"
+     alt="The same row of bits, 1 0 1 1 0, drawn three times over a grid of symbols: as sent; delayed by 3 samples, in purple, so each bit straddles two symbols; and delayed by 8 samples, in purple, so each bit lands one whole symbol late"
      style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
 :::
+:::{present}
+- Put a Delay block in the channel.
+- Delay by part of a symbol, then by whole symbols.
+- The text still arrives. **What saved it?**
+:::
 
-1. **Connect the radio.** With the Pluto unplugged, connect its TX port to its RX port with a short SMA cable. The flowgraph keeps the transmitter turned down, because the RX input survives only a few dBm, and at low TX attenuation the transmitter can put out more than that. If I say we are going over the air today, put an antenna on each port instead and keep **Pluto TX attenuation (dB)** at 60 or more for the whole assignment, so the 915 MHz signal stays at low power.
-2. **Send your line.** Plug in the Pluto, open `L10-pam-pluto.grc`, put your line from Part 1 Table A in `msg`, in quotes, and run it with **TX oscillator** on exact and **RX tuning (Hz)** at 0. **Pluto TX attenuation (dB)** starts at 60 and goes no lower than 30; never set it lower or change the slider's range, because the 30 dB floor keeps the RX input below its limit.
-3. **Check the picture.** The spectrum should show one signal about 5.4 kHz wide, $(1 + \alpha) \times 4$ kbaud as in Lesson 9, centered on 0, and the Received samples should stay inside ±1, the Pluto's limit, above which they clip. Compare the Before carrier recovery and After carrier recovery constellations with Lesson 10's "Carrier Recovery".
-4. **Get the line.** If no line arrives within 5 s, switch **Polarity**, because the Costas Loop may have locked upside down. Once your line shows in the Received label, paste a screenshot of the running window as Figure 1. If neither setting delivers it, check the spectrum: no signal at all points to the cable or the Pluto's URI, and a signal with no line usually means `msg` holds more than one line, so put it on one line and run it again.
+One symbol is 8 samples, so a delay of 3 samples moves the signal by part of a symbol and a delay of 8 moves it by one whole bit. Try both kinds. The text should survive every delay you choose, which means something in the receiver is fixing each one.
+
+Find out which block fixes which kind of delay by doing without it. To do without Symbol Sync, put a **Keep 1 in N** block in its place, which takes every eighth sample and never adjusts. To do without the access code, use `L10-pam-raw.grc` from class, which has none.
 ::::
 
-::::{frame} Which Way Up?
+::::{frame} Investigate the Levels
 :::{present}
-- Stop and start the flowgraph four times.
-- Each run, find the Polarity setting that delivers your line.
-- Watch the After carrier recovery constellation each time.
+<img src="../../viz/img/L09-pam-levels.svg"
+     alt="Eight bits, 1 0 1 1 0 0 1 0, sent as 2-PAM with eight pulses at two heights, and as 4-PAM with four pulses at four heights"
+     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{present}
-<img src="../../viz/img/L10-canvas-polarity.png"
-     alt="The polarity path of L10-pam-pluto.grc in GNU Radio Companion: Symbol Sync feeds the Before carrier recovery constellation sink and the Costas Loop; the Costas Loop feeds the After carrier recovery constellation sink and Complex To Real, then a Multiply Const set by the Polarity chooser (normal 1, inverted -1), then the Binary Slicer"
-     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+- Send the same line as 4-PAM, at the same average power.
+- Raise the noise on 2-PAM and on 4-PAM.
+- Which loses the text first, and what did 4-PAM buy you?
 :::
 
-5. **Restart it four times.** Stop and start the flowgraph four times, since each start begins from a new carrier phase, and on each run repeat Step 4: if no line arrives within 5 s, switch **Polarity**. Watch the After carrier recovery constellation on each run; it sits before the Polarity switch, so only the Received label tells you which way up the loop locked.
-6. **Count the flips.** Record how many of the four runs needed **Polarity** set to inverted, and compare with your Part 1 prediction.
+In Assignment 9 you put four levels into Chunks to Symbols and watched the eye. This time the text has to come out the other end, so both ends of the link change. The transmitter has to take the bits two at a time, and the receiver has to tell four levels apart and turn each one back into two bits.
 
-    <div class="rec" data-lab="L10">
-    <label>Step 6: Runs that needed Polarity set to inverted (of 4) <input data-field="b.inv"></label>
-    </div>
+Compare the two links at the same noise setting, by their eyes and by the Received and Lines labels. The Lines label counts lines, and a line is wrong if a single bit in it is wrong.
 ::::
 
-::::{frame} A Second Radio's Oscillator
+::::{frame} Investigate the Pulse
+:class: figure-first
+
 :::{present}
-- Switch the TX oscillator to offset: the line stops.
-- Find the signal on the spectrum and work out the error.
-- Retune the receiver until the line comes back.
+<img src="../../viz/img/L10-lab-pulses.svg"
+     alt="Four pulses in purple, each drawn over a grid marked in symbols: a rectangle one symbol long, a triangle one symbol long, a triangle two symbols long, and a root-raised cosine that ripples across many symbols"
+     style="max-width: 940px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{present}
-<img src="../../viz/img/L10-canvas-oscillator.png"
-     alt="The oscillator blocks of L10-pam-pluto.grc in GNU Radio Companion: the TX oscillator chooser (exact or offset) and the RX tuning range from -4 kHz to 4 kHz; the Rational Resampler feeding the PlutoSDR Sink, and the PlutoSDR Source feeding a Rational Resampler and the Received spectrum frequency sink"
-     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;">
+:::{step} Match the receive filter to each <span class="q1">pulse</span>.
+:::
+:::{step} Try all four with 2-PAM, then 4-PAM.
+:::
+:::{step} One breaks the link. **Which, and why?**
 :::
 
-7. **Switch the error on.** With the line arriving, set **TX oscillator** to offset. One Pluto's TX and RX share one crystal, so they agree exactly; this switch plays the part of a second radio's crystal. The flowgraph moves the PlutoSDR Sink off 915 MHz by an amount it draws at random when the flowgraph starts and does not show, as a second radio's oscillator would. Watch the spectrum, both constellations, and the Lines label, and paste a screenshot of the window once the line has stopped as Figure 2. Leave the flowgraph running through Step 9, because a restart draws a new error.
-8. **Find the error.** Read where the center of the signal now sits on the spectrum.
+The matched filter is the pulse itself, reversed in time, so every new pulse needs a new receive filter. Mathys's paper, our reading for Lesson 10, does this with a rectangle and a root-raised cosine. Add two triangles. In a variable named `pulse`, with 8 samples per symbol:
 
-    <div class="rec" data-lab="L10">
-    <label>Step 8: Center of the signal on the spectrum, TX oscillator offset (Hz) <input data-field="b.shift"></label>
-    </div>
-9. **Retune the receiver.** The TX oscillator stands for another radio, which you do not control, so the fix goes in your receiver. Set **RX tuning (Hz)** from what the spectrum shows, compare the setting with your Part 1 prediction and with what you did in Predict First, and switch **Polarity** if the line does not return within 5 s. If the signal moves further from 0 on the spectrum, the sign is backward. Once the line arrives again, record the setting and paste a screenshot of the window as Figure 3.
+| Pulse | `pulse` |
+| :-- | :-- |
+| Rectangle | `[1]*sps` |
+| Triangle, one symbol | `[1, 2, 3, 4, 4, 3, 2, 1]` |
+| Triangle, two symbols | `[1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1]` |
+| Root-raised cosine | the `firdes` expression now in `tx_taps` |
 
-    <div class="rec" data-lab="L10">
-    <label>Step 9: RX tuning that brings the line back (Hz) <input data-field="b.tune"></label>
-    </div>
+These two variables give every pulse the same power, and build the filter that matches it:
+
+- `tx_taps`: `[x*(sps/sum(p*p for p in pulse))**0.5 for x in pulse]`
+- `rx_taps`: `[x/sps for x in tx_taps[::-1]]`
+
+Look at the eye for each pulse, and at the transmitted spectrum with a QT GUI Frequency Sink. Then try a receive filter that doesn't match the pulse you sent, and see what the match was doing for you.
 ::::
 
-::::{frame} Too Little, Too Much
+::::{frame} What You Turn In
 :::{present}
-- Drop the signal toward the noise floor: TX attenuation up, RX gain down.
-- Overload the receiver on the cable: TX attenuation down, RX gain up.
-- Watch the samples, the constellations, and the line each time.
-:::
-:::{present}
-<img src="../../viz/img/L10-canvas-level.png"
-     alt="The level blocks of L10-pam-pluto.grc in GNU Radio Companion: the Pluto TX attenuation range (30 to 89 dB, starting at 60) and the Pluto RX gain range (0 to 60 dB, starting at 20); the PlutoSDR Sink, and the PlutoSDR Source feeding the Received samples time sink and, through a Rational Resampler, the AGC2"
-     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;">
+A report, with your flowgraphs:
+
+1. **The link**, end to end.
+2. **Three investigations**: delay, levels, pulse.
+3. **The radio**: your line, received.
+4. **What didn't work**.
+5. **Your pick**: levels and pulse for a real link.
 :::
 
-10. **Start clean.** Set **TX oscillator** to exact and **RX tuning (Hz)** to 0, and get your line arriving again.
-11. **Too little.** Set **Pluto TX attenuation (dB)** to 89 and **Pluto RX gain (dB)** to 0. Watch the spectrum, the Received samples, both constellations, and the Lines label for about 20 s, and paste a screenshot of the window as the left pane of Figure 4. Then set **Pluto TX attenuation (dB)** back to 60 and **Pluto RX gain (dB)** back to 20.
-12. **Too much.** On the cable, set **Pluto TX attenuation (dB)** to 30 and **Pluto RX gain (dB)** to 60. Watch the same displays for about 20 s, paste a screenshot as the right pane of Figure 4, and note whether the line still arrives. Then set them back to 60 and 20. Over the air, skip this step, since the TX attenuation stays at 60 and the signal may never reach ±1; leave the right pane empty and say so.
-13. **Disconnect.** Stop the flowgraph and unplug the Pluto before you disconnect the cable or the antennas.
+Write it for an engineer who knows GNU Radio but has never built a PAM link.
+
+1. **The link.** Follow one character of your line through your 4-PAM link, from ASCII to levels and back to ASCII. Say what each block does to it.
+2. **Three investigations.** For each one, give what you expected, what you saw, and why it happened. Show the eye and the Received label for every claim. For the pulses, explain what the one that breaks the link does wrong that the other three do not.
+3. **The radio.** Show a screenshot of your line arriving through the PlutoSDR, and say which pulse you used.
+4. **What didn't work.** Describe at least one wrong turn, and how you found out.
+5. **Your pick.** You have a crowded band and a receiver at the edge of its range. Choose the number of levels and the pulse, and defend both. Then change one fact about the situation so that a different choice wins.
+
+Attach your `.grc` files, and include a screenshot of each flowgraph. End with a documentation statement. The assignment is graded 1 or 0. It earns the 1 when you reach all three checkpoints, all five parts are there, and your evidence supports what you say. You may revise it after my feedback.
 ::::
 
-::::{frame} No Hardware?
+::::{frame} If You're Stuck
 :class: read-only
 
-:::{admonition} If the PlutoSDR does not work
-:class: tip
-`L10-pam-sim.grc` is the same link with the radio replaced by a simulated channel: a new random carrier phase each run, the same hidden TX oscillator error, and the same Polarity, TX oscillator, and RX tuning controls. Do Steps 2 to 9 on it, with your own line and your own screenshots, and say on the packet's Documentation line that you used it. Steps 10 to 12 need the radio; do them at the laptop of a classmate whose PlutoSDR works, taking turns, and bring the failed Pluto to EI.
+Try a problem on your own before you read its hint.
+
+- **Nothing arrives on the first run.** Work forward from the transmitter with a plot after each block, and compare with the same point in `L10-pam-link.grc`. The first plot that differs is where to look.
+- **The Text Sink isn't in GRC's library.** It is an Embedded Python Block saved inside the class flowgraph. Open that flowgraph beside yours, and copy and paste the block.
+- **The count is always 0 correct, but the line looks right.** The Text Sink compares each line with its Expected field. Set that field to `msg`.
+- **My 4-PAM transmitter sends the wrong symbols.** Each byte holds four 2-bit symbols. **Repack Bits**, from 8 bits to 2, takes them apart in order. The access code and header go through it too.
+- **The Binary Slicer gives me only two values.** It knows only one threshold, at zero. Scale and shift the samples so your four levels land on 0, 1, 2, and 3, and **Float To UChar** rounds each one to the nearest. Noise can push a sample past the ends, so think about what should happen to a 3.6. Then turn each 2-bit symbol back into bits, in the order you sent them.
+- **I can't see why one pulse breaks the link.** Turn the noise to 0. If the eye still doesn't open, noise isn't the problem. Look at where each pulse is after the matched filter when its neighbors are being sampled. The paper gives the rule in its Act 4.
+- **The text is wrong with Keep 1 in N, whatever I do.** It may be sampling at the edge of the eye. Try every delay from 0 to 7.
+- **Nothing arrives through the PlutoSDR.** Switch **Polarity**. The Costas Loop can lock upside down, as we saw in Lesson 10, and it can do so again each time you start.
+::::
+
+::::{frame} By Cable
+:::{present}
+- One Pluto: TX port to RX port, by cable.
+- 915 MHz, and no antenna.
+- Attenuation: start at 60 dB, never below 30 dB.
+- Transmit only while I am in the room.
 :::
+
+1. **Connect the cable.** With the Pluto unplugged, connect its TX port to its RX port with a short SMA cable.
+2. **Change two things in `L10-pam-pluto.grc`.** Put your own line in `msg`, and your pulse and its matched filter in `tx_taps` and `rx_taps`. Leave the **Pluto TX attenuation** slider as it is, from 30 to 89 dB, starting at 60. A Pluto's input is rated to only a few dBm. Leave **TX oscillator** on exact.
+3. **Finish safely.** Stop the flowgraph and unplug the Pluto before you disconnect the cable.
+
+If your PlutoSDR doesn't work, use `L10-pam-sim.grc`, the same link with a simulated radio, and say so in your report. Then bring me the Pluto.
 ::::
 
-::::{frame} Your Part 2 Entries
-:class: read-only
-
-This frame collects every box you filled in on this page. Your entries stay in this browser only, saved as you type. **Download my packet** writes them into the Measured cells of the blank packet and saves the PDF. The download locks every field, the Predicted cells included, so type your predictions into your own copy of the packet first, then use **Fill my own copy** and choose that file: the page keeps your predictions and adds your measurements beside them. Paste Figures 1 to 4 and write Part 3 in your copy, or on the printout, and upload one PDF to Gradescope. **Export entries** saves a small backup file you can **Import** on another laptop.
-
-<div class="rec-summary" data-lab="L10" data-pdf="../../labs/ECE448_Lab_L10_PAMLink_blank.pdf" data-file="ECE448_L10_Lab"></div>
-::::
-
-::::{frame} Packet
+::::{frame} Brief
 :class: read-only doc-links
 
-The Assignment 10 packet is one submission, turned in complete before Lesson 11:
+**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs and write the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
 
-1. Part 1, Predict (individual, before class): your line of text in Table A and the two shaded cells in Table B, with your reasoning attached.
-2. Part 2, Measure (in class, on your own laptop and PlutoSDR): the white Measured cells of Table B, and Figures 1 to 4.
-3. Part 3, Analyze (individual, after class): three prompts, each answered from your own table and figures.
-
-**Generative AI: Level 3** (syllabus, Generative AI). Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.
-
-- <a class="doc-link" href="../../labs/ECE448_Lab_L10_PAMLink_blank.pdf" target="_blank" rel="noopener">Assignment 10 packet (PDF)</a>
-- <a class="doc-link" href="../../grc/L10-pam-pluto.grc" download>L10-pam-pluto.grc</a>: the link on one PlutoSDR at 915 MHz, from its TX port to its RX port.
-- <a class="doc-link" href="../../grc/L10-pam-sim.grc" download>L10-pam-sim.grc</a>: the same link with a simulated channel in place of the radio, for No Hardware?.
-::::
-
-::::{frame} For Part 3
-:class: read-only
-
-Do Part 3 after class, with your table and figures beside you. It asks about three things:
-
-1. Your four runs in Table B and Figure 1, and the Polarity switch.
-2. Your spectrum reading and RX tuning in Table B, against Figures 2 and 3.
-3. The two panes of Figure 4, against Figure 1.
-
-I grade each answer on a claim, the evidence from your own table and figures, the reasoning that connects them, and the uncertainty in your readings.
+- <a class="doc-link" href="../../labs/ECE448_Lab_L10_PAMLink_blank.pdf" target="_blank" rel="noopener">Assignment 10 brief (PDF)</a>: this page on one sheet.
+- <a class="doc-link" href="../../grc/L10-pam-tx.grc" download>L10-pam-tx.grc</a>: the class transmitter you start from.
+- <a class="doc-link" href="../../grc/L10-pam-link.grc" download>L10-pam-link.grc</a>: the class link, to compare with.
+- <a class="doc-link" href="../../grc/L10-pam-raw.grc" download>L10-pam-raw.grc</a>: the class link without an access code.
+- <a class="doc-link" href="../../grc/L10-pam-pluto.grc" download>L10-pam-pluto.grc</a>: the link on one PlutoSDR.
+- <a class="doc-link" href="../../grc/L10-pam-sim.grc" download>L10-pam-sim.grc</a>: the same link with a simulated radio.
+- <a class="doc-link" href="../../legacy/L14-ascii-pam.pdf" target="_blank" rel="noopener">Mathys (2016)</a>: the reading. Act 2 is on pulses, and Act 4 is on matched filters.
 ::::
 
 ::::{frame} What's Next
-:class: read-only
+:::{present}
+- Lesson 11 writes a block of our own.
+- The Text Sink that shows your line is one.
+:::
 
-Lesson 11 writes and packages a custom block like the Text Sink that showed your line today.
+Turn in your report before Lesson 11. The Text Sink that displayed your line is a small Python block, and Lesson 11 shows how to write one and add it to GNU Radio.
 ::::

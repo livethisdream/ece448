@@ -179,7 +179,7 @@ two submissions on Gradescope, and the assignment earns its 1 when both do:
   earns the 1 when both answers show that you understand what you built, and you
   may revise them after my feedback.
 
-**Build it with a packet.** These are longer, and we start them together in
+**Build it with a packet** (Assignments 5 to 8). These are longer, and we start them together in
 class. The packet guides you through three parts:
 
 - **Part 1, Predict**: on your own, before class. You predict what Part 2 will
@@ -189,8 +189,9 @@ class. The packet guides you through three parts:
   data, graded on your claim, your evidence, your reasoning, and your
   uncertainty.
 
-**Build it from a brief** (Assignments 12 to 20). A one-page brief
-gives you the goal, and you decide how to get there. You turn in a **report**
+**Build it from a brief** (Assignments 10 to 20). A one-page brief
+gives you the goal, and you decide how to get there. Assignments 10 and 11 also
+give you checkpoints along the way. You turn in a **report**
 that describes your work, backs up what you found, and includes your flowgraphs.
 
 ### Midterm
@@ -409,7 +410,7 @@ academic calendar.
 | Assignment 8 | [FSK](module04/L08-lab-fsk/index.md) | 4.1 |
 | L9 | [PAM Theory](module04/L09-pam-theory/index.md) | 4.2, 4.3 |
 | L10 | [ASCII over PAM](module04/L10-ascii-pam/index.md) | 4.4 |
-| Assignment 10 | [PAM Link](module04/L10-lab-pam-link/index.md) | 4.4 |
+| Assignment 10 | [PAM, End to End](module04/L10-lab-pam-link/index.md) | 4.4 |
 
 ### Module 5 — Custom Blocks & Midterm
 

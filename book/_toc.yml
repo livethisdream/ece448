@@ -59,7 +59,7 @@ parts:
       - file: module04/L10-ascii-pam/index
         title: "L10 — ASCII over PAM"
       - file: module04/L10-lab-pam-link/index
-        title: "Assignment 10 — PAM Link"
+        title: "Assignment 10 — PAM, End to End"
 
   - caption: Module 5 — Custom Blocks & Midterm
     chapters:

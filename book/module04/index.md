@@ -62,8 +62,8 @@ FSK and PAM from the flowgraph up: pulse shaping, matched filtering, and timing 
   </a>
   <a class="mt-card mt-lesson" href="L10-lab-pam-link/index.html">
     <span class="mt-kind">Assignment 10</span>
-    <h2>PAM Link</h2>
-    <p>Send ASCII text over a PAM link, end to end. Objective 4.4.</p>
+    <h2>PAM, End to End</h2>
+    <p>Send your own line over a PAM link, then find out what its text depends on. Objective 4.4.</p>
   </a>
 </div>
 ::::

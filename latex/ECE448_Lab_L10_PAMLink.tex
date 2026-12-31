@@ -47,175 +47,119 @@
 \input{exam_config}
 \input{ece448_fonts}   % Barlow body text (needs lualatex)
 \input{ece448_genai}   % \genailab, the generative AI level
-\input{ece448_labpacket} % \predv, \kv, \boxw, anscol, \shotbox, \keysol
-\printselectedfalse
+\printselectedfalse      % full worked solutions in the key, not answers-only
 \CorrectChoiceEmphasis{\color{red}}
 \SolutionEmphasis{\color{red}}
 \renewcommand\questionlabel{\textbf{\thequestion.}}
 \renewcommand{\thepartno}{\alph{partno}}
 \renewcommand{\partlabel}{(\thepartno)}
 
-% Answers are not in this public file. Every expected value is \keysol{<id>},
-% defined in the private ECE448-faculty repo at
-% lab-keys/src/ECE448_Lab_L10_PAMLink_solutions.tex; build_lab.sh puts
-% that folder on TEXINPUTS (KEYDIR) for the KEY. A KEY build without it stops.
-\loadkeysols{ECE448_Lab_L10_PAMLink}
+% Fillable table cell: blank in the student copy, the expected value in red on
+% the KEY. Fixed-width centered columns keep the blank cells writable.
+\newcolumntype{K}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\kv}[1]{\ifkey{\color{red}#1}\fi\rule[-0.10in]{0pt}{0.34in}}
+
+% Answers are not in this public file. Every solution, \kv value, and \ansbox
+% value is \keysol{<id>}, defined in the private ECE448-faculty repo at
+% lab-keys/src/ECE448_Lab_L10_PAMLink_solutions.tex; build_lab.sh puts that
+% folder on TEXINPUTS (KEYDIR) for the KEY. A KEY build without it stops.
+\long\def\defkeysol#1#2{\expandafter\long\expandafter\def\csname keysol@#1\endcsname{#2}}
+\def\keysol#1{\ifcsname keysol@#1\endcsname\csname keysol@#1\endcsname\fi}
+\ifkey
+	\IfFileExists{ECE448_Lab_L10_PAMLink_solutions.tex}%
+		{\input{ECE448_Lab_L10_PAMLink_solutions}}%
+		{\errmessage{KEY build needs ECE448_Lab_L10_PAMLink_solutions.tex from ECE448-faculty/lab-keys/src (set KEYDIR)}}
+\fi
 
 % print the answers if this is the key
 \ifkey
-	\printanswers
+	\printanswers % if this IS the key
 \else
-	\noprintanswers
+	\noprintanswers  %if this is NOT the key
 \fi
 
+% print the header and footer
+% need to print key on top if this is the key
 \ifkey
 	\firstpageheader{}{\color{red}{ KEY}}{}
 	\runningheader{\thisclass\hspace{1pt} -- \thisterm }{Assignment 10\hspace{1pt}\color{red}{ KEY}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\firstpagefooter{}{}{}
+	\runningfooter{}{}{}
 \else
 	\firstpageheader{}{}{}
 	\runningheader{\thisclass \hspace{1pt} -- \thisterm }{Assignment 10\hspace{1pt}}{\thepage\hspace{1pt} of\hspace{1pt} \numpages}
+	\firstpagefooter{}{}{}
+	\runningfooter{}{}{}
 \fi
-\firstpagefooter{}{}{}
-\runningfooter{}{}{}
+
 \runningheadrule
 
 
 \begin{document}
-\pagestyle{headandfoot}
-\begin{Form}
+\pagestyle{headandfoot}   % exam class
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% title block
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{center}
+USAF ACADEMY \\
 DEPARTMENT OF ELECTRICAL AND COMPUTER ENGINEERING \\
-ASSIGNMENT 10 - PAM Link \\
-\textbf{Packet} \\
+ASSIGNMENT 10 - PAM, END TO END \\
+\textbf{Brief} \\
 \thisterm \\[4mm]
 \end{center}
-
-\vspace{-4pt}
-\textbf{Name:} \rule[-2pt]{2.6in}{0.4pt} \hfill
-\textbf{Section:} \rule[-2pt]{0.9in}{0.4pt} \hfill
-\textbf{Date:} \rule[-2pt]{1.1in}{0.4pt}
-
-\vspace{4pt}
 
 \fullwidth{\textbf{Learning Objective 4.4: } I can implement a PAM link that transmits and
 receives ASCII text end-to-end.}
 
-\textbf{Instructions:} Submit this packet as one complete submission by the date indicated on
-Gradescope. This is an individual assignment, but you may collaborate, with appropriate
-documentation. Bring your PlutoSDR and its two antennas, and a short SMA cable. Every step transmits from your PlutoSDR at 915 MHz: through the cable from its TX port to its RX port, or over the air at low power when I say so.
-Connect the cable, or the antennas, before you run the flowgraph.
+\textbf{Your job.} Build the PAM link from class for yourself, starting from the transmitter in
+\texttt{L10-pam-tx.grc}, and send a line of your own from one end to the other.
+\texttt{L10-pam-link.grc} is there to compare with. Then change the link to find out what its text depends
+on. For each investigation, write down what you expect first, change one thing at a time, and show the eye
+and the text before and after. You don't need tables of readings.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \textbf{Delay.} Delay the signal by part of a symbol, then by whole symbols. The text still arrives.
+Find out which block fixes each kind.
+\item \textbf{Levels.} Send the same line as 4-PAM at the same average power. Raise the noise on both links.
+Which loses the text first, and what did 4-PAM buy you?
+\item \textbf{Pulse.} Send with a rectangle, a triangle one symbol long, a triangle two symbols long, and a
+root-raised cosine, each with its matched filter. One of them breaks the link. Which, and why?
+\end{itemize}
 
-\genailab
+\textbf{Checkpoints.} (1) Your line loops back in software with the noise at 0.3. (2) Your line arrives over
+4-PAM. (3) Your line arrives through your PlutoSDR, by cable, with a pulse other than the root-raised cosine.
 
-\textbf{Part 1: Predict} the two shaded cells in Table B, and write your own line of text in
-Table A, before class, attaching your reasoning.
+\textbf{What you turn in.} A report, as long as it needs to be, before Lesson 11. Write it for an engineer
+who knows GNU Radio but has never built a PAM link.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item \textbf{The link.} Follow one character through your 4-PAM link, from ASCII to levels and back.
+\item \textbf{Three investigations.} For each, what you expected, what you saw, and why.
+\item \textbf{The radio.} Your line arriving through the PlutoSDR, and the pulse you used.
+\item \textbf{What didn't work.} At least one wrong turn, and how you found out.
+\item \textbf{Your pick.} You have a crowded band and a receiver at the edge of its range. Choose the number
+of levels and the pulse, and defend both. Then change one fact so that a different choice wins.
+\end{enumerate}
+Attach your \texttt{.grc} files, include a screenshot of each flowgraph, and end with a documentation
+statement.
 
-\textbf{Part 2: Measure} the indicated quantities in class, and paste Figures 1 to 4.
+\textbf{Grading.} 1 or 0. It earns the 1 when you reach all three checkpoints, all five parts are there, and
+your evidence supports what you say. You may revise it after my feedback.
 
-\textbf{Part 3: Analyze} the results according to the prompts in this section, after class.
+\textbf{By cable.} Transmit only while I am in the room, at 915 MHz, from your Pluto's TX port through a
+cable to its own RX port, with no antenna. Start at 60 dB of TX attenuation, and never go below 30 dB.
 
-\textbf{Grading:} I grade the packet against Objective 4.4 on the course's 1 / 0 scale, and you
-may revise it under course policy. I grade each Part 3 answer on its claim, the evidence from
-your own table and figures, the reasoning that connects them, and the uncertainty in your
-readings.
+\textbf{Stuck?} The Assignment 10 page has hints and the taps for each pulse. Try the problem first.
 
-\begin{procbox}
-\procstep{1--4}{\textbf{Send your line} with \texttt{L10-pam-pluto.grc} and compare the
-constellation before and after carrier recovery with your prediction.}
-\procstep{5--6}{\textbf{Which way up?} Restart the link four times and find the Polarity
-setting that delivers your line on each run.}
-\procstep{7--9}{\textbf{A second radio's oscillator}: switch on a TX oscillator error the
-flowgraph hides, find it on the spectrum, and retune the receiver.}
-\procstep{10--13}{\textbf{Too little, too much}: drop the signal toward the noise floor, then
-overload the receiver, and watch the samples, the constellations, and the line.}
-\end{procbox}
+\textbf{Generative AI:} Level 3. Build the flowgraphs and write the report yourself. You may then ask an AI
+tool for feedback, such as help finding a bug, and make your own fixes. Your report contains nothing AI
+wrote.
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\fullwidth{\large\textbf{Parts 1 and 2: Predict and Measure}}
-
-Work out Table A and the shaded cells of Table B before class and measure in class.
-Choose a single line of text of your own, such as your class year and name, and use it in
-Step 2. In Step 7 the TX oscillator switch moves the PlutoSDR Sink off 915 MHz by an error the
-flowgraph does not show, and the RX tuning slider moves the PlutoSDR Source to 915 MHz plus its
-setting. Predict the RX tuning in terms of what you will read on the spectrum.
-
-\textbf{Table A. Your line} (Part 1 only)
-
-\begin{center}
-\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{| p{5.6in} | l |}
-\hline
-Your line: \predl[a.line]{4.9in}{\keysol{p1.a.line}} & 2 \\\hline
-\end{tabular}
-\end{center}
-
-\noindent\begin{minipage}{\linewidth}
-\textbf{Table B. The polarity and the oscillator error} (\texttt{L10-pam-pluto.grc})
-
-\begin{center}
-\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{| p{1.9in} | K{2.1in} | K{\boxw} | l |}
-\hline
-Quantity & Predicted & Measured & Step \\\hline
-Runs that needed Polarity set to inverted (of 4) & \predv[b.inv]{\keysol{p1.b.inv}} & \kv[b.inv]{\keysol{b.inv}} & 6 \\\hline
-Center of the signal on the spectrum, TX oscillator offset (Hz) & \nopred & \kv[b.shift]{\keysol{b.shift}} & 8 \\\hline
-RX tuning that brings the line back (Hz) & \predv[b.tune]{\keysol{p1.b.tune}} & \kv[b.tune]{\keysol{b.tune}} & 9 \\\hline
-\end{tabular}
-\end{center}
-\end{minipage}
-
-\begin{solution}[0in]
-\keysol{work}
-\end{solution}
-
-\shotbox{2.4in}{\textbf{Figure 1.} Step 4: \texttt{L10-pam-pluto.grc} with your line arriving,
-both constellations, and the Lines label in view.}{\keysol{fig1}}
-
-\vspace{8pt}
-\noindent\shotpane{0.48\linewidth}{2.2in}{Figure 2: offset on, the line stopped}{\keysol{fig2}}\hfill
-\shotpane{0.48\linewidth}{2.2in}{Figure 3: RX tuning set, the line back}{\keysol{fig3}}\par
-\vspace{2pt}{\small\textbf{Figures 2 and 3.} Steps 7 and 9: the TX oscillator on offset and the line
-stopped, with the spectrum and both constellations in view; then your RX tuning set and the line
-arriving again.}\par
-
-\vspace{8pt}
-\noindent\shotpane{0.48\linewidth}{2.0in}{Too little}{\keysol{fig4.little}}\hfill
-\shotpane{0.48\linewidth}{2.0in}{Too much}{\keysol{fig4.much}}\par
-\vspace{2pt}{\small\textbf{Figure 4.} Steps 11 and 12: the signal near the noise floor, then the
-receiver overloaded, with the Received samples, both constellations, and the Lines label in view.}\par
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Part 3 starts on this page only if its heading and first prompt fit (no forced break).
-\par\vspace{0pt plus 3in}\penalty-300\vspace{0pt plus -3in}\vspace{8pt}
-\fullwidth{\large\textbf{Part 3: Analyze} \normalsize(individual, after class)}
-
-Answer each prompt from your own table and figures. Give a claim, the evidence, your reasoning,
-and the uncertainty in your readings.
-
-\begin{questions}
-
-\question From the two constellations in Figure 1 and your four runs in Table B, explain what
-the Costas Loop did to the signal and what decided the Polarity setting on each run. Propose a
-change to the transmitter or the receiver that would make the switch unnecessary, and the run
-that would test it.
-	\begin{solution}[2.0in]\keysol{an1}\end{solution}
-
-\question Compare Figures 2 and 3 with your entries in Table B. Explain why your line stopped
-with the TX oscillator on offset, using the spectrum and both constellations, and why your RX
-tuning brought it back. Say which part of the receiver you think failed first, and what in
-Figure 2 supports that.
-	\begin{solution}[2.0in]\keysol{an2}\end{solution}
-
+\ifkey
 \newpage
-\question Compare the two panes of Figure 4 with Figure 1. Describe what too little signal and
-too much signal each did to the Received samples, the constellations, and the line, and explain
-why the line did or did not survive each.
-	\begin{solution}[3.0in]\keysol{an3}\end{solution}
+{\color{red}\keysol{grader}}
+\fi
 
-\end{questions}
-
-\docstatement
-
-\end{Form}
 \end{document}
