@@ -3,7 +3,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-31T07:12:20.517725</dc:date>
+    <dc:date>2026-12-31T15:17:08.581016</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -38,7 +38,7 @@ Q 11.8 29.6 11.8 38.7
 L 11.8 101.4 
 Q 11.8 110.5 18.7 110.5 
 z
-" clip-path="url(#p762d54456e)" style="fill: #e4eef7; stroke: #004a85; stroke-width: 2.4; stroke-linejoin: miter"/>
+" clip-path="url(#pc2db519155)" style="fill: #e4eef7; stroke: #004a85; stroke-width: 2.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 223.3 110.5 
@@ -51,7 +51,7 @@ Q 216.4 29.6 216.4 38.7
 L 216.4 101.4 
 Q 216.4 110.5 223.3 110.5 
 z
-" clip-path="url(#p762d54456e)" style="fill: #e4eef7; stroke: #8e3a80; stroke-width: 2.4; stroke-linejoin: miter"/>
+" clip-path="url(#pc2db519155)" style="fill: #e4eef7; stroke: #8e3a80; stroke-width: 2.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 450.6 110.5 
@@ -64,7 +64,7 @@ Q 443.8 29.6 443.8 38.7
 L 443.8 101.4 
 Q 443.8 110.5 450.6 110.5 
 z
-" clip-path="url(#p762d54456e)" style="fill: #e4eef7; stroke: #004a85; stroke-width: 2.4; stroke-linejoin: miter"/>
+" clip-path="url(#pc2db519155)" style="fill: #e4eef7; stroke: #004a85; stroke-width: 2.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 18.7 252.1 
@@ -77,7 +77,7 @@ Q 11.8 171.2 11.8 180.3
 L 11.8 243.0 
 Q 11.8 252.1 18.7 252.1 
 z
-" clip-path="url(#p762d54456e)" style="fill: #e4eef7; stroke: #8e3a80; stroke-width: 2.4; stroke-linejoin: miter"/>
+" clip-path="url(#pc2db519155)" style="fill: #e4eef7; stroke: #8e3a80; stroke-width: 2.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 223.3 252.1 
@@ -90,7 +90,7 @@ Q 216.4 171.2 216.4 180.3
 L 216.4 243.0 
 Q 216.4 252.1 223.3 252.1 
 z
-" clip-path="url(#p762d54456e)" style="fill: #e4eef7; stroke: #8e3a80; stroke-width: 2.4; stroke-linejoin: miter"/>
+" clip-path="url(#pc2db519155)" style="fill: #e4eef7; stroke: #8e3a80; stroke-width: 2.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 450.6 252.1 
@@ -103,7 +103,7 @@ Q 443.8 171.2 443.8 180.3
 L 443.8 243.0 
 Q 443.8 252.1 450.6 252.1 
 z
-" clip-path="url(#p762d54456e)" style="fill: #e4eef7; stroke: #004a85; stroke-width: 2.4; stroke-linejoin: miter"/>
+" clip-path="url(#pc2db519155)" style="fill: #e4eef7; stroke: #004a85; stroke-width: 2.4; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <text style="font-size: 20px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(33.790833 65.026145)">the class</text>
@@ -111,7 +111,7 @@ z
    </g>
    <g id="text_2">
     <text style="font-size: 20px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(264.106285 61.090207)">your</text>
-    <text style="font-size: 20px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(247.94066 88.088645)">jammer</text>
+    <text style="font-size: 20px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(239.464097 90.026145)">interferer</text>
    </g>
    <g id="text_3">
     <text style="font-size: 20px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(488.57434 65.026145)">its text</text>
@@ -146,7 +146,7 @@ z
    </g>
    <g id="text_6">
     <text style="font-size: 20px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(264.106285 202.705365)">your</text>
-    <text style="font-size: 20px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(247.94066 229.703803)">jammer</text>
+    <text style="font-size: 20px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(239.464097 231.641303)">interferer</text>
    </g>
    <g id="text_7">
     <text style="font-size: 20px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(488.57434 206.641303)">its text</text>
@@ -178,7 +178,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p762d54456e">
+  <clipPath id="pc2db519155">
    <rect x="4.32" y="4.32" width="613.8" height="288.288"/>
   </clipPath>
  </defs>

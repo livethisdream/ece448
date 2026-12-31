@@ -434,18 +434,18 @@ A hopper sends each packet on a new channel in a keyed order. A receiver with th
 ::::{frame} Preparing for Assignment 16
 :class: read-only doc-links
 
-In Assignment 16 you change sides. In class a jammer stuck on one channel lost to the hopping; now you build a jammer that finds each hop and jumps on it, until the link stops, and then you change the link so its text gets through anyway. Read the brief before you leave class, so that you can ask me about it. The frames you will use most are Jam One Channel, Jammer Sweep, and Wait for Hop 0.
+In Assignment 16 you change sides. In class a jammer stuck on one channel lost to the hopping. Now you build an interferer that finds each hop and jumps on it until the link stops, and then you change the link so that its text gets through anyway. The interferer is simulated, and nothing goes over the air. Read the brief before you leave class, so that you can ask me about it. The frames you will use most are Jam One Channel, Jammer Sweep, and Wait for Hop 0.
 
 - <a class="doc-link" href="../../labs/ECE448_Lab_L16_FHSS_blank.pdf" target="_blank" rel="noopener">Assignment 16 brief (PDF)</a>
 ::::
 
 ::::{frame} What's Next
 :::{present}
-- In Assignment 16 you jam this link, then change it to beat your own jammer.
+- In Assignment 16 you build an interferer that stops this link, then get the link past it.
 - Lesson 17 takes an unknown signal from spectrum to bits.
 :::
 
-In class a jammer on one channel lost to the hopping. In Assignment 16 you build a jammer that follows the hops, strong enough to stop the link, and then you find the change that gets the text through it again.
+In class a jammer on one channel lost to the hopping. In Assignment 16 you build a simulated interferer that follows the hops and stops the link, and then you find the change that gets the text through again.
 
 Lesson 17 turns to RF reverse engineering: capturing an unknown signal and working out its modulation, its symbol rate, and its bits. A hopper is one of the harder signals to reverse engineer, because a receiver parked on one channel sees only one hop in $N$.
 ::::

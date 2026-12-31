@@ -114,35 +114,34 @@ ASSIGNMENT 16 - HUNT THE HOPPER \\
 hop-sequence synchronization.}
 
 \textbf{Your job.} In class the hopping link won: a jammer parked on one channel took only 1 hop in 8.
-Change sides. First build a jammer that listens to the link, finds the channel it is on right now, and
-puts a tone there before the packet gets through---a follower. Then change the transmitter and receiver,
-keeping the hopping, so the text gets past your own follower again. The idea is a race, between how fast
-your jammer finds a hop and how long the link stays on it. The whole class flowgraph, Hop Sync included,
-is yours to use and to change.
+Take the other side. First build an interferer that listens to the link, finds the channel it is on right
+now, and puts a tone there before the packet gets through. It is called a follower, and it stops the link.
+Then change the link, but keep it hopping, so that its text gets past your own follower. The whole class
+flowgraph, Hop Sync included, is yours to use and to change.
 
-\textbf{The rules of the fight.} Your jammer's tone is no stronger than the link's own signal, so you
-cannot drown the whole band. It switches on only after the Receiver label reads ``locked''. And because
-you have one PlutoSDR, your jammer reads the link's transmit stream inside the flowgraph and leaves the
-same antenna port, which gives it perfect ears; say so in your report, and say what a real jammer across
+\textbf{The rules.} The interferer is simulated, for educational purposes only: a few blocks in your
+flowgraph, not a second radio. Its tone is no stronger than everything the link sends, so you can't win by
+drowning the whole band. It switches on only after the Receiver label reads ``locked''. It reads the link's
+signal inside the flowgraph, so it hears every hop perfectly. Say in your report what an interferer across
 the room would lose.
 
 \textbf{Where it runs.} Build and test with no radio in \texttt{L16-fhss-link.grc}. For the proof, run
-\texttt{L16-fhss-pluto.grc} with your jammer and escape added, through a cable from the Pluto's TX port
+\texttt{L16-fhss-pluto.grc} with your interferer and escape added, through a cable from the Pluto's TX port
 to its own RX port.
 
 \textbf{What you turn in.} A short report, about two pages, before Lesson 17. Write it for an engineer who
 runs a hopping link and wants to know whether hopping is enough.
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item \textbf{The jammer.} Follow the signal through it: how it finds the hop the link is on, and how long
+\item \textbf{The interferer.} Follow the signal through it: how it finds the hop the link is on, and how long
 that takes. Give the hop time it has to beat.
-\item \textbf{The attack.} Show the Received and Packets labels with your jammer off and then on. The text
+\item \textbf{The interference.} Show the Received and Packets labels with your interferer off and then on. The text
 has to stop.
 \item \textbf{The escape.} Name the one change you made to the link, keep it modest, and explain why it
 gets the text past a follower that still hears every hop. Show the Received and Packets labels with the
-jammer on.
-\item \textbf{What didn't work.} At least one attack or escape that failed, and how you found out.
-\item \textbf{The rematch.} What would your jammer need to beat the escape? And for each step your escape
+interferer on.
+\item \textbf{What didn't work.} At least one interferer or escape that failed, and how you found out.
+\item \textbf{The rematch.} What would your interferer need to beat the escape? And for each step your escape
 took, what did the link give up to take it?
 \end{enumerate}
 Attach your \texttt{.grc} files, include a screenshot of each, and end with a documentation statement.
@@ -150,10 +149,10 @@ Attach your \texttt{.grc} files, include a screenshot of each, and end with a do
 \textbf{Grading.} 1 or 0. It earns the 1 when all five parts are there and your evidence supports what you
 say. You may revise it after my feedback.
 
-\textbf{On the air.} For the proof, cable the Pluto's TX port to its own RX port, no antenna, at 915 MHz.
-Start at 60 dB of TX attenuation, and never go below 30 dB. Never jam over the air, not even at low power:
-deliberately interfering with a radio link is a federal crime, and the cable keeps your jammer where it
-belongs. Transmit only while I am in the room.
+\textbf{By cable only.} For the proof, cable the Pluto's TX port to its own RX port, with no antenna, at
+915 MHz. Start at 60 dB of TX attenuation, and never go below 30 dB. Transmit only while I am in the room.
+Never run an interferer over the air, not even at low power. Interfering with a radio link on purpose is a
+federal crime.
 
 \textbf{Stuck?} The Assignment 16 page has hints. Try the problem first.
 

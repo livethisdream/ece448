@@ -196,7 +196,7 @@ LABS = [
     (6, "L13-dtmf", "L13-lab-dtmf", "Assignment 13 — Dial by Radio", "Build a transmitter that dials a number over the radio."),
     (6, "L14-hd-radio", "L14-lab-hd-radio", "Assignment 14 — HD Radio", "Find and demodulate an HD Radio signal."),
     (6, "L15-mpsk", "L15-lab-mpsk", "Assignment 15 — Read an Unknown Signal", "Work out what a PSK signal is, build the receiver, and read its message."),
-    (6, "L16-fhss", "L16-lab-fhss", "Assignment 16 — Hunt the Hopper", "Build a jammer that beats the hopping link, then change the link to beat your jammer."),
+    (6, "L16-fhss", "L16-lab-fhss", "Assignment 16 — Hunt the Hopper", "Build a simulated interferer that stops the hopping link, then change the link to get past it."),
     (6, "L17-rf-reverse-engineering", "L17-lab-rf-reverse-engineering", "Assignment 17 — RF Reverse Engineering", "Build an encoder for the classroom's fan remote and put it on the air."),
     (6, "L18-adsb", "L18-lab-adsb", "Assignment 18 — Track Aircraft", "Build an ADS-B receiver on the PlutoSDR and list the aircraft overhead."),
     (6, "L19-ais", "L19-lab-ais", "Assignment 19 — Find the Ships", "Build an AIS receiver for a new recording and list the ships in it."),

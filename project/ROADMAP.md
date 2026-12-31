@@ -260,7 +260,7 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     | L13 Dial by Radio | Transmitter | dial a number once per press over narrowband FM, and read it back on the class receiver |
     | L14 HD Radio | Receiver | demodulate one digital subcarrier of KUT, then find a live station's sidebands |
     | L15 Read an Unknown Signal | Receiver | work out a PSK recording's modulation, symbol rate, and carrier, and read its message |
-    | L16 Hunt the Hopper | Both | build a follower jammer that beats the hopping link, then change the link to beat the jammer |
+    | L16 Hunt the Hopper | Both | build a follower interferer that stops the hopping link, then change the link to get past it; simulated in software and proved over a cable loopback, never over the air (Neil, 2026-12-31: "The Interferer is simulated for educational purposes only") |
     | L17 Reverse engineering | Transmitter | the class decodes a real capture of the classroom's Hunter remote together; the lab builds its encoder and transmits it to a second Pluto (Neil, 2026-12-30: "The idea is not to decode, but to encode and transmit. We'll do the decode in class"); bonus, turn the light on, sent on the fan's own frequency at very low power, in the classroom and nowhere else: the one exception to the 915 MHz rule (Neil, 2026-12-29) |
     | L18 Track Aircraft | Receiver | build the ADS-B receiver and list the aircraft overhead |
     | L19 Find the Ships | Receiver | work out a new AIS recording's settings and list its ships |

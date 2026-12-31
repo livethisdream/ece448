@@ -6,9 +6,9 @@ options:
     cmake_opt: ''
     comment: ''
     copyright: ''
-    description: 'L16: the hopping FSK link through one PlutoSDR, TX port to RX
-      port through a cable, at 915 MHz. A jammer tone added in software
-      leaves the same TX port. Transmit only into the cable. Needs a PlutoSDR.'
+    description: 'L16: the hopping FSK link through one PlutoSDR, TX port to RX port
+      through a cable, at 915 MHz. A jammer tone added in software leaves the same
+      TX port. Transmit only into the cable. Needs a PlutoSDR.'
     gen_cmake: 'On'
     gen_linking: dynamic
     generate_options: qt_gui
@@ -775,7 +775,8 @@ blocks:
       \ hop: until it is locked, the block parks on the sync\nchannel, chan_f[seq[0]],\
       \ the channel of hop 0. The sequence uses each channel\nonce per cycle, so the\
       \ transmitter shows up there only on hop 0. When the\npower in the sync channel\
-      \ jumps, hop 0 has started: the block takes that\nmoment as its hop boundary\
+      \ jumps, and is a real share of the band's power,\nnot the click of a hop somewhere\
+      \ else, hop 0 has started: the block takes that\nmoment as its hop boundary\
       \ and hops from then on, one hop every `dwell`\nsamples. Each received packet\
       \ arrives on the 'pkt' message port; if a full\ncycle and one more hop pass\
       \ with no packet, the block parks again.\n\noffset (hops) and timing_ms move\
@@ -806,20 +807,21 @@ blocks:
       \ {self.seq[0]}'\n        h = self.hop_count(self.n_now) + int(self.offset)\n\
       \        return f'locked: hop {h % len(self.seq)}, channel {self.seq[h % len(self.seq)]}'\n\
       \n    def detect(self, x, n0):\n        \"\"\"Return the sample where hop 0\
-      \ began, or None.\"\"\"\n        n = np.arange(len(x))\n        w = 2 * np.pi\
-      \ * self.chan_f[self.seq[0]] / self.samp_rate\n        y = x * np.exp(-1j *\
-      \ (self.ph_sync + w * n)).astype(np.complex64)\n        self.ph_sync = (self.ph_sync\
-      \ + w * len(x)) % (2 * np.pi)\n        z = np.convolve(np.concatenate([self.hist,\
-      \ y]), self.taps, mode='valid')\n        self.hist = np.concatenate([self.hist,\
-      \ y])[-(len(self.taps) - 1):]\n        p = np.concatenate([self.part, np.abs(z)\
-      \ ** 2])\n        k = len(p) // self.tick\n        first = n0 + len(x) - len(p)\
-      \        # sample index of p[0]\n        self.part = p[k * self.tick:]\n   \
-      \     found = None\n        for i in range(k):\n            self.ticks.append(p[i\
-      \ * self.tick:(i + 1) * self.tick].mean())\n            t = self.ticks\n   \
-      \         if len(t) < 48 or found is not None:\n                continue\n \
-      \           now = np.mean(t[-4:])                # last 2 ms\n            ref\
-      \ = np.mean(t[-44:-8])             # 18 ms, ending 4 ms ago\n            if\
-      \ now > 4 * ref + 1e-9:\n                j = len(t) - 8 + int(np.argmax(np.array(t[-8:])\
+      \ began, or None.\"\"\"\n        n = np.arange(len(x))\n        total = np.mean(np.abs(x)\
+      \ ** 2)      # power in the whole band\n        w = 2 * np.pi * self.chan_f[self.seq[0]]\
+      \ / self.samp_rate\n        y = x * np.exp(-1j * (self.ph_sync + w * n)).astype(np.complex64)\n\
+      \        self.ph_sync = (self.ph_sync + w * len(x)) % (2 * np.pi)\n        z\
+      \ = np.convolve(np.concatenate([self.hist, y]), self.taps, mode='valid')\n \
+      \       self.hist = np.concatenate([self.hist, y])[-(len(self.taps) - 1):]\n\
+      \        p = np.concatenate([self.part, np.abs(z) ** 2])\n        k = len(p)\
+      \ // self.tick\n        first = n0 + len(x) - len(p)        # sample index of\
+      \ p[0]\n        self.part = p[k * self.tick:]\n        found = None\n      \
+      \  for i in range(k):\n            self.ticks.append(p[i * self.tick:(i + 1)\
+      \ * self.tick].mean())\n            t = self.ticks\n            if len(t) <\
+      \ 48 or found is not None:\n                continue\n            now = np.mean(t[-4:])\
+      \                # last 2 ms\n            ref = np.mean(t[-44:-8])         \
+      \    # 18 ms, ending 4 ms ago\n            if now > 4 * ref + 1e-9 and now >\
+      \ 0.003 * total:\n                j = len(t) - 8 + int(np.argmax(np.array(t[-8:])\
       \ > now / 2))\n                back = len(t) - 1 - j            # ticks before\
       \ this one\n                found = first + (i - back) * self.tick - (len(self.taps)\
       \ - 1) // 2\n        del self.ticks[:-64]\n        return found\n\n    def work(self,\
