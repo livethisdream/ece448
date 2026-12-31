@@ -11,15 +11,15 @@
   L16-acquire   : sync on a known hop: the transmitter's channel hop by hop,
                   and the receiver parked on the sync channel until hop 0
                   arrives there, then hopping with it.
-  L16-jam-miss, L16-jam-hit, L16-jam-cycle : the spectrum after Hop Sync on a
-                  hop away from the jammer's channel and on a hop to it, and
-                  one cycle of 8 hops with the jammed one marked. Drawn, not
+  L16-interferer-miss, L16-interferer-hit, L16-interferer-cycle : the spectrum after Hop Sync on a
+                  hop away from the interferer's channel and on a hop to it, and
+                  one cycle of 8 hops with the blocked one marked. Drawn, not
                   measured.
   L16-lab-job   : Assignment 16: the class link, the interferer the cadet builds
                   that stops its text, and the escape that gets the text through.
 
 Color, the same in every lesson figure and in fhss-explorer.html: navy is the
-transmitter's signal, teal is the receiver, and purple is the jammer. In
+transmitter's signal, teal is the receiver, and purple is the interferer. In
 L16-lab-job, purple is what the cadet builds: the interferer and the escape.
 
 The GNU Radio screenshots (L16-grc-*.png, L16-tx-hops.png, L16-link-*.png)
@@ -155,7 +155,7 @@ def acquire():
     write("L16-acquire", fig)
 
 
-def jammed():
+def interferer():
     f = np.linspace(-32, 32, 1200)
     sig = 0.42 * np.exp(-(f / 1.7) ** 4)
     for name, fj, note in (("miss", 20, "hop to channel 2"), ("hit", 0, "hop to channel 4")):
@@ -164,12 +164,12 @@ def jammed():
         ax.plot([-32, 32], [0, 0], color=GRAY, lw=1.4)
         ax.fill_between(f, 0, sig, color=NAVY, lw=0)
         ax.plot([fj, fj], [0, 0.93], color=PURPLE, lw=5, solid_capstyle="butt")
-        ax.text(fj + (0 if fj else 5), 1.0 if fj else 0.8, "jammer", ha="center" if fj else "left", va="bottom", color=PURPLE, fontsize=15)
+        ax.text(fj + (0 if fj else 5), 1.0 if fj else 0.8, "interferer", ha="center" if fj else "left", va="bottom", color=PURPLE, fontsize=15)
         ax.text(-5, 0.34, "signal", ha="right", va="center", color=NAVY, fontsize=15)
         ax.text(0, 1.06, "filter", ha="center", va="bottom", color=BLUE, fontsize=15)
         ax.text(0, -0.05, "0 Hz", ha="center", va="top", color=GRAY, fontsize=14)
         ax.set_xlim(-32, 32); ax.set_ylim(-0.24, 1.3)
-        write(f"L16-jam-{name}", fig)
+        write(f"L16-interferer-{name}", fig)
     fig, ax = plt.subplots(figsize=(4.4, 2.7))
     ax.axis("off")
     ax.add_patch(Rectangle((0, 3.6), 8, 0.8, fc=PURPLE, ec="none", alpha=0.3))
@@ -180,7 +180,7 @@ def jammed():
     ax.text(-0.2, 3.5, "channel", rotation=90, ha="right", va="center", color=GRAY, fontsize=14)
     ax.text(4, -0.9, "one cycle of 8 hops", ha="center", va="top", color=GRAY, fontsize=14)
     ax.set_xlim(-0.7, 8.1); ax.set_ylim(-2.1, 7.8)
-    write("L16-jam-cycle", fig)
+    write("L16-interferer-cycle", fig)
 
 
 def lab_job():
@@ -209,5 +209,5 @@ if __name__ == "__main__":
     who()
     hop_frame()
     acquire()
-    jammed()
+    interferer()
     lab_job()

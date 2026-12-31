@@ -27,13 +27,13 @@ Module 6: Waveform Applications & RF Reverse Engineering · Lesson 16
 
 ::::{frame} A Link That Hops
 :::{present}
-<img src="../../viz/img/L16-link-jam.png"
-     alt="The L16 link flowgraph running with the Jammer amplitude slider at 3: the Received band waterfall shows short dashes stepping among eight channels from minus 35 to plus 35 kHz and a solid vertical jammer line at plus 5 kHz; the labels read Packets 86 correct of 99 sent in 24 s (87%) and Received USAFA ECE 448"
+<img src="../../viz/img/L16-link-interferer.png"
+     alt="The L16 link flowgraph running with the Interferer amplitude slider at 3: the Received band waterfall shows short dashes stepping among eight channels from minus 35 to plus 35 kHz and a solid vertical interferer line at plus 5 kHz; the labels read Packets 86 correct of 99 sent in 24 s (87%) and Received USAFA ECE 448"
      style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;">
 :::
 :::{step} The transmitter sends one packet, then moves to another channel. Each dash is one **hop**.
 :::
-:::{step} The solid line at +5&nbsp;kHz is a **jammer**, a strong tone parked on one channel.
+:::{step} The solid line at +5&nbsp;kHz is an **interferer**, a strong tone parked on one channel.
 :::
 :::{step} Only the hops on that channel are lost, 1 in 8. The rest of the packets arrive.
 :::
@@ -41,11 +41,11 @@ Module 6: Waveform Applications & RF Reverse Engineering · Lesson 16
 This is **frequency-hopping spread spectrum**, FHSS. The receiver follows because it knows the order of the channels.
 :::
 
-Open `L16-fhss-link.grc`, run it, and set the Jammer amplitude slider to 3. The figure is part of that window. The transmitter is Lesson 8's FSK modem sending Lesson 8's packets, one packet per hop, on a new channel every 240 ms. On the Received band waterfall, the signal is a trail of short dashes stepping around eight channels, and the jammer is the solid line at +5 kHz.
+Open `L16-fhss-link.grc`, run it, and set the Interferer amplitude slider to 3. The figure is part of that window. The transmitter is Lesson 8's FSK modem sending Lesson 8's packets, one packet per hop, on a new channel every 240 ms. On the Received band waterfall, the signal is a trail of short dashes stepping around eight channels, and the interferer is the solid line at +5 kHz.
 
-The window's other waterfall, After Hop Sync, shows the output of the receiver's **Hop Sync** block. There the signal stands still at 0 Hz, and the jammer is the one that hops. Watch the Packets label: about 88% of the packets arrive, because only the hops on the jammer's channel, 1 in 8, are lost.
+The window's other waterfall, After Hop Sync, shows the output of the receiver's **Hop Sync** block. There the signal stands still at 0 Hz, and the interferer is the one that hops. Watch the Packets label: about 88% of the packets arrive, because only the hops on the interferer's channel, 1 in 8, are lost.
 
-We build the hopping transmitter first, then a receiver that finds the hops and follows them, and then we jam the link.
+We build the hopping transmitter first, then a receiver that finds the hops and follows them, and then we put interference on the link.
 ::::
 
 ::::{frame} Who Uses Frequency Hopping
@@ -70,7 +70,7 @@ We build the hopping transmitter first, then a receiver that finds the hops and 
 Interference on one channel takes only the hops that land there. A listener without the sequence hears short bursts scattered across the band.
 :::
 
-The three pictures show the same 20 ms, with the hop times to scale and the channels drawn in a made-up order. Interference on one channel, from a microwave oven, a Wi-Fi network, or a jammer, takes from a hopping link only the hops that land there, and a listener without the sequence hears only short bursts scattered across the band.
+The three pictures show the same 20 ms, with the hop times to scale and the channels drawn in a made-up order. Interference on one channel, from a microwave oven, a Wi-Fi network, or a transmitter put there on purpose, takes from a hopping link only the hops that land there, and a listener without the sequence hears only short bursts scattered across the band.
 
 Bluetooth Classic hops among 79 channels 1 MHz apart at 2.4 GHz, in 625 µs slots, and its **adaptive frequency hopping** (AFH) drops channels that stay busy. SINCGARS, the Army's VHF-FM radio, hops among up to 2320 channels 25 kHz apart and takes its sequence from a security key and the time of day. Unlicensed hoppers at 915 MHz follow FCC Part 15.247: a pseudo-random sequence that uses every channel equally, at least 50 channels for a narrowband signal, and an average of no more than 0.4 s on any one channel within a 20 s period.
 ::::
@@ -185,7 +185,7 @@ Our link hops slowly so that the waterfall can show each hop; the blocks and the
 :class: viz-frame
 
 :::{depth}
-Each column is one hop. The filled cell is the transmitter's channel and the teal box the receiver's; a navy cell is a delivered hop and a gray one is lost. The purple band is the jammer. Start with 8 channels and 1 jammed channel: 1 hop in 8 is lost. Widen the jammer or reduce the channels and watch the delivered fraction fall with the share of hops that land on jammed channels. Set the receiver offset to +1: the box is always one step ahead, and nothing arrives. Then press the acquire button: the receiver waits on the sync channel, in teal on the axis, and locks when the transmitter arrives there. Move the jammer onto the sync channel, and the receiver never locks.
+Each column is one hop. The filled cell is the transmitter's channel and the teal box the receiver's; a navy cell is a delivered hop and a gray one is lost. The purple band is the interferer. Start with 8 channels and 1 blocked channel: 1 hop in 8 is lost. Widen the interferer or reduce the channels and watch the delivered fraction fall with the share of hops that land on blocked channels. Set the receiver offset to +1: the box is always one step ahead, and nothing arrives. Then press the acquire button: the receiver waits on the sync channel, in teal on the axis, and locks when the transmitter arrives there. Move the interferer onto the sync channel, and the receiver never locks.
 :::
 
 :::{present}
@@ -193,7 +193,7 @@ Each column is one hop. The filled cell is the transmitter's channel and the tea
         width="100%" height="485"
         style="border: 1px solid #cddce9; border-radius: 6px;"
         loading="lazy"
-        title="FHSS explorer: a hop sequence on a grid of channel against hop, the receiver's channel on each hop, and a jammer, with the delivered fraction as the channels, the jammer, the receiver's offset, and the key change">
+        title="FHSS explorer: a hop sequence on a grid of channel against hop, the receiver's channel on each hop, and an interferer, with the delivered fraction as the channels, the interferer, the receiver's offset, and the key change">
 </iframe>
 :::
 ::::
@@ -215,7 +215,7 @@ Each column is one hop. The filled cell is the transmitter's channel and the tea
 :::{step} The **Text Sink** tells Hop Sync each time a packet arrives. That is the dashed line.
 :::
 
-Open `L16-fhss-link.grc`. The top half is the transmitter you just ran, then a channel: a **Delay** for a path delay the receiver does not know, a **Noise Source**, and the jammer, a **Signal Source** at the center of one channel.
+Open `L16-fhss-link.grc`. The top half is the transmitter you just ran, then a channel: a **Delay** for a path delay the receiver does not know, a **Noise Source**, and the interferer, a **Signal Source** at the center of one channel.
 
 The receiver starts with Hop Sync, an Embedded Python Block. It multiplies the band by a tone at minus the current hop frequency, which **de-hops** it: every hop comes out at 0 Hz. The Low Pass Filter keeps ±2 kHz and decimates by 4, which removes the other seven channels, and from the Quadrature Demod on, the receiver is Lesson 8's. The Text Sink sends a message out its `pkt` port each time a packet arrives, and the dashed line back to Hop Sync carries it. The figure leaves out the blocks between the Quadrature Demod and the Text Sink, and it moves the rest closer together.
 
@@ -225,7 +225,7 @@ The receiver starts with Hop Sync, an Embedded Python Block. It multiplies the b
 ::::{frame} Undo Each Hop
 :::{present}
 <img src="../../viz/img/L16-link-clean.png"
-     alt="The L16 link with no jammer: the Received band waterfall shows the hopping dashes; the After Hop Sync waterfall below it shows one steady vertical trace at 0 Hz; the Packets label reads 82 correct of 82 sent in 20 s (100%)"
+     alt="The L16 link with no interferer: the Received band waterfall shows the hopping dashes; the After Hop Sync waterfall below it shows one steady vertical trace at 0 Hz; the Packets label reads 82 correct of 82 sent in 20 s (100%)"
      style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;">
 :::
 :::{step} On hop $k$, the transmitter multiplies the FSK signal $x(t)$ by a tone at $f^{}_k$.
@@ -241,7 +241,7 @@ $$x(t)\ e^{j2\pi f^{}_k t}\ e^{-j2\pi f^{}_k t}$$
 $$= x(t)$$
 :::
 :::{takeaway}
-The dashes line up into one steady trace, and with no jammer every packet arrives.
+The dashes line up into one steady trace, and with no interferer every packet arrives.
 :::
 
 Run it with the sliders at their defaults. The Receiver label reads "locked" within a fraction of a second, and the After Hop Sync waterfall shows one steady trace at 0 Hz: the transmitter multiplied by $e^{j2\pi f^{}_k t}$ on hop $k$, Hop Sync multiplies by $e^{-j2\pi f^{}_k t}$, and the two cancel. Every packet arrives.
@@ -268,7 +268,7 @@ Now drag the Noise amplitude slider up and watch the Packets label: at 1 every p
 
 That lock at startup is Hop Sync finding the hops. A receiver with the key still does not know which hop the transmitter is on or when it began, because the path delay is unknown, and on a radio so is the USB latency. We use **sync on a known hop**: Hop Sync parks on the sync channel, `seq[0]`, channel 7 for key 448. The sequence visits each channel once per cycle, so the transmitter appears there only on hop 0. When the power on channel 7 jumps to four times its recent average, hop 0 has begun; Hop Sync takes that instant as its hop boundary and hops from then on. It waits at most one cycle, 1.92 s.
 
-After that, Hop Sync hops on its own count of samples; the packets only stop it from parking again. That leaves two weak points. A jammer on the sync channel keeps a receiver from locking, as the Jammer Sweep frame describes. And the timing never follows clock drift: harmless on one Pluto, whose transmitter and receiver share a clock, but between two radios a few parts per million apart, the hop boundaries would slowly drift out of the guard time. A start-of-hop marker alone would give timing but not the hop number, and time of day, which SINCGARS uses, needs a shared clock.
+After that, Hop Sync hops on its own count of samples; the packets only stop it from parking again. That leaves two weak points. An interferer on the sync channel keeps a receiver from locking, as the Interferer Sweep frame describes. And the timing never follows clock drift: harmless on one Pluto, whose transmitter and receiver share a clock, but between two radios a few parts per million apart, the hop boundaries would slowly drift out of the guard time. A start-of-hop marker alone would give timing but not the hop number, and time of day, which SINCGARS uses, needs a shared clock.
 ::::
 
 ::::{frame} Lose Sync and Find It Again
@@ -330,48 +330,48 @@ The Receiver timing error slider shifts every hop boundary of the receiver by a 
 The window runs from −16 to +18 ms, about the 16 ms of guard at each end, a little further on the late side because the access-code search accepts up to 2 wrong bits. More guard bits widen the window but leave less of each hop for data.
 ::::
 
-::::{frame} Jam One Channel
+::::{frame} Interfere on One Channel
 :class: compare
 
-:::{step} On most hops, Hop Sync moves the <span class="q1">jammer</span> away from 0&nbsp;Hz, and the filter removes it.
-<img src="../../viz/img/L16-jam-miss.svg"
-     alt="The spectrum after Hop Sync on a hop to channel 2: the signal is inside the filter at 0 Hz, and the jammer, in purple, is far to the right, outside the filter"
+:::{step} On most hops, Hop Sync moves the <span class="q1">interferer</span> away from 0&nbsp;Hz, and the filter removes it.
+<img src="../../viz/img/L16-interferer-miss.svg"
+     alt="The spectrum after Hop Sync on a hop to channel 2: the signal is inside the filter at 0 Hz, and the interferer, in purple, is far to the right, outside the filter"
      style="max-width: 320px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} On the hop to channel 4, the <span class="q1">jammer</span> lands on the signal, and the packet is lost.
-<img src="../../viz/img/L16-jam-hit.svg"
-     alt="The spectrum after Hop Sync on a hop to channel 4: the jammer, in purple and taller than the signal, is at 0 Hz inside the filter"
+:::{step} On the hop to channel 4, the <span class="q1">interferer</span> lands on the signal, and the packet is lost.
+<img src="../../viz/img/L16-interferer-hit.svg"
+     alt="The spectrum after Hop Sync on a hop to channel 4: the interferer, in purple and taller than the signal, is at 0 Hz inside the filter"
      style="max-width: 320px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{step} That is 1 hop in 8. The other 7 packets arrive.
-<img src="../../viz/img/L16-jam-cycle.svg"
-     alt="One cycle of 8 hops, channel against hop: the hop on channel 4 sits on the jammer's purple band, and the other seven are clear of it"
+<img src="../../viz/img/L16-interferer-cycle.svg"
+     alt="One cycle of 8 hops, channel against hop: the hop on channel 4 sits on the interferer's purple band, and the other seven are clear of it"
      style="max-width: 320px; width: 100%; display: block; margin: 0 auto;">
 :::
 :::{takeaway}
-A stronger jammer takes no more packets, because it is still on only one channel. To take every hop, it must cover all eight.
+A stronger interferer takes no more packets, because it is still on only one channel. To take every hop, it must cover all eight.
 :::
 
-Set the Jammer amplitude to 3, three times the signal's amplitude, on channel 4. Watch the After Hop Sync waterfall: Hop Sync shifts the jammer along with the band, so it lands somewhere new every hop, usually outside the Low Pass Filter. On the hop to channel 2, for example, Hop Sync shifts the band up by 15 kHz, and the jammer moves from +5 to +20 kHz. Only on the hop to channel 4 does it land at 0 Hz and capture the Quadrature Demod. Watch the Packets label settle near 88%, 7 hops in 8.
+Set the Interferer amplitude to 3, three times the signal's amplitude, on channel 4. Watch the After Hop Sync waterfall: Hop Sync shifts the interferer along with the band, so it lands somewhere new every hop, usually outside the Low Pass Filter. On the hop to channel 2, for example, Hop Sync shifts the band up by 15 kHz, and the interferer moves from +5 to +20 kHz. Only on the hop to channel 4 does it land at 0 Hz and capture the Quadrature Demod. Watch the Packets label settle near 88%, 7 hops in 8.
 
-Now drag the amplitude up to 10. The Packets label hardly moves: once the jammer takes the hops on its own channel, more power takes no more. Then set the amplitude to 0.5, and every packet arrives again.
+Now drag the amplitude up to 10. The Packets label hardly moves: once the interferer takes the hops on its own channel, more power takes no more. Then set the amplitude to 0.5, and every packet arrives again.
 ::::
 
-::::{frame} Jammer Sweep
+::::{frame} Interferer Sweep
 :class: read-only
 
-We measured the link headless at noise amplitude 1, with two noise seeds at each setting: 320 hops when hopping over 8 channels, and 160 when the transmitter and receiver stay on one channel with the jammer on it.
+We measured the link headless at noise amplitude 1, with two noise seeds at each setting: 320 hops when hopping over 8 channels, and 160 when the transmitter and receiver stay on one channel with the interferer on it.
 
-| Jammer amplitude | One fixed channel | Hopping, 8 channels |
+| Interferer amplitude | One fixed channel | Hopping, 8 channels |
 | :-: | :-: | :-: |
 | 0.5 | 100% | 100% |
 | 1 | 0% | 88% |
 | 3 | 0% | 88% |
 | 10 | 0% | 88% |
 
-A jammer as strong as the signal stops a fixed-channel link completely, while the hopping link still delivers 7 packets in 8. To take every hop, the jammer has to cover all 8 channels with the same strength on each. Spreading one tone's power over 8 channels did nothing: eight weaker tones, of amplitude 0.354, whose powers add up to one tone of amplitude 1, blocked no packets. Eight tones of amplitude 1 took every hop.
+An interferer as strong as the signal stops a fixed-channel link completely, while the hopping link still delivers 7 packets in 8. To take every hop, the interferer has to cover all 8 channels with the same strength on each. Spreading one tone's power over 8 channels did nothing: eight weaker tones, of amplitude 0.354, whose powers add up to one tone of amplitude 1, blocked no packets. Eight tones of amplitude 1 took every hop.
 
-The sync channel is the weak point. With the jammer on channel 7 from the start, Hop Sync never saw the power jump and never locked. Turned on after the receiver locked, the same jammer took only its 1 hop in 8, but a receiver that later lost lock would park on the jammed channel and never lock again. A real system has to protect acquisition too; Assignment 16 pushes on exactly these weak points.
+The sync channel is the weak point. With the interferer on channel 7 from the start, Hop Sync never saw the power jump and never locked. Turned on after the receiver locked, the same interferer took only its 1 hop in 8, but a receiver that later lost lock would park on the blocked channel and never lock again. A real system has to protect acquisition too; Assignment 16 pushes on exactly these weak points.
 ::::
 
 ::::{frame} Hop with a PlutoSDR
@@ -391,7 +391,7 @@ The sync channel is the weak point. With the jammer on channel 7 from the start,
 :::{step} All eight channels fit inside the Pluto's sample rate, so the radio never retunes.
 :::
 
-`L16-fhss-pluto.grc` moves this link onto a PlutoSDR at 915 MHz, and I run it in class as a demonstration. The transmit half ends at a PlutoSDR Sink instead of the channel, with a jammer tone added in software before it, and the receive half starts at a PlutoSDR Source, with the same Hop Sync and FSK receiver. As in L10 and L12, a Rational Resampler raises the 128 kHz stream by 8, to 1.024 MS/s, on the way out and lowers it on the way in, and an **AGC** holds the received level steady. The radio adds a delay of its own between the TX and RX ports, which Hop Sync finds the same way it finds the simulated path delay.
+`L16-fhss-pluto.grc` moves this link onto a PlutoSDR at 915 MHz, and I run it in class as a demonstration. The transmit half ends at a PlutoSDR Sink instead of the channel, with an interferer tone added in software before it, and the receive half starts at a PlutoSDR Source, with the same Hop Sync and FSK receiver. As in L10 and L12, a Rational Resampler raises the 128 kHz stream by 8, to 1.024 MS/s, on the way out and lowers it on the way in, and an **AGC** holds the received level steady. The radio adds a delay of its own between the TX and RX ports, which Hop Sync finds the same way it finds the simulated path delay.
 
 All eight channels lie within ±40 kHz, inside the 1.024 MS/s the Pluto samples, so the hopping happens in software and the Pluto's own synthesizer never changes frequency. A hopper whose channels span more than its sample rate, such as SINCGARS over 58 MHz, retunes its synthesizer at every hop, and the time the synthesizer takes to settle limits its hop rate.
 
@@ -402,7 +402,7 @@ In class we transmit only into a cable, into a shielded enclosure, or at very lo
 :class: read-only doc-links
 
 - <a class="doc-link" href="../../grc/L16-fhss-tx.grc" download>L16-fhss-tx.grc</a>: the hopping FSK transmitter, with a slider for the hop key, a waterfall, and the hop frequency over time. No hardware needed.
-- <a class="doc-link" href="../../grc/L16-fhss-link.grc" download>L16-fhss-link.grc</a>: the whole link, with sliders for the noise, the jammer, the path delay, and the receiver's hop offset and timing error, waterfalls before and after Hop Sync, and the received text. No hardware needed.
+- <a class="doc-link" href="../../grc/L16-fhss-link.grc" download>L16-fhss-link.grc</a>: the whole link, with sliders for the noise, the interferer, the path delay, and the receiver's hop offset and timing error, waterfalls before and after Hop Sync, and the received text. No hardware needed.
 - <a class="doc-link" href="../../grc/L16-fhss-pluto.grc" download>L16-fhss-pluto.grc</a>: the class demonstration, the same link on one PlutoSDR, with a cable from its TX port to its RX port and no antenna. Needs a PlutoSDR.
 
 Open a `.grc` file from GRC's File menu, or run `gnuradio-companion L16-fhss-link.grc` from the radioconda prompt. Hop Sync and the Text Sink are Embedded Python Blocks, saved inside the `.grc` file; double-click one and choose Open in Editor to read its code. The number of channels, `nch`, the guard bytes, `guard`, and the receiver's key, `rx_key`, are variables you can edit on the canvas.
@@ -416,7 +416,7 @@ The GNU Radio wiki has no frequency-hopping tutorial, so this lesson follows the
 ::::{frame} Summary
 :class: read-only
 
-A hopper sends each packet on a new channel in a keyed order. A receiver with the key and hop timing de-hops it. A narrowband jammer takes only its own channel's hops, and a receiver one hop off gets nothing.
+A hopper sends each packet on a new channel in a keyed order. A receiver with the key and hop timing de-hops it. A narrowband interferer takes only its own channel's hops, and a receiver one hop off gets nothing.
 
 | Idea | What it is | Number to remember |
 | :-- | :-- | :-- |
@@ -428,13 +428,13 @@ A hopper sends each packet on a new channel in a keyed order. A receiver with th
 | Sync on a known hop | park on `seq[0]`, lock when the power jumps | at most one cycle, 1.92 s |
 | Sync error | off by one hop | 0 packets |
 | Timing error | absorbed by the guard bits | −16 to +18 ms |
-| Narrowband jammer | takes the hops on its channel | 1 hop in 8 lost |
+| Narrowband interferer | takes the hops on its channel | 1 hop in 8 lost |
 ::::
 
 ::::{frame} Preparing for Assignment 16
 :class: read-only doc-links
 
-In Assignment 16 you change sides. In class a jammer stuck on one channel lost to the hopping. Now you build an interferer that finds each hop and jumps on it until the link stops, and then you change the link so that its text gets through anyway. The interferer is simulated, and nothing goes over the air. Read the brief before you leave class, so that you can ask me about it. The frames you will use most are Jam One Channel, Jammer Sweep, and Wait for Hop 0.
+In Assignment 16 you change sides. In class an interferer stuck on one channel lost to the hopping. Now you build an interferer that finds each hop and jumps on it until the link stops, and then you change the link so that its text gets through anyway. The interferer is simulated, and nothing goes over the air. Read the brief before you leave class, so that you can ask me about it. The frames you will use most are Interfere on One Channel, Interferer Sweep, and Wait for Hop 0.
 
 - <a class="doc-link" href="../../labs/ECE448_Lab_L16_FHSS_blank.pdf" target="_blank" rel="noopener">Assignment 16 brief (PDF)</a>
 ::::
@@ -445,7 +445,7 @@ In Assignment 16 you change sides. In class a jammer stuck on one channel lost t
 - Lesson 17 takes an unknown signal from spectrum to bits.
 :::
 
-In class a jammer on one channel lost to the hopping. In Assignment 16 you build a simulated interferer that follows the hops and stops the link, and then you find the change that gets the text through again.
+In class an interferer on one channel lost to the hopping. In Assignment 16 you build a simulated interferer that follows the hops and stops the link, and then you find the change that gets the text through again.
 
 Lesson 17 turns to RF reverse engineering: capturing an unknown signal and working out its modulation, its symbol rate, and its bits. A hopper is one of the harder signals to reverse engineer, because a receiver parked on one channel sees only one hop in $N$.
 ::::

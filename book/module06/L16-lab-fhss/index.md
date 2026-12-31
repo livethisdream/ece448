@@ -35,7 +35,7 @@ Module 6: Waveform Applications & RF Reverse Engineering · Assignment 16
 - Then change the link so its text gets past your own interferer.
 :::
 
-In class the hopping link won: a jammer parked on one channel took only 1 hop in 8. In this assignment you take the other side, and then you switch back. Here we call it an **interferer**. It is simulated, for educational purposes only.
+In class the hopping link won: an interferer parked on one channel took only 1 hop in 8. In this assignment you take its side, and then you switch back. The interferer is simulated, for educational purposes only.
 
 First, build an interferer that listens to the link, finds the channel it is on right now, and puts a tone there before the packet gets through. It is called a **follower**, and it stops the link. Then **escape**: change the link, but keep it hopping, so that its text gets past your own follower. Think about how long your interferer takes to find a hop, how long the link stays there, and what the interferer is listening for.
 

@@ -409,7 +409,7 @@ def l15():
 
 def l16():
     """Lesson 16, frequency hopping: a transmitter (blue) steps from channel to
-    channel down a waterfall, a receiver (teal) stays on it, and a jammer
+    channel down a waterfall, a receiver (teal) stays on it, and an interferer
     (purple) sits on one channel."""
     seq = [7, 2, 0, 6, 4, 1, 3, 5, 7, 2]
     fig, ax = plt.subplots(figsize=(7.2, 6.0)); ax.axis("off")
