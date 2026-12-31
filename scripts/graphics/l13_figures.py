@@ -21,6 +21,10 @@
                      out, and the other bins show their main lobes only.
   L13-decision     : the share of one block's energy in each Goertzel bin, from
                      the first '5' of L13-capture.wav.
+  L13-lab-job      : Assignment 13's job: a Dial button starts the cadet's own
+                     transmitter, in purple, and the number goes through the
+                     PlutoSDR, a cable, and the class receiver to the Digits
+                     label.
 
 Color, the same in every figure: purple is the row tone, teal is the column
 tone, and navy is the signal or anything else measured.
@@ -33,8 +37,9 @@ Radio's own colors. In L13-grc-rx, L13-grc-keypad, and L13-grc-nfm the blocks
 are moved closer together, and the variables, the four column bins, and some
 sinks are left out. L13-rx-bins is L13-dtmf-rx.grc with its spectrum hidden, and
 L13-snr-20, -1, and -0 are L13-dtmf-link.grc at three SNRs, with the other
-controls hidden, so the type reads from the back of a room. L13-rx-capture and
-L13-grc-link are the L13 Lab's.
+controls hidden, so the type reads from the back of a room. L13-dial-sim is
+Assignment 13's finished flowgraph (private), run with a software stand-in for
+the PlutoSDR and labeled SIMULATED, with its two spectra and waterfall hidden.
 
 The retired deck keeps its own older copies in book/extras/slides/fig; this
 script does not write there.
@@ -299,6 +304,24 @@ def decision():
     write("L13-decision", fig)
 
 
+def lab_job():
+    fig, ax = plt.subplots(figsize=(11.0, 5.4))
+    ax.set_xlim(0, 15.4); ax.set_ylim(0.2, 7.8); ax.axis("off")
+    arrow = dict(arrowstyle="-|>,head_width=0.35,head_length=0.6", color=GRAY, lw=2, shrinkA=0, shrinkB=0)
+    for x, y, s, col in ((0.2, 5.2, "a number\nand Dial", NAVY), (5.6, 5.2, "your\ntransmitter", PURPLE),
+                         (11.0, 5.2, "PlutoSDR\nTX", NAVY), (11.0, 0.8, "PlutoSDR\nRX", NAVY),
+                         (5.6, 0.8, "class\nreceiver", NAVY), (0.2, 0.8, "Digits label", NAVY)):
+        ax.add_patch(FancyBboxPatch((x, y), 4.2, 2.0, boxstyle="round,pad=0,rounding_size=0.25", fc=TINT, ec=col, lw=2.2))
+        ax.text(x + 2.1, y + 1.0, s, ha="center", va="center", color=INK, fontsize=22, linespacing=1.25)
+    for a, b in (((4.4, 6.2), (5.56, 6.2)), ((9.8, 6.2), (10.96, 6.2)), ((11.0, 1.8), (9.84, 1.8)), ((5.6, 1.8), (4.44, 1.8))):
+        ax.annotate("", xy=b, xytext=a, arrowprops=arrow)
+    ax.annotate("", xy=(2.3, 5.16), xytext=(2.3, 2.8), arrowprops={**arrow, "ls": (0, (4, 3))})
+    ax.text(2.6, 4.0, "the same?", ha="left", va="center", color=INK, fontsize=21)
+    ax.plot([13.1, 13.1], [2.8, 5.2], color=INK, lw=5, solid_capstyle="butt")
+    ax.text(12.8, 4.0, "cable, 915 MHz", ha="right", va="center", color=INK, fontsize=21)
+    write("L13-lab-job", fig)
+
+
 if __name__ == "__main__":
     keypad()
     timing()
@@ -307,3 +330,4 @@ if __name__ == "__main__":
     goertzel_panels()
     goertzel()
     decision()
+    lab_job()
