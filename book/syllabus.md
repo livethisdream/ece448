@@ -218,8 +218,8 @@ course policy:
    cases, and test plan.
 4. **Prototype Update**: build and test results, and your plan to
    finish.
-5. **Final report and presentation**: an IEEE-quality report (typically 7-10
-   pages) and a five-minute presentation and live demonstration. Code goes in
+5. **Final report and presentation**: an IEEE-quality report, as long as the
+   work needs, and a five-minute presentation and live demonstration. Code goes in
    a GitHub repository.
 
 ### Engagement credits (EC)

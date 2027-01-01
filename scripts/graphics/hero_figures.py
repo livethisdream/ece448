@@ -50,6 +50,28 @@ def save(fig, name):
     print("wrote", OUT / name)
 
 
+def l01():
+    """Lesson 1, the spectrum: traces of a busy band stacked back in time, blue,
+    with one steady signal (purple) and one that comes and goes (teal)."""
+    rng = np.random.default_rng(448)
+    f = np.linspace(0, 10, 500)
+    fig, ax = plt.subplots(figsize=(7.2, 6.0)); ax.axis("off")
+    for k in range(15, -1, -1):
+        sm = np.convolve(rng.standard_normal(540), np.hanning(25) / 9, "same")[20:520]
+        y = 0.07 * np.abs(sm)
+        bump = lambda c, w, h: h * np.exp(-(((f - c) / w) ** 4))
+        back = y + bump(1.5, 0.35, 0.55 + 0.1 * rng.random()) + bump(8.4, 0.5, 0.4 + 0.1 * rng.random())
+        pu = bump(4.0, 0.33, 1.15 + 0.15 * rng.random())
+        te = bump(6.4, 0.16, 1.0) if k % 4 in (0, 1) else 0 * f
+        b, x = 0.42 * k, 0.16 * k
+        a = 1 - 0.045 * k
+        ax.plot(f + x, back + pu + te + b, color=to_rgba(BLUE, a), lw=2.0)
+        m = (f > 3.5) & (f < 4.5); ax.plot(f[m] + x, (back + pu + b)[m], color=to_rgba(PURPLE, a), lw=3.0)
+        m = (f > 6.1) & (f < 6.7)
+        if k % 4 in (0, 1): ax.plot(f[m] + x, (back + te + b)[m], color=to_rgba(TEAL, a), lw=3.0)
+    save(fig, "L01-hero.svg")
+
+
 def l02():
     """Lesson 2, the link budget: a wave leaves the transmitting antenna and
     weakens as it spreads, until a dish collects what reaches it."""
