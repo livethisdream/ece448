@@ -523,6 +523,12 @@ since they follow this structure. Two changes:
   13 labs, the midterm, and the final project have generated pages, linking
   their legacy slides where those exist. `jupyter-book build --all` runs with
   no warnings, and `check_shell`, `check_frames`, and `check_bar` pass.
+- **L1 rebuilt** (Neil, 2026-12-31: "I want a good hook, with a 'why' and a
+  'what'", and "I like a spectrum tour too"). It opens with the classroom fan
+  (a remote, then a PlutoSDR, turn on its light), tours seven bands in
+  SDR Flex (Neil, 2027-01-01; his demo only, with `L01-spectrum-tour.grc` as the
+  backup and as the cadets' own tour after Lesson 5), then why software radios, what the course builds,
+  and who Neil is. The demo setup is in `ECE448-faculty/lesson-notes/`.
 - **L01 converted** to a frame page. Its deck now loads its images, and its
   schedule matches the new lesson list.
 - The syllabus, landing page, and materials page are rewritten for the seven
