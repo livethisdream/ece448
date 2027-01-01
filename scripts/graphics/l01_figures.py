@@ -13,8 +13,9 @@
 Blue or navy is the signal and the hardware. In L01-light purple is the burst,
 the same in both rows. In L01-two-radios teal is software.
 
-The GNU Radio windows (L01-tour-*.png) are L01-spectrum-tour.grc running with
-simulated signals in place of the PlutoSDR Source, and say so on the figure.
+The tour screenshots (L01-tour-*.jpg) are SDR Flex on a simulated PlutoSDR, and
+L01-tour-grc.png is L01-spectrum-tour.grc with simulated signals in place of the
+PlutoSDR Source. All say so on the figure.
 
     python3 scripts/graphics/l01_figures.py   ->  book/extras/viz/img/L01-*.svg
 """

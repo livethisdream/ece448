@@ -61,7 +61,7 @@ Think about the last hour. Cellular data, Wi-Fi, Bluetooth earbuds, a car key fo
 | 2. NOAA weather radio | 162.475 MHz | one narrow line, a voice that never stops | |
 | 3. Remotes | 433.72 MHz | nothing, until someone presses a button | Lessons 11 and 17 |
 | 4. Cellular | 751 MHz | one signal wider than the screen | |
-| 5. Aircraft | 1090 MHz | tall, thin spikes on the bottom plot | Lesson 18 |
+| 5. Aircraft | 1090 MHz | short streaks all the way across | Lesson 18 |
 | 6. GPS | 1575.42 MHz | only noise | |
 | 7. Wi-Fi and Bluetooth | 2437 MHz | bursts of several widths that come and go | Lesson 20 |
 
@@ -70,20 +70,32 @@ We tune 200 kHz below the remotes because the PlutoSDR draws a small spike of it
 
 ::::{frame} Read the Screen
 :::{present}
-<img src="../../viz/img/L01-tour-window.png"
-     alt="The spectrum tour flowgraph running at stop 1, labeled Simulated. The Spectrum plot shows three FM stations as bumps at 99.5, 100.3, and 100.7 MHz. The Waterfall shows the same three as solid vertical stripes over 20 seconds. The Peak amplitude plot below shows a steady level over 200 ms"
+<img src="../../viz/img/L01-tour-window.jpg"
+     alt="SDR Flex at 100.1 MHz, labeled Simulated. The spectrum on top shows three FM stations as bumps, and the waterfall below shows the same three as vertical stripes. The middle station is selected, and a menu beside it lists what to do with it, including WBFM broadcast"
      style="max-width: 760px; width: 100%; display: block; margin: 0 auto;">
 :::
-:::{step} The **spectrum** shows how strong the signal is at each frequency, right now.
+:::{step} The **spectrum** on top shows how strong the signal is at each frequency, right now.
 :::
-:::{step} The **waterfall** shows the same thing over the last 20 seconds, with color for strength.
+:::{step} The **waterfall** below shows the same thing over the last few seconds, with color for strength.
 :::
-:::{step} The bottom plot shows strength against time, so it catches signals too short for the other two.
+:::{step} Drag across a station, pick a receiver from the menu, and we hear it.
 :::
 
-This window is a GNU Radio program, a **flowgraph**, running on simulated FM stations. In class the same flowgraph runs on a live PlutoSDR. Each station is a bump on the spectrum and a stripe on the waterfall, and the strongest one is the tallest bump. Almost every receiver you build this semester starts with these displays.
+The program is <a class="doc-link" href="https://livethisdream.github.io/sdr-flex/" target="_blank" rel="noopener">SDR Flex</a>, which I wrote for looking at signals. Each station is a bump on the spectrum and a stripe on the waterfall, and the strongest one is the tallest bump. Almost every receiver you build this semester starts with these two displays.
 
-The file is <a class="doc-link" href="../../grc/L01-spectrum-tour.grc" download>L01-spectrum-tour.grc</a>. Once you have installed GNU Radio in Lesson 5, run it with your own PlutoSDR and take the tour from your room.
+When we drag across a station and pick **WBFM broadcast**, SDR Flex connects three steps that turn that slice of spectrum into sound. Those steps run in **GNU Radio**, and a chain of them is called a **flowgraph**. In Lesson 7 you build the FM flowgraph yourself.
+
+Some signals are too short for the waterfall. An aircraft message lasts about a ten-thousandth of a second, and the waterfall skips most of them. In class we switch to the **whole** view, where each row keeps the strongest thing that happened in its slice of time:
+
+<img src="../../viz/img/L01-tour-aircraft.jpg"
+     alt="Simulated whole view at 1090 MHz: dozens of thin horizontal streaks, one for each group of aircraft messages"
+     style="max-width: 760px; width: 100%; display: block; margin: 0 auto;">
+
+You can take the same tour from your room. Once you have installed GNU Radio in Lesson 5, run <a class="doc-link" href="../../grc/L01-spectrum-tour.grc" download>L01-spectrum-tour.grc</a> with your own PlutoSDR. It shows the same spectrum and waterfall, and its bottom plot of strength against time catches the aircraft:
+
+<img src="../../viz/img/L01-tour-grc.png"
+     alt="The spectrum tour flowgraph running in GNU Radio at stop 1, labeled Simulated. The Spectrum and Waterfall plots show three FM stations, and the Peak amplitude plot below shows a steady level over 200 ms"
+     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;">
 ::::
 
 ::::{frame} Steady, Bursty, or Hidden
@@ -91,17 +103,17 @@ The file is <a class="doc-link" href="../../grc/L01-spectrum-tour.grc" download>
 
 :::{step} A **steady** signal is a stripe. FM stations never stop transmitting.
 
-<img src="../../viz/img/L01-tour-steady.png"
+<img src="../../viz/img/L01-tour-steady.jpg"
      alt="Simulated waterfall at 100.1 MHz: three solid vertical stripes, one for each FM station">
 :::
 :::{step} A **bursty** signal is a row of streaks. A remote transmits only while someone presses it.
 
-<img src="../../viz/img/L01-tour-bursts.png"
+<img src="../../viz/img/L01-tour-bursts.jpg"
      alt="Simulated waterfall near 433.92 MHz: short horizontal streaks at one frequency, with gaps between them">
 :::
 :::{step} A **hidden** signal looks like noise. GPS is there, but it arrives weaker than the noise.
 
-<img src="../../viz/img/L01-tour-hidden.png"
+<img src="../../viz/img/L01-tour-hidden.jpg"
      alt="Simulated waterfall at 1575.42 MHz: speckled noise and no visible signal">
 :::
 :::{takeaway} How a signal looks over time is the first clue to what it is.
