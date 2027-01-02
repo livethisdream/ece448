@@ -292,7 +292,7 @@ If something does not make sense to you, it probably does not make sense to some
 
 ::::{frame} Join Our Discord
 :::{present}
-- The invite is in **Teams**.
+- I will share the invite in class.
 - **Set your nickname to your actual name**, so we all know who is talking.
 :::
 

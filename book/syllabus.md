@@ -10,7 +10,7 @@ Spring 2027
 - **Dr. Neil Rogers**
 - Office hours: **by appointment only**
 - Phone: **937-361-2545**
-- Discord: the invite is in Teams. Set your server nickname to your actual name.
+- Discord: I will share the invite in class. Set your server nickname to your actual name.
 
 ## Meeting time & location
 
