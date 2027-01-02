@@ -351,7 +351,7 @@ below it permit. Spellcheck and grammar check do not count as generative AI.
 | Assignment | Level | What that means here |
 | :- | :-: | :- |
 | Assignments | 3 | Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask AI for feedback, such as help finding a bug, and you make the fixes. |
-| Midterm | 3 | Hunt the fox, identify each signal, build each receiver, and write each writeup yourself. You may then ask AI for feedback on your flowgraph or writeup. Do not give AI a recording, or ask it to identify or decode a signal for you. |
+| Midterm | 3 | Hunt the fox, identify each signal, build each receiver, and write each writeup yourself. You may then ask AI for feedback on your flowgraph or writeup. I know Claude can decode the signals, but I want you to learn to use the tools to do it by hand. |
 | Final project | 4 | AI may help draft your code and your report. You test it, revise it, and own it. You must be able to explain every block and every line you submit. |
 
 **Document every use of AI on an assignment** in your Documentation statement
