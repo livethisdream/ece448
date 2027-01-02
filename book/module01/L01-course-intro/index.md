@@ -290,6 +290,33 @@ I hold the Erdle Chair here at USAFA, and I am a field applications engineer at 
 If something does not make sense to you, it probably does not make sense to someone else in the room either, so ask. When you introduce yourself, tell us too whether you have worked with radios, signal processing, or programming before. Any answer is fine, including none.
 ::::
 
+::::{frame} How to Use This Site
+:class: figure-first
+
+:::{present}
+<picture>
+<source srcset="../../viz/img/L01-site-bar-dark.png" media="(prefers-color-scheme: dark)">
+<img src="../../viz/img/L01-site-bar-light.png"
+     alt="The bar at the bottom of every lesson. From left to right it reads ECE 448, present, tools, and the slide number"
+     style="max-width: 760px; width: 100%; display: block; margin: 0 auto;">
+</picture>
+:::
+:::{step} **read** shows the whole lesson as one page. **present** shows one slide at a time.
+:::
+:::{step} **tools** has a pen for writing on the slides. Export your ink before you close the tab.
+:::
+:::{step} The **slide number** opens a list of every slide and every lesson.
+:::
+:::{takeaway} Press **?** on any page for help.
+:::
+
+The bar is at the bottom of every lesson. Study in **read**, because **present** leaves out most of the explanation. Press <kbd>P</kbd> to switch between them. On a phone, open the help from the **ECE 448** menu at the left of the bar.
+
+The pen works in **present** with a mouse, a finger, or a stylus. Press <kbd>W</kbd> to turn it on, <kbd>1</kbd> to <kbd>4</kbd> to pick a color, <kbd>E</kbd> to erase, and <kbd>B</kbd> for a blank board. Your ink stays in your own browser tab, so nobody else sees it, and it is gone when you close the tab. Press <kbd>X</kbd> first to save the slides with your ink as a PDF.
+
+To print, use **present** for the slides, one to a page, and **read** for the whole lesson.
+::::
+
 ::::{frame} Join Our Discord
 :::{present}
 - I will share the invite in class.
