@@ -111,7 +111,7 @@ MODULES = {
     5: dict(
         name="Custom Blocks & Midterm",
         tagline="When GNU Radio does not have the block, write it.",
-        synopsis="Out-of-tree modules and custom Python blocks, then the midterm: a fox hunt for a hidden transmitter and a capture-the-flag.",
+        synopsis="Out-of-tree modules and custom Python blocks, then the midterm, a capture-the-flag of unknown signals.",
         generate_index=True,
     ),
     6: dict(
@@ -206,7 +206,7 @@ LABS = [
 # ---- Calendar events with pages of their own --------------------------------
 # (module, after lesson slug, slug, toc title, [lo_ids], [deck keys], synopsis)
 EXTRA_PAGES = [
-    (5, "L11-lab-custom-block", "midterm", "Midterm — Fox Hunt and CTF", ["5.3", "5.4"], [], "A fox hunt for a hidden transmitter at 915 MHz, and a capture-the-flag of recorded signals."),
+    (5, "L11-lab-custom-block", "midterm", "Midterm — Capture the Flag", ["5.3", "5.4"], [], "A capture-the-flag of unknown signals. One challenge may be a fox hunt for a hidden transmitter."),
     (7, "L20-qam-ofdm", "final-project", "Final Project", ["7.2", "7.3", "7.4"], [], "A self-defined SDR project: proposal, background research, design, prototype, then a report and live demonstration."),
 ]
 

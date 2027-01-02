@@ -221,12 +221,12 @@ The course has seven modules and twenty lessons. Modules 1 and 2 give you the to
 | Final project | 40% | a radio you choose and build |
 | Assignments | 25% | one per lesson, graded 1 or 0 |
 | Engagement | 20% | EI, peer review, improving the course |
-| Midterm | 15% | a fox hunt and a capture-the-flag |
+| Midterm | 15% | a capture-the-flag |
 :::
 
 Every lesson after this one has one assignment. You finish what we started in class, change it, or build the other half of it. A 1 means you have mastered it. A 0 means not yet: you may use the feedback to revise it, unless the work is blank, incomplete, or significantly late.
 
-The midterm is individual and take-home. In the fox hunt you find a hidden 915 MHz transmitter with your PlutoSDR, and in the capture-the-flag you decode recordings of unknown signals. For the final project you write your own success criteria. The [syllabus](../../syllabus.md) has the details.
+The midterm is individual and take-home. It is a capture-the-flag: you decode unknown signals to recover the flags they hide. For the final project you write your own success criteria. The [syllabus](../../syllabus.md) has the details.
 ::::
 
 ::::{frame} Using Generative AI

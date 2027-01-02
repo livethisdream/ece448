@@ -18,7 +18,7 @@ Module 5 · Lesson 11
 ::::
 
 ::::{frame} The Big Picture
-Out-of-tree modules and custom Python blocks, then the midterm: a fox hunt for a hidden transmitter and a capture-the-flag.
+Out-of-tree modules and custom Python blocks, then the midterm, a capture-the-flag of unknown signals.
 ::::
 
 ::::{frame} Learning Objectives
@@ -46,8 +46,8 @@ Out-of-tree modules and custom Python blocks, then the midterm: a fox hunt for a
   </a>
   <a class="mt-card mt-lesson" href="midterm/index.html">
     <span class="mt-kind">Midterm</span>
-    <h2>Fox Hunt and CTF</h2>
-    <p>A fox hunt for a hidden transmitter at 915 MHz, and a capture-the-flag of recorded signals. Objectives 5.3, 5.4.</p>
+    <h2>Capture the Flag</h2>
+    <p>A capture-the-flag of unknown signals. One challenge may be a fox hunt for a hidden transmitter. Objectives 5.3, 5.4.</p>
   </a>
 </div>
 ::::
