@@ -10,6 +10,8 @@ Spring 2027
 - **Dr. Neil Rogers**
 - Office hours: **by appointment only**
 - Phone: **937-361-2545**
+- Discord: <a href="https://discord.gg/btDrpUCs6" target="_blank" rel="noopener">discord.gg/btDrpUCs6</a>. Set your server
+  nickname to your actual name.
 
 ## Meeting time & location
 
