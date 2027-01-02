@@ -292,12 +292,7 @@ If something does not make sense to you, it probably does not make sense to some
 
 ::::{frame} Join Our Discord
 :::{present}
-<img src="../../viz/img/L01-discord-qr.png"
-     alt="QR code that opens the ECE 448 Discord invite, discord.gg/btDrpUCs6"
-     style="max-width: min(380px, 100%); max-height: 48vh; width: auto; display: block; margin: 0 auto;">
-:::
-:::{present}
-- Scan the code, or open <a href="https://discord.gg/btDrpUCs6" target="_blank" rel="noopener">discord.gg/btDrpUCs6</a>.
+- I will share the invite in class.
 - **Set your nickname to your actual name**, so we all know who is talking.
 :::
 

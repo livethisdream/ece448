@@ -10,8 +10,7 @@ Spring 2027
 - **Dr. Neil Rogers**
 - Office hours: **by appointment only**
 - Phone: **937-361-2545**
-- Discord: <a href="https://discord.gg/btDrpUCs6" target="_blank" rel="noopener">discord.gg/btDrpUCs6</a>. Set your server
-  nickname to your actual name.
+- Discord: I will share the invite in class. Set your server nickname to your actual name.
 
 ## Meeting time & location
 
@@ -284,7 +283,7 @@ advantage of your classmates.
 
 ### 3. Assignment availability & late work
 
-All work will be available through Teams, the course website, and/or Gradescope.
+All work will be available through the course website and/or Gradescope.
 A **24-hour grace period** is generally observed, after which **25% of available
 points will be deducted for each calendar day** the graded assignment is late.
 I may waive part or all of this penalty for legitimate, pre-coordinated
