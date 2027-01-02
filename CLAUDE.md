@@ -3,7 +3,7 @@
 Course site for **ECE 448, Software Defined Radios** (USAFA, Spring 2027),
 taught by Dr. Neil Rogers. Jupyter Book under `book/`, published to GitHub
 Pages at `livethisdream.github.io/ece448/` on every push to `main`. 7 modules,
-20 lessons, 13 labs, a midterm (fox hunt and CTF), and a self-defined final
+20 lessons, 13 labs, a midterm (a CTF, which may include a fox hunt), and a self-defined final
 project (Neil, 2026-10-17).
 
 **This is an applications course: only enough theory to get by** (Neil,

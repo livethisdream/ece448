@@ -95,7 +95,7 @@ theory only when the flowgraph needs it.
   <a class="block-card" href="module05/index.html">
     <span class="num">05</span>
     <h2>Custom Blocks &amp; Midterm</h2>
-    <p>Write your own GNU Radio blocks, then the midterm: a fox hunt and a capture-the-flag.</p>
+    <p>Write your own GNU Radio blocks, then the midterm, a capture-the-flag.</p>
     <footer>Lesson 11 · Midterm</footer>
   </a>
   <a class="block-card" href="module06/index.html">
@@ -141,7 +141,7 @@ theory only when the flowgraph needs it.
     <p class="d-eyebrow">Individual</p>
     <h2>Midterm</h2>
     <p class="d-weight"><span class="d-w-num">15%</span> of course grade</p>
-    <p class="d-due">Fox hunt and capture-the-flag, after <strong>Lesson 11</strong></p>
+    <p class="d-due">Capture-the-flag, after <strong>Lesson 11</strong></p>
     <a class="d-link" href="syllabus.html#midterm">How it is graded →</a>
   </div>
 </div>

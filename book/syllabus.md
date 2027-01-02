@@ -151,7 +151,7 @@ what you build: your assignments, the midterm, and the final project.
 
 ### Mastery-based assessment
 
-Assignments, the midterm, and the final project checkpoints are assessed against
+Assignments and the final project checkpoints are assessed against
 the learning objectives on a **binary scale**:
 
 - **1**: you have mastered the objective.
@@ -196,10 +196,11 @@ that describes your work, backs up what you found, and includes your flowgraphs.
 
 ### Midterm
 
-The midterm follows Lesson 11 and has two parts: a **fox hunt**, finding a
-hidden transmitter at 915 MHz with your own PlutoSDR, an antenna, and
-GNU Radio, and a **capture-the-flag**, a set of recordings of unknown signals
-to find, demodulate, and decode. It is an individual, take-home effort.
+The midterm follows Lesson 11. It is a **capture-the-flag**: a set of recordings
+of unknown signals to find, identify, and decode, each hiding at least one
+flag. One challenge may be a **fox hunt**, finding a hidden transmitter with your own
+PlutoSDR. Your grade depends on how many flags you capture and the quality of
+your report. It is an individual, take-home effort.
 
 ### Final project
 
@@ -351,7 +352,7 @@ below it permit. Spellcheck and grammar check do not count as generative AI.
 | Assignment | Level | What that means here |
 | :- | :-: | :- |
 | Assignments | 3 | Build the flowgraphs, write the code, take the measurements, and write the answers yourself. You may then ask AI for feedback, such as help finding a bug, and you make the fixes. |
-| Midterm | 3 | Hunt the fox, identify each signal, build each receiver, and write each writeup yourself. You may then ask AI for feedback on your flowgraph or writeup. Do not give AI a recording, or ask it to identify or decode a signal for you. |
+| Midterm | 3 | Identify each signal, build each receiver, and write the report yourself. You may then ask AI for feedback on your flowgraph or report. I know Claude can decode the signals, but I want you to learn to use the tools to do it by hand. |
 | Final project | 4 | AI may help draft your code and your report. You test it, revise it, and own it. You must be able to explain every block and every line you submit. |
 
 **Document every use of AI on an assignment** in your Documentation statement
@@ -418,7 +419,7 @@ academic calendar.
 | :-: | :- | :- |
 | L11 | [Out-of-Tree Modules and Custom Blocks](module05/L11-custom-blocks/index.md) | 5.1, 5.2 |
 | Assignment 11 | [Signal Gate](module05/L11-lab-custom-block/index.md) | 5.1, 5.2 |
-|  | [Midterm — Fox Hunt and CTF](module05/midterm/index.md) | 5.3, 5.4 |
+|  | [Midterm — Capture the Flag](module05/midterm/index.md) | 5.3, 5.4 |
 
 ### Module 6 — Waveform Applications & RF Reverse Engineering
 
@@ -457,4 +458,4 @@ See the [materials page](materials.md).
 
 - **GNU Radio** with GNU Radio Companion (GRC)
 - **PlutoSDR / ADALM-PLUTO** — full-duplex SDR, issued to every cadet, in extended-frequency mode (70 MHz–6 GHz)
-- **Antennas** — the PlutoSDR's own antennas, or your own, for the midterm fox hunt
+- **Antennas** — the PlutoSDR's own antennas, or your own, for a fox hunt, if the midterm has one

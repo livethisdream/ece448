@@ -2,16 +2,16 @@
 frame_view: true
 ---
 
-# Midterm — Fox Hunt and CTF
+# Midterm — Capture the Flag
 
 ::::{frame}
 :class: title-frame
 
-<h1 class="frame-title">Midterm — Fox Hunt and CTF</h1>
+<h1 class="frame-title">Midterm — Capture the Flag</h1>
 
 <div class="title-rule"></div>
 
-Find a hidden transmitter at 915 MHz with your own PlutoSDR, then find, identify, and decode recorded signals to their flags.
+Find, identify, and decode unknown signals to recover the flags they hide.
 
 Module 5: Custom Blocks & Midterm
 ::::
@@ -24,25 +24,71 @@ Module 5: Custom Blocks & Midterm
 </ol>
 ::::
 
-::::{frame} Two Parts, One Submission
+::::{frame} Flags and a Report
 :::{present}
-- **Fox hunt:** find a hidden transmitter with your Pluto and the receiver below.
-- **CTF:** decode recordings of unknown signals to their flags.
-- Individual and take home. Turn in one PDF.
-- Generative AI: Level 3, feedback only.
+- **Capture the flag:** decode unknown signals to recover their flags.
+- One challenge may be a **fox hunt** for a hidden transmitter.
+- Your grade: the number of flags you capture, and the quality of your report.
+- Individual and take home. Generative AI: Level 3, feedback only.
 :::
 
-The midterm uses what you have built since Lesson 4. The fox hunt is a receive problem on the air: a hidden transmitter, a readout of its strength, and your feet. The capture-the-flag is the receive problem in a recording: unknown signals I release as recordings. Both parts are **individual** and **take home**. Work alone, keep your flowgraphs, and turn in one PDF on Gradescope by the date I announce, with the evidence each part asks for below.
+The midterm is a capture-the-flag, or CTF, and it uses what you have built since Lesson 4. I give you recordings of unknown signals. Each one hides at least one **flag**, a short text, usually written `flag{...}`, that you can read once you decode the signal. One challenge may be a **fox hunt**, where you find a hidden transmitter with your own PlutoSDR. The midterm is **individual** and **take home**. Work alone, keep your flowgraphs, and turn in one PDF report on Gradescope by the date I announce.
+::::
+
+::::{frame} Capture the Flag
+:::{present}
+- A set of SigMF recordings of unknown signals, which I release.
+- Find, identify, demodulate, and decode each one in GNU Radio.
+- Each flag you capture raises your grade.
+:::
+
+I release a set of recordings of unknown signals when the midterm opens. Each is a SigMF pair like Assignment 7's test files: the samples in `.sigmf-data`, and the datatype, sample rate, and center frequency in `.sigmf-meta`. For each recording, find the signal, identify it, demodulate and decode it in GNU Radio, and recover its flag. One recording may carry several, so keep looking after the first. A flag counts only if your report shows how you recovered it. Some signals may be ones Module 6 covers in depth; the lesson pages on this site are yours to read ahead.
+::::
+
+::::{frame} Find, Demodulate, Decode
+:::{present}
+- Read the meta file, then look: spectrum, waterfall, time.
+- Name the modulation, then move it to the center at a rate you know.
+- Build or reuse the receiver that fits, and read the flag.
+:::
+
+Work each recording from the outside in. Read the `.sigmf-meta` first: the datatype tells you how to open it, and the sample rate sets every display. Play it through a **SigMF Source (Minimal)** and **Throttle** into a frequency sink, a waterfall, and a time sink, and find the signal. Ask what changes: the amplitude, the frequency, or the phase, and how fast. Then move the signal to 0 Hz with a **Frequency Xlating FIR Filter**, decimate to a rate the receiver you need expects, and build or reuse that receiver from the lesson that fits.
+::::
+
+::::{frame} Identifying a Signal
+:class: read-only
+
+Ask these of every recording, in order, and write the answers down; they become your writeup.
+
+1. **How do I open it?** The `.sigmf-meta` gives the datatype. `cf32_le` is complex float. `ci16_le` is interleaved 16-bit I and Q: in the SigMF Source choose complex short, and follow it with **IShort To Complex**, scaled by 1/32768.
+2. **Where is it?** On the spectrum and waterfall, find its offset from the center frequency, and whether it is on all the time, in bursts, or hopping.
+3. **How wide is it?** Its bandwidth on the spectrum points at its rate: a few hundred hertz for a keyed tone, a few kilohertz for voice, wider for fast data.
+4. **What changes?** Look at the magnitude and the phase or frequency on a time sink after moving it to 0 Hz. On and off is keying; two or more frequencies is FSK; steady magnitude with jumps in phase is PSK, which a constellation sink shows as points; a wandering amplitude is AM or PAM.
+5. **How fast?** The shortest pulse or symbol sets the symbol rate, and the symbol rate sets the samples per symbol your receiver needs.
+6. **What is the message?** Audio you can hear, tones you can name, or bits to pack into bytes. Framed packets need the access code and header your lesson receivers use.
+::::
+
+::::{frame} What to Turn In
+:class: read-only
+
+For each challenge you solve:
+
+- **The flag**, exactly as you recovered it.
+- **A screenshot of your flowgraph** in GRC, with the display or text output that shows the flag.
+- **How you identified the signal**: what the waterfall, spectrum, or time sink showed, which modulation that pointed to, and the settings you chose (offset, decimation, symbol rate, and the like).
+
+For a fox hunt, turn in what its own frame asks for. A flag without its writeup does not count. Partial work on an unsolved challenge, such as a correct identification and a demodulated signal that you could not decode, is worth reporting; it can earn partial credit.
 ::::
 
 ::::{frame} The Fox
 :::{present}
-- Hidden somewhere in the search area, sending short bursts at 915 MHz, low power.
+- One challenge may be a fox hunt. I announce it when the midterm opens.
+- The fox is hidden somewhere in the search area, sending short bursts at 915 MHz, low power.
 - A PlutoSDR or a LoRa radio. Your receiver must work for either.
 - You hunt with your own Pluto and antenna.
 :::
 
-The fox is a small transmitter I hide inside a search area, sending short bursts at 915 MHz at low power. It might be a PlutoSDR or it might be a LoRa radio, and the receiver below finds either one, because it measures power in a channel and does not need to decode anything. You hunt with your own PlutoSDR and your own antennas, or the ones that come with the Pluto. I announce the search area and the hours the fox is on the air. Nothing you build for the hunt transmits.
+One of the challenges may be a fox hunt. I tell you when the midterm opens. The fox is a small transmitter I hide inside a search area, sending short bursts at 915 MHz at low power. It might be a PlutoSDR or it might be a LoRa radio, and the receiver below finds either one, because it measures power in a channel and does not need to decode anything. You hunt with your own PlutoSDR and your own antennas, or the ones that come with the Pluto. I announce the search area and the hours the fox is on the air. Nothing you build for the hunt transmits.
 ::::
 
 ::::{frame} The Fox-Hunt Receiver
@@ -118,64 +164,14 @@ Lesson 4 showed what happens when a signal is bigger than the ADC's range: the s
 - **What worked**: where the body null helped, and where the gain or reflections fooled you.
 ::::
 
-::::{frame} Capture the Flag
-:::{present}
-- A set of SigMF recordings of unknown signals, which I release.
-- Find, identify, demodulate, and decode each one in GNU Radio.
-- Each recovered flag is worth points.
-:::
-
-The second part is a set of recordings of unknown signals, which I release with the midterm. Each is a SigMF pair like Assignment 7's test files: the samples in `.sigmf-data`, and the datatype, sample rate, and center frequency in `.sigmf-meta`. For each recording, find the signal, identify it, demodulate and decode it in GNU Radio, and recover its **flag**, a line of text. Each flag is worth points, and a flag counts only with its writeup. Some signals may be ones Module 6 covers in depth; the lesson pages on this site are yours to read ahead.
-::::
-
-::::{frame} Find, Demodulate, Decode
-:::{present}
-- Read the meta file, then look: spectrum, waterfall, time.
-- Name the modulation, then move it to the center at a rate you know.
-- Build or reuse the receiver that fits, and read the flag.
-:::
-
-Work each recording from the outside in. Read the `.sigmf-meta` first: the datatype tells you how to open it, and the sample rate sets every display. Play it through a **SigMF Source (Minimal)** and **Throttle** into a frequency sink, a waterfall, and a time sink, and find the signal. Ask what changes: the amplitude, the frequency, or the phase, and how fast. Then move the signal to 0 Hz with a **Frequency Xlating FIR Filter**, decimate to a rate the receiver you need expects, and build or reuse that receiver from the lesson that fits.
-::::
-
-::::{frame} Identifying a Signal
-:class: read-only
-
-Ask these of every recording, in order, and write the answers down; they become your writeup.
-
-1. **How do I open it?** The `.sigmf-meta` gives the datatype. `cf32_le` is complex float. `ci16_le` is interleaved 16-bit I and Q: in the SigMF Source choose complex short, and follow it with **IShort To Complex**, scaled by 1/32768.
-2. **Where is it?** On the spectrum and waterfall, find its offset from the center frequency, and whether it is on all the time, in bursts, or hopping.
-3. **How wide is it?** Its bandwidth on the spectrum points at its rate: a few hundred hertz for a keyed tone, a few kilohertz for voice, wider for fast data.
-4. **What changes?** Look at the magnitude and the phase or frequency on a time sink after moving it to 0 Hz. On and off is keying; two or more frequencies is FSK; steady magnitude with jumps in phase is PSK, which a constellation sink shows as points; a wandering amplitude is AM or PAM.
-5. **How fast?** The shortest pulse or symbol sets the symbol rate, and the symbol rate sets the samples per symbol your receiver needs.
-6. **What is the message?** Audio you can hear, tones you can name, or bits to pack into bytes. Framed packets need the access code and header your lesson receivers use.
-::::
-
-::::{frame} CTF: What to Turn In
-:class: read-only
-
-For each challenge you solve:
-
-- **The flag**, exactly as you recovered it.
-- **A screenshot of your flowgraph** in GRC, with the display or text output that shows the flag.
-- **How you identified the signal**: what the waterfall, spectrum, or time sink showed, which modulation that pointed to, and the settings you chose (offset, decimation, symbol rate, and the like).
-
-A flag without its writeup does not count. Partial work on an unsolved challenge, such as a correct identification and a demodulated signal that you could not decode, is worth reporting; it can earn partial credit.
-::::
-
 ::::{frame} Rules and Grading
 :class: read-only
 
-**Rules.** Work alone. You may use this course site, your own flowgraphs and notes, the GNU Radio wiki, and PySDR. You may not discuss the fox's location or any challenge with anyone but me until the midterm closes. The hunt is receive only: never transmit at any time during the midterm.
+**Rules.** Work alone. You may use this course site, your own flowgraphs and notes, the GNU Radio wiki, and PySDR. You may not discuss the fox's location or any challenge with anyone but me until the midterm closes. The midterm is receive only: never transmit at any time during the midterm.
 
-**Generative AI: Level 3** (syllabus, Generative AI). Hunt the fox, identify each signal, build each receiver, and write each writeup yourself. You may then ask an AI tool for feedback on your flowgraph or your writeup, such as help finding a bug, and make your own fixes. Do not give it a recording, or ask it to identify or decode a signal for you. What you submit contains nothing AI wrote. Include a documentation statement that names any tool you used, what you gave it, what it gave back, and how you used it.
+**Generative AI: Level 3** (syllabus, Generative AI). Identify each signal, build each receiver, and write the report yourself. You may then ask an AI tool for feedback on your flowgraph or your report, such as help finding a bug, and make your own fixes. I know Claude can decode the signals, but I want you to learn to use the tools to do it by hand. What you submit contains nothing AI wrote. Include a documentation statement that names any tool you used, what you gave it, what it gave back, and how you used it.
 
-| Part | What earns credit | Weight |
-| :-- | :-- | --: |
-| Fox hunt | Found the fox: its location, with a photo | 20% |
-| | Evidence: the far and near screenshots and the bearing log | 20% |
-| CTF | Points for each flag, counted only with its writeup | 50% |
-| | Quality of the writeups: identification and flowgraph | 10% |
+**Grading.** Your grade depends on two things: how many flags you capture, and the quality of your report. A fox hunt, if there is one, is one of the challenges.
 ::::
 
 ::::{frame} Downloads

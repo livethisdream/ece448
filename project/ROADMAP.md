@@ -147,7 +147,7 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
 ## Settled (Neil, 2026-10-17)
 
 - **Seven modules approved** (lesson list below).
-- **The midterm is a fox hunt plus a CTF.**
+- **The midterm is a CTF** (Neil, 2027-01-01), which may include a fox hunt.
 - **Drop the 2025 "Theory Project"** (nobody remembers what it covered).
   L2–L3 got ordinary practice sets, like every other lesson then; practice
   sets were retired on 2026-11-21.
@@ -182,7 +182,9 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
   blocks do not take, so a File Sink or byte File Source handles the samples
   and `L14-hd-test-tx.grc`'s `write_meta` snippet writes the meta file.
 
-- **Midterm (Neil, 2026-11-01).** Individual and take home, one PDF.
+- **Midterm (Neil, 2026-11-01; changed 2027-01-01).** Individual and take
+  home, one PDF. The CTF is the only midterm, here and in the University of
+  Tulsa course. A fox hunt may be one of its challenges, not a part of its own.
   - **Fox hunt:** the fox sends at 915 MHz over the air at low power. It
     might be a PlutoSDR or one of Neil's LoRa radios, so the page
     says "a PlutoSDR or a LoRa radio", names no model, and gives no LoRa
@@ -193,12 +195,12 @@ budgets, checks) still apply. Where 444 would put a derivation on screen,
     and GNU Radio".
   - **CTF:** a set of SigMF recordings of unknown signals, released by
     Neil; cadets find, identify, demodulate, and decode each to a flag
-    worth points, with a writeup per flag. **The challenge set is not yet
-    fixed** ("loosely defined at this moment"); the public page lists no
+    worth points, with a writeup per flag. The set will be a subset of an
+    existing public CTF (Neil, 2027-01-01), **not yet picked**; the public page lists no
     signals, points, or recordings. A practice set (generator, flags,
     solutions) is private, in `ECE448-faculty`.
-  - **Rubric:** fox hunt 40%, CTF 60%, flag points counted only with a
-    writeup.
+  - **Grade:** the number of flags and the quality of the report (Neil,
+    2027-01-01). The split is not set. A flag counts only with a writeup.
 
 - **Final project (Neil, 2026-11-05).** Individual; every milestone is
   turned in on Gradescope, and outside help is documented as usual.
@@ -498,7 +500,7 @@ lab under its lesson.
 | 2 · SDR & GNU Radio Foundations | L4 SDR Introduction · L5 GNU Radio Introduction → L5 Lab |
 | 3 · Analog Modulation | L6 AM Simulation → L6 Lab · L7 AM and FM Receivers (incl. broadcast FM and RDS) → L7 Lab |
 | 4 · Digital Modulation | L8 FSK → L8 Lab · L9 PAM Theory · L10 ASCII over PAM → L10 Lab |
-| 5 · Custom Blocks & Midterm | L11 Out-of-Tree Modules and Custom Blocks → L11 Lab · Midterm (fox hunt + CTF, calendar) |
+| 5 · Custom Blocks & Midterm | L11 Out-of-Tree Modules and Custom Blocks → L11 Lab · Midterm (CTF, calendar) |
 | 6 · Waveform Applications & RF Reverse Engineering | L12 CW → L12 Lab · L13 DTMF → L13 Lab · L14 HD Radio → L14 Lab · L15 mPSK (about 2 periods) → L15 Lab · L16 Frequency Hopping → L16 Lab · L17 RF Reverse Engineering (PlutoSDR, GNU Radio, remotes) → L17 Lab · L18 ADS-B · L19 AIS → L18–L19 Lab ADS-B/AIS |
 | 7 · Final Project | L20 QAM and OFDM · project days and presentations (calendar) |
 
