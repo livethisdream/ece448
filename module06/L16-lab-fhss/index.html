@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" data-mode="read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 16 — Hunt the Hopper &mdash; ECE 448 — Software Defined Radios</title>
+<meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+<link rel="icon" href="../../_static/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap"><link rel="stylesheet" href="../../_static/custom.css?v=9126bea742">
+<link rel="stylesheet" href="../../_static/shell.css?v=ede2a42dba">
+<link rel="stylesheet" href="../../_static/frames.css?v=130260833e">
+</head>
+<body>
+
+<div class="rail"><span id="railfill"></span></div>
+
+<div class="laser" id="laser" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="index" id="index" role="dialog" aria-label="Jump to a frame or another lesson">
+  <button class="index-close" id="btnIndexClose" type="button" aria-label="Close">&times;</button>
+  <div class="wrap">
+    <div class="index-cols">
+      <div class="index-here">
+        <h2>This lesson</h2>
+        <ol id="indexlist"></ol>
+      </div>
+      <div class="index-toc">
+        <h2>Course</h2>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1 — Foundations of Detection &amp; Link Budgets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/index.html">Module 1 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L01-course-intro/index.html">L1 — Course Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L02-noise-figure-link-budget/index.html">L2 — Noise Figure and Link Budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L03-signal-space/index.html">L3 — Signal Space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2 — SDR &amp; GNU Radio Foundations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/index.html">Module 2 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L04-sdr-introduction/index.html">L4 — SDR Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-gnu-radio-intro/index.html">L5 — GNU Radio Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-lab-first-flowgraphs/index.html">Assignment 5 — First Flowgraphs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3 — Analog Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/index.html">Module 3 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-am-simulation/index.html">L6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-lab-am-simulation/index.html">Assignment 6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-am-fm-receivers/index.html">L7 — AM and FM Receivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-lab-am-fm-receivers/index.html">Assignment 7 — AM and FM Receivers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4 — Digital Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/index.html">Module 4 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-fsk/index.html">L8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-lab-fsk/index.html">Assignment 8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L09-pam-theory/index.html">L9 — PAM Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-ascii-pam/index.html">L10 — ASCII over PAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-lab-pam-link/index.html">Assignment 10 — PAM, End to End</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5 — Custom Blocks &amp; Midterm</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/index.html">Module 5 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-custom-blocks/index.html">L11 — Out-of-Tree Modules and Custom Blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-lab-custom-block/index.html">Assignment 11 — Signal Gate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/midterm/index.html">Midterm — Fox Hunt and CTF</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6 — Waveform Applications &amp; RF Reverse Engineering</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Module 6 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-cw/index.html">L12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-lab-cw/index.html">Assignment 12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-dtmf/index.html">L13 — DTMF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-lab-dtmf/index.html">Assignment 13 — Dial by Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-hd-radio/index.html">L14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-lab-hd-radio/index.html">Assignment 14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-mpsk/index.html">L15 — mPSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-lab-mpsk/index.html">Assignment 15 — Read an Unknown Signal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-fhss/index.html">L16 — Frequency Hopping</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Assignment 16 — Hunt the Hopper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-rf-reverse-engineering/index.html">L17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-lab-rf-reverse-engineering/index.html">Assignment 17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L18-adsb/index.html">L18 — ADS-B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L18-lab-adsb/index.html">Assignment 18 — Track Aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-ais/index.html">L19 — AIS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-lab-ais/index.html">Assignment 19 — Find the Ships</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7 — Final Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/index.html">Module 7 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-qam-ofdm/index.html">L20 — QAM and OFDM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-lab-ofdm-pluto/index.html">Assignment 20 — OFDM on the Pluto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/final-project/index.html">Final Project</a></li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+</div><div class="hud">
+<div class="hud-group">
+  <button id="btnSite" class="site" type="button"
+          aria-expanded="false" aria-controls="sitepop"
+          title="Elsewhere on this site">ECE 448</button>
+</div>
+<div class="pop" id="sitepop" role="group" aria-label="Site" hidden>
+  <a href="https://livethisdream.github.io/">Home</a>
+  <a href="https://livethisdream.github.io/ece343/intro.html">ECE 343</a>
+  <a href="https://livethisdream.github.io/ece444/intro.html">ECE 444</a>
+  <a href="../../intro.html" aria-current="page">ECE 448</a>
+  <a href="https://livethisdream.github.io/projects">Projects</a>
+  <button class="pop-help" type="button" data-help>Help<kbd>?</kbd></button>
+</div>
+
+  <div class="hud-group hud-mid"><button id="btnMode" type="button" aria-expanded="false" aria-controls="modepop"
+            title="How the lesson is laid out (P)">read</button>
+    <button id="btnTools" type="button" aria-expanded="false" aria-controls="toolspop"
+            title="Presenter tools">tools</button>
+  </div>
+
+  <div class="hud-group"><button id="btnIndex" class="counter" type="button" aria-pressed="false"
+            title="Contents (G) · double-tap for the top"><b id="cur">1</b>/<span id="tot">0</span></button>
+  </div><div class="pop" id="modepop" role="group" aria-label="View mode" hidden>
+    <button id="btnPresent" class="choice" type="button" aria-pressed="false">
+      present<span class="pop-note">one frame at a time</span></button>
+    <button id="btnRead" class="choice" type="button" aria-pressed="true">
+      read<span class="pop-note">the whole lesson, continuous</span></button>
+  </div><div class="pop" id="toolspop" role="group" aria-label="Presenter tools" hidden>
+    <button id="btnLaser" type="button" aria-pressed="false">laser<kbd>L</kbd></button>
+    <button id="btnSpot" type="button" aria-pressed="false">spotlight<kbd>S</kbd></button>
+    <button id="btnInk" type="button" aria-pressed="false">pen<kbd>W</kbd></button>
+    <button id="btnFull" type="button">fullscreen<kbd>F</kbd></button>
+    <button id="btnHelp" type="button" data-help>help<kbd>?</kbd></button>
+  </div>
+</div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="help-card">
+    <button class="help-close" id="btnHelpClose" type="button" aria-label="Close help">&times;</button>
+    <h2 id="helpTitle">Getting around</h2>
+    <p class="help-lead">Everything is in the bar at the bottom of the screen.</p>
+    <dl class="help-list">
+      <dt><span class="help-chip">ECE 448</span></dt>
+      <dd>The other course sites, the home page, and this help.</dd>
+      <dt><span class="help-chip">read</span></dt>
+      <dd><b>Read</b> shows the whole lesson as one page. <b>Present</b> shows one frame at a time, for class.<span class="help-keys"> <kbd>P</kbd> switches.</span></dd>
+      <dt><span class="help-chip">tools</span></dt>
+      <dd>Laser pointer<span class="help-keys"> <kbd>L</kbd></span>, spotlight<span class="help-keys"> <kbd>S</kbd></span>, and fullscreen<span class="help-keys"> <kbd>F</kbd></span>. The pen<span class="help-keys"> <kbd>W</kbd></span> writes on a slide in present mode: <kbd>1</kbd>&ndash;<kbd>4</kbd> pick a color, <kbd>E</kbd> erases, <kbd>Z</kbd> undoes, <kbd>C</kbd> clears the slide, <kbd>B</kbd> gives a blank board, and <kbd>X</kbd> exports the slides with their ink as a PDF.</dd>
+      <dt><span class="help-chip">3/9</span></dt>
+      <dd>Where you are in the lesson. Tap it for every frame here and every lesson in the course<span class="help-keys"> <kbd>G</kbd></span>. Double-tap to go back to the top.</dd>
+    </dl>
+    <h3 class="help-keys">Presenting</h3>
+    <p class="help-keys"><kbd>&rarr;</kbd> or <kbd>Space</kbd> next step or frame, <kbd>&larr;</kbd> back, <kbd>D</kbd> this frame&rsquo;s detail, <kbd>Esc</kbd> close a panel.</p>
+    <h3>Printing</h3>
+    <p>Print from present mode for the slides, one frame a page. Print from read mode for the whole lesson.</p>
+    <p class="help-foot"><span class="help-keys">Press <kbd>?</kbd> to open this again.</span><span class="help-touch">Open this again from the ECE 448 menu.</span></p>
+  </div>
+</div>
+
+<div class="help-hint" id="helpHint" hidden>
+  <button id="btnHintOpen" type="button" data-help>New here? How the bar works</button>
+  <button id="btnHintClose" class="help-hint-close" type="button" aria-label="Dismiss">&times;</button>
+</div><main class="deck bd-article" id="deck" tabindex="-1">
+<section class="tex2jax_ignore mathjax_ignore" id="assignment-16-hunt-the-hopper">
+<h1>Assignment 16 — Hunt the Hopper<a class="headerlink" href="#assignment-16-hunt-the-hopper" title="Permalink to this heading">#</a></h1>
+<div class="frame title-frame docutils container" id="frame-1">
+<div class="wrap docutils container">
+<h1 class="frame-title">Hunt the Hopper</h1>
+<div class="title-rule"></div>
+<p>Build an interferer that stops the hopping link, then change the link to get past it.</p>
+<p>Module 6: Waveform Applications &amp; RF Reverse Engineering · Assignment 16</p>
+</div>
+</div>
+<div class="frame docutils container" id="frame-learning-objectives">
+<div class="wrap docutils container">
+<p class="rubric">Learning Objectives</p>
+<ol class="lo-list" style="--module: '6'; counter-reset: lo 4">
+  <li>I can implement FHSS transmission and reception, including hop-sequence synchronization.</li>
+</ol>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-your-job">
+<div class="wrap docutils container">
+<p class="rubric">Your Job</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L16-lab-job.svg"
+     alt="Top row: the class link, then your interferer, in purple, which finds each hop, then its text stops. Bottom row: the link plus your escape, in purple, then your interferer, which now misses, then its text gets through."
+     style="max-width: 940px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present docutils container">
+<ul class="simple">
+<li><p>In class, hopping beat interference stuck on one channel.</p></li>
+<li><p>Change sides: build a <span class="q1">interferer</span> that finds each hop and jumps on it, until the link’s text stops.</p></li>
+<li><p>Then change the link so its text gets past your own interferer.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>In class the hopping link won: an interferer parked on one channel took only 1 hop in 8. In this assignment you take its side, and then you switch back. The interferer is simulated, for educational purposes only.</p>
+<p>First, build an interferer that listens to the link, finds the channel it is on right now, and puts a tone there before the packet gets through. It is called a <strong>follower</strong>, and it stops the link. Then <strong>escape</strong>: change the link, but keep it hopping, so that its text gets past your own follower. Think about how long your interferer takes to find a hop, how long the link stays there, and what the interferer is listening for.</p>
+<p>Build both halves in <code class="docutils literal notranslate"><span class="pre">L16-fhss-link.grc</span></code>, with no radio, then prove them through a cable. The whole class flowgraph, Hop Sync included, is yours to use and to change.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-the-rules">
+<div class="wrap docutils container">
+<p class="rubric">The Rules</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>The interferer is <strong>simulated, for educational purposes only</strong>.</p></li>
+<li><p>It is no stronger than the link’s own signal.</p></li>
+<li><p>It switches on only after the link has locked.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The interferer is a few blocks in your flowgraph, not a second radio. It adds its tone to the link’s signal in software, and the sum goes from your Pluto into a cable and straight back. Nothing goes over the air.</p>
+<p>Its tone is no stronger than everything the link sends, so you can’t win by drowning the whole band. It stays off until the Receiver label reads “locked”, so you interfere with a working link and don’t just stop it from starting.</p>
+<p>Your interferer reads the link’s signal inside the flowgraph, so it hears every hop perfectly. An interferer across the room would not. Say in your report what it would lose.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-you-turn-in">
+<div class="wrap docutils container">
+<p class="rubric">What You Turn In</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p>A report, with your flowgraphs:</p>
+<ol class="arabic simple">
+<li><p><strong>The interferer</strong>, and how fast it finds a hop.</p></li>
+<li><p><strong>The interference</strong>: the text, before and after.</p></li>
+<li><p><strong>The escape</strong>: your change, and why.</p></li>
+<li><p><strong>What didn’t work</strong>.</p></li>
+<li><p><strong>The rematch</strong>.</p></li>
+</ol>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Write it for an engineer who runs a hopping link and wants to know whether hopping is enough.</p>
+<ol class="arabic simple">
+<li><p><strong>The interferer.</strong> Follow the signal through it: how it finds the hop the link is on, and how long that takes. Give the hop time it has to beat.</p></li>
+<li><p><strong>The interference.</strong> Show the Received label with your interferer off and then on, and the Packets label for each. The text has to stop.</p></li>
+<li><p><strong>The escape.</strong> Name the one change you made to the link, and keep it modest. Explain why it gets the text past a follower that still hears every hop, and show the Received and Packets labels with the interferer on.</p></li>
+<li><p><strong>What didn’t work.</strong> Describe at least one interferer or escape that failed, and how you found out.</p></li>
+<li><p><strong>The rematch.</strong> What would your interferer need to beat the escape? And for each step your escape took, what did the link give up to take it?</p></li>
+</ol>
+<p>Attach your <code class="docutils literal notranslate"><span class="pre">.grc</span></code> files, and include a screenshot of each. End with a documentation statement. The assignment is graded 1 or 0. It earns the 1 when all five parts are there and your evidence supports what you say, and you may revise it after my feedback.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-if-you-re-stuck">
+<div class="wrap docutils container">
+<p class="rubric">If You’re Stuck</p>
+<p>Try a problem on your own before you read its hint.</p>
+<ul class="simple">
+<li><p><strong>I don’t know where to start on the interferer.</strong> You already have a block that turns a signal into its frequency, and one that turns a frequency into a tone. Put them back to back and you have a follower.</p></li>
+<li><p><strong>My interferer is always late to the hop.</strong> It has to be: it hears a hop, then acts. Compare that delay with the 240 ms hop. A shorter measurement is a faster interferer.</p></li>
+<li><p><strong>My interferer lands near the hop but not on it.</strong> Check the frequency it measures against the hop’s actual channel. A wide measurement window averages across a hop boundary.</p></li>
+<li><p><strong>My interferer kills the link, but only with more power than the link uses.</strong> That breaks the power rule. Make it land more exactly, or act sooner, instead of louder.</p></li>
+<li><p><strong>I can’t get the text through my own interferer.</strong> A follower chases one thing. Give it two to chase, or leave each hop before it arrives. Each has a downside; work out what it is.</p></li>
+<li><p><strong>My escape keeps the link from locking.</strong> Hop Sync waits for power to appear on the channel of hop 0. Something you added may be landing there first.</p></li>
+<li><p><strong>The text is wrong through the cable, even with the interferer off.</strong> The receiver may be overloaded. Lower the RX gain.</p></li>
+<li><p><strong>My escape works with the interferer off but not on.</strong> Then it is not beating the interferer, only the noise. Turn the interferer on while you tune it.</p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-by-cable-only">
+<div class="wrap docutils container">
+<p class="rubric">By Cable Only</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>One Pluto: its TX port to its own RX port, by cable, with no antenna.</p></li>
+<li><p>915 MHz. Start at 60 dB of attenuation, never below 30 dB.</p></li>
+<li><p>Nothing goes over the air, at any power.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<ol class="arabic simple">
+<li><p><strong>Build it with no radio.</strong> Get both halves working in <code class="docutils literal notranslate"><span class="pre">L16-fhss-link.grc</span></code> first.</p></li>
+<li><p><strong>Connect the cable.</strong> With the Pluto unplugged, connect its TX port to its RX port with a short SMA cable.</p></li>
+<li><p><strong>Run the proof.</strong> Add your interferer and your escape to <code class="docutils literal notranslate"><span class="pre">L16-fhss-pluto.grc</span></code>, before the signal reaches the PlutoSDR Sink. Leave the TX attenuation slider as it is, from 30 to 89 dB, starting at 60. A Pluto’s input is rated to only a few dBm. Transmit only while I am in the room.</p></li>
+<li><p><strong>Finish.</strong> Stop the flowgraph and unplug the Pluto before you disconnect the cable.</p></li>
+</ol>
+<p>Never run an interferer over the air, not even at low power. Interfering with a radio link on purpose is a federal crime.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-brief">
+<div class="wrap docutils container">
+<p class="rubric">Brief</p>
+<p><strong>Generative AI: Level 3</strong> (syllabus, Generative AI). Build the flowgraphs, write the code, and write the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../labs/ECE448_Lab_L16_FHSS_blank.pdf" target="_blank" rel="noopener">Assignment 16 brief (PDF)</a>: this page on one sheet.</p></li>
+<li><p><a class="doc-link" href="../../grc/L16-fhss-link.grc" download>L16-fhss-link.grc</a>: the whole link, no radio, where you build and test both halves.</p></li>
+<li><p><a class="doc-link" href="../../grc/L16-fhss-pluto.grc" download>L16-fhss-pluto.grc</a>: the same link on one PlutoSDR, for the cable proof. Needs a PlutoSDR.</p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-s-next">
+<div class="wrap docutils container">
+<p class="rubric">What’s Next</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Lesson 17 starts from a signal nobody has described to us.</p></li>
+<li><p>We work out its modulation, its symbol rate, and its bits.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Turn in your report before Lesson 17. You have now worked both sides of a hopping link. In Lesson 17 we meet a signal with no flowgraph at all, and work out what it is.</p>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./module06/L16-lab-fhss"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+</main>
+
+<script src="../../_static/shell.js?v=ac36f07766"></script>
+<script src="../../_static/frames.js?v=7efeb93d8d"></script>
+<script src="../../_static/ink.js?v=0c247a7ce3"></script><script src="../../_static/records.js?v=759b8ce532"></script><script src="../../_static/viz-autosize.js?v=4fe0c4e159"></script>
+</body>
+</html>

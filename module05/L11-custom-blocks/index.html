@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en" data-mode="read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L11 - Out-of-Tree Modules and Custom Blocks &mdash; ECE 448 — Software Defined Radios</title>
+<meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+<link rel="icon" href="../../_static/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap"><link rel="stylesheet" href="../../_static/custom.css?v=9126bea742">
+<link rel="stylesheet" href="../../_static/shell.css?v=ede2a42dba">
+<link rel="stylesheet" href="../../_static/frames.css?v=130260833e">
+<script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "processEscapes": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+</head>
+<body>
+
+<div class="rail"><span id="railfill"></span></div>
+
+<div class="laser" id="laser" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="index" id="index" role="dialog" aria-label="Jump to a frame or another lesson">
+  <button class="index-close" id="btnIndexClose" type="button" aria-label="Close">&times;</button>
+  <div class="wrap">
+    <div class="index-cols">
+      <div class="index-here">
+        <h2>This lesson</h2>
+        <ol id="indexlist"></ol>
+      </div>
+      <div class="index-toc">
+        <h2>Course</h2>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1 — Foundations of Detection &amp; Link Budgets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/index.html">Module 1 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L01-course-intro/index.html">L1 — Course Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L02-noise-figure-link-budget/index.html">L2 — Noise Figure and Link Budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L03-signal-space/index.html">L3 — Signal Space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2 — SDR &amp; GNU Radio Foundations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/index.html">Module 2 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L04-sdr-introduction/index.html">L4 — SDR Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-gnu-radio-intro/index.html">L5 — GNU Radio Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-lab-first-flowgraphs/index.html">Assignment 5 — First Flowgraphs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3 — Analog Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/index.html">Module 3 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-am-simulation/index.html">L6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-lab-am-simulation/index.html">Assignment 6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-am-fm-receivers/index.html">L7 — AM and FM Receivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-lab-am-fm-receivers/index.html">Assignment 7 — AM and FM Receivers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4 — Digital Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/index.html">Module 4 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-fsk/index.html">L8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-lab-fsk/index.html">Assignment 8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L09-pam-theory/index.html">L9 — PAM Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-ascii-pam/index.html">L10 — ASCII over PAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-lab-pam-link/index.html">Assignment 10 — PAM, End to End</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5 — Custom Blocks &amp; Midterm</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Module 5 overview</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">L11 — Out-of-Tree Modules and Custom Blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L11-lab-custom-block/index.html">Assignment 11 — Signal Gate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../midterm/index.html">Midterm — Fox Hunt and CTF</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6 — Waveform Applications &amp; RF Reverse Engineering</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/index.html">Module 6 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L12-cw/index.html">L12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L12-lab-cw/index.html">Assignment 12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L13-dtmf/index.html">L13 — DTMF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L13-lab-dtmf/index.html">Assignment 13 — Dial by Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L14-hd-radio/index.html">L14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L14-lab-hd-radio/index.html">Assignment 14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L15-mpsk/index.html">L15 — mPSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L15-lab-mpsk/index.html">Assignment 15 — Read an Unknown Signal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L16-fhss/index.html">L16 — Frequency Hopping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L16-lab-fhss/index.html">Assignment 16 — Hunt the Hopper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L17-rf-reverse-engineering/index.html">L17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L17-lab-rf-reverse-engineering/index.html">Assignment 17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L18-adsb/index.html">L18 — ADS-B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L18-lab-adsb/index.html">Assignment 18 — Track Aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L19-ais/index.html">L19 — AIS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L19-lab-ais/index.html">Assignment 19 — Find the Ships</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7 — Final Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/index.html">Module 7 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-qam-ofdm/index.html">L20 — QAM and OFDM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-lab-ofdm-pluto/index.html">Assignment 20 — OFDM on the Pluto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/final-project/index.html">Final Project</a></li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+</div><div class="hud">
+<div class="hud-group">
+  <button id="btnSite" class="site" type="button"
+          aria-expanded="false" aria-controls="sitepop"
+          title="Elsewhere on this site">ECE 448</button>
+</div>
+<div class="pop" id="sitepop" role="group" aria-label="Site" hidden>
+  <a href="https://livethisdream.github.io/">Home</a>
+  <a href="https://livethisdream.github.io/ece343/intro.html">ECE 343</a>
+  <a href="https://livethisdream.github.io/ece444/intro.html">ECE 444</a>
+  <a href="../../intro.html" aria-current="page">ECE 448</a>
+  <a href="https://livethisdream.github.io/projects">Projects</a>
+  <button class="pop-help" type="button" data-help>Help<kbd>?</kbd></button>
+</div>
+
+  <div class="hud-group hud-mid"><button id="btnMode" type="button" aria-expanded="false" aria-controls="modepop"
+            title="How the lesson is laid out (P)">read</button>
+    <button id="btnTools" type="button" aria-expanded="false" aria-controls="toolspop"
+            title="Presenter tools">tools</button>
+  </div>
+
+  <div class="hud-group"><button id="btnIndex" class="counter" type="button" aria-pressed="false"
+            title="Contents (G) · double-tap for the top"><b id="cur">1</b>/<span id="tot">0</span></button>
+  </div><div class="pop" id="modepop" role="group" aria-label="View mode" hidden>
+    <button id="btnPresent" class="choice" type="button" aria-pressed="false">
+      present<span class="pop-note">one frame at a time</span></button>
+    <button id="btnRead" class="choice" type="button" aria-pressed="true">
+      read<span class="pop-note">the whole lesson, continuous</span></button>
+  </div><div class="pop" id="toolspop" role="group" aria-label="Presenter tools" hidden>
+    <button id="btnLaser" type="button" aria-pressed="false">laser<kbd>L</kbd></button>
+    <button id="btnSpot" type="button" aria-pressed="false">spotlight<kbd>S</kbd></button>
+    <button id="btnInk" type="button" aria-pressed="false">pen<kbd>W</kbd></button>
+    <button id="btnFull" type="button">fullscreen<kbd>F</kbd></button>
+    <button id="btnHelp" type="button" data-help>help<kbd>?</kbd></button>
+  </div>
+</div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="help-card">
+    <button class="help-close" id="btnHelpClose" type="button" aria-label="Close help">&times;</button>
+    <h2 id="helpTitle">Getting around</h2>
+    <p class="help-lead">Everything is in the bar at the bottom of the screen.</p>
+    <dl class="help-list">
+      <dt><span class="help-chip">ECE 448</span></dt>
+      <dd>The other course sites, the home page, and this help.</dd>
+      <dt><span class="help-chip">read</span></dt>
+      <dd><b>Read</b> shows the whole lesson as one page. <b>Present</b> shows one frame at a time, for class.<span class="help-keys"> <kbd>P</kbd> switches.</span></dd>
+      <dt><span class="help-chip">tools</span></dt>
+      <dd>Laser pointer<span class="help-keys"> <kbd>L</kbd></span>, spotlight<span class="help-keys"> <kbd>S</kbd></span>, and fullscreen<span class="help-keys"> <kbd>F</kbd></span>. The pen<span class="help-keys"> <kbd>W</kbd></span> writes on a slide in present mode: <kbd>1</kbd>&ndash;<kbd>4</kbd> pick a color, <kbd>E</kbd> erases, <kbd>Z</kbd> undoes, <kbd>C</kbd> clears the slide, <kbd>B</kbd> gives a blank board, and <kbd>X</kbd> exports the slides with their ink as a PDF.</dd>
+      <dt><span class="help-chip">3/9</span></dt>
+      <dd>Where you are in the lesson. Tap it for every frame here and every lesson in the course<span class="help-keys"> <kbd>G</kbd></span>. Double-tap to go back to the top.</dd>
+    </dl>
+    <h3 class="help-keys">Presenting</h3>
+    <p class="help-keys"><kbd>&rarr;</kbd> or <kbd>Space</kbd> next step or frame, <kbd>&larr;</kbd> back, <kbd>D</kbd> this frame&rsquo;s detail, <kbd>Esc</kbd> close a panel.</p>
+    <h3>Printing</h3>
+    <p>Print from present mode for the slides, one frame a page. Print from read mode for the whole lesson.</p>
+    <p class="help-foot"><span class="help-keys">Press <kbd>?</kbd> to open this again.</span><span class="help-touch">Open this again from the ECE 448 menu.</span></p>
+  </div>
+</div>
+
+<div class="help-hint" id="helpHint" hidden>
+  <button id="btnHintOpen" type="button" data-help>New here? How the bar works</button>
+  <button id="btnHintClose" class="help-hint-close" type="button" aria-label="Dismiss">&times;</button>
+</div><main class="deck bd-article" id="deck" tabindex="-1">
+<section class="tex2jax_ignore mathjax_ignore" id="l11-out-of-tree-modules-and-custom-blocks">
+<h1>L11 - Out-of-Tree Modules and Custom Blocks<a class="headerlink" href="#l11-out-of-tree-modules-and-custom-blocks" title="Permalink to this heading">#</a></h1>
+<div class="frame title-frame title-art docutils container" id="frame-1">
+<div class="wrap docutils container">
+<h1 class="frame-title">Out-of-Tree Modules and Custom Blocks</h1>
+<div class="title-rule"></div>
+<p>Today we write a GNU Radio block of our own, one that turns a keyed carrier into a key, and package it as a module.</p>
+<p>Module 5: Custom Blocks &amp; Midterm · Lesson 11</p>
+<div class="title-hero"><img src="../../viz/img/L11-hero.svg" alt=""></div>
+</div>
+</div>
+<div class="frame docutils container" id="frame-learning-objectives">
+<div class="wrap docutils container">
+<p class="rubric">Learning Objectives</p>
+<ol class="lo-list" style="--module: '5'">
+  <li>I can create a GNU Radio out-of-tree (OOT) module and add a custom Python block to it.</li>
+  <li>I can implement a custom signal-processing block from scratch and integrate it into a GNU Radio flowgraph.</li>
+</ol>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-turn-a-carrier-into-a-key">
+<div class="wrap docutils container">
+<p class="rubric">Turn a Carrier into a Key</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L11-keyed-clean.png"
+     alt="The L11 keyed-carrier flowgraph running at noise amplitude 0.1, threshold minus 10 dB, and hysteresis 3 dB: the Power plot steps between 0 dB and about minus 20 dB in the pattern of Morse ECE, with the on level dashed at minus 10 dB and the off level at minus 13 dB; the Key plot shows the detected key, which follows the keying the flowgraph sent exactly"
+     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">A 1 kHz tone switches on and off in Morse code. It spells “ECE”, in noise.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The Power plot reads 0 dB while the tone is on, and about <span class="math notranslate nohighlight">\(-20\)</span> dB while it is off.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Our block turns that into a <strong>key</strong>: 1 while the carrier is on, and 0 while it is off.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>No single block in GNU Radio’s library makes this key, so we write one, the <strong>Energy Detector</strong>.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The figure is today’s flowgraph, <code class="docutils literal notranslate"><span class="pre">L11-keyed-carrier.grc</span></code>, running with its sliders at the noise amplitude, threshold, and hysteresis they start at: 0.1, <span class="math notranslate nohighlight">\(-10\)</span> dB, and 3 dB. The picture shows its two plots. A 1 kHz tone at 32 kHz sampling switches on and off in the pattern of Morse code for “ECE” at 20 words per minute, so each dit lasts 60 ms, and a Noise Source adds Gaussian noise. The top plot is the signal’s average power in dB, and the bottom plot compares the key our block makes with the keying the flowgraph sent, raised by 1.5 so the two traces do not overlap.</p>
+<p>No single block in GNU Radio’s library makes that key, so we write one: the <strong>Energy Detector</strong>. It is the first block in a module of our own, <code class="docutils literal notranslate"><span class="pre">gr-ece448</span></code>. Lesson 12 can reuse it to receive CW, and at the end of this lesson the same block keys on the bursts of a 433 MHz remote.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-put-a-shared-block-in-a-module">
+<div class="wrap docutils container">
+<p class="rubric">Put a Shared Block in a Module</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">An <strong>Embedded Python Block</strong> keeps its code inside one <code class="docutils literal notranslate"><span class="pre">.grc</span></code> file. To reuse it, we copy and paste.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L11-epy-copies.svg"
+     alt="Three flowgraphs, each holding its own copy of the block code: three copies to keep the same"
+     style="max-width: 520px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">An <strong>out-of-tree (OOT) module</strong> installs beside GNU Radio’s own blocks. Every flowgraph uses the same code.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L11-oot-shared.svg"
+     alt="One module, gr-ece448, with one copy of the block and one test; arrows run from it to three flowgraphs"
+     style="max-width: 520px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>GNU Radio’s own library is the “tree”, so a module we build ourselves is “out of tree”. A unit test checks its code each time we build it.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p></p></th>
+<th class="head text-left"><p>Embedded Python Block</p></th>
+<th class="head text-left"><p>OOT module</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Code lives in</p></td>
+<td class="text-left"><p>one <code class="docutils literal notranslate"><span class="pre">.grc</span></code> file</p></td>
+<td class="text-left"><p>its own directory</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Reuse</p></td>
+<td class="text-left"><p>copy and paste</p></td>
+<td class="text-left"><p>any flowgraph, like a stock block</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Testing</p></td>
+<td class="text-left"><p>by eye</p></td>
+<td class="text-left"><p>a unit test</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Lesson 8’s Text Sink is an <strong>Embedded Python Block</strong>: GRC saves its code inside the <code class="docutils literal notranslate"><span class="pre">.grc</span></code> file, and Lesson 10 had to paste the same code into its own flowgraph. That is the right tool for a block one flowgraph needs. A block several flowgraphs need belongs in an <strong>out-of-tree (OOT) module</strong>, a separate package of blocks that installs beside GNU Radio’s own. GNU Radio’s library is the “tree”, so a module we build ourselves is “out of tree”. After we install it, the block appears in GRC’s library like any other block, every flowgraph uses the same code, and a unit test checks that code each time we build it.</p>
+<p><em>Follows: GNU Radio wiki, <a class="reference external" href="https://wiki.gnuradio.org/index.php/Embedded_Python_Block">Embedded Python Block</a>.</em></p>
+</div>
+</div>
+</div>
+<div class="frame chain cut docutils container" id="frame-make-a-module-with-gr-modtool">
+<div class="wrap docutils container">
+<p class="rubric">Make a Module with gr_modtool</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">This makes an empty module in a new directory, <code class="docutils literal notranslate"><span class="pre">gr-ece448</span></code>.</p>
+<div class="step-body docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">gr_modtool</span> <span class="n">newmod</span> <span class="n">ece448</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">We go into that directory, because the next command adds to the module it is run in.</p>
+<div class="step-body docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="n">gr</span><span class="o">-</span><span class="n">ece448</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">This adds one block: a decimator, written in Python.</p>
+<div class="step-body docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">gr_modtool</span> <span class="n">add</span> <span class="o">-</span><span class="n">t</span> <span class="n">decimator</span> \
+  <span class="o">-</span><span class="n">l</span> <span class="n">python</span> <span class="n">energy_detector</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">It asks for the block’s arguments. We give each one a default value.</p>
+<div class="step-body docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">decim</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span>
+<span class="n">threshold_db</span><span class="o">=-</span><span class="mf">20.0</span><span class="p">,</span>
+<span class="n">hysteresis_db</span><span class="o">=</span><span class="mf">3.0</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p><strong>gr_modtool</strong> comes with GNU Radio and writes the files of a module for us.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p><strong>gr_modtool</strong> comes with GNU Radio and writes the files of a module for us. <code class="docutils literal notranslate"><span class="pre">gr_modtool</span> <span class="pre">newmod</span> <span class="pre">ece448</span></code> makes a directory named <code class="docutils literal notranslate"><span class="pre">gr-ece448</span></code> with the build files and empty folders. Inside it, <code class="docutils literal notranslate"><span class="pre">gr_modtool</span> <span class="pre">add</span></code> asks for the block’s type and language, which the flags <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">decimator</span> <span class="pre">-l</span> <span class="pre">python</span></code> give on the command line; the <code class="docutils literal notranslate"><span class="pre">\</span></code> on the slide continues one command on the next line. It then asks for a copyright holder, the constructor’s arguments, which we give as <code class="docutils literal notranslate"><span class="pre">decim=32,</span> <span class="pre">threshold_db=-20.0,</span> <span class="pre">hysteresis_db=3.0</span></code>, and whether to add a Python unit test, which we accept.</p>
+<p><em>Follows: GNU Radio wiki, <a class="reference external" href="https://wiki.gnuradio.org/index.php/Creating_Python_OOT_with_gr-modtool">Creating Python OOT with gr-modtool</a>.</em></p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-three-files-make-a-block">
+<div class="wrap docutils container">
+<p class="rubric">Three Files Make a Block</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L11-oot-tree.svg"
+     alt="The gr-ece448 directory tree: CMakeLists.txt at the top; grc/ece448_energy_detector.block.yml; python/ece448/ with __init__.py, energy_detector.py, qa_energy_detector.py, and a CMakeLists.txt; include and lib; apps, docs, examples, and cmake. The three files of the block are bold and purple"
+     style="max-width: 600px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label"><span class="q1">energy_detector.py</span> is the block.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label"><span class="q1">ece448_energy_detector.block.yml</span> tells GRC how to draw it.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label"><span class="q1">qa_energy_detector.py</span> is its unit test.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label"><code class="docutils literal notranslate"><span class="pre">python/ece448/CMakeLists.txt</span></code> lists the Python files to install. We check that it lists ours.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">gr_modtool</span> <span class="pre">add</span></code> writes the three purple files. The <code class="docutils literal notranslate"><span class="pre">include</span></code> and <code class="docutils literal notranslate"><span class="pre">lib</span></code> folders are for C++, so a Python block does not use them.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">gr_modtool</span> <span class="pre">add</span></code> writes three files, the purple ones in the figure, and edits three more. <code class="docutils literal notranslate"><span class="pre">energy_detector.py</span></code> is the block, <code class="docutils literal notranslate"><span class="pre">qa_energy_detector.py</span></code> is its unit test, and <code class="docutils literal notranslate"><span class="pre">ece448_energy_detector.block.yml</span></code> tells GRC how to draw it. It adds an import line to <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code>, so <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">gnuradio</span> <span class="pre">import</span> <span class="pre">ece448</span></code> finds the block, it lists the test in <code class="docutils literal notranslate"><span class="pre">python/ece448/CMakeLists.txt</span></code>, and it adds the YAML file to <code class="docutils literal notranslate"><span class="pre">grc/CMakeLists.txt</span></code>, which installs it. The <code class="docutils literal notranslate"><span class="pre">include</span></code> and <code class="docutils literal notranslate"><span class="pre">lib</span></code> folders, and the <code class="docutils literal notranslate"><span class="pre">bindings</span></code> folder inside <code class="docutils literal notranslate"><span class="pre">python/ece448</span></code>, hold no block code in a Python-only module.</p>
+<p>On GNU Radio 3.10.9, Ubuntu 24.04’s version, <code class="docutils literal notranslate"><span class="pre">gr_modtool</span></code> misses one edit: it does not add <code class="docutils literal notranslate"><span class="pre">energy_detector.py</span></code> to the <code class="docutils literal notranslate"><span class="pre">gr_python_install(FILES</span> <span class="pre">...)</span></code> line in that <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>, so the module installs without its block. Radioconda’s 3.10.12 makes the edit. On either version, check that the line reads <code class="docutils literal notranslate"><span class="pre">FILES</span> <span class="pre">__init__.py</span> <span class="pre">energy_detector.py</span></code> before building.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-block-types-and-sample-counts">
+<div class="wrap docutils container">
+<p class="rubric">Block Types and Sample Counts</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">A <strong>sync</strong> block makes one output for each input.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L11-block-sync.svg"
+     alt="The sync block as input and output samples: six in on the left, a box labeled work(), and six out on the right"
+     style="max-width: 300px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">A <strong>decimator</strong> makes one output for every <span class="math notranslate nohighlight">\(N\)</span> inputs.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L11-block-decimator.svg"
+     alt="The decimator block as input and output samples: eight in on the left, a box labeled work(), and two out on the right"
+     style="max-width: 300px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">An <strong>interpolator</strong> makes <span class="math notranslate nohighlight">\(N\)</span> outputs for each input.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L11-block-interpolator.svg"
+     alt="The interpolator block as input and output samples: two in on the left, a box labeled work(), and eight out on the right"
+     style="max-width: 300px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">A <strong>general</strong> block can use any ratio.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L11-block-general.svg"
+     alt="The general block as input and output samples: seven in on the left, a box labeled work(), and three out on the right"
+     style="max-width: 300px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The Energy Detector makes one output per <span class="math notranslate nohighlight">\(N\)</span> inputs: a decimator.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>GNU Radio’s scheduler calls a block’s <code class="docutils literal notranslate"><span class="pre">work()</span></code> function with a buffer of input samples and room for some output samples, and the block type tells it how the two counts relate. A <strong>sync</strong> block makes one output per input, like Multiply Const. A <strong>decimator</strong> makes one output per <span class="math notranslate nohighlight">\(N\)</span> inputs, like a decimating filter, and an <strong>interpolator</strong> makes <span class="math notranslate nohighlight">\(N\)</span> outputs per input, like Repeat. A <strong>general</strong> block reports how many inputs it used and how many outputs it made each time, which is the right type when the ratio changes, as in Correlate Access Code, which passes only the bits of a packet. Choosing the most specific type that fits lets GNU Radio manage the buffers, and the block’s code stays short.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-the-energy-detector">
+<div class="wrap docutils container">
+<p class="rubric">The Energy Detector</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L11-energy-steps.svg"
+     alt="The Energy Detector at work on a keyed tone in noise, in four plots. The samples, with one run of N shaded in purple; the average power, with the one output that run gives in purple; the power in dB, with the on level dashed in purple above the off level dashed in teal; and the key, which is 1 while the tone is on"
+     style="max-width: 1150px; max-height: 32vh; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">We average the power over <span class="q1">each run of <span class="math notranslate nohighlight">\(N\)</span> samples</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[P = \frac{1}{N}\sum_{n=1}^{N}\lvert x[n]\rvert^2\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">We convert it to dB. That is the block’s first output.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[P_\text{dB} = 10\log_{10}P\]</div>
+</div>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The key is the second output. It turns on above the <span class="q1">on level</span>, the threshold, and off below the <span class="q2">off level</span>.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The off level is the threshold minus the <strong>hysteresis</strong>. With <span class="math notranslate nohighlight">\(N = 32\)</span> at 32 kHz, the block makes one output per millisecond.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>For each run of <span class="math notranslate nohighlight">\(N\)</span> input samples, the block averages the magnitude squared, which is the average power, and outputs it in dB on its first output. A tone of amplitude 1 reads 0 dB, and with the carrier off the output sits at the noise floor, which the Power plot shows. The second output is the key. It switches to 1 when the power rises above the threshold, and back to 0 only when the power falls below the threshold minus the <strong>hysteresis</strong>. With <span class="math notranslate nohighlight">\(N = 32\)</span> at 32 kHz, the block makes one output per millisecond.</p>
+<p>Each output covers <span class="math notranslate nohighlight">\(N\)</span> samples, so the outputs are <span class="math notranslate nohighlight">\(N/f_s\)</span> apart:</p>
+<div class="math notranslate nohighlight">
+\[\frac{N}{f_s} = \frac{32}{32000} = 1\ \text{ms}\]</div>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-the-work-function">
+<div class="wrap docutils container">
+<p class="rubric">The work() Function</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L11-reshape.svg"
+     alt="A stream of 24 samples cut into three rows of eight, one color a row. An arrow marked average runs from each row to one output, so three rows give three outputs"
+     style="max-width: 600px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">We line up the inputs as <span class="math notranslate nohighlight">\(n\)</span> rows of <span class="math notranslate nohighlight">\(N\)</span> samples.</p>
+<div class="step-body docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">decim</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">We average each row’s power and convert it to dB.</p>
+<div class="step-body docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="mi">10</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">.</span><span class="n">real</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="o">.</span><span class="n">imag</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">We turn the key on, or off, for each power <code class="docutils literal notranslate"><span class="pre">p</span></code>.</p>
+<div class="step-body docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span>
+    <span class="n">p</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">threshold_db</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">=</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>GNU Radio calls <code class="docutils literal notranslate"><span class="pre">work()</span></code> again and again. The key is in <code class="docutils literal notranslate"><span class="pre">self</span></code>, so the next call starts where this one stopped.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The whole function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">work</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_items</span><span class="p">,</span> <span class="n">output_items</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">output_items</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">input_items</span><span class="p">[</span><span class="mi">0</span><span class="p">][:</span><span class="n">n</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">decim</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">decim</span><span class="p">)</span>
+    <span class="n">power_db</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">real</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="o">.</span><span class="n">imag</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1e-12</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">power_db</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">p</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">threshold_db</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">=</span> <span class="mf">1.0</span>
+        <span class="k">elif</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">==</span> <span class="mf">1.0</span> <span class="ow">and</span>
+              <span class="n">p</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">threshold_db</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">hysteresis_db</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">output_items</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span>
+    <span class="n">output_items</span><span class="p">[</span><span class="mi">0</span><span class="p">][:]</span> <span class="o">=</span> <span class="n">power_db</span>
+    <span class="k">return</span> <span class="n">n</span>
+</pre></div>
+</div>
+<p>GNU Radio hands <code class="docutils literal notranslate"><span class="pre">work()</span></code> room for <code class="docutils literal notranslate"><span class="pre">n</span></code> outputs on each output port, and because the block is a decimator, exactly <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">*</span> <span class="pre">decim</span></code> inputs. The <code class="docutils literal notranslate"><span class="pre">reshape</span></code> lines the inputs up as <code class="docutils literal notranslate"><span class="pre">n</span></code> rows of <code class="docutils literal notranslate"><span class="pre">decim</span></code> samples, so NumPy averages each row in one call, and the small <code class="docutils literal notranslate"><span class="pre">1e-12</span></code> keeps the log finite when a run is all zeros. The loop runs once per output, not once per input, and <code class="docutils literal notranslate"><span class="pre">self.key</span></code> carries the key’s state from one call to the next. The constructor, in the same file, calls <code class="docutils literal notranslate"><span class="pre">gr.decim_block.__init__</span></code> with <code class="docutils literal notranslate"><span class="pre">in_sig=[np.complex64]</span></code>, <code class="docutils literal notranslate"><span class="pre">out_sig=[np.float32,</span> <span class="pre">np.float32]</span></code>, and <code class="docutils literal notranslate"><span class="pre">decim=decim</span></code>, and stores the three arguments. Two short methods, <code class="docutils literal notranslate"><span class="pre">set_threshold_db</span></code> and <code class="docutils literal notranslate"><span class="pre">set_hysteresis_db</span></code>, let a slider change the levels while the flowgraph runs.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-the-yaml-file-describes-it">
+<div class="wrap docutils container">
+<p class="rubric">The YAML File Describes It</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The label and category put the block in the library.</p>
+<div class="step-body docutils container">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Energy Detector</span>
+<span class="nt">category</span><span class="p">:</span><span class="w"> </span><span class="s">'[ECE</span><span class="nv"> </span><span class="s">448]'</span>
+</pre></div>
+</div>
+<p><img src="../../viz/img/L11-grc-library.png"
+     alt="GRC's block library: a category ECE 448 holds one block, Energy Detector"
+     style="max-width: 300px; width: auto; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">Each parameter, input, and output has an entry.</p>
+<div class="step-body docutils container">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">outputs</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">power</span>
+<span class="w">  </span><span class="nt">dtype</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">float</span>
+</pre></div>
+</div>
+<p><img src="../../viz/img/L11-grc-block.png"
+     alt="The Energy Detector on the GRC canvas: a complex input, three parameters, Samples Averaged 32, Threshold minus 10 dB, and Hysteresis 3 dB, and two float outputs, power and key"
+     style="max-width: 300px; width: auto; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">A callback lets a slider change the running block.</p>
+<div class="step-body docutils container">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">callbacks</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">set_threshold_db(</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">${threshold_db})</span>
+</pre></div>
+</div>
+<p><img src="../../viz/img/L11-threshold-slider.png"
+     alt="The Threshold (dB) slider of the running flowgraph, at minus 10"
+     style="max-width: 300px; width: auto; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>GRC never reads the Python file. It reads this one, <code class="docutils literal notranslate"><span class="pre">grc/ece448_energy_detector.block.yml</span></code>.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The lines that connect the file to our Python:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ece448_energy_detector</span>
+<span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Energy Detector</span>
+<span class="nt">category</span><span class="p">:</span><span class="w"> </span><span class="s">'[ECE</span><span class="nv"> </span><span class="s">448]'</span>
+<span class="nt">templates</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">imports</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">from gnuradio import ece448</span>
+<span class="w">  </span><span class="nt">make</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ece448.energy_detector(${decim},</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">${threshold_db}, ${hysteresis_db})</span>
+<span class="w">  </span><span class="nt">callbacks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">set_threshold_db(${threshold_db})</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">set_hysteresis_db(${hysteresis_db})</span>
+</pre></div>
+</div>
+<p>GRC never reads the Python file. It reads <code class="docutils literal notranslate"><span class="pre">grc/ece448_energy_detector.block.yml</span></code>, which names the block, puts it in an “ECE 448” category, and gives the line of Python that GRC writes into the flowgraph’s generated script: the <code class="docutils literal notranslate"><span class="pre">make</span></code> template, with each <code class="docutils literal notranslate"><span class="pre">${...}</span></code> replaced by the value in the block’s properties dialog. The <code class="docutils literal notranslate"><span class="pre">callbacks</span></code> let GRC call the setters when a slider moves. Below this, the file lists the three parameters with their labels, types, and defaults, the complex input, and the two float outputs, <code class="docutils literal notranslate"><span class="pre">power</span></code> and <code class="docutils literal notranslate"><span class="pre">key</span></code>. The template from <code class="docutils literal notranslate"><span class="pre">gr_modtool</span></code> has placeholders for each, and the download has the finished file.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-test-the-block">
+<div class="wrap docutils container">
+<p class="rubric">Test the Block</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L11-hysteresis.svg"
+     alt="Eight powers in dB, minus 30, minus 19, minus 21, minus 22, minus 24, minus 21, minus 19, and minus 25, against the on level at minus 20 in purple and the off level at minus 23 in teal. Below, the key: 0, 1, 1, 1, 0, 0, 1, 0"
+     style="max-width: 600px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">We send in eight powers, one for each output.</p>
+<div class="step-body docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="o">-</span><span class="mi">30</span><span class="p">,</span> <span class="o">-</span><span class="mi">19</span><span class="p">,</span> <span class="o">-</span><span class="mi">21</span><span class="p">,</span> <span class="o">-</span><span class="mi">22</span><span class="p">,</span>
+ <span class="o">-</span><span class="mi">24</span><span class="p">,</span> <span class="o">-</span><span class="mi">21</span><span class="p">,</span> <span class="o">-</span><span class="mi">19</span><span class="p">,</span> <span class="o">-</span><span class="mi">25</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">At <span class="math notranslate nohighlight">\(-19\)</span> dB the key turns on, above the <span class="q1">on level</span>. It stays on at <span class="math notranslate nohighlight">\(-21\)</span> and <span class="math notranslate nohighlight">\(-22\)</span>.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">At <span class="math notranslate nohighlight">\(-24\)</span> dB it turns off, below the <span class="q2">off level</span>. At <span class="math notranslate nohighlight">\(-21\)</span> it stays off.</p>
+</div>
+<div class="step docutils container">
+<p class="step-label">The test passes only if the key is exactly this.</p>
+<div class="step-body docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The same power, <span class="math notranslate nohighlight">\(-21\)</span> dB, gives a 1 or a 0. It depends on what the key was before, and that is hysteresis.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The test in the figure is one method of <code class="docutils literal notranslate"><span class="pre">qa_energy_detector.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_002_hysteresis</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">p_db</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mi">30</span><span class="p">,</span> <span class="o">-</span><span class="mi">19</span><span class="p">,</span> <span class="o">-</span><span class="mi">21</span><span class="p">,</span> <span class="o">-</span><span class="mi">22</span><span class="p">,</span> <span class="o">-</span><span class="mi">24</span><span class="p">,</span> <span class="o">-</span><span class="mi">21</span><span class="p">,</span> <span class="o">-</span><span class="mi">19</span><span class="p">,</span> <span class="o">-</span><span class="mi">25</span><span class="p">])</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span> <span class="o">**</span> <span class="p">(</span><span class="n">p_db</span> <span class="o">/</span> <span class="mi">20</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex64</span><span class="p">)</span>
+    <span class="n">power</span><span class="p">,</span> <span class="n">key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_detector</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mf">20.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertFloatTuplesAlmostEqual</span><span class="p">(</span><span class="n">power</span><span class="p">,</span> <span class="n">p_db</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertFloatTuplesAlmostEqual</span><span class="p">(</span>
+        <span class="n">key</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">qa_energy_detector.py</span></code> builds a small flowgraph, a Vector Source into the block and two Vector Sinks out of it, runs it, and compares the outputs with the expected values. In this test each output averages one sample, so the powers are the inputs in dB. The key turns on at <span class="math notranslate nohighlight">\(-19\)</span> dB, above the <span class="math notranslate nohighlight">\(-20\)</span> dB threshold, stays on through <span class="math notranslate nohighlight">\(-21\)</span> and <span class="math notranslate nohighlight">\(-22\)</span> dB, and turns off at <span class="math notranslate nohighlight">\(-24\)</span> dB, below <span class="math notranslate nohighlight">\(-23\)</span> dB. The file holds four tests: the block constructs, three amplitudes give 0, <span class="math notranslate nohighlight">\(-20\)</span>, and <span class="math notranslate nohighlight">\(-40\)</span> dB, the hysteresis case above, and a keyed tone in noise 30 dB down that must give a key of exactly 50 outputs on and 50 off, five times.</p>
+</div>
+</div>
+</div>
+<div class="frame chain cut docutils container" id="frame-build-and-install-the-module">
+<div class="wrap docutils container">
+<p class="rubric">Build and Install the Module</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">We build in a folder of its own, so the module’s own files stay as they are.</p>
+<div class="step-body docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mkdir</span> <span class="n">build</span> <span class="o">&amp;&amp;</span> <span class="n">cd</span> <span class="n">build</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label"><strong>CMake</strong> finds radioconda’s GNU Radio, and installs into the same place.</p>
+<div class="step-body docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>cmake -G Ninja \
+  -DCMAKE_INSTALL_PREFIX=${CONDA_PREFIX} \
+  -DCMAKE_PREFIX_PATH=${CONDA_PREFIX} ..
+</pre></div>
+</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">We build, and <code class="docutils literal notranslate"><span class="pre">ctest</span></code> runs the unit test before we install anything.</p>
+<div class="step-body docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="o">--</span><span class="n">build</span> <span class="o">.</span>
+<span class="n">ctest</span> <span class="o">--</span><span class="n">output</span><span class="o">-</span><span class="n">on</span><span class="o">-</span><span class="n">failure</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">We install, then restart GRC so it reloads its block library.</p>
+<div class="step-body docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="o">--</span><span class="n">install</span> <span class="o">.</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>CMake needs a C++ compiler. A Windows laptop without one uses WSL2 or an Embedded Python Block.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>A Python-only module has nothing to compile, but <strong>CMake</strong> still copies its files to the right places, and <code class="docutils literal notranslate"><span class="pre">ctest</span></code> runs its tests against the build directory. <code class="docutils literal notranslate"><span class="pre">CMAKE_PREFIX_PATH</span></code> tells CMake to find the radioconda environment’s GNU Radio, and <code class="docutils literal notranslate"><span class="pre">CMAKE_INSTALL_PREFIX</span></code> installs into the same environment, so the block goes where that GNU Radio looks: the Python file under its <code class="docutils literal notranslate"><span class="pre">site-packages/gnuradio/ece448/</span></code>, and the YAML file under <code class="docutils literal notranslate"><span class="pre">share/gnuradio/grc/blocks/</span></code>. These steps build, test, and install the module under GNU Radio 3.10.12 from conda-forge on Linux, and under Ubuntu’s 3.10.9 with <code class="docutils literal notranslate"><span class="pre">make</span></code> in place of Ninja. A passing <code class="docutils literal notranslate"><span class="pre">ctest</span></code> prints <code class="docutils literal notranslate"><span class="pre">100%</span> <span class="pre">tests</span> <span class="pre">passed,</span> <span class="pre">0</span> <span class="pre">tests</span> <span class="pre">failed</span> <span class="pre">out</span> <span class="pre">of</span> <span class="pre">1</span></code>: its one entry runs the four test methods in <code class="docutils literal notranslate"><span class="pre">qa_energy_detector.py</span></code>. Restart GRC after installing so it reloads its block library. The next frame, “On Your Laptop”, says what each kind of laptop needs first.</p>
+<p><em>Follows: GNU Radio wiki, <a class="reference external" href="https://wiki.gnuradio.org/index.php/Creating_Python_OOT_with_gr-modtool">Creating Python OOT with gr-modtool</a>.</em></p>
+</div>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-on-your-laptop">
+<div class="wrap docutils container">
+<p class="rubric">On Your Laptop</p>
+<p>Every radioconda install has <code class="docutils literal notranslate"><span class="pre">gr_modtool</span></code>. CMake and its compiler take one more step.</p>
+<p>Radioconda installs GNU Radio from conda-forge, and its <code class="docutils literal notranslate"><span class="pre">gnuradio-core</span></code> package includes <code class="docutils literal notranslate"><span class="pre">gr_modtool</span></code> on Linux, macOS, and Windows, where it is <code class="docutils literal notranslate"><span class="pre">gr_modtool.exe</span></code>. Radioconda has no CMake and no compiler, and the <code class="docutils literal notranslate"><span class="pre">project()</span></code> line of a module’s top-level <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> declares C and C++, so CMake stops at that line without a compiler, even when the module has no C++. The package <code class="docutils literal notranslate"><span class="pre">gnuradio-build-deps</span></code>, installed with <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">install</span> <span class="pre">-c</span> <span class="pre">conda-forge</span> <span class="pre">gnuradio-build-deps</span></code>, adds CMake, Ninja, and a compiler. On Linux that compiler is complete. On macOS the conda compiler does not include Apple’s SDK, which <code class="docutils literal notranslate"><span class="pre">xcode-select</span> <span class="pre">--install</span></code> provides; we have not tested this route on a Mac. On Windows, conda-forge’s <code class="docutils literal notranslate"><span class="pre">gnuradio-build-deps</span></code> pulls in <code class="docutils literal notranslate"><span class="pre">vs2022_win-64</span></code>, which only locates an existing Visual Studio 2022 installation, so a Windows laptop also needs Microsoft’s Visual Studio 2022 Build Tools, a large separate install; we have not tested this route either.</p>
+<p>A Windows laptop without them has two other routes. The first is WSL2 with Ubuntu 24.04: inside it, <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">gnuradio-dev</span> <span class="pre">cmake</span> <span class="pre">g++</span></code> installs GNU Radio 3.10.9 and a compiler, the module builds exactly as on Ubuntu, and WSLg runs GRC in a window; we have tested the Ubuntu 24.04 route but not WSL itself. The second needs nothing installed: <code class="docutils literal notranslate"><span class="pre">L11-keyed-carrier-epy.grc</span></code> has the same <code class="docutils literal notranslate"><span class="pre">energy_detector</span></code> class pasted into an Embedded Python Block, renamed <code class="docutils literal notranslate"><span class="pre">blk</span></code>, and runs identically. The block’s code, its tests, and its YAML file move into a module unchanged on any Linux or macOS machine, such as a teammate’s in Assignment 11.</p>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-use-the-block-like-any-other">
+<div class="wrap docutils container">
+<p class="rubric">Use the Block Like Any Other</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L11-grc-keyed.png"
+     alt="The L11 keyed-carrier flowgraph in GNU Radio Companion: a Vector Source of the Morse pattern, Repeat, Float To Complex, and Multiply with a Signal Source make the keyed tone; a Noise Source and Add put it in noise; a Throttle feeds the Energy Detector block, with Samples Averaged 32, Threshold minus 10 dB, and Hysteresis 3 dB; its power output goes to a time sink with two Constant Sources for the levels, and its key output goes to a second time sink beside the sent keying from Keep 1 in N and Add Const"
+     style="max-width: 1150px; max-height: 36vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The first blocks build the test signal: a Morse pattern keys a 1 kHz tone, and a Noise Source adds noise.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Our Energy Detector takes the complex samples. We drag it in from the library, under <strong>ECE 448</strong>.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Its <code class="docutils literal notranslate"><span class="pre">power</span></code> output goes to one plot, with the two levels. Its <code class="docutils literal notranslate"><span class="pre">key</span></code> output goes to the other, beside the keying we sent.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Once installed, the Energy Detector is an ordinary block: you search for it in GRC’s block library, drag it onto the canvas, and set its three parameters in its properties dialog, here with the sliders <code class="docutils literal notranslate"><span class="pre">threshold</span></code> and <code class="docutils literal notranslate"><span class="pre">hyst</span></code> as values. The rest of the flowgraph builds the test signal. A <strong>Vector Source</strong> holds the Morse pattern, one entry per 60 ms unit, and a <strong>Repeat</strong> holds each entry for 1920 samples; multiplying by a 1 kHz <strong>Signal Source</strong> keys the tone. A <strong>Keep 1 in N</strong> with <span class="math notranslate nohighlight">\(N = 32\)</span> brings the sent keying down to the detector’s 1 kHz output rate for the comparison plot. The figure leaves out the variables and sliders and moves the blocks closer together.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-a-low-threshold-makes-chatter">
+<div class="wrap docutils container">
+<p class="rubric">A Low Threshold Makes Chatter</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L11-keyed-chatter.png"
+     alt="The L11 flowgraph at noise amplitude 0.3, threshold minus 10 dB, and hysteresis 0: the noise floor of the Power plot sits right on the threshold line near minus 10 dB, and the detected key switches on and off rapidly through every gap in the keying"
+     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">We raise the noise amplitude to 0.3. The floor rises to about <span class="math notranslate nohighlight">\(-10.5\)</span> dB, and the threshold is at <span class="math notranslate nohighlight">\(-10\)</span> dB.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">With no hysteresis, noise crosses the threshold again and again, so the key <strong>chatters</strong> through every gap.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">With 3 dB of hysteresis, the key stays on instead. The floor rarely falls below <span class="math notranslate nohighlight">\(-13\)</span> dB to turn it off.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>Hysteresis alone does not fix a threshold in the wrong place. We move the threshold first.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>At a noise amplitude of 0.3, the Power plot shows the noise floor near <span class="math notranslate nohighlight">\(-10.5\)</span> dB, right at the <span class="math notranslate nohighlight">\(-10\)</span> dB threshold. With no hysteresis, every averaged output that crosses the line flips the key, so the key <strong>chatters</strong> through every gap, and a Morse decoder downstream would read each flip as a dit. Adding 3 dB of hysteresis with the threshold where it is makes things worse: the key turns on and then rarely falls below <span class="math notranslate nohighlight">\(-13\)</span> dB, so it stays on nearly all the time, and the threshold must move up before hysteresis can help.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-set-the-two-levels">
+<div class="wrap docutils container">
+<p class="rubric">Set the Two Levels</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L11-keyed-fixed.png"
+     alt="The L11 flowgraph at noise amplitude 0.3 with the threshold raised to minus 5 dB and hysteresis 3 dB: the on level at minus 5 dB and the off level at minus 8 dB both sit between the noise floor near minus 10.5 dB and the carrier near 0 dB, and the detected key follows the sent keying exactly"
+     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">We read two powers off the plot: about 0 dB with the carrier on, and about <span class="math notranslate nohighlight">\(-10.5\)</span> dB with it off.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">We put the threshold at <span class="math notranslate nohighlight">\(-5\)</span> dB, about halfway between them.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">We set the hysteresis a little wider than the ripple on the floor. At 3 dB, the off level is <span class="math notranslate nohighlight">\(-8\)</span> dB.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>With both levels inside the gap, the key follows the keying we sent.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Read the two levels off the Power plot: with the carrier on, the power sits just above 0 dB, and with it off, near <span class="math notranslate nohighlight">\(-10.5\)</span> dB. Raising the threshold to <span class="math notranslate nohighlight">\(-5\)</span> dB puts the on level at <span class="math notranslate nohighlight">\(-5\)</span> dB and the off level at <span class="math notranslate nohighlight">\(-8\)</span> dB, both well inside that 11 dB gap, and the key follows the keying exactly. A good rule is to set the threshold about halfway between the floor and the signal on the plot, and the hysteresis a little larger than the floor’s ragged up-and-down, so noise near the threshold cannot switch the key.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-key-length-dit-or-dah">
+<div class="wrap docutils container">
+<p class="rubric">Key Length: Dit or Dah</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L11-key-timing.svg"
+     alt="The Morse ECE key at 1000 samples per second: a label over each mark gives its length, 60 samples for a dit in teal and 180 for a dah in purple; a bar marks the 120-sample boundary between them; a dashed line through the first dah marks where one call of work() ends, with self.run at 90"
+     style="max-width: 1150px; max-height: 28vh; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">A second block, the <strong>Key Timer</strong>, counts how many key samples each level lasts.</p>
+<div class="step-body docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">run</span> <span class="o">+=</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">When a <strong>mark</strong>, a run of 1s, ends, it turns the count into milliseconds.</p>
+<div class="step-body docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="mi">1000</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span>
+    <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">rate</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">A mark can start in one call of <code class="docutils literal notranslate"><span class="pre">work()</span></code> and end in the next, so the count stays in <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>A <span class="q2">dit</span> is 60 samples and a <span class="q1">dah</span> is 180. A boundary halfway between, at 120, tells them apart.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The key carries its meaning in how long each level lasts. The <strong>Key Timer</strong> is a sink block, a sync block with inputs and no outputs, made with <code class="docutils literal notranslate"><span class="pre">gr_modtool</span> <span class="pre">add</span> <span class="pre">-t</span> <span class="pre">sink</span></code>; its constructor passes <code class="docutils literal notranslate"><span class="pre">in_sig=[np.float32]</span></code> and <code class="docutils literal notranslate"><span class="pre">out_sig=None</span></code>, and stores its one argument, the key’s sample rate, as <code class="docutils literal notranslate"><span class="pre">self.rate</span></code>. Its <code class="docutils literal notranslate"><span class="pre">work()</span></code> counts how many key samples each level holds, and when a <strong>mark</strong>, a run of 1s, ends, it converts the count to milliseconds and keeps it. The level and the count live in <code class="docutils literal notranslate"><span class="pre">self</span></code>, because a mark can start in one call of <code class="docutils literal notranslate"><span class="pre">work()</span></code> and end in the next, and GNU Radio hands <code class="docutils literal notranslate"><span class="pre">work()</span></code> whatever samples have arrived.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">work</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_items</span><span class="p">,</span> <span class="n">output_items</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">input_items</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">run</span> <span class="o">+=</span> <span class="mi">1</span>                  <span class="c1"># the level holds</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span> <span class="o">==</span> <span class="mf">1.0</span><span class="p">:</span>              <span class="c1"># a mark just ended</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">marks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">1000</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">rate</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span> <span class="o">=</span> <span class="n">k</span><span class="p">,</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">input_items</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>On the Energy Detector’s key, at 1000 samples per second, 20 words per minute gives every dit 60 key samples, 60 ms, and every dah 180, so a boundary at 120 samples, halfway between, tells one from the other. A method <code class="docutils literal notranslate"><span class="pre">last_mark()</span></code> returns the newest mark. A Function Probe block reads it: its Block ID names the block and its Function Name names the method, and a QT GUI Label shows the value. The Text Sink inside the Lesson 8 and Lesson 10 flowgraphs reaches its Received label the same way. <code class="docutils literal notranslate"><span class="pre">L11-keyed-carrier-epy.grc</span></code> runs the Key Timer as an Embedded Python Block, with its Last mark label under the plots.</p>
+</div>
+</div>
+</div>
+<div class="frame viz-frame cut docutils container" id="frame-energy-detector-explorer">
+<div class="wrap docutils container">
+<p class="rubric">Energy Detector Explorer</p>
+<div class="depth docutils container">
+<p>The top panel is the detector’s power output for one sending of “ECE”, and the bottom panel compares the key with the keying the flowgraph sent, shaded gray where they differ. It starts where the chatter screenshot did: noise amplitude 0.3, threshold <span class="math notranslate nohighlight">\(-10\)</span> dB, no hysteresis. Raise the threshold to <span class="math notranslate nohighlight">\(-5\)</span> dB and add 3 dB of hysteresis, and the key changes 11 times, as the keying does. Then change the samples averaged. Averaging 8 samples gives a ragged floor and a 0.25 ms output; averaging 64 gives a smoother floor and a 2 ms output, and a dit is still 30 outputs long.</p>
+</div>
+<div class="stage docutils container">
+<div class="present docutils container">
+<iframe src="../../viz/energy-detector.html"
+        width="100%" height="510"
+        style="border: 1px solid #cddce9; border-radius: 6px;"
+        loading="lazy"
+        title="Energy detector explorer: the power output and the key for Morse ECE in noise, as the noise amplitude, the threshold, the hysteresis, and the number of samples averaged change">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-how-many-samples-to-average">
+<div class="wrap docutils container">
+<p class="rubric">How Many Samples to Average</p>
+<p>The power of one noise sample jumps around a lot, so a single sample tells us little. Averaging more samples smooths it: in the explorer above, 8 samples give a ragged floor that wanders a dB or two, and 64 give a floor that barely moves. A smoother floor lets the threshold and hysteresis sit closer to the noise.</p>
+<p>Averaging more samples takes more time: each output covers <span class="math notranslate nohighlight">\(N/f_s\)</span> seconds, and an edge in the keying can land anywhere inside one output. At 32 kHz, <span class="math notranslate nohighlight">\(N = 32\)</span> gives 1 ms outputs. A dit at 20 words per minute is 60 ms, so it spans 60 outputs, and even <span class="math notranslate nohighlight">\(N = 64\)</span>, 2 ms, leaves 30 outputs per dit. A faster signal needs a shorter average: the 433 MHz remotes below send pulses a few hundred microseconds long, so their flowgraph averages 4 samples at 128 kHz, about 31 <span class="math notranslate nohighlight">\(\mu\)</span>s per output.</p>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-key-on-a-433-mhz-remote">
+<div class="wrap docutils container">
+<p class="rubric">Key on a 433 MHz Remote</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L11-grc-ook.png"
+     alt="The L11 PlutoSDR flowgraph in GNU Radio Companion: a PlutoSDR Source at 1.024 MS/s tuned to 433.72 MHz with manual gain, a Frequency Xlating FIR Filter that shifts 200 kHz and decimates by 8 to 128 kHz, the Energy Detector averaging 4 samples, a Multiply Const of 20 and an Add Const of minus 60 that draw the key at minus 60 dB when off and minus 40 dB when on, a time sink of power, key, and threshold, a frequency sink, and a waterfall sink"
+     style="max-width: 1150px; max-height: 36vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">Many remotes and sensors use <strong>on-off keying</strong> (OOK): a burst of carrier is a 1, and silence is a 0.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The PlutoSDR tunes 200 kHz below 433.92 MHz, away from the spike at its center. The filter shifts the signal back to 0 Hz.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The Energy Detector averages only 4 samples, because the pulses are a few hundred microseconds long.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>Find the bursts on the waterfall, set the threshold halfway up them, and press the remote. The key traces each burst.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>On-off keying sends a 1 as a burst of carrier and a 0 as silence, the same signal as today’s keyed tone, only faster. Weather sensors, doorbells, and some remotes in the U.S. use on-off keying at 433.92 MHz, as low-power unlicensed devices under FCC Part 15. <code class="docutils literal notranslate"><span class="pre">L11-ook-pluto.grc</span></code> tunes the PlutoSDR 200 kHz below 433.92 MHz at 1.024 MS/s, so the signal stays clear of the radio’s center, where the Pluto removes its own DC offset and a small spike can remain. A Frequency Xlating FIR Filter shifts the signal to 0 Hz and decimates to 128 kHz, and the Energy Detector runs with <span class="math notranslate nohighlight">\(N = 4\)</span>.</p>
+<p>First find the bursts: run the flowgraph, press the remote, and each press paints a short streak on the waterfall. The Pluto’s gain is manual, from the RX gain slider, because an automatic gain would ramp up between bursts and move the floor under the threshold. The time sink draws the key at <span class="math notranslate nohighlight">\(-60\)</span> dB when it is off and <span class="math notranslate nohighlight">\(-40\)</span> dB when it is on, so it shares the power plot’s axis. Set the threshold halfway between the floor and the burst level on the power plot, press a remote nearby, and the key traces its bursts. Optional: <code class="docutils literal notranslate"><span class="pre">rtl_433</span></code>, a ready-made decoder for hundreds of these devices, names the device and prints what it sent, the same job done by someone else’s block; it runs on an RTL-SDR, or on the Pluto through SoapySDR.</p>
+<p>The flowgraph only receives. This page has not run it, because it needs a PlutoSDR and a remote, so the figure shows the flowgraph in GRC, not a capture. It leaves out the variables and moves the blocks closer together.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-downloads">
+<div class="wrap docutils container">
+<p class="rubric">Downloads</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../grc/L11-gr-ece448.zip" download>L11-gr-ece448.zip</a>: the <code class="docutils literal notranslate"><span class="pre">gr-ece448</span></code> module, with the Energy Detector, its YAML file, and its unit test. Its <code class="docutils literal notranslate"><span class="pre">README.md</span></code> lists the build steps.</p></li>
+<li><p><a class="doc-link" href="../../grc/L11-keyed-carrier.grc" download>L11-keyed-carrier.grc</a>: Morse “ECE” as a keyed carrier in noise, through the installed Energy Detector, with noise, threshold, and hysteresis sliders. Needs <code class="docutils literal notranslate"><span class="pre">gr-ece448</span></code> installed; no hardware.</p></li>
+<li><p><a class="doc-link" href="../../grc/L11-keyed-carrier-epy.grc" download>L11-keyed-carrier-epy.grc</a>: the same flowgraph with the Energy Detector in an Embedded Python Block, plus the Key Timer and its Last mark label. Needs nothing installed.</p></li>
+<li><p><a class="doc-link" href="../../grc/L11-ook-pluto.grc" download>L11-ook-pluto.grc</a>: the Energy Detector on a PlutoSDR at 433.92 MHz, for OOK remotes, with a waterfall to find the bursts. Needs <code class="docutils literal notranslate"><span class="pre">gr-ece448</span></code> and a PlutoSDR; receive only.</p></li>
+</ul>
+<p>Unzip the module, then follow its <code class="docutils literal notranslate"><span class="pre">README.md</span></code> from the radioconda prompt. Open a <code class="docutils literal notranslate"><span class="pre">.grc</span></code> file from GRC’s File menu, or run <code class="docutils literal notranslate"><span class="pre">gnuradio-companion</span> <span class="pre">L11-keyed-carrier.grc</span></code>.</p>
+<p>Tutorials this lesson follows, on the GNU Radio wiki:</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="https://wiki.gnuradio.org/index.php/Creating_Your_First_Block" target="_blank" rel="noopener">Creating Your First Block</a></p></li>
+<li><p><a class="doc-link" href="https://wiki.gnuradio.org/index.php/Embedded_Python_Block" target="_blank" rel="noopener">Embedded Python Block</a></p></li>
+<li><p><a class="doc-link" href="https://wiki.gnuradio.org/index.php/Creating_Python_OOT_with_gr-modtool" target="_blank" rel="noopener">Creating Python OOT with gr-modtool</a></p></li>
+</ul>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-summary">
+<div class="wrap docutils container">
+<p class="rubric">Summary</p>
+<p>A block several flowgraphs need belongs in an out-of-tree module: <code class="docutils literal notranslate"><span class="pre">gr_modtool</span></code> writes the files, we write <code class="docutils literal notranslate"><span class="pre">work()</span></code>, the YAML file, and a unit test, and CMake builds, tests, and installs it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Idea</p></th>
+<th class="head text-left"><p>What it is</p></th>
+<th class="head text-left"><p>Detail to remember</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Embedded Python Block</p></td>
+<td class="text-left"><p>a block saved inside one <code class="docutils literal notranslate"><span class="pre">.grc</span></code></p></td>
+<td class="text-left"><p>right for one flowgraph</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>OOT module</p></td>
+<td class="text-left"><p>a package of blocks installed beside GNU Radio</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">gr_modtool</span> <span class="pre">newmod</span></code>, then <code class="docutils literal notranslate"><span class="pre">add</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Block types</p></td>
+<td class="text-left"><p>sync, decimator, interpolator, general</p></td>
+<td class="text-left"><p>1:1, <span class="math notranslate nohighlight">\(N\)</span>:1, 1:<span class="math notranslate nohighlight">\(N\)</span>, any ratio</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Block files</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">.py</span></code>, <code class="docutils literal notranslate"><span class="pre">.block.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">qa_*.py</span></code></p></td>
+<td class="text-left"><p>check <code class="docutils literal notranslate"><span class="pre">gr_python_install</span></code> on 3.10.9</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Build</p></td>
+<td class="text-left"><p>CMake, <code class="docutils literal notranslate"><span class="pre">ctest</span></code>, install</p></td>
+<td class="text-left"><p>install into the radioconda environment</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Energy Detector</p></td>
+<td class="text-left"><p>average power in dB, keyed with hysteresis</p></td>
+<td class="text-left"><p>read the floor off the Power plot</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Levels</p></td>
+<td class="text-left"><p>threshold halfway, hysteresis above the floor’s ragged edge</p></td>
+<td class="text-left"><p>more samples: smoother floor, coarser timing</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Windows</p></td>
+<td class="text-left"><p>CMake needs Visual Studio 2022 Build Tools</p></td>
+<td class="text-left"><p>fallbacks: WSL2 Ubuntu, then an Embedded Python Block</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-preparing-for-assignment-11">
+<div class="wrap docutils container">
+<p class="rubric">Preparing for Assignment 11</p>
+<p>In Assignment 11 you write a gate: a block that passes a signal when one is there, and outputs zeros when it isn’t. You start from today’s Energy Detector, and these frames help the most:</p>
+<ul class="simple">
+<li><p>“The Energy Detector” and “The work() Function” measure the power and decide on or off.</p></li>
+<li><p>“Block Types and Sample Counts” shows the difference between a decimator, like the Energy Detector, and a sync block, like your gate.</p></li>
+<li><p>“Set the Two Levels” shows where the on level and the off level go.</p></li>
+<li><p>“Make a Module with gr_modtool” through “Build and Install the Module” turn a finished block into a module. Install the build tools from “On Your Laptop” before you need them.</p></li>
+</ul>
+<p>Start here:</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../L11-lab-custom-block/index.html">Assignment 11 page</a></p></li>
+<li><p><a class="doc-link" href="../../labs/ECE448_Lab_L11_CustomBlock_blank.pdf" target="_blank" rel="noopener">Assignment 11 brief (PDF)</a></p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-s-next">
+<div class="wrap docutils container">
+<p class="rubric">What’s Next</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>In Assignment 11 you write a gate that passes a signal and blocks the noise around it.</p></li>
+<li><p>Lesson 12 receives Morse code from the timing of its key.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Today we wrote a block, gave it a YAML file and a unit test, and installed it as a module. In Assignment 11 you write a block that passes a signal when one is there and outputs zeros when it isn’t, and you put it in a module of your own. Lesson 12, on CW, receives Morse code, whose receiver tells a dit from a dah by the timing of the key, as the Key Timer does.</p>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./module05/L11-custom-blocks"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+</main>
+
+<script src="../../_static/shell.js?v=ac36f07766"></script>
+<script src="../../_static/frames.js?v=7efeb93d8d"></script>
+<script src="../../_static/ink.js?v=0c247a7ce3"></script><script src="../../_static/records.js?v=759b8ce532"></script><script src="../../_static/viz-autosize.js?v=4fe0c4e159"></script>
+</body>
+</html>

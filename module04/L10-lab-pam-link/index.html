@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en" data-mode="read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 10 — PAM, End to End &mdash; ECE 448 — Software Defined Radios</title>
+<meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+<link rel="icon" href="../../_static/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap"><link rel="stylesheet" href="../../_static/custom.css?v=9126bea742">
+<link rel="stylesheet" href="../../_static/shell.css?v=ede2a42dba">
+<link rel="stylesheet" href="../../_static/frames.css?v=130260833e">
+</head>
+<body>
+
+<div class="rail"><span id="railfill"></span></div>
+
+<div class="laser" id="laser" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="index" id="index" role="dialog" aria-label="Jump to a frame or another lesson">
+  <button class="index-close" id="btnIndexClose" type="button" aria-label="Close">&times;</button>
+  <div class="wrap">
+    <div class="index-cols">
+      <div class="index-here">
+        <h2>This lesson</h2>
+        <ol id="indexlist"></ol>
+      </div>
+      <div class="index-toc">
+        <h2>Course</h2>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1 — Foundations of Detection &amp; Link Budgets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/index.html">Module 1 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L01-course-intro/index.html">L1 — Course Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L02-noise-figure-link-budget/index.html">L2 — Noise Figure and Link Budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L03-signal-space/index.html">L3 — Signal Space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2 — SDR &amp; GNU Radio Foundations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/index.html">Module 2 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L04-sdr-introduction/index.html">L4 — SDR Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-gnu-radio-intro/index.html">L5 — GNU Radio Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-lab-first-flowgraphs/index.html">Assignment 5 — First Flowgraphs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3 — Analog Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/index.html">Module 3 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-am-simulation/index.html">L6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-lab-am-simulation/index.html">Assignment 6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-am-fm-receivers/index.html">L7 — AM and FM Receivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-lab-am-fm-receivers/index.html">Assignment 7 — AM and FM Receivers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4 — Digital Modulation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Module 4 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L08-fsk/index.html">L8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L08-lab-fsk/index.html">Assignment 8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L09-pam-theory/index.html">L9 — PAM Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L10-ascii-pam/index.html">L10 — ASCII over PAM</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Assignment 10 — PAM, End to End</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5 — Custom Blocks &amp; Midterm</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/index.html">Module 5 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-custom-blocks/index.html">L11 — Out-of-Tree Modules and Custom Blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-lab-custom-block/index.html">Assignment 11 — Signal Gate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/midterm/index.html">Midterm — Fox Hunt and CTF</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6 — Waveform Applications &amp; RF Reverse Engineering</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/index.html">Module 6 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L12-cw/index.html">L12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L12-lab-cw/index.html">Assignment 12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L13-dtmf/index.html">L13 — DTMF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L13-lab-dtmf/index.html">Assignment 13 — Dial by Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L14-hd-radio/index.html">L14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L14-lab-hd-radio/index.html">Assignment 14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L15-mpsk/index.html">L15 — mPSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L15-lab-mpsk/index.html">Assignment 15 — Read an Unknown Signal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L16-fhss/index.html">L16 — Frequency Hopping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L16-lab-fhss/index.html">Assignment 16 — Hunt the Hopper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L17-rf-reverse-engineering/index.html">L17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L17-lab-rf-reverse-engineering/index.html">Assignment 17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L18-adsb/index.html">L18 — ADS-B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L18-lab-adsb/index.html">Assignment 18 — Track Aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L19-ais/index.html">L19 — AIS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L19-lab-ais/index.html">Assignment 19 — Find the Ships</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7 — Final Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/index.html">Module 7 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-qam-ofdm/index.html">L20 — QAM and OFDM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-lab-ofdm-pluto/index.html">Assignment 20 — OFDM on the Pluto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/final-project/index.html">Final Project</a></li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+</div><div class="hud">
+<div class="hud-group">
+  <button id="btnSite" class="site" type="button"
+          aria-expanded="false" aria-controls="sitepop"
+          title="Elsewhere on this site">ECE 448</button>
+</div>
+<div class="pop" id="sitepop" role="group" aria-label="Site" hidden>
+  <a href="https://livethisdream.github.io/">Home</a>
+  <a href="https://livethisdream.github.io/ece343/intro.html">ECE 343</a>
+  <a href="https://livethisdream.github.io/ece444/intro.html">ECE 444</a>
+  <a href="../../intro.html" aria-current="page">ECE 448</a>
+  <a href="https://livethisdream.github.io/projects">Projects</a>
+  <button class="pop-help" type="button" data-help>Help<kbd>?</kbd></button>
+</div>
+
+  <div class="hud-group hud-mid"><button id="btnMode" type="button" aria-expanded="false" aria-controls="modepop"
+            title="How the lesson is laid out (P)">read</button>
+    <button id="btnTools" type="button" aria-expanded="false" aria-controls="toolspop"
+            title="Presenter tools">tools</button>
+  </div>
+
+  <div class="hud-group"><button id="btnIndex" class="counter" type="button" aria-pressed="false"
+            title="Contents (G) · double-tap for the top"><b id="cur">1</b>/<span id="tot">0</span></button>
+  </div><div class="pop" id="modepop" role="group" aria-label="View mode" hidden>
+    <button id="btnPresent" class="choice" type="button" aria-pressed="false">
+      present<span class="pop-note">one frame at a time</span></button>
+    <button id="btnRead" class="choice" type="button" aria-pressed="true">
+      read<span class="pop-note">the whole lesson, continuous</span></button>
+  </div><div class="pop" id="toolspop" role="group" aria-label="Presenter tools" hidden>
+    <button id="btnLaser" type="button" aria-pressed="false">laser<kbd>L</kbd></button>
+    <button id="btnSpot" type="button" aria-pressed="false">spotlight<kbd>S</kbd></button>
+    <button id="btnInk" type="button" aria-pressed="false">pen<kbd>W</kbd></button>
+    <button id="btnFull" type="button">fullscreen<kbd>F</kbd></button>
+    <button id="btnHelp" type="button" data-help>help<kbd>?</kbd></button>
+  </div>
+</div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="help-card">
+    <button class="help-close" id="btnHelpClose" type="button" aria-label="Close help">&times;</button>
+    <h2 id="helpTitle">Getting around</h2>
+    <p class="help-lead">Everything is in the bar at the bottom of the screen.</p>
+    <dl class="help-list">
+      <dt><span class="help-chip">ECE 448</span></dt>
+      <dd>The other course sites, the home page, and this help.</dd>
+      <dt><span class="help-chip">read</span></dt>
+      <dd><b>Read</b> shows the whole lesson as one page. <b>Present</b> shows one frame at a time, for class.<span class="help-keys"> <kbd>P</kbd> switches.</span></dd>
+      <dt><span class="help-chip">tools</span></dt>
+      <dd>Laser pointer<span class="help-keys"> <kbd>L</kbd></span>, spotlight<span class="help-keys"> <kbd>S</kbd></span>, and fullscreen<span class="help-keys"> <kbd>F</kbd></span>. The pen<span class="help-keys"> <kbd>W</kbd></span> writes on a slide in present mode: <kbd>1</kbd>&ndash;<kbd>4</kbd> pick a color, <kbd>E</kbd> erases, <kbd>Z</kbd> undoes, <kbd>C</kbd> clears the slide, <kbd>B</kbd> gives a blank board, and <kbd>X</kbd> exports the slides with their ink as a PDF.</dd>
+      <dt><span class="help-chip">3/9</span></dt>
+      <dd>Where you are in the lesson. Tap it for every frame here and every lesson in the course<span class="help-keys"> <kbd>G</kbd></span>. Double-tap to go back to the top.</dd>
+    </dl>
+    <h3 class="help-keys">Presenting</h3>
+    <p class="help-keys"><kbd>&rarr;</kbd> or <kbd>Space</kbd> next step or frame, <kbd>&larr;</kbd> back, <kbd>D</kbd> this frame&rsquo;s detail, <kbd>Esc</kbd> close a panel.</p>
+    <h3>Printing</h3>
+    <p>Print from present mode for the slides, one frame a page. Print from read mode for the whole lesson.</p>
+    <p class="help-foot"><span class="help-keys">Press <kbd>?</kbd> to open this again.</span><span class="help-touch">Open this again from the ECE 448 menu.</span></p>
+  </div>
+</div>
+
+<div class="help-hint" id="helpHint" hidden>
+  <button id="btnHintOpen" type="button" data-help>New here? How the bar works</button>
+  <button id="btnHintClose" class="help-hint-close" type="button" aria-label="Dismiss">&times;</button>
+</div><main class="deck bd-article" id="deck" tabindex="-1">
+<section class="tex2jax_ignore mathjax_ignore" id="assignment-10-pam-end-to-end">
+<h1>Assignment 10 — PAM, End to End<a class="headerlink" href="#assignment-10-pam-end-to-end" title="Permalink to this heading">#</a></h1>
+<div class="frame title-frame docutils container" id="frame-1">
+<div class="wrap docutils container">
+<h1 class="frame-title">PAM, End to End</h1>
+<div class="title-rule"></div>
+<p>Get your own line across a PAM link, then change the link to see what its text depends on.</p>
+<p>Module 4: Digital Modulation · Assignment 10</p>
+</div>
+</div>
+<div class="frame docutils container" id="frame-learning-objectives">
+<div class="wrap docutils container">
+<p class="rubric">Learning Objectives</p>
+<ol class="lo-list" style="--module: '4'; counter-reset: lo 3">
+  <li>I can implement a PAM link that transmits and receives ASCII text end-to-end.</li>
+</ol>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-your-job">
+<div class="wrap docutils container">
+<p class="rubric">Your Job</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L10-lab-job.svg"
+     alt="A loop in five boxes. Your line goes into a PAM transmitter, then a channel with delay and noise, then a PAM receiver, and your line comes out. In purple, what you change: the pulse and the levels at both the transmitter and the receiver, and the delay and noise in the channel"
+     style="max-width: 900px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present docutils container">
+<ol class="arabic simple">
+<li><p>Get your line across in a software loopback.</p></li>
+<li><p><span class="q1">Change</span> the delay, the levels, and the pulse.</p></li>
+<li><p>Send your line through your PlutoSDR.</p></li>
+</ol>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>In class we built the PAM transmitter in <code class="docutils literal notranslate"><span class="pre">L10-pam-tx.grc</span></code> and followed a line of text through the receiver. Now build the whole link for yourself. Start from the transmitter, add noise and the receiver, and send a line of your own. <code class="docutils literal notranslate"><span class="pre">L10-pam-link.grc</span></code> is there to compare with when yours doesn’t work.</p>
+<p>Once the text arrives, you have a link worth experimenting on. Investigate three things: delay, the number of levels, and the shape of the pulse. For each one, write down what you expect before you run it, then change one thing at a time and explain what you see. You don’t need tables of readings. Show the eye and the text, before and after.</p>
+<p>You have three checkpoints:</p>
+<ol class="arabic simple">
+<li><p><strong>Your line loops back in software</strong>, at the noise setting the class link starts with, 0.3.</p></li>
+<li><p><strong>Your line arrives over 4-PAM</strong>, at both ends of the same link.</p></li>
+<li><p><strong>Your line arrives through your PlutoSDR</strong>, by cable, with a pulse other than the root-raised cosine.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-investigate-the-delay">
+<div class="wrap docutils container">
+<p class="rubric">Investigate the Delay</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L10-lab-delay.svg"
+     alt="The same row of bits, 1 0 1 1 0, drawn three times over a grid of symbols: as sent; delayed by 3 samples, in purple, so each bit straddles two symbols; and delayed by 8 samples, in purple, so each bit lands one whole symbol late"
+     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Take out Symbol Sync and the access code.</p></li>
+<li><p>Set two delays by hand until your text reads.</p></li>
+<li><p>Put each block back. <strong>Which delay did it replace?</strong></p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The link in Mathys’s paper has no Symbol Sync and no access code, so someone has to set two delays by hand. A <strong>sample delay</strong>, 0 to 7 samples, picks the moment inside each symbol to sample. A <strong>symbol delay</strong>, 0 to 7 bits, finds where each character starts.</p>
+<p>Build that receiver first. Start from <code class="docutils literal notranslate"><span class="pre">L10-pam-raw.grc</span></code>, which has no access code. Its Bit offset slider is the symbol delay. Replace Symbol Sync with a <strong>Delay</strong> block, set by a slider of your own, and a <strong>Keep 1 in N</strong> block that takes every eighth sample. Then find the settings that make your line readable.</p>
+<p>Now put Symbol Sync back, and see which slider you no longer need. Do the same with the access code, in the link you built. Finish by putting a Delay block in the channel of that link and trying delays of 3 samples and of 8. Explain why your text doesn’t care, and when a link would still need a delay set by hand.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-investigate-the-levels">
+<div class="wrap docutils container">
+<p class="rubric">Investigate the Levels</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L09-pam-levels.svg"
+     alt="Eight bits, 1 0 1 1 0 0 1 0, sent as 2-PAM with eight pulses at two heights, and as 4-PAM with four pulses at four heights"
+     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Send the same line as 4-PAM, at the same average power.</p></li>
+<li><p>Raise the noise on 2-PAM and on 4-PAM.</p></li>
+<li><p>Which loses the text first, and what did 4-PAM buy you?</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>In Assignment 9 you put four levels into Chunks to Symbols and watched the eye. This time the text has to come out the other end, so both ends of the link change. The transmitter has to take the bits two at a time, and the receiver has to tell four levels apart and turn each one back into two bits.</p>
+<p>Compare the two links at the same noise setting, by their eyes and by the Received and Lines labels. The Lines label counts lines, and a line is wrong if a single bit in it is wrong.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-investigate-the-pulse">
+<div class="wrap docutils container">
+<p class="rubric">Investigate the Pulse</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L10-lab-pulses.svg"
+     alt="Four pulses in purple, each drawn over a grid marked in symbols: a rectangle one symbol long, a triangle one symbol long, a triangle two symbols long, and a root-raised cosine that ripples across many symbols"
+     style="max-width: 940px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">Match the receive filter to each <span class="q1">pulse</span>.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Try all four with 2-PAM, then 4-PAM.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">One breaks the link. <strong>Which, and why?</strong></p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The matched filter is the pulse itself, reversed in time, so every new pulse needs a new receive filter. Mathys’s paper, our reading for Lesson 10, does this with a rectangle and a root-raised cosine. Add two triangles. In a variable named <code class="docutils literal notranslate"><span class="pre">pulse</span></code>, with 8 samples per symbol:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Pulse</p></th>
+<th class="head text-left"><p><code class="docutils literal notranslate"><span class="pre">pulse</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Rectangle</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">[1]*sps</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Triangle, one symbol</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">4,</span> <span class="pre">4,</span> <span class="pre">3,</span> <span class="pre">2,</span> <span class="pre">1]</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Triangle, two symbols</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">4,</span> <span class="pre">5,</span> <span class="pre">6,</span> <span class="pre">7,</span> <span class="pre">8,</span> <span class="pre">7,</span> <span class="pre">6,</span> <span class="pre">5,</span> <span class="pre">4,</span> <span class="pre">3,</span> <span class="pre">2,</span> <span class="pre">1]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Root-raised cosine</p></td>
+<td class="text-left"><p>the <code class="docutils literal notranslate"><span class="pre">firdes</span></code> expression now in <code class="docutils literal notranslate"><span class="pre">tx_taps</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These two variables give every pulse the same power, and build the filter that matches it:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tx_taps</span></code>: <code class="docutils literal notranslate"><span class="pre">[x*(sps/sum(p*p</span> <span class="pre">for</span> <span class="pre">p</span> <span class="pre">in</span> <span class="pre">pulse))**0.5</span> <span class="pre">for</span> <span class="pre">x</span> <span class="pre">in</span> <span class="pre">pulse]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rx_taps</span></code>: <code class="docutils literal notranslate"><span class="pre">[x/sps</span> <span class="pre">for</span> <span class="pre">x</span> <span class="pre">in</span> <span class="pre">tx_taps[::-1]]</span></code></p></li>
+</ul>
+<p>Look at the eye for each pulse, and at the transmitted spectrum with a QT GUI Frequency Sink. Then try a receive filter that doesn’t match the pulse you sent, and see what the match was doing for you.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-you-turn-in">
+<div class="wrap docutils container">
+<p class="rubric">What You Turn In</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p>A report, with your flowgraphs:</p>
+<ol class="arabic simple">
+<li><p><strong>The link</strong>, end to end.</p></li>
+<li><p><strong>Three investigations</strong>: delay, levels, pulse.</p></li>
+<li><p><strong>The radio</strong>: your line, received.</p></li>
+<li><p><strong>What didn’t work</strong>.</p></li>
+<li><p><strong>Your pick</strong>: levels and pulse for a real link.</p></li>
+</ol>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Write it for an engineer who knows GNU Radio but has never built a PAM link.</p>
+<ol class="arabic simple">
+<li><p><strong>The link.</strong> Follow one character of your line through your 4-PAM link, from ASCII to levels and back to ASCII. Say what each block does to it.</p></li>
+<li><p><strong>Three investigations.</strong> For each one, give what you expected, what you saw, and why it happened. Show the eye and the Received label for every claim. For the pulses, explain what the one that breaks the link does wrong that the other three do not.</p></li>
+<li><p><strong>The radio.</strong> Show a screenshot of your line arriving through the PlutoSDR, and say which pulse you used.</p></li>
+<li><p><strong>What didn’t work.</strong> Describe at least one wrong turn, and how you found out.</p></li>
+<li><p><strong>Your pick.</strong> You have a crowded band and a receiver at the edge of its range. Choose the number of levels and the pulse, and defend both. Then change one fact about the situation so that a different choice wins.</p></li>
+</ol>
+<p>Attach your <code class="docutils literal notranslate"><span class="pre">.grc</span></code> files, and include a screenshot of each flowgraph. End with a documentation statement. The assignment is graded 1 or 0. It earns the 1 when you reach all three checkpoints, all five parts are there, and your evidence supports what you say. You may revise it after my feedback.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-if-you-re-stuck">
+<div class="wrap docutils container">
+<p class="rubric">If You’re Stuck</p>
+<p>Try a problem on your own before you read its hint.</p>
+<ul class="simple">
+<li><p><strong>Nothing arrives on the first run.</strong> Work forward from the transmitter with a plot after each block, and compare with the same point in <code class="docutils literal notranslate"><span class="pre">L10-pam-link.grc</span></code>. The first plot that differs is where to look.</p></li>
+<li><p><strong>The Text Sink isn’t in GRC’s library.</strong> It is an Embedded Python Block saved inside the class flowgraph. Open that flowgraph beside yours, and copy and paste the block.</p></li>
+<li><p><strong>The count is always 0 correct, but the line looks right.</strong> The Text Sink compares each line with its Expected field. Set that field to <code class="docutils literal notranslate"><span class="pre">msg</span></code>.</p></li>
+<li><p><strong>My 4-PAM transmitter sends the wrong symbols.</strong> Each byte holds four 2-bit symbols. <strong>Repack Bits</strong>, from 8 bits to 2, takes them apart in order. The access code and header go through it too.</p></li>
+<li><p><strong>The Binary Slicer gives me only two values.</strong> It knows only one threshold, at zero. Scale and shift the samples so your four levels land on 0, 1, 2, and 3, and <strong>Float To UChar</strong> rounds each one to the nearest. Noise can push a sample past the ends, so think about what should happen to a 3.6. Then turn each 2-bit symbol back into bits, in the order you sent them.</p></li>
+<li><p><strong>I can’t see why one pulse breaks the link.</strong> Turn the noise to 0. If the eye still doesn’t open, noise isn’t the problem. Look at where each pulse is after the matched filter when its neighbors are being sampled. The paper gives the rule in its Act 4.</p></li>
+<li><p><strong>The text never reads with both delays by hand.</strong> Both have to be right at the same time. Hold the sample delay still and try all eight bit offsets, then move the sample delay by 2 and try them again. The eye shows you where to sample.</p></li>
+<li><p><strong>Nothing arrives through the PlutoSDR.</strong> Switch <strong>Polarity</strong>. The Costas Loop can lock upside down, as we saw in Lesson 10, and it can do so again each time you start.</p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-by-cable">
+<div class="wrap docutils container">
+<p class="rubric">By Cable</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>One Pluto: TX port to RX port, by cable.</p></li>
+<li><p>915 MHz, and no antenna.</p></li>
+<li><p>Attenuation: start at 60 dB, never below 30 dB.</p></li>
+<li><p>Transmit only while I am in the room.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<ol class="arabic simple">
+<li><p><strong>Connect the cable.</strong> With the Pluto unplugged, connect its TX port to its RX port with a short SMA cable.</p></li>
+<li><p><strong>Change two things in <code class="docutils literal notranslate"><span class="pre">L10-pam-pluto.grc</span></code>.</strong> Put your own line in <code class="docutils literal notranslate"><span class="pre">msg</span></code>, and your pulse and its matched filter in <code class="docutils literal notranslate"><span class="pre">tx_taps</span></code> and <code class="docutils literal notranslate"><span class="pre">rx_taps</span></code>. Leave the <strong>Pluto TX attenuation</strong> slider as it is, from 30 to 89 dB, starting at 60. A Pluto’s input is rated to only a few dBm. Leave <strong>TX oscillator</strong> on exact.</p></li>
+<li><p><strong>Finish safely.</strong> Stop the flowgraph and unplug the Pluto before you disconnect the cable.</p></li>
+</ol>
+<p>If your PlutoSDR doesn’t work, use <code class="docutils literal notranslate"><span class="pre">L10-pam-sim.grc</span></code>, the same link with a simulated radio, and say so in your report. Then bring me the Pluto.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-brief">
+<div class="wrap docutils container">
+<p class="rubric">Brief</p>
+<p><strong>Generative AI: Level 3</strong> (syllabus, Generative AI). Build the flowgraphs and write the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../labs/ECE448_Lab_L10_PAMLink_blank.pdf" target="_blank" rel="noopener">Assignment 10 brief (PDF)</a>: this page on one sheet.</p></li>
+<li><p><a class="doc-link" href="../../grc/L10-pam-tx.grc" download>L10-pam-tx.grc</a>: the class transmitter you start from.</p></li>
+<li><p><a class="doc-link" href="../../grc/L10-pam-link.grc" download>L10-pam-link.grc</a>: the class link, to compare with.</p></li>
+<li><p><a class="doc-link" href="../../grc/L10-pam-raw.grc" download>L10-pam-raw.grc</a>: the class link without an access code.</p></li>
+<li><p><a class="doc-link" href="../../grc/L10-pam-pluto.grc" download>L10-pam-pluto.grc</a>: the link on one PlutoSDR.</p></li>
+<li><p><a class="doc-link" href="../../grc/L10-pam-sim.grc" download>L10-pam-sim.grc</a>: the same link with a simulated radio.</p></li>
+<li><p><a class="doc-link" href="../../legacy/L14-ascii-pam.pdf" target="_blank" rel="noopener">Mathys (2016)</a>: the reading. Act 1 has the symbol delay, Act 2 has the pulses and the sample delay, and Act 4 has the matched filter.</p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-s-next">
+<div class="wrap docutils container">
+<p class="rubric">What’s Next</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Lesson 11 writes a block of our own.</p></li>
+<li><p>The Text Sink that shows your line is one.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Turn in your report before Lesson 11. The Text Sink that displayed your line is a small Python block, and Lesson 11 shows how to write one and add it to GNU Radio.</p>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./module04/L10-lab-pam-link"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+</main>
+
+<script src="../../_static/shell.js?v=ac36f07766"></script>
+<script src="../../_static/frames.js?v=7efeb93d8d"></script>
+<script src="../../_static/ink.js?v=0c247a7ce3"></script><script src="../../_static/records.js?v=759b8ce532"></script><script src="../../_static/viz-autosize.js?v=4fe0c4e159"></script>
+</body>
+</html>

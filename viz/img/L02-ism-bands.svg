@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="890.71625pt" height="206.64pt" viewBox="0 0 890.71625 206.64" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-26T03:11:11.342632</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 206.64 
+L 890.71625 206.64 
+L 890.71625 0 
+L 0 0 
+L 0 206.64 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 288.723185 175.748571 
+L 292.323185 175.748571 
+L 292.323185 49.32 
+L 288.723185 49.32 
+z
+" clip-path="url(#p491edd683f)" style="fill: #8e3a80; opacity: 0.22"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 288.723185 62.177143 
+L 292.323185 62.177143 
+L 292.323185 49.32 
+L 288.723185 49.32 
+z
+" clip-path="url(#p491edd683f)" style="fill: #8e3a80"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 342.908765 175.748571 
+L 346.508765 175.748571 
+L 346.508765 49.32 
+L 342.908765 49.32 
+z
+" clip-path="url(#p491edd683f)" style="fill: #8e3a80; opacity: 0.22"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 342.908765 62.177143 
+L 346.508765 62.177143 
+L 346.508765 49.32 
+L 342.908765 49.32 
+z
+" clip-path="url(#p491edd683f)" style="fill: #8e3a80"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 397.092763 175.748571 
+L 400.692763 175.748571 
+L 400.692763 49.32 
+L 397.092763 49.32 
+z
+" clip-path="url(#p491edd683f)" style="fill: #8e3a80; opacity: 0.22"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 397.092763 62.177143 
+L 400.692763 62.177143 
+L 400.692763 49.32 
+L 397.092763 49.32 
+z
+" clip-path="url(#p491edd683f)" style="fill: #8e3a80"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 428.790592 175.748571 
+L 432.390592 175.748571 
+L 432.390592 49.32 
+L 428.790592 49.32 
+z
+" clip-path="url(#p491edd683f)" style="fill: #8e3a80; opacity: 0.22"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 428.790592 62.177143 
+L 432.390592 62.177143 
+L 432.390592 49.32 
+L 428.790592 49.32 
+z
+" clip-path="url(#p491edd683f)" style="fill: #8e3a80"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 672.149937 175.748571 
+L 675.749937 175.748571 
+L 675.749937 49.32 
+L 672.149937 49.32 
+z
+" clip-path="url(#p491edd683f)" style="fill: #8e3a80; opacity: 0.22"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 672.149937 62.177143 
+L 675.749937 62.177143 
+L 675.749937 49.32 
+L 672.149937 49.32 
+z
+" clip-path="url(#p491edd683f)" style="fill: #8e3a80"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 749.135644 175.748571 
+L 752.735644 175.748571 
+L 752.735644 49.32 
+L 749.135644 49.32 
+z
+" clip-path="url(#p491edd683f)" style="fill: #8e3a80; opacity: 0.22"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 749.135644 62.177143 
+L 752.735644 62.177143 
+L 752.735644 49.32 
+L 749.135644 49.32 
+z
+" clip-path="url(#p491edd683f)" style="fill: #8e3a80"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 816.512534 175.748571 
+L 820.112534 175.748571 
+L 820.112534 49.32 
+L 816.512534 49.32 
+z
+" clip-path="url(#p491edd683f)" style="fill: #8e3a80; opacity: 0.22"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 816.512534 62.177143 
+L 820.112534 62.177143 
+L 820.112534 49.32 
+L 816.512534 49.32 
+z
+" clip-path="url(#p491edd683f)" style="fill: #8e3a80"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 473.019678 109.32 
+L 820.969256 109.32 
+L 820.969256 82.748571 
+L 473.019678 82.748571 
+z
+" clip-path="url(#p491edd683f)" style="fill: #0067b9; opacity: 0.9"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 593.041036 154.32 
+L 785.263079 154.32 
+L 785.263079 127.748571 
+L 593.041036 127.748571 
+z
+" clip-path="url(#p491edd683f)" style="fill: #0067b9; opacity: 0.3"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 140.902031 175.748571 
+L 860.902031 175.748571 
+" clip-path="url(#p491edd683f)" style="fill: none; stroke: #8f9cab; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 140.902031 175.748571 
+L 140.902031 180.034286 
+" clip-path="url(#p491edd683f)" style="fill: none; stroke: #8f9cab; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 320.902031 175.748571 
+L 320.902031 180.034286 
+" clip-path="url(#p491edd683f)" style="fill: none; stroke: #8f9cab; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 500.902031 175.748571 
+L 500.902031 180.034286 
+" clip-path="url(#p491edd683f)" style="fill: none; stroke: #8f9cab; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 680.902031 175.748571 
+L 680.902031 180.034286 
+" clip-path="url(#p491edd683f)" style="fill: none; stroke: #8f9cab; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 860.902031 175.748571 
+L 860.902031 180.034286 
+" clip-path="url(#p491edd683f)" style="fill: none; stroke: #8f9cab; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 14px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="140.902031" y="194.099576" transform="rotate(-0 140.902031 194.099576)">1 MHz</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 14px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="320.902031" y="194.099576" transform="rotate(-0 320.902031 194.099576)">10 MHz</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 14px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="500.902031" y="194.099576" transform="rotate(-0 500.902031 194.099576)">100 MHz</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 14px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="680.902031" y="194.099576" transform="rotate(-0 680.902031 194.099576)">1 GHz</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 14px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #5b6573" x="860.902031" y="194.099576" transform="rotate(-0 860.902031 194.099576)">10 GHz</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #8e3a80" x="130.102031" y="59.645642" transform="rotate(-0 130.102031 59.645642)">ISM bands (MHz)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 14px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8e3a80" x="290.523185" y="42.956719" transform="rotate(-0 290.523185 42.956719)">6.78</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 14px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8e3a80" x="344.708765" y="42.956719" transform="rotate(-0 344.708765 42.956719)">13.56</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 14px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8e3a80" x="398.892763" y="42.956719" transform="rotate(-0 398.892763 42.956719)">27.12</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 14px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8e3a80" x="430.590592" y="22.38529" transform="rotate(-0 430.590592 22.38529)">40.68</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 14px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8e3a80" x="673.949937" y="42.956719" transform="rotate(-0 673.949937 42.956719)">915</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 14px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8e3a80" x="750.935644" y="42.956719" transform="rotate(-0 750.935644 42.956719)">2450</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 14px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #8e3a80" x="818.312534" y="42.956719" transform="rotate(-0 818.312534 42.956719)">5800</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #004a85" x="130.102031" y="99.931356" transform="rotate(-0 130.102031 99.931356)">PlutoSDR</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 14px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #ffffff" x="482.019678" y="99.671004" transform="rotate(-0 482.019678 99.671004)">70 MHz to 6 GHz</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #004a85" x="130.102031" y="144.931356" transform="rotate(-0 130.102031 144.931356)">as shipped</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 14px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #15202b" x="602.041036" y="144.671004" transform="rotate(-0 602.041036 144.671004)">325 MHz to 3.8 GHz</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p491edd683f">
+   <rect x="11.302031" y="4.32" width="864" height="198"/>
+  </clipPath>
+ </defs>
+<style>@media (prefers-color-scheme: dark){[style*="fill: #15202b"]{fill:#dde6ef !important}[style*="stroke: #15202b"]{stroke:#dde6ef !important}[style*="fill: #004a85"]{fill:#9cc9f2 !important}[style*="stroke: #004a85"]{stroke:#9cc9f2 !important}[style*="fill: #0067b9"]{fill:#5fb0f0 !important}[style*="stroke: #0067b9"]{stroke:#5fb0f0 !important}[style*="fill: #5b6573"]{fill:#a9b5c3 !important}[style*="stroke: #5b6573"]{stroke:#a9b5c3 !important}[style*="fill: #8f9cab"]{fill:#7f8c9b !important}[style*="stroke: #8f9cab"]{stroke:#7f8c9b !important}[style*="fill: #c7d2e0"]{fill:#33475f !important}[style*="stroke: #c7d2e0"]{stroke:#33475f !important}[style*="fill: #e3edf6"]{fill:#1b3350 !important}[style*="stroke: #e3edf6"]{stroke:#1b3350 !important}[style*="fill: #ffffff"]{fill:#0d1825 !important}[style*="stroke: #ffffff"]{stroke:#0d1825 !important}[style*="fill: #8e3a80"]{fill:#dda0d4 !important}[style*="stroke: #8e3a80"]{stroke:#dda0d4 !important}[style*="fill: #0b6b7d"]{fill:#62c6d8 !important}[style*="stroke: #0b6b7d"]{stroke:#62c6d8 !important}}</style></svg>

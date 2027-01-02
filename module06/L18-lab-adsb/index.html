@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en" data-mode="read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 18 — Track Aircraft &mdash; ECE 448 — Software Defined Radios</title>
+<meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+<link rel="icon" href="../../_static/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap"><link rel="stylesheet" href="../../_static/custom.css?v=9126bea742">
+<link rel="stylesheet" href="../../_static/shell.css?v=ede2a42dba">
+<link rel="stylesheet" href="../../_static/frames.css?v=130260833e">
+</head>
+<body>
+
+<div class="rail"><span id="railfill"></span></div>
+
+<div class="laser" id="laser" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="index" id="index" role="dialog" aria-label="Jump to a frame or another lesson">
+  <button class="index-close" id="btnIndexClose" type="button" aria-label="Close">&times;</button>
+  <div class="wrap">
+    <div class="index-cols">
+      <div class="index-here">
+        <h2>This lesson</h2>
+        <ol id="indexlist"></ol>
+      </div>
+      <div class="index-toc">
+        <h2>Course</h2>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1 — Foundations of Detection &amp; Link Budgets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/index.html">Module 1 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L01-course-intro/index.html">L1 — Course Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L02-noise-figure-link-budget/index.html">L2 — Noise Figure and Link Budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L03-signal-space/index.html">L3 — Signal Space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2 — SDR &amp; GNU Radio Foundations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/index.html">Module 2 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L04-sdr-introduction/index.html">L4 — SDR Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-gnu-radio-intro/index.html">L5 — GNU Radio Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-lab-first-flowgraphs/index.html">Assignment 5 — First Flowgraphs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3 — Analog Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/index.html">Module 3 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-am-simulation/index.html">L6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-lab-am-simulation/index.html">Assignment 6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-am-fm-receivers/index.html">L7 — AM and FM Receivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-lab-am-fm-receivers/index.html">Assignment 7 — AM and FM Receivers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4 — Digital Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/index.html">Module 4 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-fsk/index.html">L8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-lab-fsk/index.html">Assignment 8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L09-pam-theory/index.html">L9 — PAM Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-ascii-pam/index.html">L10 — ASCII over PAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-lab-pam-link/index.html">Assignment 10 — PAM, End to End</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5 — Custom Blocks &amp; Midterm</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/index.html">Module 5 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-custom-blocks/index.html">L11 — Out-of-Tree Modules and Custom Blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-lab-custom-block/index.html">Assignment 11 — Signal Gate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/midterm/index.html">Midterm — Fox Hunt and CTF</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6 — Waveform Applications &amp; RF Reverse Engineering</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Module 6 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-cw/index.html">L12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-lab-cw/index.html">Assignment 12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-dtmf/index.html">L13 — DTMF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-lab-dtmf/index.html">Assignment 13 — Dial by Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-hd-radio/index.html">L14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-lab-hd-radio/index.html">Assignment 14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-mpsk/index.html">L15 — mPSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-lab-mpsk/index.html">Assignment 15 — Read an Unknown Signal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-fhss/index.html">L16 — Frequency Hopping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-lab-fhss/index.html">Assignment 16 — Hunt the Hopper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-rf-reverse-engineering/index.html">L17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-lab-rf-reverse-engineering/index.html">Assignment 17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L18-adsb/index.html">L18 — ADS-B</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Assignment 18 — Track Aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-ais/index.html">L19 — AIS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-lab-ais/index.html">Assignment 19 — Find the Ships</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7 — Final Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/index.html">Module 7 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-qam-ofdm/index.html">L20 — QAM and OFDM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-lab-ofdm-pluto/index.html">Assignment 20 — OFDM on the Pluto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/final-project/index.html">Final Project</a></li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+</div><div class="hud">
+<div class="hud-group">
+  <button id="btnSite" class="site" type="button"
+          aria-expanded="false" aria-controls="sitepop"
+          title="Elsewhere on this site">ECE 448</button>
+</div>
+<div class="pop" id="sitepop" role="group" aria-label="Site" hidden>
+  <a href="https://livethisdream.github.io/">Home</a>
+  <a href="https://livethisdream.github.io/ece343/intro.html">ECE 343</a>
+  <a href="https://livethisdream.github.io/ece444/intro.html">ECE 444</a>
+  <a href="../../intro.html" aria-current="page">ECE 448</a>
+  <a href="https://livethisdream.github.io/projects">Projects</a>
+  <button class="pop-help" type="button" data-help>Help<kbd>?</kbd></button>
+</div>
+
+  <div class="hud-group hud-mid"><button id="btnMode" type="button" aria-expanded="false" aria-controls="modepop"
+            title="How the lesson is laid out (P)">read</button>
+    <button id="btnTools" type="button" aria-expanded="false" aria-controls="toolspop"
+            title="Presenter tools">tools</button>
+  </div>
+
+  <div class="hud-group"><button id="btnIndex" class="counter" type="button" aria-pressed="false"
+            title="Contents (G) · double-tap for the top"><b id="cur">1</b>/<span id="tot">0</span></button>
+  </div><div class="pop" id="modepop" role="group" aria-label="View mode" hidden>
+    <button id="btnPresent" class="choice" type="button" aria-pressed="false">
+      present<span class="pop-note">one frame at a time</span></button>
+    <button id="btnRead" class="choice" type="button" aria-pressed="true">
+      read<span class="pop-note">the whole lesson, continuous</span></button>
+  </div><div class="pop" id="toolspop" role="group" aria-label="Presenter tools" hidden>
+    <button id="btnLaser" type="button" aria-pressed="false">laser<kbd>L</kbd></button>
+    <button id="btnSpot" type="button" aria-pressed="false">spotlight<kbd>S</kbd></button>
+    <button id="btnInk" type="button" aria-pressed="false">pen<kbd>W</kbd></button>
+    <button id="btnFull" type="button">fullscreen<kbd>F</kbd></button>
+    <button id="btnHelp" type="button" data-help>help<kbd>?</kbd></button>
+  </div>
+</div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="help-card">
+    <button class="help-close" id="btnHelpClose" type="button" aria-label="Close help">&times;</button>
+    <h2 id="helpTitle">Getting around</h2>
+    <p class="help-lead">Everything is in the bar at the bottom of the screen.</p>
+    <dl class="help-list">
+      <dt><span class="help-chip">ECE 448</span></dt>
+      <dd>The other course sites, the home page, and this help.</dd>
+      <dt><span class="help-chip">read</span></dt>
+      <dd><b>Read</b> shows the whole lesson as one page. <b>Present</b> shows one frame at a time, for class.<span class="help-keys"> <kbd>P</kbd> switches.</span></dd>
+      <dt><span class="help-chip">tools</span></dt>
+      <dd>Laser pointer<span class="help-keys"> <kbd>L</kbd></span>, spotlight<span class="help-keys"> <kbd>S</kbd></span>, and fullscreen<span class="help-keys"> <kbd>F</kbd></span>. The pen<span class="help-keys"> <kbd>W</kbd></span> writes on a slide in present mode: <kbd>1</kbd>&ndash;<kbd>4</kbd> pick a color, <kbd>E</kbd> erases, <kbd>Z</kbd> undoes, <kbd>C</kbd> clears the slide, <kbd>B</kbd> gives a blank board, and <kbd>X</kbd> exports the slides with their ink as a PDF.</dd>
+      <dt><span class="help-chip">3/9</span></dt>
+      <dd>Where you are in the lesson. Tap it for every frame here and every lesson in the course<span class="help-keys"> <kbd>G</kbd></span>. Double-tap to go back to the top.</dd>
+    </dl>
+    <h3 class="help-keys">Presenting</h3>
+    <p class="help-keys"><kbd>&rarr;</kbd> or <kbd>Space</kbd> next step or frame, <kbd>&larr;</kbd> back, <kbd>D</kbd> this frame&rsquo;s detail, <kbd>Esc</kbd> close a panel.</p>
+    <h3>Printing</h3>
+    <p>Print from present mode for the slides, one frame a page. Print from read mode for the whole lesson.</p>
+    <p class="help-foot"><span class="help-keys">Press <kbd>?</kbd> to open this again.</span><span class="help-touch">Open this again from the ECE 448 menu.</span></p>
+  </div>
+</div>
+
+<div class="help-hint" id="helpHint" hidden>
+  <button id="btnHintOpen" type="button" data-help>New here? How the bar works</button>
+  <button id="btnHintClose" class="help-hint-close" type="button" aria-label="Dismiss">&times;</button>
+</div><main class="deck bd-article" id="deck" tabindex="-1">
+<section class="tex2jax_ignore mathjax_ignore" id="assignment-18-track-aircraft">
+<h1>Assignment 18 — Track Aircraft<a class="headerlink" href="#assignment-18-track-aircraft" title="Permalink to this heading">#</a></h1>
+<div class="frame title-frame docutils container" id="frame-1">
+<div class="wrap docutils container">
+<h1 class="frame-title">Track Aircraft</h1>
+<div class="title-rule"></div>
+<p>Build a receiver that lists the aircraft overhead, and check it against a public flight tracker.</p>
+<p>Module 6: Waveform Applications &amp; RF Reverse Engineering · Assignment 18</p>
+</div>
+</div>
+<div class="frame docutils container" id="frame-learning-objectives">
+<div class="wrap docutils container">
+<p class="rubric">Learning Objectives</p>
+<ol class="lo-list" style="--module: '6'; counter-reset: lo 6">
+  <li>I can receive and decode ADS-B messages from aircraft transponders.</li>
+</ol>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-your-job">
+<div class="wrap docutils container">
+<p class="rubric">Your Job</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L18-lab-job.svg"
+     alt="Two aircraft send at 1090 MHz to a PlutoSDR. An arrow leads from the PlutoSDR to a box that reads: your receiver, in purple, then to: your aircraft, and then to a box that reads: matches the tracker?"
+     style="max-width: 900px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Build an ADS-B <span class="q1">receiver</span> on your PlutoSDR.</p></li>
+<li><p>Point it at the sky, and list the aircraft you hear.</p></li>
+<li><p>Check your list against a public flight tracker.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>In class we read a simulated recording of four aircraft. In this assignment you listen to the real ones over Colorado Springs.</p>
+<p>Start from an empty canvas. You may copy the Aircraft Table, with its Function Probes and its labels, from <code class="docutils literal notranslate"><span class="pre">L18-adsb-rx.grc</span></code>, and gr-adsb’s three blocks do the decoding. The chain in front of them, from the antenna to the pulses, is yours to build and to set. How you get there is up to you.</p>
+<p>Let it run for at least 10 minutes with a view of the sky, and look up your aircraft on a tracker, such as ADS-B Exchange or FlightAware, while they are still flying.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-you-turn-in">
+<div class="wrap docutils container">
+<p class="rubric">What You Turn In</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p>A report, with your flowgraph:</p>
+<ol class="arabic simple">
+<li><p><strong>The receiver</strong>, block by block.</p></li>
+<li><p><strong>The aircraft</strong>, beside the tracker’s.</p></li>
+<li><p><strong>What didn’t work</strong>.</p></li>
+<li><p><strong>The trust</strong>: when would you believe a position?</p></li>
+</ol>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Write it for an engineer who has a PlutoSDR and has never seen an ADS-B receiver.</p>
+<ol class="arabic simple">
+<li><p><strong>The receiver.</strong> Follow one message from the antenna to your table, and say what each block does to it. Say how you chose the RX gain and the Framer threshold.</p></li>
+<li><p><strong>The aircraft.</strong> List up to five aircraft you decoded, with the tracker’s values beside yours and a screenshot of your running window. Explain where the two disagree, and why the tracker shows aircraft that you never heard.</p></li>
+<li><p><strong>What didn’t work.</strong> Describe at least one wrong turn and how you found out.</p></li>
+<li><p><strong>The trust.</strong> Anyone can hear these messages, and nobody signs them. A new aircraft appears in your table, close and low. With only your own receiver, say what you could check before you believed its position, and how a careful forger would pass your check.</p></li>
+</ol>
+<p>Attach your <code class="docutils literal notranslate"><span class="pre">.grc</span></code> file, and include a screenshot of the flowgraph in the report. End with a documentation statement. The assignment is graded 1 or 0. It earns the 1 when all four parts are there and your evidence supports what you say, and you may revise it after my feedback.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-if-you-re-stuck">
+<div class="wrap docutils container">
+<p class="rubric">If You’re Stuck</p>
+<p>Try a problem on your own before you read its hint.</p>
+<ul class="simple">
+<li><p><strong>I don’t know where to start.</strong> Leave gr-adsb out at first. Get the PlutoSDR’s power onto a Time Sink, and look for short spikes over about 20 ms. Add the decoder after you can see messages.</p></li>
+<li><p><strong>I see no spikes.</strong> Move the antenna to a window or outside before you change anything else, because these signals don’t bend around a building. Then raise the RX gain.</p></li>
+<li><p><strong>It finds bursts, but almost none decode.</strong> Look at where the Framer threshold sits on your power plot, compared with the noise between messages. Your AGC changes that noise level, so the class setting may be wrong for your signal.</p></li>
+<li><p><strong>An aircraft has no position, or no callsign.</strong> They come in different messages. Think about how many messages a position takes, and wait.</p></li>
+<li><p><strong>The table stays empty, but the console prints aircraft.</strong> GRC may have renamed the table when you pasted it. The Function Probes look for it by name.</p></li>
+<li><p><strong>Every aircraft is a little behind the tracker, or ahead of it.</strong> Work out how far an airliner flies in 20 seconds.</p></li>
+<li><p><strong>I hear no aircraft at all.</strong> On the Air, below, has two ways to finish.</p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-on-the-air">
+<div class="wrap docutils container">
+<p class="rubric">On the Air</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p><strong>Receive only</strong> at 1090 MHz. Never transmit there.</p></li>
+<li><p>No aircraft today? Use the class recording.</p></li>
+<li><p>Or fly your own, by cable, at 915 MHz.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Aircraft avoid each other with the messages at 1090 MHz, so nothing in this course transmits there.</p>
+<p>If no aircraft decode from two different places, finish with one of these, and say in your report which one you used. Compare your table with the <code class="docutils literal notranslate"><span class="pre">AIRCRAFT</span></code> list in the generator instead of the tracker.</p>
+<ul class="simple">
+<li><p><strong>The recording.</strong> Run <code class="docutils literal notranslate"><span class="pre">L18-adsb-tx.grc</span></code> once to write it. Then put a SigMF Source and a Throttle in place of your PlutoSDR Source, and leave the rest of your receiver as it is.</p></li>
+<li><p><strong>Your own aircraft.</strong> Add an aircraft to the <code class="docutils literal notranslate"><span class="pre">AIRCRAFT</span></code> list in <code class="docutils literal notranslate"><span class="pre">L18-adsb-tx-pluto.grc</span></code>, and send it at 915 MHz while I am in the room. Connect one PlutoSDR’s TX port to a second one’s RX port with a short SMA cable, and no antenna. Start at 60 dB of TX attenuation, and never go below 30 dB. Use two Plutos: on one, the receiver may sample every pulse near its edge, and then nothing decodes.</p></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-brief">
+<div class="wrap docutils container">
+<p class="rubric">Brief</p>
+<p><strong>Generative AI: Level 3</strong> (syllabus, Generative AI). Build the flowgraphs, write the code, and write the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSB_blank.pdf" target="_blank" rel="noopener">Assignment 18 brief (PDF)</a>: this page on one sheet.</p></li>
+<li><p><a class="doc-link" href="../../grc/L18-adsb-rx.grc" download>L18-adsb-rx.grc</a>: the class receiver, for its Aircraft Table, Function Probes, and labels.</p></li>
+<li><p><a class="doc-link" href="../../grc/L18-adsb-tx.grc" download>L18-adsb-tx.grc</a> and <a class="doc-link" href="../../grc/L18-adsb-tx-pluto.grc" download>L18-adsb-tx-pluto.grc</a>: the simulated aircraft, for a day with none overhead.</p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-s-next">
+<div class="wrap docutils container">
+<p class="rubric">What’s Next</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Lesson 19 receives AIS, the ships’ version of ADS-B.</p></li>
+<li><p>It uses FM in place of pulses, so its receiver needs a demodulator.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Turn in your report before Lesson 19, and keep your flowgraph. A live map of local aircraft could be a final project.</p>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./module06/L18-lab-adsb"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+</main>
+
+<script src="../../_static/shell.js?v=ac36f07766"></script>
+<script src="../../_static/frames.js?v=7efeb93d8d"></script>
+<script src="../../_static/ink.js?v=0c247a7ce3"></script><script src="../../_static/records.js?v=759b8ce532"></script><script src="../../_static/viz-autosize.js?v=4fe0c4e159"></script>
+</body>
+</html>

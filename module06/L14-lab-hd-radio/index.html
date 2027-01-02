@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en" data-mode="read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 14 — HD Radio &mdash; ECE 448 — Software Defined Radios</title>
+<meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+<link rel="icon" href="../../_static/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap"><link rel="stylesheet" href="../../_static/custom.css?v=9126bea742">
+<link rel="stylesheet" href="../../_static/shell.css?v=ede2a42dba">
+<link rel="stylesheet" href="../../_static/frames.css?v=130260833e">
+</head>
+<body>
+
+<div class="rail"><span id="railfill"></span></div>
+
+<div class="laser" id="laser" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="index" id="index" role="dialog" aria-label="Jump to a frame or another lesson">
+  <button class="index-close" id="btnIndexClose" type="button" aria-label="Close">&times;</button>
+  <div class="wrap">
+    <div class="index-cols">
+      <div class="index-here">
+        <h2>This lesson</h2>
+        <ol id="indexlist"></ol>
+      </div>
+      <div class="index-toc">
+        <h2>Course</h2>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1 — Foundations of Detection &amp; Link Budgets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/index.html">Module 1 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L01-course-intro/index.html">L1 — Course Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L02-noise-figure-link-budget/index.html">L2 — Noise Figure and Link Budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L03-signal-space/index.html">L3 — Signal Space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2 — SDR &amp; GNU Radio Foundations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/index.html">Module 2 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L04-sdr-introduction/index.html">L4 — SDR Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-gnu-radio-intro/index.html">L5 — GNU Radio Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-lab-first-flowgraphs/index.html">Assignment 5 — First Flowgraphs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3 — Analog Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/index.html">Module 3 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-am-simulation/index.html">L6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-lab-am-simulation/index.html">Assignment 6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-am-fm-receivers/index.html">L7 — AM and FM Receivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-lab-am-fm-receivers/index.html">Assignment 7 — AM and FM Receivers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4 — Digital Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/index.html">Module 4 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-fsk/index.html">L8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-lab-fsk/index.html">Assignment 8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L09-pam-theory/index.html">L9 — PAM Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-ascii-pam/index.html">L10 — ASCII over PAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-lab-pam-link/index.html">Assignment 10 — PAM, End to End</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5 — Custom Blocks &amp; Midterm</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/index.html">Module 5 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-custom-blocks/index.html">L11 — Out-of-Tree Modules and Custom Blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-lab-custom-block/index.html">Assignment 11 — Signal Gate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/midterm/index.html">Midterm — Fox Hunt and CTF</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6 — Waveform Applications &amp; RF Reverse Engineering</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Module 6 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-cw/index.html">L12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-lab-cw/index.html">Assignment 12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-dtmf/index.html">L13 — DTMF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-lab-dtmf/index.html">Assignment 13 — Dial by Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-hd-radio/index.html">L14 — HD Radio</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Assignment 14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-mpsk/index.html">L15 — mPSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-lab-mpsk/index.html">Assignment 15 — Read an Unknown Signal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-fhss/index.html">L16 — Frequency Hopping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-lab-fhss/index.html">Assignment 16 — Hunt the Hopper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-rf-reverse-engineering/index.html">L17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-lab-rf-reverse-engineering/index.html">Assignment 17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L18-adsb/index.html">L18 — ADS-B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L18-lab-adsb/index.html">Assignment 18 — Track Aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-ais/index.html">L19 — AIS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-lab-ais/index.html">Assignment 19 — Find the Ships</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7 — Final Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/index.html">Module 7 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-qam-ofdm/index.html">L20 — QAM and OFDM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-lab-ofdm-pluto/index.html">Assignment 20 — OFDM on the Pluto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/final-project/index.html">Final Project</a></li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+</div><div class="hud">
+<div class="hud-group">
+  <button id="btnSite" class="site" type="button"
+          aria-expanded="false" aria-controls="sitepop"
+          title="Elsewhere on this site">ECE 448</button>
+</div>
+<div class="pop" id="sitepop" role="group" aria-label="Site" hidden>
+  <a href="https://livethisdream.github.io/">Home</a>
+  <a href="https://livethisdream.github.io/ece343/intro.html">ECE 343</a>
+  <a href="https://livethisdream.github.io/ece444/intro.html">ECE 444</a>
+  <a href="../../intro.html" aria-current="page">ECE 448</a>
+  <a href="https://livethisdream.github.io/projects">Projects</a>
+  <button class="pop-help" type="button" data-help>Help<kbd>?</kbd></button>
+</div>
+
+  <div class="hud-group hud-mid"><button id="btnMode" type="button" aria-expanded="false" aria-controls="modepop"
+            title="How the lesson is laid out (P)">read</button>
+    <button id="btnTools" type="button" aria-expanded="false" aria-controls="toolspop"
+            title="Presenter tools">tools</button>
+  </div>
+
+  <div class="hud-group"><button id="btnIndex" class="counter" type="button" aria-pressed="false"
+            title="Contents (G) · double-tap for the top"><b id="cur">1</b>/<span id="tot">0</span></button>
+  </div><div class="pop" id="modepop" role="group" aria-label="View mode" hidden>
+    <button id="btnPresent" class="choice" type="button" aria-pressed="false">
+      present<span class="pop-note">one frame at a time</span></button>
+    <button id="btnRead" class="choice" type="button" aria-pressed="true">
+      read<span class="pop-note">the whole lesson, continuous</span></button>
+  </div><div class="pop" id="toolspop" role="group" aria-label="Presenter tools" hidden>
+    <button id="btnLaser" type="button" aria-pressed="false">laser<kbd>L</kbd></button>
+    <button id="btnSpot" type="button" aria-pressed="false">spotlight<kbd>S</kbd></button>
+    <button id="btnInk" type="button" aria-pressed="false">pen<kbd>W</kbd></button>
+    <button id="btnFull" type="button">fullscreen<kbd>F</kbd></button>
+    <button id="btnHelp" type="button" data-help>help<kbd>?</kbd></button>
+  </div>
+</div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="help-card">
+    <button class="help-close" id="btnHelpClose" type="button" aria-label="Close help">&times;</button>
+    <h2 id="helpTitle">Getting around</h2>
+    <p class="help-lead">Everything is in the bar at the bottom of the screen.</p>
+    <dl class="help-list">
+      <dt><span class="help-chip">ECE 448</span></dt>
+      <dd>The other course sites, the home page, and this help.</dd>
+      <dt><span class="help-chip">read</span></dt>
+      <dd><b>Read</b> shows the whole lesson as one page. <b>Present</b> shows one frame at a time, for class.<span class="help-keys"> <kbd>P</kbd> switches.</span></dd>
+      <dt><span class="help-chip">tools</span></dt>
+      <dd>Laser pointer<span class="help-keys"> <kbd>L</kbd></span>, spotlight<span class="help-keys"> <kbd>S</kbd></span>, and fullscreen<span class="help-keys"> <kbd>F</kbd></span>. The pen<span class="help-keys"> <kbd>W</kbd></span> writes on a slide in present mode: <kbd>1</kbd>&ndash;<kbd>4</kbd> pick a color, <kbd>E</kbd> erases, <kbd>Z</kbd> undoes, <kbd>C</kbd> clears the slide, <kbd>B</kbd> gives a blank board, and <kbd>X</kbd> exports the slides with their ink as a PDF.</dd>
+      <dt><span class="help-chip">3/9</span></dt>
+      <dd>Where you are in the lesson. Tap it for every frame here and every lesson in the course<span class="help-keys"> <kbd>G</kbd></span>. Double-tap to go back to the top.</dd>
+    </dl>
+    <h3 class="help-keys">Presenting</h3>
+    <p class="help-keys"><kbd>&rarr;</kbd> or <kbd>Space</kbd> next step or frame, <kbd>&larr;</kbd> back, <kbd>D</kbd> this frame&rsquo;s detail, <kbd>Esc</kbd> close a panel.</p>
+    <h3>Printing</h3>
+    <p>Print from present mode for the slides, one frame a page. Print from read mode for the whole lesson.</p>
+    <p class="help-foot"><span class="help-keys">Press <kbd>?</kbd> to open this again.</span><span class="help-touch">Open this again from the ECE 448 menu.</span></p>
+  </div>
+</div>
+
+<div class="help-hint" id="helpHint" hidden>
+  <button id="btnHintOpen" type="button" data-help>New here? How the bar works</button>
+  <button id="btnHintClose" class="help-hint-close" type="button" aria-label="Dismiss">&times;</button>
+</div><main class="deck bd-article" id="deck" tabindex="-1">
+<section class="tex2jax_ignore mathjax_ignore" id="assignment-14-hd-radio">
+<h1>Assignment 14 — HD Radio<a class="headerlink" href="#assignment-14-hd-radio" title="Permalink to this heading">#</a></h1>
+<div class="frame title-frame docutils container" id="frame-1">
+<div class="wrap docutils container">
+<h1 class="frame-title">HD Radio</h1>
+<div class="title-rule"></div>
+<p>Demodulate one digital subcarrier of a real station, and find HD Radio on the air.</p>
+<p>Module 6: Waveform Applications &amp; RF Reverse Engineering · Assignment 14</p>
+</div>
+</div>
+<div class="frame docutils container" id="frame-learning-objectives">
+<div class="wrap docutils container">
+<p class="rubric">Learning Objectives</p>
+<ol class="lo-list" style="--module: '6'; counter-reset: lo 2">
+  <li>I can describe how HD Radio works and demodulate an HD Radio signal.</li>
+</ol>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-your-job">
+<div class="wrap docutils container">
+<p class="rubric">Your Job</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L14-lab-job.svg"
+     alt="Four stages joined by arrows: the spectrum of an HD Radio station, with one purple subcarrier marked in the upper digital sideband; a box labeled class flowgraph; a teal box labeled your blocks; and an empty constellation plot with a question mark, labeled what it sends"
+     style="max-width: 900px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Start from the class flowgraph.</p></li>
+<li><p>Pull out <span class="q1">one subcarrier</span>, and plot what it sends.</p></li>
+<li><p>Use a few <span class="q2">standard blocks</span>.</p></li>
+<li><p>Then find a live station with your PlutoSDR.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>In class, <code class="docutils literal notranslate"><span class="pre">L14-hd-demod.grc</span></code> separated KUT into its subcarriers and plotted hundreds of them on top of one another. In the assignment you follow one. Choose a data subcarrier, and add the blocks that turn it from one point per symbol into clear clusters on a plot of its own. A slider picks the subcarrier while the flowgraph runs, and the same blocks have to work on a reference subcarrier too.</p>
+<p>Build it from standard GNU Radio blocks, with no new Python. Everything the class flowgraph already does stays as it is.</p>
+<p>Then go on the air. Find a local station that carries HD Radio, and show its digital sidebands with <code class="docutils literal notranslate"><span class="pre">L14-hd-find.grc</span></code> and your PlutoSDR. For a bonus, demodulate one of that station’s subcarriers with your flowgraph.</p>
+<p>Nothing in this assignment transmits.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-you-turn-in">
+<div class="wrap docutils container">
+<p class="rubric">What You Turn In</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p>A report and your flowgraph:</p>
+<ol class="arabic simple">
+<li><p><strong>The receiver</strong>, antenna to plot.</p></li>
+<li><p><strong>The proof</strong>: a data subcarrier and a reference.</p></li>
+<li><p><strong>The live station</strong>.</p></li>
+<li><p><strong>What didn’t work</strong>.</p></li>
+<li><p><strong>The edge of coverage</strong>: analog and digital.</p></li>
+</ol>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Write it for an engineer who knows GNU Radio and has never looked at HD Radio.</p>
+<ol class="arabic simple">
+<li><p><strong>The receiver.</strong> Follow your subcarrier from the station’s antenna to your plot. Say what each stage does to the signal, the class’s as well as yours, and why the receiver needs it.</p></li>
+<li><p><strong>The proof.</strong> Show your plot for one data subcarrier of KUT and for the reference nearest to it. Say what each one sends, and how the plot shows it.</p></li>
+<li><p><strong>The live station.</strong> Name the station and its frequency, include a screenshot of its digital sidebands, and say how you know that they are HD Radio. If you try the bonus, show that plot here.</p></li>
+<li><p><strong>What didn’t work.</strong> Describe at least one wrong turn and how you found out.</p></li>
+<li><p><strong>The edge of coverage.</strong> One FM channel carries the same program, HD1, in analog and in digital at once, while HD2 is digital only. Describe what a listener hears on each one while driving out of range, and explain why. Then say what the station and its listeners gain from sending HD1 both ways.</p></li>
+</ol>
+<p>Include a screenshot of your blocks, and end with a documentation statement. Attach your <code class="docutils literal notranslate"><span class="pre">.grc</span></code> file to the report, and also upload it to the autograder.</p>
+<p>The assignment is graded 1 or 0. It earns the 1 when all five parts are there, your evidence supports what you say, and your flowgraph passes the autograder. You may revise it after my feedback. The bonus doesn’t change the 1.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-before-you-upload">
+<div class="wrap docutils container">
+<p class="rubric">Before You Upload</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Your slider’s ID is <code class="docutils literal notranslate"><span class="pre">subcarrier</span></code>, and it runs from −546 to 546.</p></li>
+<li><p>The block that feeds your plot has the ID <code class="docutils literal notranslate"><span class="pre">compare</span></code>.</p></li>
+<li><p>The class blocks still run.</p></li>
+<li><p>The PlutoSDR Source is off.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The autograder plays a station of its own through your flowgraph, moves your slider, and looks at the points that come out of <code class="docutils literal notranslate"><span class="pre">compare</span></code>. It finds your slider and that block by name, so type both IDs exactly as shown. The slider is a QT GUI Range with its Type set to int, and the plot is a QT GUI Constellation Sink. <code class="docutils literal notranslate"><span class="pre">compare</span></code> has to put out one complex point at a time, not a vector.</p>
+<p>Leave the FFT block connected to NRSC-5 Subcarriers. If you tried the bonus, turn the File Source and the six blocks after it back on before you upload.</p>
+<p>Upload one <code class="docutils literal notranslate"><span class="pre">.grc</span></code> file, and not the recording. The autograder tells you what it measured, you need all 30 of its points, and you can submit as many times as you like before the deadline.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-if-you-re-stuck">
+<div class="wrap docutils container">
+<p class="rubric">If You’re Stuck</p>
+<p>Try a problem on your own before you read its hint.</p>
+<ul class="simple">
+<li><p><strong>I don’t know where to start.</strong> Get one subcarrier out first, with its number typed into a block. For every symbol, the FFT block puts out 4096 points, one for each subcarrier, and you want one of the 4096. Add the slider after that works.</p></li>
+<li><p><strong>My arrow from the FFT block is red.</strong> The FFT block puts out a whole symbol as one vector, and your block probably expects single points. Look for a block that changes one into the other.</p></li>
+<li><p><strong>My points are almost at zero.</strong> You are probably reading an empty subcarrier. The FFT block has Shift set to Yes, so subcarrier 0 is in the middle of its 4096 points, not at the start.</p></li>
+<li><p><strong>My points make a ring.</strong> The channel and the leftover tuning error turn the subcarrier’s phase a little with every symbol. The references have the same problem, and “22 Spikes Are the References” in Lesson 14 shows how the class receiver removes it.</p></li>
+<li><p><strong>Every subcarrier gives me the same single cluster.</strong> Look at what reaches the two inputs of your comparison, and ask whether they are different symbols.</p></li>
+<li><p><strong>I can’t find my plot, or it is empty.</strong> It may be below the class plots, so scroll down. The points may also be much larger than the ones in the class plots, so turn on Autoscale.</p></li>
+<li><p><strong>I see the station on the air, but no flat bands beside it.</strong> Many stations don’t carry HD Radio, so start from the station list at hdradio.com. Then move the antenna to a window, and try the gain both higher and lower.</p></li>
+<li><p><strong>Bonus: the wrong kind of subcarrier shows up.</strong> The PlutoSDR’s tuning error can move every subcarrier by the same whole number. The class flowgraph shows that number. The bonus has been run only on a simulated station, so expect to troubleshoot it.</p></li>
+</ul>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-brief">
+<div class="wrap docutils container">
+<p class="rubric">Brief</p>
+<p><strong>Generative AI: Level 3</strong> (syllabus, Generative AI). Build the flowgraph and write the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../labs/ECE448_Lab_L14_HDRadio_blank.pdf" target="_blank" rel="noopener">Assignment 14 brief (PDF)</a>: this page on one sheet.</p></li>
+<li><p><a class="doc-link" href="../../grc/L14-hd-demod.grc" download>L14-hd-demod.grc</a>: the class flowgraph you start from. Save your own copy.</p></li>
+<li><p><a class="doc-link" href="https://github.com/theori-io/nrsc5/raw/master/support/sample.xz" download>sample.xz</a> and <a class="doc-link" href="../../grc/L14-kut.sigmf-meta" download>L14-kut.sigmf-meta</a>: the KUT recording from class. Unpack <code class="docutils literal notranslate"><span class="pre">sample.xz</span></code> with <code class="docutils literal notranslate"><span class="pre">xz</span> <span class="pre">-d</span></code> or 7-Zip, rename the result <code class="docutils literal notranslate"><span class="pre">L14-kut.sigmf-data</span></code>, and keep both files in the same folder as your flowgraph.</p></li>
+<li><p><a class="doc-link" href="../../grc/L14-hd-find.grc" download>L14-hd-find.grc</a>: the finder from class, for the live station.</p></li>
+<li><p><a href="https://hdradio.com/stations/" target="_blank" rel="noopener">hdradio.com station list</a></p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-s-next">
+<div class="wrap docutils container">
+<p class="rubric">What’s Next</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Lesson 15 recovers a carrier’s phase and symbol timing with no prefix and no references.</p></li>
+<li><p>Lesson 20 returns to OFDM, with QAM on each subcarrier.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Turn in your report before Lesson 15. HD Radio sends a cyclic prefix and references to help its receiver. A single mPSK carrier has neither, so Lesson 15’s receiver recovers the phase and the timing from the data itself.</p>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./module06/L14-lab-hd-radio"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+</main>
+
+<script src="../../_static/shell.js?v=ac36f07766"></script>
+<script src="../../_static/frames.js?v=7efeb93d8d"></script>
+<script src="../../_static/ink.js?v=0c247a7ce3"></script><script src="../../_static/records.js?v=759b8ce532"></script><script src="../../_static/viz-autosize.js?v=4fe0c4e159"></script>
+</body>
+</html>

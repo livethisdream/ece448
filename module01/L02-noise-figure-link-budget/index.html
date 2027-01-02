@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en" data-mode="read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2 - Noise Figure and Link Budget &mdash; ECE 448 — Software Defined Radios</title>
+<meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+<link rel="icon" href="../../_static/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap"><link rel="stylesheet" href="../../_static/custom.css?v=9126bea742">
+<link rel="stylesheet" href="../../_static/shell.css?v=ede2a42dba">
+<link rel="stylesheet" href="../../_static/frames.css?v=130260833e">
+<script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "processEscapes": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+</head>
+<body>
+
+<div class="rail"><span id="railfill"></span></div>
+
+<div class="laser" id="laser" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="index" id="index" role="dialog" aria-label="Jump to a frame or another lesson">
+  <button class="index-close" id="btnIndexClose" type="button" aria-label="Close">&times;</button>
+  <div class="wrap">
+    <div class="index-cols">
+      <div class="index-here">
+        <h2>This lesson</h2>
+        <ol id="indexlist"></ol>
+      </div>
+      <div class="index-toc">
+        <h2>Course</h2>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1 — Foundations of Detection &amp; Link Budgets</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Module 1 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L01-course-intro/index.html">L1 — Course Introduction</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">L2 — Noise Figure and Link Budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L03-signal-space/index.html">L3 — Signal Space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2 — SDR &amp; GNU Radio Foundations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/index.html">Module 2 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L04-sdr-introduction/index.html">L4 — SDR Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-gnu-radio-intro/index.html">L5 — GNU Radio Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-lab-first-flowgraphs/index.html">Assignment 5 — First Flowgraphs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3 — Analog Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/index.html">Module 3 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-am-simulation/index.html">L6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-lab-am-simulation/index.html">Assignment 6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-am-fm-receivers/index.html">L7 — AM and FM Receivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-lab-am-fm-receivers/index.html">Assignment 7 — AM and FM Receivers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4 — Digital Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/index.html">Module 4 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-fsk/index.html">L8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-lab-fsk/index.html">Assignment 8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L09-pam-theory/index.html">L9 — PAM Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-ascii-pam/index.html">L10 — ASCII over PAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-lab-pam-link/index.html">Assignment 10 — PAM, End to End</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5 — Custom Blocks &amp; Midterm</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/index.html">Module 5 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-custom-blocks/index.html">L11 — Out-of-Tree Modules and Custom Blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-lab-custom-block/index.html">Assignment 11 — Signal Gate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/midterm/index.html">Midterm — Fox Hunt and CTF</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6 — Waveform Applications &amp; RF Reverse Engineering</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/index.html">Module 6 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L12-cw/index.html">L12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L12-lab-cw/index.html">Assignment 12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L13-dtmf/index.html">L13 — DTMF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L13-lab-dtmf/index.html">Assignment 13 — Dial by Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L14-hd-radio/index.html">L14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L14-lab-hd-radio/index.html">Assignment 14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L15-mpsk/index.html">L15 — mPSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L15-lab-mpsk/index.html">Assignment 15 — Read an Unknown Signal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L16-fhss/index.html">L16 — Frequency Hopping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L16-lab-fhss/index.html">Assignment 16 — Hunt the Hopper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L17-rf-reverse-engineering/index.html">L17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L17-lab-rf-reverse-engineering/index.html">Assignment 17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L18-adsb/index.html">L18 — ADS-B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L18-lab-adsb/index.html">Assignment 18 — Track Aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L19-ais/index.html">L19 — AIS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L19-lab-ais/index.html">Assignment 19 — Find the Ships</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7 — Final Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/index.html">Module 7 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-qam-ofdm/index.html">L20 — QAM and OFDM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-lab-ofdm-pluto/index.html">Assignment 20 — OFDM on the Pluto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/final-project/index.html">Final Project</a></li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+</div><div class="hud">
+<div class="hud-group">
+  <button id="btnSite" class="site" type="button"
+          aria-expanded="false" aria-controls="sitepop"
+          title="Elsewhere on this site">ECE 448</button>
+</div>
+<div class="pop" id="sitepop" role="group" aria-label="Site" hidden>
+  <a href="https://livethisdream.github.io/">Home</a>
+  <a href="https://livethisdream.github.io/ece343/intro.html">ECE 343</a>
+  <a href="https://livethisdream.github.io/ece444/intro.html">ECE 444</a>
+  <a href="../../intro.html" aria-current="page">ECE 448</a>
+  <a href="https://livethisdream.github.io/projects">Projects</a>
+  <button class="pop-help" type="button" data-help>Help<kbd>?</kbd></button>
+</div>
+
+  <div class="hud-group hud-mid"><button id="btnMode" type="button" aria-expanded="false" aria-controls="modepop"
+            title="How the lesson is laid out (P)">read</button>
+    <button id="btnTools" type="button" aria-expanded="false" aria-controls="toolspop"
+            title="Presenter tools">tools</button>
+  </div>
+
+  <div class="hud-group"><button id="btnIndex" class="counter" type="button" aria-pressed="false"
+            title="Contents (G) · double-tap for the top"><b id="cur">1</b>/<span id="tot">0</span></button>
+  </div><div class="pop" id="modepop" role="group" aria-label="View mode" hidden>
+    <button id="btnPresent" class="choice" type="button" aria-pressed="false">
+      present<span class="pop-note">one frame at a time</span></button>
+    <button id="btnRead" class="choice" type="button" aria-pressed="true">
+      read<span class="pop-note">the whole lesson, continuous</span></button>
+  </div><div class="pop" id="toolspop" role="group" aria-label="Presenter tools" hidden>
+    <button id="btnLaser" type="button" aria-pressed="false">laser<kbd>L</kbd></button>
+    <button id="btnSpot" type="button" aria-pressed="false">spotlight<kbd>S</kbd></button>
+    <button id="btnInk" type="button" aria-pressed="false">pen<kbd>W</kbd></button>
+    <button id="btnFull" type="button">fullscreen<kbd>F</kbd></button>
+    <button id="btnHelp" type="button" data-help>help<kbd>?</kbd></button>
+  </div>
+</div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="help-card">
+    <button class="help-close" id="btnHelpClose" type="button" aria-label="Close help">&times;</button>
+    <h2 id="helpTitle">Getting around</h2>
+    <p class="help-lead">Everything is in the bar at the bottom of the screen.</p>
+    <dl class="help-list">
+      <dt><span class="help-chip">ECE 448</span></dt>
+      <dd>The other course sites, the home page, and this help.</dd>
+      <dt><span class="help-chip">read</span></dt>
+      <dd><b>Read</b> shows the whole lesson as one page. <b>Present</b> shows one frame at a time, for class.<span class="help-keys"> <kbd>P</kbd> switches.</span></dd>
+      <dt><span class="help-chip">tools</span></dt>
+      <dd>Laser pointer<span class="help-keys"> <kbd>L</kbd></span>, spotlight<span class="help-keys"> <kbd>S</kbd></span>, and fullscreen<span class="help-keys"> <kbd>F</kbd></span>. The pen<span class="help-keys"> <kbd>W</kbd></span> writes on a slide in present mode: <kbd>1</kbd>&ndash;<kbd>4</kbd> pick a color, <kbd>E</kbd> erases, <kbd>Z</kbd> undoes, <kbd>C</kbd> clears the slide, <kbd>B</kbd> gives a blank board, and <kbd>X</kbd> exports the slides with their ink as a PDF.</dd>
+      <dt><span class="help-chip">3/9</span></dt>
+      <dd>Where you are in the lesson. Tap it for every frame here and every lesson in the course<span class="help-keys"> <kbd>G</kbd></span>. Double-tap to go back to the top.</dd>
+    </dl>
+    <h3 class="help-keys">Presenting</h3>
+    <p class="help-keys"><kbd>&rarr;</kbd> or <kbd>Space</kbd> next step or frame, <kbd>&larr;</kbd> back, <kbd>D</kbd> this frame&rsquo;s detail, <kbd>Esc</kbd> close a panel.</p>
+    <h3>Printing</h3>
+    <p>Print from present mode for the slides, one frame a page. Print from read mode for the whole lesson.</p>
+    <p class="help-foot"><span class="help-keys">Press <kbd>?</kbd> to open this again.</span><span class="help-touch">Open this again from the ECE 448 menu.</span></p>
+  </div>
+</div>
+
+<div class="help-hint" id="helpHint" hidden>
+  <button id="btnHintOpen" type="button" data-help>New here? How the bar works</button>
+  <button id="btnHintClose" class="help-hint-close" type="button" aria-label="Dismiss">&times;</button>
+</div><main class="deck bd-article" id="deck" tabindex="-1">
+<section class="tex2jax_ignore mathjax_ignore" id="l2-noise-figure-and-link-budget">
+<h1>L2 - Noise Figure and Link Budget<a class="headerlink" href="#l2-noise-figure-and-link-budget" title="Permalink to this heading">#</a></h1>
+<div class="frame title-frame title-art docutils container" id="frame-1">
+<div class="wrap docutils container">
+<h1 class="frame-title">Noise Figure and Link Budget</h1>
+<div class="title-rule"></div>
+<p>Today we add every gain and loss between two radios and compare what arrives to the noise floor.</p>
+<p>Module 1: Foundations of Detection &amp; Link Budgets · Lesson 2</p>
+<div class="title-hero"><img src="../../viz/img/L02-hero.svg" alt=""></div>
+</div>
+</div>
+<div class="frame docutils container" id="frame-learning-objectives">
+<div class="wrap docutils container">
+<p class="rubric">Learning Objectives</p>
+<ol class="lo-list" style="--module: '1'">
+  <li>I can define noise figure and explain how each stage of a receiver chain, the first above all, sets the system's noise performance.</li>
+  <li>I can compute a link budget for a specified geometry, transmitter, and antenna configuration, and compare it with the signal an SDR shows.</li>
+</ol>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-will-the-link-close">
+<div class="wrap docutils container">
+<p class="rubric">Will the Link Close?</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-levels.svg"
+     alt="Level diagram of a radio link. The level leaves the transmitter, rises at the transmit antenna, falls a long way over the path, and rises again at the receive antenna. The gap from the noise floor up to the weakest signal the receiver can use is the SNR it needs, and the gap from there up to the received level is the margin"
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">A <strong>link budget</strong> follows the signal level from the transmitter to the receiver, in dB.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The link <strong>closes</strong> when the received power clears the noise floor by the SNR the modem needs.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The extra above that is the <strong>margin</strong>.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Lesson 1 introduced the radios we will use all semester. Before we build anything with them, we need a way to answer the first question of any wireless design: will the signal arrive strong enough to decode? A <strong>link budget</strong> answers it. We start with the transmitter power, add every gain and subtract every loss between the two antennas, and compare what arrives with the receiver’s <strong>noise floor</strong>. If the received power clears the floor by the signal-to-noise ratio (SNR) the demodulator needs, the link <strong>closes</strong>, and whatever is left over is the <strong>margin</strong>.</p>
+<p>The figure follows the level through one link. Each antenna raises it a little, and the path takes away far more than every other entry combined. Every level on it is something we can look up, measure, or compute, and that is the point of the method: a link budget turns “will it work?” into arithmetic we can check before we transmit. The drone link near the end of this lesson puts the numbers on this picture.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut docutils container" id="frame-the-spectrum-is-allocated">
+<div class="wrap docutils container">
+<p class="rubric">The Spectrum Is Allocated</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-us-allocation-chart.png"
+     alt="The US frequency allocation chart: every band from 3 kHz to 300 GHz drawn as a colored bar for its assigned services, such as broadcasting, mobile, fixed, aeronautical, maritime, radar, amateur, and satellite"
+     style="max-width: 900px; max-height: 54vh; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>Every band from 3 kHz to 300 GHz has assigned services. Each color is one service, and most bands carry several.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The chart shows every allocation in the United States, from 3 kHz at the top left to 300 GHz at the bottom right, with each colored block a service such as broadcasting, mobile, aeronautical navigation, or radar. The version here is the 2003 edition; the current edition and its legend are on the <a href="https://www.ntia.gov/page/united-states-frequency-allocation-chart" target="_blank" rel="noopener">NTIA allocation chart page</a>. Two things stand out. Almost no band is empty, and most bands are shared by several services. That density is why so much of this course is about finding, identifying, and separating signals rather than generating them.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-who-may-transmit-where">
+<div class="wrap docutils container">
+<p class="rubric">Who May Transmit Where</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-ism-bands.svg"
+     alt="The US ISM bands at 6.78, 13.56, 27.12, and 40.68 MHz and at 915, 2450, and 5800 MHz on a log frequency axis, with the tuning range of the course PlutoSDR, 70 MHz to 6 GHz in extended-frequency mode, and 325 MHz to 3.8 GHz as shipped"
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The FCC and NTIA allocate every band, and most require a license.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The <strong>ISM</strong> bands (915 MHz, 2.4 GHz, 5.8 GHz) allow low‑power unlicensed use, so Wi‑Fi, Bluetooth, and most drones live there.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Receiving is unrestricted. Transmitting is not: we transmit only at 915 MHz, and only when the lesson says to.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>In the United States the FCC (and the NTIA, for federal users) allocates the radio spectrum, and the allocation chart shows who holds each band. Almost all of it requires a license to transmit. The exceptions that matter most in this course are the <strong>industrial, scientific, and medical (ISM)</strong> bands. Part 15 of the FCC rules lets anyone transmit there at low power without a license, provided they accept interference from everyone else, and that is why Wi-Fi, Bluetooth, and most hobby drones share 915 MHz, 2.4 GHz, and 5.8 GHz.</p>
+<p>Two rules govern what we do with the SDRs. Receiving is unrestricted: we can tune anywhere the hardware reaches and look at whatever is there, which is most of this course. Transmitting is not: in class, cadets transmit at 915 MHz into a cable, or, if I say so, over the air at low power, and only when the lesson says to. The figure shows where the ISM bands fall against the PlutoSDR’s tuning range. In the course’s extended-frequency mode it covers all three of the common ISM bands and can transmit in them; as shipped it would miss 5.8 GHz.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-the-friis-equation">
+<div class="wrap docutils container">
+<p class="rubric">The Friis Equation</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-friis.svg"
+     alt="A transmitting antenna with power Pt and gain Gt sends a wave to a receiving antenna with gain Gr and power Pr at a distance R. The wavefronts between them grow longer and fainter with distance, labeled the same power on a larger sphere. The receiving antenna has an area proportional to wavelength squared"
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">We check <strong>line of sight</strong> first. If terrain, buildings, or the curve of the Earth block the path, nothing else in the budget matters.</p>
+</div>
+<div class="step result docutils container">
+<p class="step-label">With a clear path, the power, the antenna gains, the wavelength, and the distance set the received power.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[P_r = \frac{P_t\ G_t\ G_r\ \class{q2}{\lambda^2}}{\class{q1}{(4\pi R)^2}}\]</div>
+</div>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The <span class="math notranslate nohighlight">\(\class{q1}{(4\pi R)^2}\)</span> is the power spreading over a growing sphere.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The <span class="math notranslate nohighlight">\(\class{q2}{\lambda^2}\)</span> appears because an antenna of fixed gain has a receiving area proportional to <span class="math notranslate nohighlight">\(\class{q2}{\lambda^2}\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>This is spreading, not absorption: free space absorbs nothing.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Every wireless link depends on the same few factors, and the first one to check is <strong>line of sight</strong>: if the path is blocked by terrain, buildings, or the curve of the Earth, nothing else in the budget matters. With a clear path, four things set how much power arrives: the power transmitted, the gains of the two antennas, the wavelength, and the distance.</p>
+<p>The <strong>Friis transmission equation</strong> puts them together. <span class="math notranslate nohighlight">\(P_r\)</span> is the power the receiving antenna collects and <span class="math notranslate nohighlight">\(P_t\)</span> the power the transmitter delivers to its antenna, both in watts. <span class="math notranslate nohighlight">\(G_t\)</span> and <span class="math notranslate nohighlight">\(G_r\)</span> are the antenna gains, <span class="math notranslate nohighlight">\(\lambda\)</span> is the wavelength, and <span class="math notranslate nohighlight">\(R\)</span> is the distance between the antennas. The <span class="math notranslate nohighlight">\((4\pi R)^2\)</span> is the power spreading over a growing sphere. The <span class="math notranslate nohighlight">\(\lambda^2\)</span> appears because an antenna of fixed gain has an effective receiving area proportional to <span class="math notranslate nohighlight">\(\lambda^2\)</span>, so the same antenna collects less power at a higher frequency. That is spreading, not absorption: free space absorbs nothing.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-products-become-sums-in-db">
+<div class="wrap docutils container">
+<p class="rubric">Products Become Sums in dB</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-dbm-scale.svg"
+     alt="A scale of power in watts beside the same powers in dBm. 120 watts, a transmitter, is plus 50.8 dBm, 1 watt is plus 30, 1 milliwatt is 0, 1 microwatt is minus 30, 1 nanowatt is minus 60, and 1 picowatt, a receiver, is minus 90"
+     style="max-width: 520px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">In decibels a power ratio of two is 3 dB, and a ratio of ten is 10 dB.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[10\log_{10}\frac{P_2}{P_1}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label"><strong>dBm</strong> is power relative to 1 mW.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \class{q1}{P_t} &amp;= 10\log_{10}\frac{120\ \text{W}}{1\ \text{mW}} \\ &amp;= 10\log_{10}(120{,}000) \\ &amp;= \class{q1}{50.8\ \text{dBm}} \end{aligned}\end{split}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label"><strong>dBi</strong> is gain relative to an isotropic antenna, one that radiates equally in every direction.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} G_t &amp;= 1201.2 \to 30.8\ \text{dBi} \\ G_r &amp;= 281.5 \to 24.5\ \text{dBi} \end{aligned}\end{split}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>In dB, watts and picowatts fit on one scale, and a product of gains becomes a sum.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>A link budget multiplies a long chain of gains and losses, and the numbers span many orders of magnitude: a transmitter puts out watts, and a receiver collects picowatts. Decibels turn those products into sums and keep the numbers readable. A power ratio in decibels is <span class="math notranslate nohighlight">\(10\log_{10}(P_2/P_1)\)</span>, so a factor of two is 3 dB and a factor of ten is 10 dB.</p>
+<p>An absolute power takes a reference: <strong>dBm</strong> is power relative to 1 mW, so 120 W is <span class="math notranslate nohighlight">\(10\log_{10}(120{,}000) = 50.8\)</span> dBm, and 1 W is <span class="math notranslate nohighlight">\(+30\)</span> dBm. <strong>dBi</strong> is antenna gain relative to an isotropic antenna, one that radiates equally in every direction. The table converts the system in the Friis example on the next slide; with every quantity in dB, the received power is the transmitter power plus the gains minus the losses.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Parameter</p></th>
+<th class="head text-left"><p>Linear</p></th>
+<th class="head text-left"><p>dB</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(P_t\)</span></p></td>
+<td class="text-left"><p>120 W</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(50.8\)</span> dBm</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(G_t\)</span></p></td>
+<td class="text-left"><p>1201.2</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(30.8\)</span> dB</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(G_r\)</span></p></td>
+<td class="text-left"><p>281.5</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(24.5\)</span> dB</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="frame chain cut docutils container" id="frame-the-friis-equation-in-decibels">
+<div class="wrap docutils container">
+<p class="rubric">The Friis Equation in Decibels</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">We take <span class="math notranslate nohighlight">\(10\log_{10}\)</span> of both sides, which turns the product into a sum.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P_r = {} &amp;P_t + G_t + G_r \\[-3pt] &amp;+ 20\log_{10}(\lambda/4\pi R) \end{aligned}\end{split}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The last term is a loss, so we flip its fraction and name it the <strong>free-space path loss</strong> <span class="math notranslate nohighlight">\(L_p\)</span>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} P_r &amp;= P_t + G_t + G_r - L_p \\[-3pt] L_p &amp;= 20\log_{10}(4\pi R/\lambda) \end{aligned}\end{split}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">We write <span class="math notranslate nohighlight">\(\lambda = c/f\)</span>, which separates the frequency, the distance, and the constants.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} L_p = {} &amp;20\log_{10} f + 20\log_{10} R \\[-3pt] &amp;+ 20\log_{10}(4\pi/c) \end{aligned}\end{split}\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">With <span class="math notranslate nohighlight">\(f\)</span> in hertz and <span class="math notranslate nohighlight">\(R\)</span> in meters, the constant is <span class="math notranslate nohighlight">\(-147.55\)</span> dB.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} L_p = {} &amp;20\log_{10} f \\[-3pt] &amp;+ 20\log_{10} R - 147.55 \end{aligned}\end{split}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>At 3.7 GHz over 80 km, <span class="math notranslate nohighlight">\(L_p = 191.4 + 98.1 - 147.55 = 141.9\)</span> dB. The system of the last slide receives <span class="math notranslate nohighlight">\(50.8 + 30.8 + 24.5 - 141.9 = -35.8\)</span> dBm.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Taking <span class="math notranslate nohighlight">\(10\log_{10}\)</span> of both sides of the Friis equation turns the product into the sum <span class="math notranslate nohighlight">\(P_r = P_t + G_t + G_r - L_p\)</span>, with the wavelength and distance factor collected into the <strong>free-space path loss</strong> <span class="math notranslate nohighlight">\(L_p\)</span>. Writing <span class="math notranslate nohighlight">\(\lambda = c/f\)</span> with the frequency in hertz and the distance in meters collects every constant into the <span class="math notranslate nohighlight">\(-147.55\)</span> dB term, <span class="math notranslate nohighlight">\(20\log_{10}(4\pi/c)\)</span>, which is the form to use with a calculator:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} L_p = {} &amp;20\log_{10} f_\text{Hz} \\ &amp;+ 20\log_{10} R_\text{m} - 147.55 \end{aligned}\end{split}\]</div>
+<p>For the system in the table, at 3.7 GHz over 80 km, the path loss is <span class="math notranslate nohighlight">\(191.4 + 98.1 - 147.55 = 141.9\)</span> dB. The received power is then <span class="math notranslate nohighlight">\(50.8 + 30.8 + 24.5 - 141.9 = -35.8\)</span> dBm. Every link budget in this course is this sum, with more terms for the losses a real link adds.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-doubling-the-distance-adds-6-db">
+<div class="wrap docutils container">
+<p class="rubric">Doubling the Distance Adds 6 dB</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-path-loss.svg"
+     alt="Free-space path loss against distance from 0.5 to 30 km for 915 MHz, 2.45 GHz, and 5.8 GHz: three parallel lines on a logarithmic distance axis. At 3 km they read 101.2, 109.8, and 117.3 dB. A step on the top line shows that doubling the distance adds 6 dB"
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">Path loss grows as <span class="math notranslate nohighlight">\(20\log_{10} R\)</span>, so doubling the distance adds the same amount anywhere on the line.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} &amp;20\log_{10}(2R) \\ &amp;= 20\log_{10}R + \class{q1}{6\ \text{dB}} \end{aligned}\end{split}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">Ten times the distance adds 20 dB.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} &amp;20\log_{10}(10R) \\ &amp;= 20\log_{10}R + 20\ \text{dB} \end{aligned}\end{split}\]</div>
+</div>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Frequency behaves the same way with fixed-gain antennas, so each doubling of frequency adds 6 dB too.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>At 3 km a 915 MHz link loses 8.6 dB less than a 2.45 GHz link, so at the same power and gain it reaches farther.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Path loss grows as <span class="math notranslate nohighlight">\(20\log_{10} R\)</span>, so every doubling of distance adds 6 dB, and every factor of ten adds 20 dB. The frequency term behaves the same way with fixed-gain antennas. The table gives the path loss at 3 km for the three common ISM bands, the points marked on the figure.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>3 km at</p></th>
+<th class="head text-left"><p>Path loss</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>915 MHz</p></td>
+<td class="text-left"><p>101.2 dB</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>2.45 GHz</p></td>
+<td class="text-left"><p>109.8 dB</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>5.8 GHz</p></td>
+<td class="text-left"><p>117.3 dB</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>That is why a 915 MHz telemetry radio outranges a 2.4 GHz radio at the same power and antenna gain: at 3 km the 915 MHz link loses 8.6 dB less.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-gain-depends-on-direction">
+<div class="wrap docutils container">
+<p class="rubric">Gain Depends on Direction</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">Seen from the side, an omnidirectional whip radiates toward the horizon and not straight up or down.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L02-ant-vertical.svg"
+     alt="Vertical cut of an omnidirectional antenna's gain pattern in dB: a figure eight, strongest toward the horizon, with nulls straight up and straight down"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">Seen from above, the same whip radiates equally in every horizontal direction.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L02-ant-horizontal.svg"
+     alt="Horizontal cut of the same antenna's gain pattern in dB: a circle, equal in every horizontal direction"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">A directional antenna puts its <strong>gain</strong> into one beam. At the edge of its <strong>beamwidth</strong> the gain is 3 dB lower.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L02-ant-directional.svg"
+     alt="Gain pattern of a directional antenna in dB: one narrow main beam with its half-power edges, 3 dB below the peak, marked 10 degrees either side, for a 20 degree beamwidth"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The datasheet gives the gain at the peak of the beam. A drone that banks points its beam away and loses several dB.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>An antenna turns the voltages and currents in a circuit into a radiated wave, and back again, and it comes in many forms: wire dipoles, horns, parabolic dishes, slotted waveguides, and phased arrays. A good one does two jobs: it sends energy in the directions we want and suppresses it elsewhere, and it moves as much power as possible between the circuit and space. <strong>Directivity</strong> measures the first, how much stronger the radiation is in the best direction than on average. <strong>Gain</strong> is directivity times efficiency, quoted in dBi against an isotropic antenna, and it is the number that goes in the Friis equation.</p>
+<p>The panels show the two kinds the course uses, as gain in dB relative to the peak, with a ring every 10 dB. An omnidirectional antenna, like the whip on an SDR, radiates equally in every horizontal direction but not straight up or down. A directional antenna puts its gain into one beam. The gain on a datasheet is the peak, along that beam, and the <strong>beamwidth</strong> is the angle between the points where the pattern falls 3 dB below the peak. A drone that banks, a handheld radio held sideways, or two linear antennas at right angles to each other can each lose several dB, so a budget either assumes the worst orientation or states the one it assumes. Every cable, connector, and filter between the radio and its antenna also subtracts its <strong>insertion loss</strong>; a few meters of thin coax at 2.4 GHz loses a dB or more.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-every-stage-lowers-the-snr">
+<div class="wrap docutils container">
+<p class="rubric">Every Stage Lowers the SNR</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-noise-figure.svg"
+     alt="Two spectra on the same scale, a signal peak over noise. Out of the stage both the peak and the noise are higher, but the noise has risen more, so the SNR out is smaller than the SNR in"
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The <strong>signal-to-noise ratio</strong> compares the signal power to the noise power.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\text{SNR} = \frac{P_\text{sig}}{P_\text{noise}}\]</div>
+</div>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">A stage raises the signal and the noise together, and it adds a little noise of its own, so the SNR falls.</p>
+</div>
+<div class="step result docutils container">
+<p class="step-label">The <strong>noise figure</strong> says by how many dB.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\text{NF} = 10\log_{10}\frac{\class{q1}{\text{SNR}_\text{in}}}{\class{q2}{\text{SNR}_\text{out}}}\]</div>
+</div>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">A cable’s noise figure equals its loss, and a good <strong>low-noise amplifier (LNA)</strong> is near 1 dB.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>A perfect, noiseless stage has a noise figure of 0 dB. Typical receivers fall between 2 and 8 dB.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The <strong>signal-to-noise ratio</strong> (SNR) is the signal power over the noise power, and it is the one noise number this course uses. It decides whether a receiver can decode: Lesson 3 shows what a digital signal looks like as the SNR falls, and every assignment after that turns a noise slider and watches.</p>
+<p>Every stage of a receiver adds a little noise of its own, so the SNR always gets worse on the way through. In the figure an amplifier raises the signal by its gain, but the noise rises by more, because the amplifier’s own noise adds to the noise it amplified. The <strong>noise figure</strong> NF says by how much, in dB: it is the SNR at a stage’s input over the SNR at its output. A perfect, noiseless stage has NF <span class="math notranslate nohighlight">\(= 0\)</span> dB, and typical receivers fall between 2 and 8 dB. Two cases are worth knowing. A passive loss at room temperature, a cable or a filter, has a noise figure equal to its loss: 3 dB of coax lowers the SNR by 3 dB. A <strong>low-noise amplifier (LNA)</strong> is built to add as little noise as possible while it raises the signal, and a good one is near 1 dB. A general-purpose SDR front end trades noise performance for frequency coverage and usually lands at several dB.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-the-first-stage-matters-most">
+<div class="wrap docutils container">
+<p class="rubric">The First Stage Matters Most</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-cascade.svg"
+     alt="An antenna feeding three stages in a row, with noise factors F1, F2, F3 and gains G1, G2, G3. An arrow into each stage stands for the noise it adds: the first adds in full, the second is smaller, divided by G1, and the third is smallest, divided by G1 G2"
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The first stage’s noise factor counts in full.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q1}{F_1}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The gain ahead of the second stage divides its extra noise.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\frac{\class{q1}{F_2 - 1}}{\class{q2}{G_1}}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">Both gains ahead of the third stage divide its extra noise.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\frac{\class{q1}{F_3 - 1}}{\class{q2}{G_1 G_2}}\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">Their sum is the noise factor of the chain.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} F = {} &amp;F_1 + \frac{F_2 - 1}{G_1} \\ &amp;+ \frac{F_3 - 1}{G_1 G_2} + \cdots \end{aligned}\end{split}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>Here <span class="math notranslate nohighlight">\(F\)</span> and <span class="math notranslate nohighlight">\(G\)</span> are linear ratios, not dB. Behind a 20 dB LNA, a stage’s noise counts one hundred times less.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>A receiver is a chain of stages, and the formula on the slide combines their noise factors <span class="math notranslate nohighlight">\(F_n\)</span>, the noise figures as linear ratios, and their linear gains <span class="math notranslate nohighlight">\(G_n\)</span> into the noise factor of the whole chain:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} F = {} &amp;F_1 + \frac{F_2 - 1}{G_1} \\ &amp;+ \frac{F_3 - 1}{G_1 G_2} + \cdots \end{aligned}\end{split}\]</div>
+<p>Each stage after the first contributes its extra noise divided by all of the gain ahead of it, so behind a 20 dB LNA a stage’s noise counts one hundred times less than it would at the antenna. The first stage sets the floor, so it should have a low noise figure and enough gain to make everything after it unimportant.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-the-lna-goes-first">
+<div class="wrap docutils container">
+<p class="rubric">The LNA Goes First</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The LNA’s gain divides all the noise after it.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L02-cascade-a.svg"
+     alt="Antenna, LNA, cable, SDR. A bar shows the noise factor: almost all of it is the first stage, the LNA"></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} F &amp;= \class{q1}{1.259} + \class{q2}{\frac{0.995}{100} + \frac{5.31}{50.1}} \\ &amp;= 1.375 \ \to\ 1.4\ \text{dB} \end{aligned}\end{split}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">A cable ahead of the LNA counts in full.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L02-cascade-b.svg"
+     alt="Antenna, cable, LNA, SDR. The noise factor bar is about twice as long, most of it the cable"></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} F &amp;= \class{q1}{1.995} + \class{q2}{\frac{0.259}{0.501} + \frac{5.31}{50.1}} \\ &amp;= 2.618 \ \to\ 4.2\ \text{dB} \end{aligned}\end{split}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">With no LNA, no gain divides the SDR’s noise.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L02-cascade-c.svg"
+     alt="Antenna, cable, SDR. The noise factor bar is about nine times as long as with the LNA at the antenna, and most of it is the SDR"></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} F &amp;= \class{q1}{1.995} + \class{q2}{\frac{5.31}{0.501}} \\ &amp;= 12.59 \ \to\ 11.0\ \text{dB} \end{aligned}\end{split}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The LNA belongs at the antenna: any loss ahead of it adds to the noise figure dB for dB.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The three panels show what that means in practice, with the noise factor of each chain drawn to one scale. The parts are an LNA with NF 1 dB and 20 dB of gain, 3 dB of coax, and an SDR with NF 8 dB. The formula needs them as linear ratios:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Part</p></th>
+<th class="head text-left"><p>Noise factor <span class="math notranslate nohighlight">\(F\)</span></p></th>
+<th class="head text-left"><p><span class="math notranslate nohighlight">\(F - 1\)</span></p></th>
+<th class="head text-left"><p>Gain <span class="math notranslate nohighlight">\(G\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>LNA</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(10^{0.1} = 1.259\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0.259\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(10^{2} = 100\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Coax</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(10^{0.3} = 1.995\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0.995\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(10^{-0.3} = 0.501\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>SDR</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(10^{0.8} = 6.310\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(5.310\)</span></p></td>
+<td class="text-left"><p>not needed</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The same three parts give a system noise figure of 1.4 dB with the LNA at the antenna, 4.2 dB with the cable ahead of the LNA, and 11.0 dB with no LNA at all. In the first two arrangements the gain ahead of the SDR is <span class="math notranslate nohighlight">\(100 \times 0.501 = 50.1\)</span>. Any loss in front of the first amplifier adds to the noise figure dB for dB, because nothing ahead of it divides it down, which is why the LNA belongs at the antenna.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-the-noise-floor-of-a-receiver">
+<div class="wrap docutils container">
+<p class="rubric">The Noise Floor of a Receiver</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-noise-floor.svg"
+     alt="An axis from minus 180 to minus 100 dBm. The noise in 1 Hz at 290 K sits at minus 174. An arrow adds 60 dB for 1 MHz of bandwidth and reaches minus 114, and a second arrow adds a 7 dB noise figure and reaches the noise floor at minus 107"
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label"><strong>Thermal noise</strong> is <span class="math notranslate nohighlight">\(kTB\)</span>. At 290 K that is <span class="math notranslate nohighlight">\(-174\)</span> dBm in each hertz.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} kT &amp;= 1.38\times10^{-23} \times 290 \\ &amp;= 4.0\times10^{-21}\ \text{W/Hz} \end{aligned}\end{split}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The noise grows with the bandwidth the receiver lets through, here 1 MHz.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q1}{10\log_{10}10^6 = 60\ \text{dB}}\]</div>
+</div>
+</div>
+<div class="step result docutils container">
+<p class="step-label">The receiver’s <strong>noise figure</strong>, here 7 dB, adds on top, and the sum is the <strong>noise floor</strong>.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} N_\text{floor} = {} &amp;{-174} + \class{q1}{10\log_{10}B} \\ &amp;+ \class{q2}{\text{NF}} \\ = {} &amp;{-174} + \class{q1}{60} + \class{q2}{7} \\ = {} &amp;{-107.0}\ \text{dBm} \end{aligned}\end{split}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>Halving the bandwidth lowers the floor by 3 dB, which is one reason narrowband signals such as CW reach so far.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Where does the noise come from? Electrons moving at random in every resistor produce <strong>thermal noise</strong>, a noise power <span class="math notranslate nohighlight">\(kTB\)</span> in a bandwidth <span class="math notranslate nohighlight">\(B\)</span>, where <span class="math notranslate nohighlight">\(k = 1.38\times10^{-23}\)</span> J/K is Boltzmann’s constant and <span class="math notranslate nohighlight">\(T\)</span> is the temperature. At the standard 290 K, <span class="math notranslate nohighlight">\(kT = 4.0\times10^{-21}\)</span> W, or <span class="math notranslate nohighlight">\(-174\)</span> dBm, in each hertz, the number to remember. <strong>Shot noise</strong>, from current flowing through semiconductor junctions, and smaller sources such as generation-recombination, temperature-fluctuation, and quantum noise add to it; a receiver lumps them all into one <strong>noise temperature</strong>, the <span class="math notranslate nohighlight">\(T\)</span> that would give the same <span class="math notranslate nohighlight">\(kTB\)</span>.</p>
+<p>The noise a receiver sees grows with the bandwidth it lets through, and its own noise figure adds on top, so its <strong>noise floor</strong> in dBm is the sum on the slide:</p>
+<div class="math notranslate nohighlight">
+\[N_\text{floor} = -174 + 10\log_{10}B + \text{NF}\]</div>
+<p>For example, 1 MHz of bandwidth and a 7 dB noise figure put the floor at <span class="math notranslate nohighlight">\(-174 + 60 + 7 = -107.0\)</span> dBm. Narrowing the bandwidth lowers the floor, 3 dB for every halving, which is one reason narrowband signals such as CW reach so far.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-loss-in-the-atmosphere">
+<div class="wrap docutils container">
+<p class="rubric">Loss in the Atmosphere</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-atmosphere.svg"
+     alt="Sea-level attenuation from 1 to 350 GHz on log axes. Below 6 GHz, where the course SDRs work, oxygen and water vapor each absorb less than 0.01 dB per km. Water vapor peaks near 22 and 183 GHz, and oxygen peaks at 15 dB per km near 60 GHz"
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">Below 6 GHz, where our SDRs work, the clear atmosphere absorbs less than 0.01 dB/km.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Oxygen absorbs about 15 dB/km near 60 GHz, and water vapor peaks near 22 and 183 GHz.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Rain, foliage, walls, and people add loss at any frequency. A couple of walls can take 10 dB or more.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>These losses are hard to predict exactly, which is one reason a link budget carries margin.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Free space absorbs nothing, but the atmosphere does, and how much depends on frequency. The chart is the clear-air absorption at sea level from the ITU-R model. Below 6 GHz, which covers every band our SDRs reach, the clear atmosphere is nearly transparent: less than 0.01 dB/km. Above that, water vapor adds loss, and near 60 GHz oxygen absorbs about 15 dB/km. Rain, foliage, walls, and people in the path add loss at any frequency, and an indoor Wi-Fi budget can lose 10 dB or more through a couple of walls. These losses are hard to predict exactly, which is one reason a link budget carries margin.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-snr-and-margin">
+<div class="wrap docutils container">
+<p class="rubric">SNR and Margin</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-margin.svg"
+     alt="Three levels: the received power at the top, the sensitivity below it, and the noise floor at the bottom. The gap from the noise floor to the received power is the SNR, and the gap from the sensitivity to the received power is the margin"
+     style="max-width: 540px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The received SNR is the received power minus the noise floor, both in dBm.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q1}{\text{SNR}} = P_r - N_\text{floor}\]</div>
+</div>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The <strong>sensitivity</strong> <span class="math notranslate nohighlight">\(P_\text{sens}\)</span> is the weakest signal the receiver can use, and its datasheet quotes it in dBm.</p>
+</div>
+<div class="step docutils container">
+<p class="step-label">The <strong>margin</strong> is how far the received power sits above the sensitivity.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\class{q2}{\text{margin}} = P_r - P_\text{sens}\]</div>
+</div>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Fading, a bad antenna angle, or a wet radome each take a few dB, so we design for about 10 dB of margin.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The link closes when received power clears the floor by the SNR the receiver needs. Path loss sets the size of the problem, and the first stage sets the floor.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The received SNR is the received power minus the noise floor, both in dBm. Every receiver needs some minimum SNR to decode reliably, and that sets its <strong>sensitivity</strong>, the weakest signal it can use, which radio datasheets quote directly in dBm. The <strong>margin</strong> is how far the received power sits above the sensitivity.</p>
+<p>A link with 0 dB of margin works only on a good day. Fading, a bad antenna angle, a wet radome, or a warmer receiver all take a few dB at unpredictable times, so a typical design goal is about 10 dB of margin.</p>
+<p>The whole lesson comes to this: a link closes when the received power clears the noise floor by the SNR the receiver needs. Path loss sets the size of the problem, and the first stage of the receiver sets the floor.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-example-problem-a-drone-link">
+<div class="wrap docutils container">
+<p class="rubric">Example Problem: A Drone Link</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p>Does a <span class="math notranslate nohighlight">\(2.45\ \text{GHz}\)</span> drone link close over <span class="math notranslate nohighlight">\(3\ \text{km}\)</span> with at least <span class="math notranslate nohighlight">\(10\ \text{dB}\)</span> of margin?</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p></p></th>
+<th class="head text-left"><p>Radio</p></th>
+<th class="head text-left"><p>Antenna</p></th>
+<th class="head text-left"><p>Cable</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Transmitter</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(630\ \text{mW}\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(4\ \text{dBi}\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(1.5\ \text{dB}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Receiver</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(-93\ \text{dBm}\)</span> sensitivity</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(1\ \text{dBi}\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(1.5\ \text{dB}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The drone may bank to the edge of its antenna’s <span class="math notranslate nohighlight">\(20^\circ\)</span> beamwidth.</p>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<div class="tip admonition">
+<p class="admonition-title">Example problem — solution</p>
+<p>From the 2025 slides. The goal is at least 10 dB of margin.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Parameter</p></th>
+<th class="head text-left"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(P_t\)</span></p></td>
+<td class="text-left"><p>630 mW</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(P_{rx,\text{min}}\)</span> (sensitivity)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(-93\)</span> dBm</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(G_{tx}\)</span></p></td>
+<td class="text-left"><p>4 dBi</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(G_{rx}\)</span></p></td>
+<td class="text-left"><p>1 dBi</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(f\)</span></p></td>
+<td class="text-left"><p>2.45 GHz</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(R_\text{max}\)</span></p></td>
+<td class="text-left"><p>3 km</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Max bank angle (HPBW)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(20^\circ\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Insertion loss (radio to antenna)</p></td>
+<td class="text-left"><p>1.5 dB each side</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The 20° is the drone antenna’s half-power beamwidth, and the bank is limited so the ground station stays at its edge, which costs 3 dB.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Quantity</p></th>
+<th class="head text-left"><p>Work</p></th>
+<th class="head text-left"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Transmit power</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(10\log_{10}(630)\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(28.0\)</span> dBm</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>EIRP</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(28.0 - 1.5 + 4.0\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(30.5\)</span> dBm</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Path loss</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(20\log_{10}(2.45\times10^9) + 20\log_{10}3000 - 147.55\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(109.8\)</span> dB</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Received</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(30.5 - 109.8 - 3.0 + 1.0 - 1.5\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(-82.8\)</span> dBm</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Margin</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(-82.8 - (-93)\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(10.2\)</span> dB</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The link meets the 10 dB goal. The effective isotropic radiated power, <strong>EIRP</strong>, is the transmit power plus the antenna gain minus the transmit-side losses, the power an isotropic antenna would need to produce the same signal along the beam; regulators limit it in the ISM bands.</p>
+<p>The figure is the level diagram from the start of the lesson with these numbers on it. The path takes almost 110 dB, far more than every other entry combined, and the signal still arrives 10.2 dB above what the receiver needs.</p>
+<p><img src="../../viz/img/L02-link-ledger.svg"
+     alt="Level diagram of a 2.45 GHz drone link: 28.0 dBm leaves the transmitter, the 3 km path removes 109.8 dB, and minus 82.8 dBm reaches the receiver, 10.2 dB above the receiver's minus 93.0 dBm datasheet sensitivity"
+     style="max-width: 720px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="frame viz-frame cut docutils container" id="frame-link-budget-explorer">
+<div class="wrap docutils container">
+<p class="rubric">Link Budget Explorer</p>
+<div class="depth docutils container">
+<p>The widget starts on the drone link above. The four steps are the transmitter, the level after the transmit antenna, the level after the path, and the receiver input after the remaining losses; the dashed gray line is the noise floor and the dotted navy line is the sensitivity. The path is purple and the margin is teal. The widget builds the sensitivity from a bandwidth, a noise figure, and a required SNR; the drone preset is set to match the datasheet’s <span class="math notranslate nohighlight">\(-93\)</span> dBm. Drag the distance to 6 km and watch the margin drop by 6.0 dB. Raise the bandwidth to 20 MHz and watch the floor rise by 13 dB, so a wideband link loses range for the same power. Then try the two other presets. The Wi-Fi link loses 10 dB to walls and needs 25 dB of SNR for a fast modulation, so it has little margin even at 50 m. The GPS link arrives about 18 dB <em>below</em> the noise floor; a GPS receiver still works because it correlates the signal against a code it already knows, which pulls the signal back out of the noise.</p>
+</div>
+<div class="stage docutils container">
+<div class="present docutils container">
+<iframe src="../../viz/link-budget.html"
+        width="100%" height="484"
+        style="border: 1px solid #cddce9; border-radius: 6px;"
+        loading="lazy"
+        title="Link budget explorer: transmitter power, frequency, distance, antenna gains, losses, bandwidth, noise figure, and required SNR, with the level diagram, the noise floor, and the margin">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-reading-snr-on-an-sdr">
+<div class="wrap docutils container">
+<p class="rubric">Reading SNR on an SDR</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">We tune the PlutoSDR flowgraph to 99.9 MHz, with the gain on Manual at 40 dB.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L02-grc-fm.png"
+     alt="Part of the Lesson 5 FM flowgraph in GNU Radio Companion: a PlutoSDR Source at 2.4 MS/s with manual gain, feeding a QT GUI Sink"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">We read the station’s peak and the floor beside it, and subtract to get the SNR.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L02-snr-read.svg"
+     alt="Simulated spectrum of one FM station at 99.9 MHz, about 200 kHz wide, over a flat noise floor. The gap from the floor to the peak is marked as the SNR"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">We change the sink’s FFT Size from 2048 to 4096, and the floor drops 3 dB.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L02-fft-size.svg"
+     alt="Simulated spectrum of the same station at FFT sizes 2048 and 4096. At 4096 both the station and the noise floor are 3 dB lower"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The axis is in dBFS with an offset, not dBm. An SNR is the difference of two levels on one axis, so it needs no calibration.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>This is a demo I run, with background from PySDR’s <em>Noise and dB</em> chapter; cadets run the same flowgraph themselves once the Lesson 5 install is done. It is <code class="docutils literal notranslate"><span class="pre">L05-fm-spectrum.grc</span></code>, a PlutoSDR Source feeding GNU Radio’s spectrum display:</p>
+<ol class="arabic simple">
+<li><p>Run it with the center frequency at 99.9 MHz (or any local station) and the gain slider at 40 dB. The PlutoSDR Source’s gain mode is Manual, so its AGC does not move the levels while we read them.</p></li>
+<li><p>Read the station’s peak and the floor beside it. The difference is the SNR. Tune a weak station and compare.</p></li>
+<li><p>In the sink’s FFT Size menu, go from 2048 to 4096. The floor drops 3 dB.</p></li>
+</ol>
+<p>The vertical axis is in decibels relative to the full scale of the analog-to-digital converter, <strong>dBFS</strong>, offset by a fixed amount the sink adds, not in dBm. Turning it into dBm takes a calibration against a known source, but an SNR does not need one: it is the difference between two levels on the same axis. In step 3 each FFT bin gets half as wide and holds half the noise, so the floor drops 3 dB. A 200 kHz FM station spans many bins, so its level drops 3 dB too and the displayed SNR stays the same; a narrow carrier, all in one bin, would stay where it was and its SNR would rise. The two spectra on the slide are simulated.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-sources">
+<div class="wrap docutils container">
+<p class="rubric">Sources</p>
+<p>This lesson follows Dr. Rogers’s 2025 slides, <a href="../../legacy/L02-noise-figure-link-budget.pdf" target="_blank" rel="noopener">Link Budget</a>, for its topics, order, and worked examples. Background reading:</p>
+<ul class="simple">
+<li><p>PySDR, <a href="https://pysdr.org/content/noise.html" target="_blank" rel="noopener">Noise and dB</a>: decibels, noise power, and SNR.</p></li>
+<li><p>PySDR, <a href="https://pysdr.org/content/link_budgets.html" target="_blank" rel="noopener">Link Budgets</a>: path loss, noise figure, and an end-to-end budget.</p></li>
+</ul>
+<p>The hands-on step, reading SNR off a spectrum display, is a demo I run with the Lesson 5 PlutoSDR flowgraph, <code class="docutils literal notranslate"><span class="pre">L05-fm-spectrum.grc</span></code>, which cadets repeat from Lesson 5.</p>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-summary">
+<div class="wrap docutils container">
+<p class="rubric">Summary</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Idea</p></th>
+<th class="head text-left"><p>What it is</p></th>
+<th class="head text-left"><p>Number to remember</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Friis</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(P_r = P_t + G_t + G_r - L_p\)</span></p></td>
+<td class="text-left"><p>check line of sight first</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Path loss</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(20\log_{10}f + 20\log_{10}R - 147.55\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(+6\)</span> dB per doubling of <span class="math notranslate nohighlight">\(R\)</span> or <span class="math notranslate nohighlight">\(f\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Antenna gain</p></td>
+<td class="text-left"><p>directivity <span class="math notranslate nohighlight">\(\times\)</span> efficiency, in dBi</p></td>
+<td class="text-left"><p>3 dB down at the beamwidth edge</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Noise figure</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\text{SNR}_\text{in}/\text{SNR}_\text{out}\)</span> in dB</p></td>
+<td class="text-left"><p>LNA about 1 dB; passive loss NF <span class="math notranslate nohighlight">\(=\)</span> loss</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Cascade</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(F_1 + (F_2 - 1)/G_1 + \cdots\)</span></p></td>
+<td class="text-left"><p>the first stage dominates</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Thermal noise</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(kTB\)</span> at 290 K</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(-174\)</span> dBm/Hz</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Noise floor</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(-174 + 10\log_{10}B + \text{NF}\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(-114\)</span> dBm in 1 MHz before NF</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Sensitivity</p></td>
+<td class="text-left"><p>floor <span class="math notranslate nohighlight">\(+\)</span> required SNR</p></td>
+<td class="text-left"><p>from the radio’s datasheet</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Margin</p></td>
+<td class="text-left"><p>received <span class="math notranslate nohighlight">\(-\)</span> sensitivity</p></td>
+<td class="text-left"><p>design for about 10 dB</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-assignment-a-drone-link-at-915-mhz">
+<div class="wrap docutils container">
+<p class="rubric">Assignment: A Drone Link at 915 MHz</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L02-assignment.svg"
+     alt="A ground station antenna on the left and two drones to its right. The near drone is 3 kilometers away, the link from class. The far drone is at an unknown distance R, drawn in purple, where the margin is 10 dB. Both links are at 915 MHz"
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">Move the class drone link to 915 MHz. Change nothing else, and find the margin at 3 km.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Find the distance <span class="math notranslate nohighlight">\(\class{q1}{R}\)</span> where the margin falls to 10 dB.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Explain why the lower frequency changes the received power, even though the antenna gains are the same.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Set the Link Budget Explorer to your link and compare its margin with yours.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>Turn in your budget with one line per entry, your <span class="math notranslate nohighlight">\(R\)</span>, and your explanation.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>This assignment changes one thing in the example problem, the frequency. It is graded 1 or 0, and you may revise it. Use the same radios, antenna gains, and cable losses, and keep the 3 dB for the drone at the edge of its beam. Assume a clear line of sight at every distance.</p>
+<ol class="arabic simple">
+<li><p><strong>The budget.</strong> Write the budget at 915 MHz and 3 km in a table like the one in the solution above, with the work for each entry, and find the margin.</p></li>
+<li><p><strong>The distance.</strong> Find the distance where the margin falls to 10 dB. The transmitter, the gains, and the losses do not change with distance, so only the path loss can use up the extra margin.</p></li>
+<li><p><strong>The reason.</strong> In two or three sentences, explain why the received power changes with frequency when the gains stay the same. The Friis frame has what you need.</p></li>
+<li><p><strong>The check.</strong> In the Link Budget Explorer, start from the drone preset and set the frequency and distance to yours. If its margin and yours differ by more than about 0.2 dB, find out why.</p></li>
+</ol>
+<p>Do the work by hand or in Python, and include a documentation statement.</p>
+<p><strong>Generative AI: Level 3</strong> (syllabus, Generative AI). Work the budget and write the explanation yourself. You may then ask an AI tool to check your work or point out a mistake, and make your own fixes. Name the tool and what it did in your documentation statement.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-s-next">
+<div class="wrap docutils container">
+<p class="rubric">What’s Next</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Lesson 3 shows what a digital signal looks like as the SNR falls.</p></li>
+<li><p>Lesson 4 opens the SDR and its front end, where the noise figure is set.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Today we took the receiver’s sensitivity from its datasheet, the <span class="math notranslate nohighlight">\(-93\)</span> dBm in the drone example, and that number rests on the SNR the receiver needs. Lesson 3 shows what that SNR protects. A digital modulation places its symbols at points, and the noise floor we computed today spreads each received symbol into a cloud around its point. Turn the noise up and the clouds grow until samples land in a neighbor’s region; the SNR a radio needs is whatever keeps that from happening too often.</p>
+<p>Lesson 4 then opens the SDRs themselves: the RF front end, the mixer and filters, and the analog-to-digital converter, which together set the noise figure, the bandwidth, and the dynamic range we used in today’s budget. Before the next lesson, be able to compute a free-space path loss and a noise floor to within a dB, since every assignment in this course starts by checking that the signal is there on the display.</p>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./module01/L02-noise-figure-link-budget"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+</main>
+
+<script src="../../_static/shell.js?v=ac36f07766"></script>
+<script src="../../_static/frames.js?v=7efeb93d8d"></script>
+<script src="../../_static/ink.js?v=0c247a7ce3"></script><script src="../../_static/records.js?v=759b8ce532"></script><script src="../../_static/viz-autosize.js?v=4fe0c4e159"></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="871.2pt" height="244.8pt" viewBox="0 0 871.2 244.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2027-01-01T00:18:55.994550</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 244.8 
+L 871.2 244.8 
+L 871.2 0 
+L 0 0 
+L 0 244.8 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 147.6 61.2 
+Q 169.2 61.2 189.011146 61.2 
+" clip-path="url(#p1db7458e68)" style="fill: none; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 183.411146 58.4 
+L 189.011146 61.2 
+L 183.411146 64 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #5b6573; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 147.6 183.6 
+Q 169.2 183.6 189.011146 183.6 
+" clip-path="url(#p1db7458e68)" style="fill: none; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 183.411146 180.8 
+L 189.011146 183.6 
+L 183.411146 186.4 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #5b6573; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 196.56 90 
+L 307.44 90 
+Q 313.2 90 313.2 84.24 
+L 313.2 38.16 
+Q 313.2 32.4 307.44 32.4 
+L 196.56 32.4 
+Q 190.8 32.4 190.8 38.16 
+L 190.8 84.24 
+Q 190.8 90 196.56 90 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #e4eef7; stroke: #004a85; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 313.2 61.2 
+Q 325.8 61.2 336.611146 61.2 
+" clip-path="url(#p1db7458e68)" style="fill: none; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 331.011146 58.4 
+L 336.611146 61.2 
+L 331.011146 64 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #5b6573; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 344.16 90 
+L 455.04 90 
+Q 460.8 90 460.8 84.24 
+L 460.8 38.16 
+Q 460.8 32.4 455.04 32.4 
+L 344.16 32.4 
+Q 338.4 32.4 338.4 38.16 
+L 338.4 84.24 
+Q 338.4 90 344.16 90 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #e4eef7; stroke: #004a85; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 460.8 61.2 
+Q 473.4 61.2 484.211146 61.2 
+" clip-path="url(#p1db7458e68)" style="fill: none; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 478.611146 58.4 
+L 484.211146 61.2 
+L 478.611146 64 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #5b6573; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 491.76 90 
+L 602.64 90 
+Q 608.4 90 608.4 84.24 
+L 608.4 38.16 
+Q 608.4 32.4 602.64 32.4 
+L 491.76 32.4 
+Q 486 32.4 486 38.16 
+L 486 84.24 
+Q 486 90 491.76 90 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #e4eef7; stroke: #004a85; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 608.4 61.2 
+Q 621 61.2 631.811146 61.2 
+" clip-path="url(#p1db7458e68)" style="fill: none; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 626.211146 58.4 
+L 631.811146 61.2 
+L 626.211146 64 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #5b6573; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 639.36 90 
+L 750.24 90 
+Q 756 90 756 84.24 
+L 756 38.16 
+Q 756 32.4 750.24 32.4 
+L 639.36 32.4 
+Q 633.6 32.4 633.6 38.16 
+L 633.6 84.24 
+Q 633.6 90 639.36 90 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #e4eef7; stroke: #004a85; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 756 61.2 
+Q 768.6 61.2 779.411146 61.2 
+" clip-path="url(#p1db7458e68)" style="fill: none; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 773.811146 58.4 
+L 779.411146 61.2 
+L 773.811146 64 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #5b6573; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 196.56 212.4 
+L 307.44 212.4 
+Q 313.2 212.4 313.2 206.64 
+L 313.2 160.56 
+Q 313.2 154.8 307.44 154.8 
+L 196.56 154.8 
+Q 190.8 154.8 190.8 160.56 
+L 190.8 206.64 
+Q 190.8 212.4 196.56 212.4 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #e4eef7; stroke: #004a85; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 313.2 183.6 
+Q 325.8 183.6 336.611146 183.6 
+" clip-path="url(#p1db7458e68)" style="fill: none; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 331.011146 180.8 
+L 336.611146 183.6 
+L 331.011146 186.4 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #5b6573; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 344.16 212.4 
+L 419.04 212.4 
+Q 424.8 212.4 424.8 206.64 
+L 424.8 160.56 
+Q 424.8 154.8 419.04 154.8 
+L 344.16 154.8 
+Q 338.4 154.8 338.4 160.56 
+L 338.4 206.64 
+Q 338.4 212.4 344.16 212.4 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #e4eef7; stroke: #004a85; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 424.8 183.6 
+Q 446.4 183.6 466.211146 183.6 
+" clip-path="url(#p1db7458e68)" style="fill: none; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 460.611146 180.8 
+L 466.211146 183.6 
+L 460.611146 186.4 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #5b6573; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 473.76 217.8 
+L 750.24 217.8 
+Q 756 217.8 756 212.04 
+L 756 155.16 
+Q 756 149.4 750.24 149.4 
+L 473.76 149.4 
+Q 468 149.4 468 155.16 
+L 468 212.04 
+Q 468 217.8 473.76 217.8 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #e2f1f3; stroke: #0b6b7d; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 756 183.6 
+Q 768.6 183.6 779.411146 183.6 
+" clip-path="url(#p1db7458e68)" style="fill: none; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 773.811146 180.8 
+L 779.411146 183.6 
+L 773.811146 186.4 
+z
+" clip-path="url(#p1db7458e68)" style="fill: #5b6573; stroke: #5b6573; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 147.6 61.2 
+L 147.6 28.8 
+" clip-path="url(#p1db7458e68)" style="fill: none; stroke: #15202b; stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 135.36 16.56 
+L 147.6 28.8 
+L 159.84 16.56 
+" clip-path="url(#p1db7458e68)" style="fill: none; stroke: #15202b; stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 147.6 183.6 
+L 147.6 151.2 
+" clip-path="url(#p1db7458e68)" style="fill: none; stroke: #15202b; stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 135.36 138.96 
+L 147.6 151.2 
+L 159.84 138.96 
+" clip-path="url(#p1db7458e68)" style="fill: none; stroke: #15202b; stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(10.8 55.754687)">hardware</text>
+    <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(10.8 74.959062)">radio</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(10.8 178.154687)">software</text>
+    <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(10.8 197.359062)">radio</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #15202b" x="252" y="66.792187" transform="rotate(-0 252 66.792187)">front end</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #15202b" x="399.6" y="66.792187" transform="rotate(-0 399.6 66.792187)">filter</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #15202b" x="547.2" y="66.792187" transform="rotate(-0 547.2 66.792187)">demodulator</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #15202b" x="694.8" y="66.792187" transform="rotate(-0 694.8 66.792187)">decoder</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #15202b" x="784.8" y="65.356875" transform="rotate(-0 784.8 65.356875)">one job</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #15202b" x="252" y="189.192187" transform="rotate(-0 252 189.192187)">front end</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #15202b" x="381.6" y="189.059766" transform="rotate(-0 381.6 189.059766)">ADC</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(555.052734 180.551953)">software: filter,</text>
+    <text style="font-size: 15px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #15202b" transform="translate(528.607031 196.301953)">demodulator, decoder</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 16px; font-family:'Source Sans Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #0b6b7d" x="784.8" y="187.756875" transform="rotate(-0 784.8 187.756875)">any job</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1db7458e68">
+   <rect x="3.6" y="3.6" width="864" height="237.6"/>
+  </clipPath>
+ </defs>
+<style>@media screen and (prefers-color-scheme: dark){[style*="fill: #15202b"]{fill:#e6edf4 !important}[style*="stroke: #15202b"]{stroke:#e6edf4 !important}[style*="fill: #004a85"]{fill:#a5d3f8 !important}[style*="stroke: #004a85"]{stroke:#a5d3f8 !important}[style*="fill: #0067b9"]{fill:#5aaef0 !important}[style*="stroke: #0067b9"]{stroke:#5aaef0 !important}[style*="fill: #8e3a80"]{fill:#dda0d4 !important}[style*="stroke: #8e3a80"]{stroke:#dda0d4 !important}[style*="fill: #0b6b7d"]{fill:#62c6d8 !important}[style*="stroke: #0b6b7d"]{stroke:#62c6d8 !important}[style*="fill: #5b6573"]{fill:#a9b6c4 !important}[style*="stroke: #5b6573"]{stroke:#a9b6c4 !important}[style*="fill: #b9c8d8"]{fill:#4d637b !important}[style*="stroke: #b9c8d8"]{stroke:#4d637b !important}[style*="fill: #e4eef7"]{fill:#1e3c5a !important}[style*="stroke: #e4eef7"]{stroke:#1e3c5a !important}[style*="fill: #e2f1f3"]{fill:#173f49 !important}[style*="stroke: #e2f1f3"]{stroke:#173f49 !important}[style*="fill: #f6eaf3"]{fill:#40294a !important}[style*="stroke: #f6eaf3"]{stroke:#40294a !important}[style*="fill: #ffffff"]{fill:#14253d !important}[style*="stroke: #ffffff"]{stroke:#14253d !important}}</style></svg>

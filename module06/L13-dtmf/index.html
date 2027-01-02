@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en" data-mode="read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L13 - DTMF &mdash; ECE 448 — Software Defined Radios</title>
+<meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+<link rel="icon" href="../../_static/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap"><link rel="stylesheet" href="../../_static/custom.css?v=9126bea742">
+<link rel="stylesheet" href="../../_static/shell.css?v=ede2a42dba">
+<link rel="stylesheet" href="../../_static/frames.css?v=130260833e">
+<script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "processEscapes": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+</head>
+<body>
+
+<div class="rail"><span id="railfill"></span></div>
+
+<div class="laser" id="laser" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="index" id="index" role="dialog" aria-label="Jump to a frame or another lesson">
+  <button class="index-close" id="btnIndexClose" type="button" aria-label="Close">&times;</button>
+  <div class="wrap">
+    <div class="index-cols">
+      <div class="index-here">
+        <h2>This lesson</h2>
+        <ol id="indexlist"></ol>
+      </div>
+      <div class="index-toc">
+        <h2>Course</h2>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1 — Foundations of Detection &amp; Link Budgets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/index.html">Module 1 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L01-course-intro/index.html">L1 — Course Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L02-noise-figure-link-budget/index.html">L2 — Noise Figure and Link Budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L03-signal-space/index.html">L3 — Signal Space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2 — SDR &amp; GNU Radio Foundations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/index.html">Module 2 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L04-sdr-introduction/index.html">L4 — SDR Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-gnu-radio-intro/index.html">L5 — GNU Radio Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-lab-first-flowgraphs/index.html">Assignment 5 — First Flowgraphs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3 — Analog Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/index.html">Module 3 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-am-simulation/index.html">L6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-lab-am-simulation/index.html">Assignment 6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-am-fm-receivers/index.html">L7 — AM and FM Receivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-lab-am-fm-receivers/index.html">Assignment 7 — AM and FM Receivers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4 — Digital Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/index.html">Module 4 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-fsk/index.html">L8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-lab-fsk/index.html">Assignment 8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L09-pam-theory/index.html">L9 — PAM Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-ascii-pam/index.html">L10 — ASCII over PAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-lab-pam-link/index.html">Assignment 10 — PAM, End to End</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5 — Custom Blocks &amp; Midterm</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/index.html">Module 5 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-custom-blocks/index.html">L11 — Out-of-Tree Modules and Custom Blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-lab-custom-block/index.html">Assignment 11 — Signal Gate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/midterm/index.html">Midterm — Fox Hunt and CTF</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6 — Waveform Applications &amp; RF Reverse Engineering</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Module 6 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-cw/index.html">L12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-lab-cw/index.html">Assignment 12 — CW</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">L13 — DTMF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-lab-dtmf/index.html">Assignment 13 — Dial by Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-hd-radio/index.html">L14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-lab-hd-radio/index.html">Assignment 14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-mpsk/index.html">L15 — mPSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-lab-mpsk/index.html">Assignment 15 — Read an Unknown Signal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-fhss/index.html">L16 — Frequency Hopping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-lab-fhss/index.html">Assignment 16 — Hunt the Hopper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-rf-reverse-engineering/index.html">L17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-lab-rf-reverse-engineering/index.html">Assignment 17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L18-adsb/index.html">L18 — ADS-B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L18-lab-adsb/index.html">Assignment 18 — Track Aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-ais/index.html">L19 — AIS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-lab-ais/index.html">Assignment 19 — Find the Ships</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7 — Final Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/index.html">Module 7 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-qam-ofdm/index.html">L20 — QAM and OFDM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-lab-ofdm-pluto/index.html">Assignment 20 — OFDM on the Pluto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/final-project/index.html">Final Project</a></li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+</div><div class="hud">
+<div class="hud-group">
+  <button id="btnSite" class="site" type="button"
+          aria-expanded="false" aria-controls="sitepop"
+          title="Elsewhere on this site">ECE 448</button>
+</div>
+<div class="pop" id="sitepop" role="group" aria-label="Site" hidden>
+  <a href="https://livethisdream.github.io/">Home</a>
+  <a href="https://livethisdream.github.io/ece343/intro.html">ECE 343</a>
+  <a href="https://livethisdream.github.io/ece444/intro.html">ECE 444</a>
+  <a href="../../intro.html" aria-current="page">ECE 448</a>
+  <a href="https://livethisdream.github.io/projects">Projects</a>
+  <button class="pop-help" type="button" data-help>Help<kbd>?</kbd></button>
+</div>
+
+  <div class="hud-group hud-mid"><button id="btnMode" type="button" aria-expanded="false" aria-controls="modepop"
+            title="How the lesson is laid out (P)">read</button>
+    <button id="btnTools" type="button" aria-expanded="false" aria-controls="toolspop"
+            title="Presenter tools">tools</button>
+  </div>
+
+  <div class="hud-group"><button id="btnIndex" class="counter" type="button" aria-pressed="false"
+            title="Contents (G) · double-tap for the top"><b id="cur">1</b>/<span id="tot">0</span></button>
+  </div><div class="pop" id="modepop" role="group" aria-label="View mode" hidden>
+    <button id="btnPresent" class="choice" type="button" aria-pressed="false">
+      present<span class="pop-note">one frame at a time</span></button>
+    <button id="btnRead" class="choice" type="button" aria-pressed="true">
+      read<span class="pop-note">the whole lesson, continuous</span></button>
+  </div><div class="pop" id="toolspop" role="group" aria-label="Presenter tools" hidden>
+    <button id="btnLaser" type="button" aria-pressed="false">laser<kbd>L</kbd></button>
+    <button id="btnSpot" type="button" aria-pressed="false">spotlight<kbd>S</kbd></button>
+    <button id="btnInk" type="button" aria-pressed="false">pen<kbd>W</kbd></button>
+    <button id="btnFull" type="button">fullscreen<kbd>F</kbd></button>
+    <button id="btnHelp" type="button" data-help>help<kbd>?</kbd></button>
+  </div>
+</div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="help-card">
+    <button class="help-close" id="btnHelpClose" type="button" aria-label="Close help">&times;</button>
+    <h2 id="helpTitle">Getting around</h2>
+    <p class="help-lead">Everything is in the bar at the bottom of the screen.</p>
+    <dl class="help-list">
+      <dt><span class="help-chip">ECE 448</span></dt>
+      <dd>The other course sites, the home page, and this help.</dd>
+      <dt><span class="help-chip">read</span></dt>
+      <dd><b>Read</b> shows the whole lesson as one page. <b>Present</b> shows one frame at a time, for class.<span class="help-keys"> <kbd>P</kbd> switches.</span></dd>
+      <dt><span class="help-chip">tools</span></dt>
+      <dd>Laser pointer<span class="help-keys"> <kbd>L</kbd></span>, spotlight<span class="help-keys"> <kbd>S</kbd></span>, and fullscreen<span class="help-keys"> <kbd>F</kbd></span>. The pen<span class="help-keys"> <kbd>W</kbd></span> writes on a slide in present mode: <kbd>1</kbd>&ndash;<kbd>4</kbd> pick a color, <kbd>E</kbd> erases, <kbd>Z</kbd> undoes, <kbd>C</kbd> clears the slide, <kbd>B</kbd> gives a blank board, and <kbd>X</kbd> exports the slides with their ink as a PDF.</dd>
+      <dt><span class="help-chip">3/9</span></dt>
+      <dd>Where you are in the lesson. Tap it for every frame here and every lesson in the course<span class="help-keys"> <kbd>G</kbd></span>. Double-tap to go back to the top.</dd>
+    </dl>
+    <h3 class="help-keys">Presenting</h3>
+    <p class="help-keys"><kbd>&rarr;</kbd> or <kbd>Space</kbd> next step or frame, <kbd>&larr;</kbd> back, <kbd>D</kbd> this frame&rsquo;s detail, <kbd>Esc</kbd> close a panel.</p>
+    <h3>Printing</h3>
+    <p>Print from present mode for the slides, one frame a page. Print from read mode for the whole lesson.</p>
+    <p class="help-foot"><span class="help-keys">Press <kbd>?</kbd> to open this again.</span><span class="help-touch">Open this again from the ECE 448 menu.</span></p>
+  </div>
+</div>
+
+<div class="help-hint" id="helpHint" hidden>
+  <button id="btnHintOpen" type="button" data-help>New here? How the bar works</button>
+  <button id="btnHintClose" class="help-hint-close" type="button" aria-label="Dismiss">&times;</button>
+</div><main class="deck bd-article" id="deck" tabindex="-1">
+<section class="tex2jax_ignore mathjax_ignore" id="l13-dtmf">
+<h1>L13 - DTMF<a class="headerlink" href="#l13-dtmf" title="Permalink to this heading">#</a></h1>
+<div class="frame title-frame title-art docutils container" id="frame-1">
+<div class="wrap docutils container">
+<h1 class="frame-title">DTMF</h1>
+<div class="title-rule"></div>
+<p>Today we turn the sound of a phone keypad back into the number someone dialed.</p>
+<p>Module 6: Waveform Applications &amp; RF Reverse Engineering · Lesson 13</p>
+<div class="title-hero"><img src="../../viz/img/L13-hero.svg" alt=""></div>
+</div>
+</div>
+<div class="frame docutils container" id="frame-learning-objectives">
+<div class="wrap docutils container">
+<p class="rubric">Learning Objectives</p>
+<ol class="lo-list" style="--module: '6'; counter-reset: lo 1">
+  <li>I can send DTMF tones and decode them from a captured audio signal.</li>
+</ol>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-read-a-phone-number-from-sound">
+<div class="wrap docutils container">
+<p class="rubric">Read a Phone Number from Sound</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L13-rx-bins.png"
+     alt="The L13 receiver flowgraph running on the synthetic capture L13-capture.wav, labeled Simulated capture in its corner. The Digits label reads 7195550148. Two time sinks show the Goertzel bin outputs over 3 s, row bins above and column bins below, with one row peak near 0.15 and one column peak near 0.12 for each of the ten digits in each of two dialings"
+     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">Each key sends two tones at once: one for its row, and one for its column.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The receiver measures eight frequencies, four for the rows and four for the columns.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Each digit raises one row trace and one column trace. The pair names the digit.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>This is <strong>dual-tone multi-frequency</strong> signaling, DTMF. We build a key, capture a number, and then build the decoder.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The figure is today’s receiver, <code class="docutils literal notranslate"><span class="pre">L13-dtmf-rx.grc</span></code>, decoding a capture of the number 719-555-0148. The two plots are the receiver’s eight detectors, four for the keypad’s rows and four for its columns. Each digit raises exactly one row detector and one column detector for 50 ms, and the receiver turns that pair into a digit. The running window also has a spectrum plot below these two.</p>
+<p>This is <strong>dual-tone multi-frequency</strong> signaling, DTMF, the sound a telephone keypad makes. It still carries phone menus, voicemail codes, and door-entry systems, and two-way radios send it over FM to key repeaters and trigger remote equipment. Lesson 12 decoded one tone switched on and off; DTMF carries a digit in the frequencies of two tones. The capture is synthetic: <code class="docutils literal notranslate"><span class="pre">L13-dtmf-capture.grc</span></code> dialed it and added noise, as a later frame shows.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-each-key-sends-two-tones">
+<div class="wrap docutils container">
+<p class="rubric">Each Key Sends Two Tones</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L13-keypad.svg"
+     alt="The 4 by 4 DTMF keypad: rows at 697, 770, 852, and 941 Hz, columns at 1209, 1336, 1477, and 1633 Hz; the keys 1 2 3 A, 4 5 6 B, 7 8 9 C, and star 0 pound D; the fourth column, A to D, is drawn dashed. The 770 Hz row is outlined in purple and the 1336 Hz column in teal, and they cross at the key 5"
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The ‘5’ key is in the <span class="q1">770 Hz row</span>, so it sends 770 Hz.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">It is in the <span class="q2">1336 Hz column</span>, so it sends 1336 Hz at the same time.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Four rows and four columns give 16 keys from eight tones. Telephones leave out the fourth column.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The closest two tones are 697 and 770 Hz, 73 Hz apart. That spacing sets how sharp the receiver’s filters must be.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>A key sends the tone of its row and the tone of its column together. The ‘5’ key, for example, sends 770 Hz and 1336 Hz. The row tones run from 697 to 941 Hz, the low group, and the column tones from 1209 to 1633 Hz, the high group, and eight frequencies give 16 keys. Telephones use the first three columns; the military’s AUTOVON network used the fourth column, A to D, to set call precedence, and radio systems still use it for control codes.</p>
+<p>The frequencies are not round numbers on purpose: they are chosen so that no tone’s harmonics land on another tone. The closest pair is 697 and 770 Hz, 73 Hz apart, and that spacing sets how sharp the receiver’s filters must be.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-build-a-key">
+<div class="wrap docutils container">
+<p class="rubric">Build a Key</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L13-grc-keypad.png"
+     alt="The L13 keypad flowgraph in GNU Radio Companion: variables row_f, 770, and col_f, 1336; two float Signal Sources at 8 kHz, one at each frequency, into an Add; a Multiply Const that is 0 until Press is held; a Rational Resampler up by 6 to an Audio Sink at 48 kHz; and a time sink and a frequency sink on the gated signal"
+     style="max-width: 1150px; max-height: 38vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The variables <code class="docutils literal notranslate"><span class="pre">row_f</span></code> and <code class="docutils literal notranslate"><span class="pre">col_f</span></code> look up the key’s two frequencies.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Two <strong>Signal Sources</strong> make the tones, and an <strong>Add</strong> block sums them.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The <strong>Multiply Const</strong> is 1 while we hold Press, and 0 when we let go.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The <strong>Rational Resampler</strong> raises 8 kHz to 48 kHz, a rate sound cards accept.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">L13-dtmf-keypad.grc</span></code> builds one key from stock blocks. The Chooser sets <code class="docutils literal notranslate"><span class="pre">key</span></code> from 0 to 15, and two variables look up its frequencies: <code class="docutils literal notranslate"><span class="pre">row_f</span></code> is <code class="docutils literal notranslate"><span class="pre">[697,</span> <span class="pre">770,</span> <span class="pre">852,</span> <span class="pre">941][key</span> <span class="pre">//</span> <span class="pre">4]</span></code> and <code class="docutils literal notranslate"><span class="pre">col_f</span></code> is <code class="docutils literal notranslate"><span class="pre">[1209,</span> <span class="pre">1336,</span> <span class="pre">1477,</span> <span class="pre">1633][key</span> <span class="pre">%</span> <span class="pre">4]</span></code>. Two float Signal Sources make the tones at amplitude 0.3 each, an Add sums them, and a Multiply Const by <code class="docutils literal notranslate"><span class="pre">press</span></code> passes the sum only while you hold the Press button.</p>
+<p>Everything runs at 8 kHz, the telephone sample rate. Laptop sound cards do not all accept 8 kHz, so a Rational Resampler raises the rate by 6 to 48 kHz for the Audio Sink. The figure leaves out the Chooser, the Push Button, and <code class="docutils literal notranslate"><span class="pre">samp_rate</span></code>, and moves the blocks closer together.</p>
+<p><em>Follows: GNU Radio wiki, <a class="reference external" href="https://wiki.gnuradio.org/index.php/Signal_Source">Signal Source</a>.</em></p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-see-the-two-tones">
+<div class="wrap docutils container">
+<p class="rubric">See the Two Tones</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L13-keypad-run.png"
+     alt="The L13 keypad flowgraph running with key 5 pressed: the waveform plot shows 20 ms of a beating two-tone signal between about plus and minus 0.6, the sum of the two 0.3 amplitudes, and the spectrum below it shows two lines, at 770 Hz and 1336 Hz"
+     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">We hold ‘5’. In time, the two tones add, and the sum rises and falls as they move in and out of phase.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">In frequency, the same signal is two lines, at 770 and 1336 Hz.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">One line is in the row group and one is in the column group, so we can name the key.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>A DTMF receiver works in frequency. At each moment it asks which row tone and which column tone are present.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>With ‘5’ held, the spectrum shows two lines, one in each group. The waveform is hard to read: the two tones add, and the sum rises and falls as they move in and out of phase. In frequency the digit is obvious, so a DTMF receiver works in frequency, and its question for each moment is which row tone and which column tone are present. The Key chooser and the Press button are above these plots in the running window.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-40-ms-to-hear-each-key">
+<div class="wrap docutils container">
+<p class="rubric">40 ms to Hear Each Key</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">A tone lasts 40 ms or longer.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L13-tone.svg"
+     alt="Two bursts of a key with silence between them; an arrow over the first burst is marked 40 ms or longer"
+     style="max-width: 320px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The gap between digits lasts 20 ms or longer.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L13-gap.svg"
+     alt="The same two bursts; an arrow over the silence between them is marked 20 ms or longer"
+     style="max-width: 320px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The <span class="q2">column tone</span> may arrive weaker than the <span class="q1">row tone</span>. The difference is the <strong>twist</strong>.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L13-twist.svg"
+     alt="A spectrum with two lines: the row tone in purple and a shorter column tone in teal; the difference in their heights is marked twist"
+     style="max-width: 320px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>An auto-dialer typically sends 50 ms of tone and 50 ms of silence, which is 10 digits a second.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>A DTMF sender holds each tone pair for at least 40 ms and leaves at least 20 ms of silence between digits. An auto-dialer typically sends 50 ms of tone and 50 ms of silence, 10 digits a second. A receiver has to catch tones that short, and it has to ignore anything much shorter, which is how it avoids taking a burst of speech for a digit.</p>
+<p>The two tones of a key do not always arrive at the same level. A telephone line loses more at high frequencies, so the column tone often arrives a few dB weaker than the row tone. The level difference is called <strong>twist</strong>, and the link flowgraph later in this lesson has a slider for it.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-read-the-spectrogram">
+<div class="wrap docutils container">
+<p class="rubric">Read the Spectrogram</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L13-capture.svg"
+     alt="Spectrogram of L13-capture.wav from 0 to 1 s and 560 to 1720 Hz: ten pairs of dark marks, one in the row-tone band and one in the column-tone band, each 50 ms long and 100 ms apart, labeled 7 1 9 5 5 5 0 1 4 8 above, on a speckled noise background; the corner reads Simulated capture"
+     style="max-width: 1150px; max-height: 38vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label"><code class="docutils literal notranslate"><span class="pre">L13-dtmf-capture.grc</span></code> dials a number, adds noise, and writes a WAV file.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Each digit is two short marks, one in the <span class="q1">row</span> band and one in the <span class="q2">column</span> band.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The three 5s are three digits, because a 50 ms gap separates them.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>A phone recording would be ideal, but we made the capture instead, so every setting is known. <code class="docutils literal notranslate"><span class="pre">L13-dtmf-capture.grc</span></code> uses an Embedded Python Block, the <strong>DTMF Dialer</strong>, which sends a string of digits with a chosen tone length, gap, and twist. A Noise Source adds Gaussian noise, a Head block stops after one dialing and a 500 ms pause, and a Wav File Sink writes <code class="docutils literal notranslate"><span class="pre">L13-capture.wav</span></code>: 1.5 s at 8 kHz, 16 bits. Our capture uses 50 ms tones and gaps, a twist of <span class="math notranslate nohighlight">\(-2\)</span> dB, and 20 dB SNR.</p>
+<p>The spectrogram shows the result. Each digit is two short marks, one in the row band and one in the column band, and reading the grid by eye already gives 7195550148. The three 5s are three separate digits because a 50 ms gap separates them. The <strong>SNR</strong> setting says how strong the tones are compared with the noise; at 20 dB the noise is the light speckle behind the marks.</p>
+</div>
+</div>
+</div>
+<div class="frame chain cut docutils container" id="frame-try-a-ready-made-decoder">
+<div class="wrap docutils container">
+<p class="rubric">Try a Ready-Made Decoder</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">We install <strong>multimon-ng</strong>, here on Linux.</p>
+<div class="step-body docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sudo</span> <span class="n">apt</span> <span class="n">install</span> <span class="n">multimon</span><span class="o">-</span><span class="n">ng</span> <span class="n">sox</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">We run it in the folder with the capture.</p>
+<div class="step-body docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">multimon</span><span class="o">-</span><span class="n">ng</span> <span class="o">-</span><span class="n">t</span> <span class="n">wav</span> <span class="o">-</span><span class="n">a</span> <span class="n">DTMF</span> \
+  <span class="n">L13</span><span class="o">-</span><span class="n">capture</span><span class="o">.</span><span class="n">wav</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">It prints one line per digit, ten in all.</p>
+<div class="step-body docutils container">
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">DTMF</span><span class="p">:</span> <span class="mi">7</span>
+<span class="n">DTMF</span><span class="p">:</span> <span class="mi">1</span>
+<span class="n">DTMF</span><span class="p">:</span> <span class="mi">9</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>Building the transmitter was easy. Next we build the decoder ourselves, which takes more thought.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Ready-made decoders already handle DTMF. <code class="docutils literal notranslate"><span class="pre">multimon-ng</span></code> runs on Linux (<code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">multimon-ng</span> <span class="pre">sox</span></code>), on macOS (<code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">install</span> <span class="pre">multimon-ng</span> <span class="pre">sox</span></code>), and on Windows inside WSL2. Run <code class="docutils literal notranslate"><span class="pre">multimon-ng</span> <span class="pre">-t</span> <span class="pre">wav</span> <span class="pre">-a</span> <span class="pre">DTMF</span> <span class="pre">L13-capture.wav</span></code> in the folder with the capture, and it prints <code class="docutils literal notranslate"><span class="pre">DTMF:</span> <span class="pre">7</span></code>, <code class="docutils literal notranslate"><span class="pre">DTMF:</span> <span class="pre">1</span></code>, and so on, one line per digit, through <code class="docutils literal notranslate"><span class="pre">DTMF:</span> <span class="pre">8</span></code>: all ten digits of 7195550148. The <code class="docutils literal notranslate"><span class="pre">\</span></code> on the slide continues one command on the next line. A DTMF decoder app on an Android phone does the same through the phone’s microphone while the laptop plays the file. Building the transmitter in GNU Radio was easy; the rest of this lesson builds the decoder, which takes more thought.</p>
+<p><code class="docutils literal notranslate"><span class="pre">multimon-ng</span></code> can also read raw samples from another program. This command converts the capture with <code class="docutils literal notranslate"><span class="pre">sox</span></code> and decodes it correctly:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sox</span> <span class="n">L13</span><span class="o">-</span><span class="n">capture</span><span class="o">.</span><span class="n">wav</span> <span class="o">-</span><span class="n">t</span> <span class="n">raw</span> <span class="o">-</span><span class="n">e</span> <span class="n">signed</span><span class="o">-</span><span class="n">integer</span> <span class="o">-</span><span class="n">b</span> <span class="mi">16</span> <span class="o">-</span><span class="n">r</span> <span class="mi">22050</span> <span class="o">-</span><span class="n">c</span> <span class="mi">1</span> <span class="o">-</span> <span class="o">|</span> <span class="n">multimon</span><span class="o">-</span><span class="n">ng</span> <span class="o">-</span><span class="n">t</span> <span class="n">raw</span> <span class="o">-</span><span class="n">a</span> <span class="n">DTMF</span> <span class="o">-</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-eight-filters-find-the-tones">
+<div class="wrap docutils container">
+<p class="rubric">Eight Filters Find the Tones</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L13-filter-bank.svg"
+     alt="Above, eight band-pass filter shapes, one centered on each DTMF tone, with the two tones of a 5 drawn as dashed lines through the 770 Hz filter, in purple, and the 1336 Hz filter, in teal. Below, the energy out of each filter: only the 770 and 1336 Hz bars are tall"
+     style="max-width: 600px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">We send the audio through eight band-pass filters, one for each tone.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">We square each output and average it, which gives the energy at that tone.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The strongest <span class="q1">row filter</span> and the strongest <span class="q2">column filter</span> name the digit.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>Each filter must reject a neighbor 73 Hz away. A filter that narrow needs tens of milliseconds of signal.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The direct way to decode DTMF is a bank of eight band-pass filters, one per tone, each followed by an energy detector: square the output and average it. The digit is the strongest row filter and the strongest column filter. The design problem is the filter width. The 697 Hz filter must pass 697 Hz, even when the tone is a little off frequency, and reject 770 Hz, only 73 Hz away.</p>
+<p>A narrow filter needs time: the closer two tones are, the longer the filter must listen before it can tell them apart. A 40 ms tone leaves room for a block of about 25 ms, with a margin for the tone’s start and end, and practical receivers use that length.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-the-goertzel-block">
+<div class="wrap docutils container">
+<p class="rubric">The Goertzel Block</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label"><strong>Goertzel</strong> measures the energy at one frequency over a block of samples.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L13-grc-goertzel.png"
+     alt="The Goertzel block in GNU Radio Companion: Rate 8k, Length 205, Frequency 697; a float input and a complex output"
+     style="max-width: 230px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">One block of 205 samples fits inside a 40 ms tone.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L13-goertzel-time.svg"
+     alt="A 40 ms tone, with one block of samples shaded inside it"
+     style="max-width: 320px; width: 100%; display: block; margin: 0 auto;"></p>
+<div class="math notranslate nohighlight">
+\[\frac{N}{f_s} = \frac{205}{8000} = 25.6\ \text{ms}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The response falls to zero 39 Hz either side of the tone.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L13-goertzel-freq.svg"
+     alt="The response of the 697 Hz bin, in purple: a peak at 697 Hz that falls to zero at 658 and 736 Hz, with the distance from peak to zero marked 39 Hz"
+     style="max-width: 320px; width: 100%; display: block; margin: 0 auto;"></p>
+<div class="math notranslate nohighlight">
+\[\frac{f_s}{N} = \frac{8000}{205} = 39\ \text{Hz}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The receiver uses eight Goertzel blocks with the same rate and length, one at each DTMF frequency.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The <strong>Goertzel algorithm</strong> builds exactly that filter. It measures the energy at one frequency over a block of samples, far more cheaply than an FFT of the whole band when only eight frequencies matter. GNU Radio has it as a stock block, <strong>Goertzel</strong>, with three parameters: the sample rate, the block length, and the frequency to measure. We call one Goertzel block’s output a <strong>bin</strong>, as in an FFT.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Goertzel</p></th>
+<th class="head text-left"><p>Setting</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Rate</p></td>
+<td class="text-left"><p>8000</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Length</p></td>
+<td class="text-left"><p>205</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Frequency</p></td>
+<td class="text-left"><p>one DTMF tone</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The classic setting is a length of 205 at 8 kHz. One block then lasts <span class="math notranslate nohighlight">\(205/8000 = 25.6\)</span> ms, which fits inside a 40 ms tone. The bin spacing is <span class="math notranslate nohighlight">\(8000/205 = 39\)</span> Hz, which is also the distance from the peak of a bin’s response to the <strong>null</strong>, the zero, on either side. The receiver uses eight Goertzel blocks with the same rate and length, one at each DTMF frequency.</p>
+<p><em>Follows: GNU Radio wiki, <a class="reference external" href="https://wiki.gnuradio.org/index.php/Goertzel">Goertzel</a>.</em></p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-a-neighbor-tone-reads-low">
+<div class="wrap docutils container">
+<p class="rubric">A Neighbor Tone Reads Low</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L13-goertzel.svg"
+     alt="Response of the four row bins of a 205-sample Goertzel decoder at 8 kHz, in dB, from 620 to 1010 Hz. The 697 Hz bin is drawn in full in purple: it peaks at 0 dB, has nulls either side, and has sidelobes below minus 13 dB. The other three bins show their main lobes in navy. Dashed lines mark the four row tones. The 73 Hz spacing of 697 and 770 is marked, and a dot shows the 770 Hz tone 23 dB down the 697 Hz curve"
+     style="max-width: 1150px; max-height: 38vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">Each bin peaks at its own tone.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The 770 Hz tone is 73 Hz from the <span class="q1">697 Hz bin</span>, past its null, and lands 23 dB down.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Every other row tone lands at least 19 dB down, so the correct bin always measures the most energy.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Each Goertzel bin is a band-pass filter read once per block. The figure plots the four row bins, with the 697 Hz bin in full and the main lobes of the other three. Each peaks at its own tone, and its main lobe is 78 Hz wide from null to null, so a neighboring row tone, 73 to 89 Hz away, falls past the null. Each neighboring tone, a dashed line, lands far down the other bins’ curves, at least 19 dB, so the correct bin always measures the most energy.</p>
+<p>A longer block narrows the bins but needs a longer tone. A shorter block responds faster, so it accepts shorter bursts, and its wider bins accept tones farther off frequency. Change N in the DTMF Explorer, a few frames below, and watch both.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-goertzel-blocks-find-the-digit">
+<div class="wrap docutils container">
+<p class="rubric">Goertzel Blocks Find the Digit</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L13-grc-rx.png"
+     alt="Part of the L13 receiver flowgraph in GNU Radio Companion: a Wav File Source and a Throttle at 8 kHz feed four Goertzel blocks of length 205, at 697, 770, 852, and 941 Hz, each followed by Complex to Mag into one four-input QT GUI Time Sink; the Throttle also feeds the DTMF Decoder Embedded Python Block"
+     style="max-width: 1150px; max-height: 48vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The capture feeds the <strong>Goertzel</strong> blocks. Each outputs one complex value per block of samples.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label"><strong>Complex to Mag</strong> gives its size. The four row bins share this plot, and the four column bins share another.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The <strong>DTMF Decoder</strong> runs the same eight bins itself and makes the decisions.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">L13-dtmf-rx.grc</span></code> reads a WAV file at 8 kHz. Eight stock <strong>Goertzel</strong> blocks, one per tone with length 205, each output one complex value per block, the bin divided by <span class="math notranslate nohighlight">\(N\)</span>; a <strong>Complex to Mag</strong> turns it into half the tone’s amplitude, which is why the row bins in the opening figure peak at 0.15 for a 0.3 tone. The figure shows the four row bins. It leaves out the four column bins, which are wired the same way, the frequency sink, and the variables, and it moves the blocks closer together.</p>
+<p>The <strong>DTMF Decoder</strong> is an Embedded Python Block that runs the same eight Goertzel bins itself, on a block of 205 samples every 102 samples, so the blocks overlap by half. It applies the decision rules on the next frame and reports each number it hears to the Digits and Numbers labels.</p>
+<p><em>Follows: GNU Radio wiki, <a class="reference external" href="https://wiki.gnuradio.org/index.php/Wav_File_Source">Wav File Source</a>.</em></p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-four-tests-for-a-digit">
+<div class="wrap docutils container">
+<p class="rubric">Four Tests for a Digit</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L13-decision.svg"
+     alt="The share of one block of energy in each of the eight bins, from the first 5 of the capture: 770 Hz holds 63 percent, in purple, and 1336 Hz holds 36 percent, in teal; the other six are near zero. A dashed line in each group is 6 dB below its winner"
+     style="max-width: 600px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The best <span class="q1">row</span> and <span class="q2">column</span> bins together hold at least 35% of the block’s energy.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Each one beats the other bins in its group by 6 dB.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The twist is between <span class="math notranslate nohighlight">\(-10\)</span> and <span class="math notranslate nohighlight">\(+6\)</span> dB.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Three blocks in a row agree on the digit.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>This block is a ‘5’. Its two bins hold 63% and 36%, a twist of about <span class="math notranslate nohighlight">\(-2\)</span> dB, and nothing else comes close.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>For each block, the decoder picks the strongest row bin and the strongest column bin. The figure is one block from the first ‘5’ of <code class="docutils literal notranslate"><span class="pre">L13-capture.wav</span></code>. Test 1 rejects noise and speech, where the energy is spread out. Test 2 rejects a signal with two tones in one group. Test 3 rejects a pair whose levels differ too much: a column tone 10 dB or more weaker, or 6 dB or more stronger, than the row tone.</p>
+<p>A digit counts once three overlapping blocks in a row agree on it, which is Test 4. The blocks start 102 samples apart, so the tone must last longer than about one 25.6 ms block, which rejects short bursts. The same digit counts again only after a block that does not show it, which is how 555 reads as three digits. A pause of 200 ms ends the number.</p>
+</div>
+</div>
+</div>
+<div class="frame viz-frame cut docutils container" id="frame-dtmf-explorer">
+<div class="wrap docutils container">
+<p class="rubric">DTMF Explorer</p>
+<div class="depth docutils container">
+<p>The left panel shows the response of all eight Goertzel bins for the block length N, main lobes bold, with the row tone sent marked in purple and the column tone in teal. The right panel shows the share of one noisy block’s energy in each bin, with the decoder’s choice in the same two colors; the two bars turn hollow when a test fails. Press keys, then lower the SNR until “too little energy” appears. Move the frequency error until the tone slides off its bin. Lower N until the main lobes overlap and “no clear winner” appears, and raise the twist past +6 dB. The explorer tests one block; the flowgraph also needs three blocks in a row to agree.</p>
+</div>
+<div class="stage docutils container">
+<div class="present docutils container">
+<iframe src="../../viz/dtmf-explorer.html"
+        width="100%" height="444"
+        style="border: 1px solid #cddce9; border-radius: 6px;"
+        loading="lazy"
+        title="DTMF explorer: the eight Goertzel bin responses for a chosen block length, and the share of one noisy block's energy in each bin, with the decoder's decision, as the key, SNR, twist, and frequency error change">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-add-noise-until-digits-drop">
+<div class="wrap docutils container">
+<p class="rubric">Add Noise Until Digits Drop</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">At 20 dB the tones stand far above the noise, and every number arrives.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L13-snr-20.png"
+     alt="The L13 link flowgraph with the SNR slider at 20 dB: the Numbers label reads 28 correct of 28 decoded in 43 s, and the spectrum shows two tones about 30 dB above the noise"
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">At 1 dB the noise fills the spectrum, and about half the numbers arrive whole.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L13-snr-1.png"
+     alt="The same flowgraph at 1 dB: 15 correct of 27 decoded in 43 s, and the two tones stand only a little above noise near minus 40 dB"
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">At 0 dB, only one decibel lower, almost none do.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L13-snr-0.png"
+     alt="The same flowgraph at 0 dB: 1 correct of 27 decoded in 43 s, with a spectrum much like the one at 1 dB"
+     style="max-width: 440px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The spectra at 1 and 0 dB look alike. One missed digit makes the whole number wrong, so the count falls quickly.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">L13-dtmf-link.grc</span></code> puts the dialer, a noise source, and the decoder in one flowgraph, with sliders for the SNR, twist, tone and gap lengths, and frequency error, and it counts the numbers decoded correctly since a setting last changed. At 1 dB SNR the screenshot shows 15 of 27 correct. The screenshots show only the SNR slider, the Numbers label, and the spectrum.</p>
+<p>Lower the SNR and watch the spectrum fill with noise. Every number arrives down to about 3 dB, because each bin responds only to a narrow band around its tone and so sees only a small slice of the noise. Some numbers drop near 1 dB, and almost none arrive at 0 dB. Noise alone, run for ten minutes, produced no false digits. The frequency-error slider shows the same kind of edge with no noise: every key decodes at 1.5% off frequency, and none at 2%.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-receive-dtmf-from-a-real-radio">
+<div class="wrap docutils container">
+<p class="rubric">Receive DTMF from a Real Radio</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L13-grc-nfm.png"
+     alt="Part of the L13 narrowband FM receiver in GNU Radio Companion: a PlutoSDR Source at 1.536 MS/s tuned to 146.32 MHz, a Frequency Xlating FIR Filter that shifts 200 kHz and decimates by 32, NBFM Receive with an 8 kHz audio rate, a 48 kHz quadrature rate, and 5 kHz maximum deviation, then a Multiply Const to an Audio Sink and the DTMF Decoder"
+     style="max-width: 1150px; max-height: 34vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">Two-way radios send DTMF over narrowband FM, for example to control repeaters.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The PlutoSDR tunes 200 kHz below the channel, and the filter shifts the channel back to 0 Hz.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label"><strong>NBFM Receive</strong> turns the FM into 8 kHz audio.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The audio feeds the same DTMF Decoder, in place of the WAV file.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>On the air, radios send DTMF over narrowband FM. Amateur repeaters accept DTMF commands, and many handheld radios have a DTMF keypad. <code class="docutils literal notranslate"><span class="pre">L13-nfm-pluto.grc</span></code> receives it: type a channel that carries DTMF, such as a local 2 m repeater’s output, into Channel; the course Plutos run in extended-frequency mode, 70 MHz to 6 GHz, so the 2 m band is in range. The PlutoSDR tunes 200 kHz below the channel at 1.536 MS/s, with its gain in slow-attack automatic mode, and a Frequency Xlating FIR Filter brings the channel to 0 Hz at 48 kHz. GNU Radio’s <strong>NBFM Receive</strong> block demodulates it with a 5 kHz deviation setting, the amateur standard, and decimates the audio by 6 to the decoder’s 8 kHz. The audio plays on the speaker and feeds the eight Goertzel bins and the DTMF Decoder, in the Wav File Source’s place. The band and its waterfall help you find the channel, 200 kHz right of center. The flowgraph is compiled but not yet run on a live channel. The figure leaves out the Goertzel bins, the plots, and the variables.</p>
+<p>Nothing in this lesson transmits, and decoding is receive-only. In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. Assignment 13 does: you build the transmitter that dials a number to this receiver, through a cable at 915 MHz.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-downloads">
+<div class="wrap docutils container">
+<p class="rubric">Downloads</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../grc/L13-dtmf-keypad.grc" download>L13-dtmf-keypad.grc</a>: one DTMF key, played on the laptop’s speaker and shown in time and frequency. No hardware needed.</p></li>
+<li><p><a class="doc-link" href="../../grc/L13-dtmf-capture.grc" download>L13-dtmf-capture.grc</a>: dials a number, adds noise, writes <code class="docutils literal notranslate"><span class="pre">L13-capture.wav</span></code>, and stops. No hardware needed.</p></li>
+<li><p><a class="doc-link" href="../../grc/L13-capture.wav" download>L13-capture.wav</a>: the synthetic capture of 719-555-0148, 1.5 s at 8 kHz.</p></li>
+<li><p><a class="doc-link" href="../../grc/L13-dtmf-rx.grc" download>L13-dtmf-rx.grc</a>: the receiver, with the eight Goertzel bins and the DTMF Decoder. No hardware needed.</p></li>
+<li><p><a class="doc-link" href="../../grc/L13-dtmf-link.grc" download>L13-dtmf-link.grc</a>: dialer, noisy channel, and decoder, with sliders. No hardware needed.</p></li>
+<li><p><a class="doc-link" href="../../grc/L13-nfm-pluto.grc" download>L13-nfm-pluto.grc</a>: a narrowband FM receiver on the PlutoSDR feeding the DTMF Decoder, with the band, a waterfall, and audio. Needs a PlutoSDR; receive only.</p></li>
+<li><p><a class="doc-link" href="../../grc/L13-dtmf-sweep.py" download>L13-dtmf-sweep.py</a>: the noise and frequency-error sweeps behind this page’s observations, run headless. Put it beside <code class="docutils literal notranslate"><span class="pre">L13-dtmf-link.grc</span></code>.</p></li>
+</ul>
+<p>Put the files in one folder; the receiver opens the WAV file by name from that folder. Open a <code class="docutils literal notranslate"><span class="pre">.grc</span></code> file from GRC’s File menu, or run <code class="docutils literal notranslate"><span class="pre">gnuradio-companion</span> <span class="pre">L13-dtmf-rx.grc</span></code> from the radioconda prompt. The DTMF Dialer and DTMF Decoder are Embedded Python Blocks, saved inside the <code class="docutils literal notranslate"><span class="pre">.grc</span></code> files.</p>
+<p>Tutorials this lesson follows:</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="https://wiki.gnuradio.org/index.php/Embedded_Python_Block" target="_blank" rel="noopener">Embedded Python Block</a>, GNU Radio wiki: how the DTMF Dialer and DTMF Decoder are written.</p></li>
+<li><p><a class="doc-link" href="https://wiki.gnuradio.org/index.php/Goertzel" target="_blank" rel="noopener">Goertzel</a>, GNU Radio wiki: the block behind the receiver’s eight bins.</p></li>
+<li><p><a class="doc-link" href="https://wiki.gnuradio.org/index.php/Signal_Source" target="_blank" rel="noopener">Signal Source</a>, GNU Radio wiki: the two tones of the keypad.</p></li>
+<li><p><a class="doc-link" href="https://wiki.gnuradio.org/index.php/Wav_File_Source" target="_blank" rel="noopener">Wav File Source</a>, GNU Radio wiki: how the receiver reads a capture.</p></li>
+<li><p><a class="doc-link" href="https://github.com/EliasOenal/multimon-ng" target="_blank" rel="noopener">multimon-ng</a>: the ready-made decoder from the 2025 deck.</p></li>
+</ul>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-summary">
+<div class="wrap docutils container">
+<p class="rubric">Summary</p>
+<p>Each DTMF key is one row tone plus one column tone. Goertzel blocks of length 205 at 8 kHz separate tones 73 Hz apart, and a digit counts when one row bin and one column bin dominate for three blocks.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Idea</p></th>
+<th class="head text-left"><p>What it is</p></th>
+<th class="head text-left"><p>Number to remember</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>DTMF key</p></td>
+<td class="text-left"><p>one row tone plus one column tone</p></td>
+<td class="text-left"><p>rows 697-941 Hz, columns 1209-1633 Hz</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Tone spacing</p></td>
+<td class="text-left"><p>closest pair, 697 and 770 Hz</p></td>
+<td class="text-left"><p>73 Hz apart</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Timing</p></td>
+<td class="text-left"><p>tones 40 ms and up, gaps 20 ms and up</p></td>
+<td class="text-left"><p>auto-dialers send 50 ms and 50 ms</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Twist</p></td>
+<td class="text-left"><p>the two tones arrive at different levels</p></td>
+<td class="text-left"><p>the link has a slider for it</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Goertzel block</p></td>
+<td class="text-left"><p>energy at one frequency over one block</p></td>
+<td class="text-left"><p>length 205: 25.6 ms, bins 39 Hz apart</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Decoder</p></td>
+<td class="text-left"><p>share, 6 dB winner, twist, three blocks</p></td>
+<td class="text-left"><p>digits start to drop near 1 dB SNR</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-preparing-for-assignment-13">
+<div class="wrap docutils container">
+<p class="rubric">Preparing for Assignment 13</p>
+<p>Today’s receivers turn tones back into a number. In Assignment 13 you build the other half, a transmitter that dials a number over the radio. Before you start, run <code class="docutils literal notranslate"><span class="pre">L13-dtmf-link.grc</span></code>, shorten its tones and gaps until digits drop, and note what the decoder needs in order to hear each key. The brief is one page.</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../labs/ECE448_Lab_L13_DTMF_blank.pdf" target="_blank" rel="noopener">Assignment 13 brief (PDF)</a></p></li>
+<li><p><a class="doc-link" href="../L13-lab-dtmf/index.html">Assignment 13 page</a></p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-s-next">
+<div class="wrap docutils container">
+<p class="rubric">What’s Next</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Assignment 13 dials a number over the radio, from a transmitter you build.</p></li>
+<li><p>Lesson 14 receives HD Radio, a digital signal beside an FM station.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Today we built a DTMF key from two Signal Sources, captured a number, and decoded it with eight Goertzel bins and four tests. In Assignment 13 you build the transmitter: you type a number, press Dial, and today’s narrowband FM receiver reads it back.</p>
+<p>Lesson 14 stays on the radio with HD Radio, the digital broadcast that sits on either side of many FM stations.</p>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./module06/L13-dtmf"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+</main>
+
+<script src="../../_static/shell.js?v=ac36f07766"></script>
+<script src="../../_static/frames.js?v=7efeb93d8d"></script>
+<script src="../../_static/ink.js?v=0c247a7ce3"></script><script src="../../_static/records.js?v=759b8ce532"></script><script src="../../_static/viz-autosize.js?v=4fe0c4e159"></script>
+</body>
+</html>

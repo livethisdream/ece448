@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en" data-mode="read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 17 — RF Reverse Engineering &mdash; ECE 448 — Software Defined Radios</title>
+<meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+<link rel="icon" href="../../_static/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap"><link rel="stylesheet" href="../../_static/custom.css?v=9126bea742">
+<link rel="stylesheet" href="../../_static/shell.css?v=ede2a42dba">
+<link rel="stylesheet" href="../../_static/frames.css?v=130260833e">
+</head>
+<body>
+
+<div class="rail"><span id="railfill"></span></div>
+
+<div class="laser" id="laser" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="index" id="index" role="dialog" aria-label="Jump to a frame or another lesson">
+  <button class="index-close" id="btnIndexClose" type="button" aria-label="Close">&times;</button>
+  <div class="wrap">
+    <div class="index-cols">
+      <div class="index-here">
+        <h2>This lesson</h2>
+        <ol id="indexlist"></ol>
+      </div>
+      <div class="index-toc">
+        <h2>Course</h2>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1 — Foundations of Detection &amp; Link Budgets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/index.html">Module 1 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L01-course-intro/index.html">L1 — Course Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L02-noise-figure-link-budget/index.html">L2 — Noise Figure and Link Budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L03-signal-space/index.html">L3 — Signal Space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2 — SDR &amp; GNU Radio Foundations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/index.html">Module 2 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L04-sdr-introduction/index.html">L4 — SDR Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-gnu-radio-intro/index.html">L5 — GNU Radio Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-lab-first-flowgraphs/index.html">Assignment 5 — First Flowgraphs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3 — Analog Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/index.html">Module 3 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-am-simulation/index.html">L6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-lab-am-simulation/index.html">Assignment 6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-am-fm-receivers/index.html">L7 — AM and FM Receivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-lab-am-fm-receivers/index.html">Assignment 7 — AM and FM Receivers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4 — Digital Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/index.html">Module 4 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-fsk/index.html">L8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-lab-fsk/index.html">Assignment 8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L09-pam-theory/index.html">L9 — PAM Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-ascii-pam/index.html">L10 — ASCII over PAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-lab-pam-link/index.html">Assignment 10 — PAM, End to End</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5 — Custom Blocks &amp; Midterm</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/index.html">Module 5 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-custom-blocks/index.html">L11 — Out-of-Tree Modules and Custom Blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-lab-custom-block/index.html">Assignment 11 — Signal Gate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/midterm/index.html">Midterm — Fox Hunt and CTF</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6 — Waveform Applications &amp; RF Reverse Engineering</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Module 6 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-cw/index.html">L12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-lab-cw/index.html">Assignment 12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-dtmf/index.html">L13 — DTMF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-lab-dtmf/index.html">Assignment 13 — Dial by Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-hd-radio/index.html">L14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-lab-hd-radio/index.html">Assignment 14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-mpsk/index.html">L15 — mPSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-lab-mpsk/index.html">Assignment 15 — Read an Unknown Signal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-fhss/index.html">L16 — Frequency Hopping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-lab-fhss/index.html">Assignment 16 — Hunt the Hopper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-rf-reverse-engineering/index.html">L17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Assignment 17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L18-adsb/index.html">L18 — ADS-B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L18-lab-adsb/index.html">Assignment 18 — Track Aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-ais/index.html">L19 — AIS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-lab-ais/index.html">Assignment 19 — Find the Ships</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7 — Final Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/index.html">Module 7 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-qam-ofdm/index.html">L20 — QAM and OFDM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-lab-ofdm-pluto/index.html">Assignment 20 — OFDM on the Pluto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/final-project/index.html">Final Project</a></li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+</div><div class="hud">
+<div class="hud-group">
+  <button id="btnSite" class="site" type="button"
+          aria-expanded="false" aria-controls="sitepop"
+          title="Elsewhere on this site">ECE 448</button>
+</div>
+<div class="pop" id="sitepop" role="group" aria-label="Site" hidden>
+  <a href="https://livethisdream.github.io/">Home</a>
+  <a href="https://livethisdream.github.io/ece343/intro.html">ECE 343</a>
+  <a href="https://livethisdream.github.io/ece444/intro.html">ECE 444</a>
+  <a href="../../intro.html" aria-current="page">ECE 448</a>
+  <a href="https://livethisdream.github.io/projects">Projects</a>
+  <button class="pop-help" type="button" data-help>Help<kbd>?</kbd></button>
+</div>
+
+  <div class="hud-group hud-mid"><button id="btnMode" type="button" aria-expanded="false" aria-controls="modepop"
+            title="How the lesson is laid out (P)">read</button>
+    <button id="btnTools" type="button" aria-expanded="false" aria-controls="toolspop"
+            title="Presenter tools">tools</button>
+  </div>
+
+  <div class="hud-group"><button id="btnIndex" class="counter" type="button" aria-pressed="false"
+            title="Contents (G) · double-tap for the top"><b id="cur">1</b>/<span id="tot">0</span></button>
+  </div><div class="pop" id="modepop" role="group" aria-label="View mode" hidden>
+    <button id="btnPresent" class="choice" type="button" aria-pressed="false">
+      present<span class="pop-note">one frame at a time</span></button>
+    <button id="btnRead" class="choice" type="button" aria-pressed="true">
+      read<span class="pop-note">the whole lesson, continuous</span></button>
+  </div><div class="pop" id="toolspop" role="group" aria-label="Presenter tools" hidden>
+    <button id="btnLaser" type="button" aria-pressed="false">laser<kbd>L</kbd></button>
+    <button id="btnSpot" type="button" aria-pressed="false">spotlight<kbd>S</kbd></button>
+    <button id="btnInk" type="button" aria-pressed="false">pen<kbd>W</kbd></button>
+    <button id="btnFull" type="button">fullscreen<kbd>F</kbd></button>
+    <button id="btnHelp" type="button" data-help>help<kbd>?</kbd></button>
+  </div>
+</div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="help-card">
+    <button class="help-close" id="btnHelpClose" type="button" aria-label="Close help">&times;</button>
+    <h2 id="helpTitle">Getting around</h2>
+    <p class="help-lead">Everything is in the bar at the bottom of the screen.</p>
+    <dl class="help-list">
+      <dt><span class="help-chip">ECE 448</span></dt>
+      <dd>The other course sites, the home page, and this help.</dd>
+      <dt><span class="help-chip">read</span></dt>
+      <dd><b>Read</b> shows the whole lesson as one page. <b>Present</b> shows one frame at a time, for class.<span class="help-keys"> <kbd>P</kbd> switches.</span></dd>
+      <dt><span class="help-chip">tools</span></dt>
+      <dd>Laser pointer<span class="help-keys"> <kbd>L</kbd></span>, spotlight<span class="help-keys"> <kbd>S</kbd></span>, and fullscreen<span class="help-keys"> <kbd>F</kbd></span>. The pen<span class="help-keys"> <kbd>W</kbd></span> writes on a slide in present mode: <kbd>1</kbd>&ndash;<kbd>4</kbd> pick a color, <kbd>E</kbd> erases, <kbd>Z</kbd> undoes, <kbd>C</kbd> clears the slide, <kbd>B</kbd> gives a blank board, and <kbd>X</kbd> exports the slides with their ink as a PDF.</dd>
+      <dt><span class="help-chip">3/9</span></dt>
+      <dd>Where you are in the lesson. Tap it for every frame here and every lesson in the course<span class="help-keys"> <kbd>G</kbd></span>. Double-tap to go back to the top.</dd>
+    </dl>
+    <h3 class="help-keys">Presenting</h3>
+    <p class="help-keys"><kbd>&rarr;</kbd> or <kbd>Space</kbd> next step or frame, <kbd>&larr;</kbd> back, <kbd>D</kbd> this frame&rsquo;s detail, <kbd>Esc</kbd> close a panel.</p>
+    <h3>Printing</h3>
+    <p>Print from present mode for the slides, one frame a page. Print from read mode for the whole lesson.</p>
+    <p class="help-foot"><span class="help-keys">Press <kbd>?</kbd> to open this again.</span><span class="help-touch">Open this again from the ECE 448 menu.</span></p>
+  </div>
+</div>
+
+<div class="help-hint" id="helpHint" hidden>
+  <button id="btnHintOpen" type="button" data-help>New here? How the bar works</button>
+  <button id="btnHintClose" class="help-hint-close" type="button" aria-label="Dismiss">&times;</button>
+</div><main class="deck bd-article" id="deck" tabindex="-1">
+<section class="tex2jax_ignore mathjax_ignore" id="assignment-17-rf-reverse-engineering">
+<h1>Assignment 17 — RF Reverse Engineering<a class="headerlink" href="#assignment-17-rf-reverse-engineering" title="Permalink to this heading">#</a></h1>
+<div class="frame title-frame docutils container" id="frame-1">
+<div class="wrap docutils container">
+<h1 class="frame-title">RF Reverse Engineering</h1>
+<div class="title-rule"></div>
+<p>Build the transmitter that speaks our fan’s language, and put it on the air.</p>
+<p>Module 6: Waveform Applications &amp; RF Reverse Engineering · Assignment 17</p>
+</div>
+</div>
+<div class="frame docutils container" id="frame-learning-objectives">
+<div class="wrap docutils container">
+<p class="rubric">Learning Objectives</p>
+<ol class="lo-list" style="--module: '6'; counter-reset: lo 5">
+  <li>I can perform RF reverse engineering on an unknown signal: identify its modulation, symbol rate, and payload structure, and transmit a signal its receiver accepts.</li>
+</ol>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-your-job">
+<div class="wrap docutils container">
+<p class="rubric">Your Job</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L17-lab-job.svg"
+     alt="Four boxes in a row: the protocol from class, your encoder, a PlutoSDR that transmits, and a second PlutoSDR that receives, with a cable between the two radios. An arrow leads from the second PlutoSDR to a box that reads: matches the remote?"
+     style="max-width: 900px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present docutils container">
+<ul class="simple">
+<li><p>We decoded the fan remote. Now send what it sends.</p></li>
+<li><p>Build an <span class="q1">encoder</span> for the address and command I give you.</p></li>
+<li><p>Transmit, and prove it matches the remote.</p></li>
+<li><p>Bonus: turn on the light.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>In class we took a Hunter ceiling-fan remote from recordings to bits. You leave class with its protocol: the carrier, the bit length, how a pulse makes a bit, and the fields of a frame. I give you a 4-bit address and a 7-bit command. In the assignment you build the other half, a flowgraph that turns them into the remote’s signal and puts it on the air.</p>
+<p>Build the encoder yourself from standard blocks. The lesson’s encoder sends a different remote’s signal, so it shows you one way to do the job, but its settings won’t work here. Don’t use the hier block in <code class="docutils literal notranslate"><span class="pre">L17-encoder.grc</span></code>.</p>
+<p>Your encoder should do two things the remote does. It sends any address and command you set, and it sends one press, ends it with the end-of-transmission code, and then goes quiet. How you get there is up to you.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-the-recordings">
+<div class="wrap docutils container">
+<p class="rubric">The Recordings</p>
+<p>These are the three Hunter recordings from class. Each is a SigMF pair, so keep both files in the same folder as <code class="docutils literal notranslate"><span class="pre">L17-hunter.grc</span></code>, which prints each frame’s bits.</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../grc/L17-hunter-0011.sigmf-data" download>L17-hunter-0011</a>, <a class="doc-link" href="../../grc/L17-hunter-1001.sigmf-data" download>-1001</a>, and <a class="doc-link" href="../../grc/L17-hunter-1010.sigmf-data" download>-1010</a> (.sigmf-data), with <a class="doc-link" href="../../grc/L17-hunter-0011.sigmf-meta" download>0011</a>, <a class="doc-link" href="../../grc/L17-hunter-1001.sigmf-meta" download>1001</a>, and <a class="doc-link" href="../../grc/L17-hunter-1010.sigmf-meta" download>1010</a> meta files: three recordings of a real Hunter remote, 0.27 s each at 960 kS/s, 2.1 MB each.</p></li>
+</ul>
+<p>Use them to check your encoder before you send the address and command I give you. Set it to one recording’s address and command, and compare the two in <code class="docutils literal notranslate"><span class="pre">L17-hunter.grc</span></code>. When they match, change only the address and command.</p>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-you-turn-in">
+<div class="wrap docutils container">
+<p class="rubric">What You Turn In</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p>A report, with your flowgraphs:</p>
+<ol class="arabic simple">
+<li><p><strong>The protocol</strong> you built to.</p></li>
+<li><p><strong>The encoder</strong>, block by block.</p></li>
+<li><p><strong>The proof</strong>: your bits beside the remote’s.</p></li>
+<li><p><strong>What didn’t work</strong>.</p></li>
+<li><p><strong>The weakness</strong>: why the fan obeys you.</p></li>
+</ol>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Write it for an engineer who has never seen this remote and wants to build one that works the same fan.</p>
+<ol class="arabic simple">
+<li><p><strong>The protocol.</strong> Give everything a transmitter has to get right, including the address and command I gave you. We worked it out together, so state it and don’t re-derive it.</p></li>
+<li><p><strong>The encoder.</strong> Follow one frame through your flowgraph, from its bits to the antenna port, and say what each block does. Explain how it sends one press and stops.</p></li>
+<li><p><strong>The proof.</strong> Send your signal from one PlutoSDR to another at 915 MHz, and read what arrives in <code class="docutils literal notranslate"><span class="pre">L17-hunter.grc</span></code>. Do it twice: once with one recording’s address and command, shown beside that recording’s bits, and once with the address and command I gave you. Compare the bit length and the quiet between frames too.</p></li>
+<li><p><strong>What didn’t work.</strong> Describe at least one wrong turn and how you found out.</p></li>
+<li><p><strong>The weakness.</strong> Explain why a fan would obey a transmitter it has never met. Then propose a change to the remote and the fan that would stop you, and describe how you might attack your own design.</p></li>
+</ol>
+<p>Attach your <code class="docutils literal notranslate"><span class="pre">.grc</span></code> files, and include a screenshot of each flowgraph in the report. End with a documentation statement. The assignment is graded 1 or 0. It earns the 1 when all five parts are there and your evidence supports what you say, and you may revise it after my feedback.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-if-you-re-stuck">
+<div class="wrap docutils container">
+<p class="rubric">If You’re Stuck</p>
+<p>Try a problem on your own before you read its hint.</p>
+<ul class="simple">
+<li><p><strong>I don’t know where to start.</strong> Get one frame right with no radio. Save it with a SigMF Sink, open it in <code class="docutils literal notranslate"><span class="pre">L17-hunter.grc</span></code>, and compare it with a recording. Add the rest after that works.</p></li>
+<li><p><strong>My bits don’t match the recording’s.</strong> Compare the two lines from left to right, and find the first bit that differs. A pattern that is wrong in every bit is a different problem from one that is wrong in one place.</p></li>
+<li><p><strong>The remote’s bit length keeps changing. Which one do I use?</strong> Its clock slows down during a press, so no single length matches every frame. Pick one inside the range you measured, and say why.</p></li>
+<li><p><strong>Every bit is right, but the timing is off.</strong> Work out the samples in one third of a bit again at your flowgraph’s sample rate. It has to be a whole number, so some sample rates suit your bit length better than others.</p></li>
+<li><p><strong>It never stops sending.</strong> Look for a block that passes a fixed number of samples and then ends the stream. Then count how many samples one press takes.</p></li>
+<li><p><strong>It worked in simulation, but not on the radio.</strong> Changing the sample rate changes every length you counted in samples. Then look at the receiving side: two Plutos’ clocks can disagree by several kilohertz, so read the offset off the spectrum.</p></li>
+<li><p><strong>The end of the press never arrives.</strong> The PlutoSDR Sink sends its samples a full buffer at a time, so a last, part-full buffer may never go out. Give it some quiet to send after the press.</p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-on-the-air">
+<div class="wrap docutils container">
+<p class="rubric">On the Air</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Everyone: Pluto to Pluto, by cable, at 915 MHz.</p></li>
+<li><p>Bonus: the fan <strong>in our classroom</strong>, nowhere else.</p></li>
+<li><p>Start at 60 dB of attenuation. Never go below 30 dB.</p></li>
+<li><p>Stop when the light responds.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Transmit only while I am in the room.</p>
+<ol class="arabic simple">
+<li><p><strong>Connect the cable.</strong> With both radios unplugged, connect one PlutoSDR’s TX port to a second one’s RX port with a short SMA cable, and no antenna.</p></li>
+<li><p><strong>Copy the slider.</strong> Use the <code class="docutils literal notranslate"><span class="pre">tx_atten</span></code> slider from <code class="docutils literal notranslate"><span class="pre">L17-fan-tx-pluto.grc</span></code> as it is, from 30 to 89 dB, starting at 60. A Pluto’s input is rated to only a few dBm, and the fan doesn’t need more.</p></li>
+<li><p><strong>Send and record.</strong> Send your encoder at 915 MHz, and record it on the second Pluto with <code class="docutils literal notranslate"><span class="pre">L17-capture.grc</span></code>. Open that recording in <code class="docutils literal notranslate"><span class="pre">L17-hunter.grc</span></code>, with <code class="docutils literal notranslate"><span class="pre">rec</span></code> and <code class="docutils literal notranslate"><span class="pre">samp_rate</span></code> set from its meta file and the carrier offset read off the spectrum. Raise the envelope gain until the pulses clear the threshold. This is the proof for your report.</p></li>
+<li><p><strong>Bonus: the fan.</strong> Once your bits match, stop the flowgraph, connect the antenna, and set the frequency to the remote’s carrier. Start at 60 dB from a few meters away, and lower the attenuation a little at a time until the light responds. Stop the flowgraph as soon as it does.</p></li>
+<li><p><strong>Put it back.</strong> Set your flowgraph to 915 MHz again before you save it.</p></li>
+</ol>
+<p>The remote’s frequency is an FCC Part 15 frequency, not an ISM band. You may send on it only to our classroom’s fan, not in your room, at home, or at another fan.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-brief">
+<div class="wrap docutils container">
+<p class="rubric">Brief</p>
+<p><strong>Generative AI: Level 3</strong> (syllabus, Generative AI). Build the flowgraphs, write the code, and write the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">Assignment 17 brief (PDF)</a>: this page on one sheet.</p></li>
+<li><p><a class="doc-link" href="../../grc/L17-sigmf-view.grc" download>L17-sigmf-view.grc</a> and <a class="doc-link" href="../../grc/L17-hunter.grc" download>L17-hunter.grc</a>: the viewer and the Pulse Reader from the lesson, to check your signal.</p></li>
+<li><p><a class="doc-link" href="../../grc/L17-fan-tx-pluto.grc" download>L17-fan-tx-pluto.grc</a> and <a class="doc-link" href="../../grc/L17-capture.grc" download>L17-capture.grc</a>: the lesson’s transmitter, for its attenuation slider, and the recorder.</p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-s-next">
+<div class="wrap docutils container">
+<p class="rubric">What’s Next</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Lesson 18 receives ADS-B from aircraft at 1090 MHz.</p></li>
+<li><p>Its format is a public standard, so the work is the receiver.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Turn in your report before Lesson 18. Aircraft and ship transponders publish their formats, so Lessons 18 and 19 skip the detective work, and we go straight to building receivers.</p>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./module06/L17-lab-rf-reverse-engineering"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+</main>
+
+<script src="../../_static/shell.js?v=ac36f07766"></script>
+<script src="../../_static/frames.js?v=7efeb93d8d"></script>
+<script src="../../_static/ink.js?v=0c247a7ce3"></script><script src="../../_static/records.js?v=759b8ce532"></script><script src="../../_static/viz-autosize.js?v=4fe0c4e159"></script>
+</body>
+</html>

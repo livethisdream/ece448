@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en" data-mode="read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L15 - mPSK &mdash; ECE 448 — Software Defined Radios</title>
+<meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+<link rel="icon" href="../../_static/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap"><link rel="stylesheet" href="../../_static/custom.css?v=9126bea742">
+<link rel="stylesheet" href="../../_static/shell.css?v=ede2a42dba">
+<link rel="stylesheet" href="../../_static/frames.css?v=130260833e">
+<script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "processEscapes": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+</head>
+<body>
+
+<div class="rail"><span id="railfill"></span></div>
+
+<div class="laser" id="laser" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="index" id="index" role="dialog" aria-label="Jump to a frame or another lesson">
+  <button class="index-close" id="btnIndexClose" type="button" aria-label="Close">&times;</button>
+  <div class="wrap">
+    <div class="index-cols">
+      <div class="index-here">
+        <h2>This lesson</h2>
+        <ol id="indexlist"></ol>
+      </div>
+      <div class="index-toc">
+        <h2>Course</h2>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1 — Foundations of Detection &amp; Link Budgets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/index.html">Module 1 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L01-course-intro/index.html">L1 — Course Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L02-noise-figure-link-budget/index.html">L2 — Noise Figure and Link Budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L03-signal-space/index.html">L3 — Signal Space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2 — SDR &amp; GNU Radio Foundations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/index.html">Module 2 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L04-sdr-introduction/index.html">L4 — SDR Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-gnu-radio-intro/index.html">L5 — GNU Radio Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-lab-first-flowgraphs/index.html">Assignment 5 — First Flowgraphs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3 — Analog Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/index.html">Module 3 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-am-simulation/index.html">L6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-lab-am-simulation/index.html">Assignment 6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-am-fm-receivers/index.html">L7 — AM and FM Receivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-lab-am-fm-receivers/index.html">Assignment 7 — AM and FM Receivers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4 — Digital Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/index.html">Module 4 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-fsk/index.html">L8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-lab-fsk/index.html">Assignment 8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L09-pam-theory/index.html">L9 — PAM Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-ascii-pam/index.html">L10 — ASCII over PAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-lab-pam-link/index.html">Assignment 10 — PAM, End to End</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5 — Custom Blocks &amp; Midterm</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/index.html">Module 5 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-custom-blocks/index.html">L11 — Out-of-Tree Modules and Custom Blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-lab-custom-block/index.html">Assignment 11 — Signal Gate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/midterm/index.html">Midterm — Fox Hunt and CTF</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6 — Waveform Applications &amp; RF Reverse Engineering</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Module 6 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-cw/index.html">L12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-lab-cw/index.html">Assignment 12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-dtmf/index.html">L13 — DTMF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-lab-dtmf/index.html">Assignment 13 — Dial by Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-hd-radio/index.html">L14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-lab-hd-radio/index.html">Assignment 14 — HD Radio</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">L15 — mPSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-lab-mpsk/index.html">Assignment 15 — Read an Unknown Signal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-fhss/index.html">L16 — Frequency Hopping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-lab-fhss/index.html">Assignment 16 — Hunt the Hopper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-rf-reverse-engineering/index.html">L17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-lab-rf-reverse-engineering/index.html">Assignment 17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L18-adsb/index.html">L18 — ADS-B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L18-lab-adsb/index.html">Assignment 18 — Track Aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-ais/index.html">L19 — AIS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-lab-ais/index.html">Assignment 19 — Find the Ships</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7 — Final Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/index.html">Module 7 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-qam-ofdm/index.html">L20 — QAM and OFDM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-lab-ofdm-pluto/index.html">Assignment 20 — OFDM on the Pluto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/final-project/index.html">Final Project</a></li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+</div><div class="hud">
+<div class="hud-group">
+  <button id="btnSite" class="site" type="button"
+          aria-expanded="false" aria-controls="sitepop"
+          title="Elsewhere on this site">ECE 448</button>
+</div>
+<div class="pop" id="sitepop" role="group" aria-label="Site" hidden>
+  <a href="https://livethisdream.github.io/">Home</a>
+  <a href="https://livethisdream.github.io/ece343/intro.html">ECE 343</a>
+  <a href="https://livethisdream.github.io/ece444/intro.html">ECE 444</a>
+  <a href="../../intro.html" aria-current="page">ECE 448</a>
+  <a href="https://livethisdream.github.io/projects">Projects</a>
+  <button class="pop-help" type="button" data-help>Help<kbd>?</kbd></button>
+</div>
+
+  <div class="hud-group hud-mid"><button id="btnMode" type="button" aria-expanded="false" aria-controls="modepop"
+            title="How the lesson is laid out (P)">read</button>
+    <button id="btnTools" type="button" aria-expanded="false" aria-controls="toolspop"
+            title="Presenter tools">tools</button>
+  </div>
+
+  <div class="hud-group"><button id="btnIndex" class="counter" type="button" aria-pressed="false"
+            title="Contents (G) · double-tap for the top"><b id="cur">1</b>/<span id="tot">0</span></button>
+  </div><div class="pop" id="modepop" role="group" aria-label="View mode" hidden>
+    <button id="btnPresent" class="choice" type="button" aria-pressed="false">
+      present<span class="pop-note">one frame at a time</span></button>
+    <button id="btnRead" class="choice" type="button" aria-pressed="true">
+      read<span class="pop-note">the whole lesson, continuous</span></button>
+  </div><div class="pop" id="toolspop" role="group" aria-label="Presenter tools" hidden>
+    <button id="btnLaser" type="button" aria-pressed="false">laser<kbd>L</kbd></button>
+    <button id="btnSpot" type="button" aria-pressed="false">spotlight<kbd>S</kbd></button>
+    <button id="btnInk" type="button" aria-pressed="false">pen<kbd>W</kbd></button>
+    <button id="btnFull" type="button">fullscreen<kbd>F</kbd></button>
+    <button id="btnHelp" type="button" data-help>help<kbd>?</kbd></button>
+  </div>
+</div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="help-card">
+    <button class="help-close" id="btnHelpClose" type="button" aria-label="Close help">&times;</button>
+    <h2 id="helpTitle">Getting around</h2>
+    <p class="help-lead">Everything is in the bar at the bottom of the screen.</p>
+    <dl class="help-list">
+      <dt><span class="help-chip">ECE 448</span></dt>
+      <dd>The other course sites, the home page, and this help.</dd>
+      <dt><span class="help-chip">read</span></dt>
+      <dd><b>Read</b> shows the whole lesson as one page. <b>Present</b> shows one frame at a time, for class.<span class="help-keys"> <kbd>P</kbd> switches.</span></dd>
+      <dt><span class="help-chip">tools</span></dt>
+      <dd>Laser pointer<span class="help-keys"> <kbd>L</kbd></span>, spotlight<span class="help-keys"> <kbd>S</kbd></span>, and fullscreen<span class="help-keys"> <kbd>F</kbd></span>. The pen<span class="help-keys"> <kbd>W</kbd></span> writes on a slide in present mode: <kbd>1</kbd>&ndash;<kbd>4</kbd> pick a color, <kbd>E</kbd> erases, <kbd>Z</kbd> undoes, <kbd>C</kbd> clears the slide, <kbd>B</kbd> gives a blank board, and <kbd>X</kbd> exports the slides with their ink as a PDF.</dd>
+      <dt><span class="help-chip">3/9</span></dt>
+      <dd>Where you are in the lesson. Tap it for every frame here and every lesson in the course<span class="help-keys"> <kbd>G</kbd></span>. Double-tap to go back to the top.</dd>
+    </dl>
+    <h3 class="help-keys">Presenting</h3>
+    <p class="help-keys"><kbd>&rarr;</kbd> or <kbd>Space</kbd> next step or frame, <kbd>&larr;</kbd> back, <kbd>D</kbd> this frame&rsquo;s detail, <kbd>Esc</kbd> close a panel.</p>
+    <h3>Printing</h3>
+    <p>Print from present mode for the slides, one frame a page. Print from read mode for the whole lesson.</p>
+    <p class="help-foot"><span class="help-keys">Press <kbd>?</kbd> to open this again.</span><span class="help-touch">Open this again from the ECE 448 menu.</span></p>
+  </div>
+</div>
+
+<div class="help-hint" id="helpHint" hidden>
+  <button id="btnHintOpen" type="button" data-help>New here? How the bar works</button>
+  <button id="btnHintClose" class="help-hint-close" type="button" aria-label="Dismiss">&times;</button>
+</div><main class="deck bd-article" id="deck" tabindex="-1">
+<section class="tex2jax_ignore mathjax_ignore" id="l15-mpsk">
+<h1>L15 - mPSK<a class="headerlink" href="#l15-mpsk" title="Permalink to this heading">#</a></h1>
+<div class="frame title-frame title-art docutils container" id="frame-1">
+<div class="wrap docutils container">
+<h1 class="frame-title">mPSK</h1>
+<div class="title-rule"></div>
+<p>Today we send text in the phase of a carrier, and recover the timing and the carrier to read it back.</p>
+<p>Module 6: Waveform Applications &amp; RF Reverse Engineering · Lesson 15</p>
+<div class="title-hero"><img src="../../viz/img/L15-hero.svg" alt=""></div>
+</div>
+</div>
+<div class="frame docutils container" id="frame-learning-objectives">
+<div class="wrap docutils container">
+<p class="rubric">Learning Objectives</p>
+<ol class="lo-list" style="--module: '6'; counter-reset: lo 3">
+  <li>I can implement an mPSK modulator and demodulator (BPSK, QPSK, 8PSK) and recover carrier and symbol timing.</li>
+</ol>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-send-text-over-qpsk">
+<div class="wrap docutils container">
+<p class="rubric">Send Text over QPSK</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L15-run-clean.png"
+     alt="Two plots and two labels from the L15 link flowgraph running QPSK at a noise amplitude of 0.5 with a 50 Hz frequency offset. Before carrier recovery the Symbol Sync output is a ring; after the Costas Loop it is four tight clusters. The labels read Received: USAFA ECE 448: ASCII over mPSK. and Lines: 254 correct of 254 received in 11 s"
+     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">Each symbol carries two bits of text as one of four phases. That is <strong>QPSK</strong>.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The carrier arrives 50 Hz off, so the received symbols keep turning and draw a ring.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The <strong>Costas Loop</strong> recovers the carrier. The ring becomes four clusters, and the text arrives.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>We build the transmitter, add a channel, and undo what the channel did one step at a time. Then we turn up the noise.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The figure is today’s flowgraph, <code class="docutils literal notranslate"><span class="pre">L15-psk-link.grc</span></code>, running, with its sliders and its third plot left out of the picture. Run it and type 50 into the frequency offset box to get the same picture. It sends the same packets of text as Lesson 10, but each symbol now carries two bits as one of four phases, which is <strong>QPSK</strong>. The channel adds noise, and here its frequency offset slider is set to move the carrier 50 Hz away from where the receiver expects it; the slider opens at 0.</p>
+<p>The left plot shows the received symbols after timing recovery. They form a ring, because the frequency offset turns the constellation a little further with every symbol. The right plot shows the same symbols after <strong>carrier recovery</strong>, which a <strong>Costas Loop</strong> does: the ring becomes four clusters, and the text arrives. Today we follow the GNU Radio wiki’s <strong>Guided Tutorial PSK Demodulation</strong> step by step, with PySDR’s Digital Modulation and Synchronization chapters as background: transmit, add a channel, recover the timing, undo multipath, recover the carrier, and decode. Then we turn up the noise and watch what happens to each constellation.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-two-four-or-eight-points">
+<div class="wrap docutils container">
+<p class="rubric">Two, Four, or Eight Points</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label"><strong>BPSK</strong> has two points, so a symbol carries one bit.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L15-points-bpsk.png"
+     alt="The constellation sink of L15-psk-tx.grc showing BPSK: two points, at plus and minus 1 on the I axis"
+     style="max-width: min(360px, 100%); width: auto; display: block; margin: 0 auto;"></p>
+<div class="math notranslate nohighlight">
+\[k = \log_2 2 = 1\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label"><strong>QPSK</strong> has four points, so a symbol carries two bits.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L15-points-qpsk.png"
+     alt="The constellation sink of L15-psk-tx.grc showing QPSK: four points, at 45, 135, 225, and 315 degrees on the unit circle"
+     style="max-width: min(360px, 100%); width: auto; display: block; margin: 0 auto;"></p>
+<div class="math notranslate nohighlight">
+\[k = \log_2 4 = 2\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label"><strong>8PSK</strong> has eight points, so a symbol carries three bits.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L15-points-8psk.png"
+     alt="The constellation sink of L15-psk-tx.grc showing 8PSK: eight points, at 22.5 degrees plus multiples of 45 degrees on the unit circle"
+     style="max-width: min(360px, 100%); width: auto; display: block; margin: 0 auto;"></p>
+<div class="math notranslate nohighlight">
+\[k = \log_2 8 = 3\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>Every point is the same distance from the center. Only the phase carries the bits.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p><strong>M-ary phase-shift keying</strong> (mPSK) puts <span class="math notranslate nohighlight">\(M\)</span> points on a circle of radius 1. Every point has the same amplitude, so only the phase carries information. Lesson 3 introduced these constellations; here they come from <code class="docutils literal notranslate"><span class="pre">L15-psk-tx.grc</span></code>, with a chooser that switches <span class="math notranslate nohighlight">\(M\)</span> while the flowgraph runs.</p>
+<p>A constellation with <span class="math notranslate nohighlight">\(M\)</span> points carries <span class="math notranslate nohighlight">\(k = \log_2 M\)</span> bits per symbol. At the same symbol rate, QPSK sends twice as many bits as BPSK, and 8PSK three times as many. The points of QPSK sit at 45° plus multiples of 90°, and those of 8PSK at 22.5° plus multiples of 45°, because those are the positions the Costas Loop’s detectors expect.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-every-m-fills-the-same-band">
+<div class="wrap docutils container">
+<p class="rubric">Every M Fills the Same Band</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L15-chain-tx.png"
+     alt="The L15 transmitter in GNU Radio Companion: a Random Source of values 0 to 7, Chunks to Symbols with the table of points, a Throttle at 4 kHz, and an Interpolating FIR Filter with interpolation 8 and the RRC taps, with a constellation sink after the Throttle and a frequency sink after the filter"
+     style="max-width: 1150px; max-height: 31vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label"><strong>Chunks to Symbols</strong> looks up the point for each number from 0 to <span class="math notranslate nohighlight">\(M - 1\)</span>.</p>
+</div>
+<div class="step docutils container">
+<p class="step-label">The Interpolating FIR Filter shapes the points with Lesson 9’s RRC pulse, 8 samples a symbol.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[R_s = \frac{32\text{ kHz}}{8} = 4\text{ kbaud}\]</div>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The symbol rate and the roll-off set the band.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} B &amp;= (1 + \alpha) R_s \\ &amp;= 1.35 \times 4 = 5.4\text{ kHz} \end{aligned}\end{split}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p><span class="math notranslate nohighlight">\(M\)</span> is not in the equation. At 4 kbaud, BPSK sends 4 kb/s, QPSK 8, and 8PSK 12, all in 5.4 kHz.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The transmitter is Lesson 9’s, with complex points in place of real levels. <strong>Chunks to Symbols</strong> takes a number from 0 to <span class="math notranslate nohighlight">\(M - 1\)</span> and outputs that point of the constellation, and the Interpolating FIR Filter shapes it with the same RRC taps as Lesson 9: <span class="math notranslate nohighlight">\(\alpha = 0.35\)</span>, 8 samples per symbol, and 32 kHz sampling, so 4,000 symbols a second. The tutorial’s <strong>Constellation Modulator</strong> packs the bit grouping, the mapping, and the RRC filter into one block, and <code class="docutils literal notranslate"><span class="pre">L15-psk-multipath.grc</span></code> uses it; the link shows the same chain as separate blocks, so its Gray map and its differential encoder, both explained below, are visible. Lessons 9 and 10 showed how the roll-off <span class="math notranslate nohighlight">\(\alpha\)</span> sets the width of the band.</p>
+<p>The spectrum does not change with <span class="math notranslate nohighlight">\(M\)</span>. The band is 5.4 kHz wide whether each symbol carries one bit or three. More bits per symbol move more data through the same bandwidth, but the points sit closer together, and “Noise Merges 8PSK First” below shows what that does.</p>
+<p>The figure leaves out the chooser, the variables, and the time sink, and moves the blocks closer together. Run <code class="docutils literal notranslate"><span class="pre">L15-psk-tx.grc</span></code>, switch the chooser, and watch the spectrum stay the same.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-neighbors-differ-in-one-bit">
+<div class="wrap docutils container">
+<p class="rubric">Neighbors Differ in One Bit</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L15-8psk-map.svg"
+     alt="The L15 8PSK constellation: eight points on the unit circle at 22.5 degrees plus multiples of 45, each marked inside the circle with its phase index 0 to 7, in purple, counterclockwise from the first quadrant, and outside it with its Gray label, in teal: 000, 001, 011, 010, 110, 111, 101, 100"
+     style="max-width: 470px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label"><strong>Repack Bits</strong> groups the text’s <span class="q2">bits</span>, three at a time for 8PSK.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">A <strong>Map</strong> block turns each group into a <span class="q1">phase index</span>, counted counterclockwise around the circle.</p>
+</div>
+<div class="step docutils container">
+<p class="step-label">The group <span class="q2">110</span>, for example, becomes index <span class="q1">4</span>. We can check it from the index.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} \class{q1}{4} \oplus (\class{q1}{4} \gg 1) &amp;= 100 \oplus 010 \\ &amp;= \class{q2}{110} \end{aligned}\end{split}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>This is a <strong>Gray code</strong>. Noise usually moves a symbol to a neighboring point, and then only one bit is wrong.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The text arrives as bytes, so the link flowgraph uses <strong>Repack Bits</strong> to regroup each byte’s bits <span class="math notranslate nohighlight">\(k\)</span> at a time, most significant first. A <strong>Map</strong> block then turns each <span class="math notranslate nohighlight">\(k\)</span>-bit group into a <strong>phase index</strong> <span class="math notranslate nohighlight">\(i\)</span>, the number of steps of <span class="math notranslate nohighlight">\(360°/M\)</span> counterclockwise from the first point. The figure shows the map for 8PSK: the index is in purple and the bits it carries are in teal.</p>
+<p>The labels follow a <strong>Gray code</strong>, as in Lesson 3, so that the two neighbors of any point differ from it in exactly one bit. Almost every symbol error is a slip to a neighbor, so one symbol error corrupts one bit. The Gray label of index <span class="math notranslate nohighlight">\(i\)</span> is <span class="math notranslate nohighlight">\(i \oplus (i \gg 1)\)</span>, the index XORed with itself shifted right one bit. Index 4 is 100 in binary, and shifted right it is 010, so its label is 110. The flowgraph computes the labels as the variable <code class="docutils literal notranslate"><span class="pre">gray</span></code>, and the transmitter’s Map uses the inverse, <code class="docutils literal notranslate"><span class="pre">ungray</span></code>.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-bits-per-symbol">
+<div class="wrap docutils container">
+<p class="rubric">Bits per Symbol</p>
+<p>At <span class="math notranslate nohighlight">\(R_s = 4{,}000\)</span> symbols per second, each modulation fills the same 5.4 kHz and carries <span class="math notranslate nohighlight">\(k\)</span> bits per symbol:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Modulation</p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(M\)</span></p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(k\)</span></p></th>
+<th class="head text-center"><p>Bit rate</p></th>
+<th class="head text-center"><p>Spacing of neighboring points</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>BPSK</p></td>
+<td class="text-center"><p>2</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>4 kb/s</p></td>
+<td class="text-center"><p>2.00</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>QPSK</p></td>
+<td class="text-center"><p>4</p></td>
+<td class="text-center"><p>2</p></td>
+<td class="text-center"><p>8 kb/s</p></td>
+<td class="text-center"><p>1.41</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>8PSK</p></td>
+<td class="text-center"><p>8</p></td>
+<td class="text-center"><p>3</p></td>
+<td class="text-center"><p>12 kb/s</p></td>
+<td class="text-center"><p>0.77</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>QPSK doubles the bit rate of BPSK in the same band, and 8PSK adds another 50%. The spacing column is for points on a circle of radius 1: the more points share the circle, the closer together they sit. The link flowgraph’s <strong>Noise amplitude</strong> slider sets the noise the Channel Model adds to each sample, and the same setting affects every <span class="math notranslate nohighlight">\(M\)</span> alike, so we can compare them by eye.</p>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-what-the-channel-does">
+<div class="wrap docutils container">
+<p class="rubric">What the Channel Does</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">Noise spreads each point into a cloud.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L15-chan-noise.png"
+     alt="The link with the noise amplitude at 0.8: the Symbol Sync output shows four broad clouds at the QPSK points"
+     style="max-width: min(360px, 100%); max-height: min(29vh, 24vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">A phase turns every point by the same angle, here 30°.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L15-chan-phase.png"
+     alt="The link with the channel phase at 30 degrees and little noise: four tight clusters, turned 30 degrees counterclockwise from the QPSK points"
+     style="max-width: min(360px, 100%); max-height: min(29vh, 24vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">A frequency offset keeps turning them, here by 4.5° every symbol.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L15-chan-offset.png"
+     alt="The link with the frequency offset at 50 Hz and little noise: the symbols fill a thin ring"
+     style="max-width: min(360px, 100%); max-height: min(29vh, 24vw); width: auto; display: block; margin: 0 auto;"></p>
+<div class="math notranslate nohighlight">
+\[360° \times \frac{50}{4000} = 4.5°\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>At 4.5° a symbol, the points go once around the circle every 80 symbols and draw a ring. The receiver has to remove that rotation.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The <strong>Channel Model</strong> block stands in for the radio path, with one slider for each problem. Run <code class="docutils literal notranslate"><span class="pre">L15-psk-link.grc</span></code> and move one at a time while you watch the left plot. Two of the pictures here have the noise turned down to 0.2, so the rotation is easy to see.</p>
+<p>Lesson 3 showed these problems on a QPSK constellation. A real receiver meets every one of them. The transmitter and receiver oscillators are never exactly equal, so the carrier arrives a few hertz to kilohertz away from where the receiver tunes, and the path length sets an unknown phase. The two sample clocks also differ, which is the clock error Symbol Sync tracked in Lesson 9, and the Channel Model has a slider for that too.</p>
+<p>A frequency offset <span class="math notranslate nohighlight">\(\Delta f\)</span> turns the constellation by <span class="math notranslate nohighlight">\(360° \times \Delta f / R_s\)</span> every symbol. At 50 Hz and 4,000 symbols per second that is 4.5° per symbol, so the points go once around the circle every <span class="math notranslate nohighlight">\(360/4.5 = 80\)</span> symbols and land everywhere on the ring, as in the opening figure, and the receiver has to remove that rotation before it decides any symbol.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-the-mpsk-receiver">
+<div class="wrap docutils container">
+<p class="rubric">The mPSK Receiver</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L15-chain-rx.png"
+     alt="The first half of the L15 receiver in GNU Radio Companion: a Decimating FIR Filter with the RRC taps, Symbol Sync with a Gardner detector and 8 samples per symbol, a Costas Loop of order 4 and loop bandwidth 0.02, a Constellation Decoder, and a Differential Decoder of modulus 4"
+     style="max-width: 1150px; max-height: 31vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The matched filter and <strong>Symbol Sync</strong> recover the timing, with Lesson 9’s settings.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The <strong>Costas Loop</strong> removes the carrier’s phase and frequency error. Its order is <span class="math notranslate nohighlight">\(M\)</span>.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The <strong>Constellation Decoder</strong> outputs the phase index of the nearest point.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The rest undoes the transmitter’s steps in reverse and finds the packets, as in Lesson 8.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p><img src="../../viz/img/L15-grc-link.png"
+     alt="The whole L15 link flowgraph in GNU Radio Companion: the L10 packet transmitter, Repack Bits 8 to k, a Map, a Differential Encoder and a Selector, Chunks to Symbols, Throttle, and the RRC filter; a Channel Model; then the matched filter, Symbol Sync, the Costas Loop, a Constellation Decoder, a Differential Decoder and a Selector, a Map, Repack Bits k to 1, Correlate Access Code - Tag Stream, Repack Bits 1 to 8, and the Text Sink, with two constellation sinks and a time sink of the loop's frequency"
+     style="max-width: 820px; width: 100%; display: block; margin: 0 auto 12px;"></p>
+<p>The top row of the whole flowgraph is the transmitter: the packets of Lessons 8 and 10, Repack Bits, the Gray Map, and Chunks to Symbols, with a Differential Encoder that a later frame explains. The Channel Model adds Gaussian noise, a frequency offset, a fixed phase rotation, and a clock error, each set by a slider.</p>
+<p>The receiver keeps Lesson 9’s matched filter and Symbol Sync with the same settings: Gardner detector, 8 samples per symbol, loop bandwidth 0.045. The <strong>Costas Loop</strong> follows, with its order set to <span class="math notranslate nohighlight">\(M\)</span>. The <strong>Constellation Decoder</strong> outputs the phase index of the nearest point, and from there the receiver undoes each transmitter step in reverse order and hands the bits to Lesson 8’s access-code search and Text Sink. The slide’s figure stops at the Differential Decoder and moves the blocks closer together.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-recover-the-timing-first">
+<div class="wrap docutils container">
+<p class="rubric">Recover the Timing First</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">The matched filter gives 8 samples a symbol. Most of them fall between the points.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L15-between.svg"
+     alt="Simulated QPSK after the matched filter, all 8 samples of every symbol: dots spread across the whole square between and around the four points"
+     style="max-width: min(360px, 100%); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">Symbol Sync keeps the one sample at each symbol instant, and those land on the points.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L15-instants.svg"
+     alt="The same simulated signal, only the sample at each symbol instant: four tight clusters"
+     style="max-width: min(360px, 100%); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>Symbol Sync locks while the constellation is still turning. The Costas Loop then works on one clean point a symbol.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The receiver recovers the timing first. Gardner’s detector compares samples taken half a symbol apart, and a carrier that turns only a few degrees per symbol barely changes that comparison, so Symbol Sync locks with the frequency offset still present. Its output is one sample per symbol at the right instant, which is the ring in the left plot of the opening figure. The two panels here have no frequency offset, so that the points hold still.</p>
+<p>The Costas Loop then needs only those samples. Working at the symbol rate, it sees one clean point per symbol and has 8 times fewer samples to process than it would before Symbol Sync. The order matters in the other direction too: a carrier loop placed before timing recovery would see samples taken between symbols, where the points are not on the constellation. The tutorial does this step with the <strong>Polyphase Clock Sync</strong> block, which does the same job with a bank of matched filters; we keep Lesson 9’s Symbol Sync, which is the one place this lesson departs from the tutorial.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-undo-echoes-with-an-equalizer">
+<div class="wrap docutils container">
+<p class="rubric">Undo Echoes with an Equalizer</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">Echoes add with different delays, so the channel’s gain is uneven across the band.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L15-echo-spectrum.png"
+     alt="L15-psk-multipath.grc with its four tap sliders at 0.25, 0.5, 0.6, and 0.6: the spectrum after the channel tilts, about 6 dB lower at the left edge of the band than at the right, instead of staying flat"
+     style="max-width: min(360px, 100%); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">Each symbol smears into its neighbors, and the clusters widen.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L15-echo-before.png"
+     alt="The Symbol Sync output without an equalizer: four smeared square clusters"
+     style="max-width: min(360px, 100%); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">The <strong>Linear Equalizer</strong> learns a filter that flattens the channel again.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L15-echo-after.png"
+     alt="The output of the Linear Equalizer and Costas Loop: four tight points"
+     style="max-width: min(360px, 100%); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The equalizer needs no known data. It uses only the fact that every QPSK point has the same amplitude.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>A radio signal often reaches the receiver along more than one path, and the echoes add with different delays. That <strong>multipath</strong> makes the channel’s gain uneven across the band, and each symbol smears into its neighbors. The tutorial’s fourth stage adds it to the Channel Model and removes it with an equalizer, and <code class="docutils literal notranslate"><span class="pre">L15-psk-multipath.grc</span></code> follows that stage, with four tap sliders on the Channel Model, as in my 2025 demo. The channel is simulated. Tap 3 sets the channel’s gain at the center of the band and Taps 2 and 4 near its lower and upper edges; Tap 1 sits outside the signal’s band and barely changes it. At 1 the spectrum is flat and the clusters are tight; lower the sliders and the spectrum tilts and dips while the clusters smear. The figure has Taps 1 to 4 at 0.25, 0.5, 0.6, and 0.6.</p>
+<p>The <strong>Linear Equalizer</strong> block, set to the CMA algorithm, learns a filter that flattens the channel again, using only the fact that every QPSK point has the same amplitude. Its output, after a Costas Loop, is four tight points again; very deep dips are beyond what it can undo. The rest of this lesson’s links use a channel with no multipath, so they leave the equalizer out.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-the-costas-loop">
+<div class="wrap docutils container">
+<p class="rubric">The Costas Loop</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L15-costas.svg"
+     alt="Block diagram of the Costas Loop: symbols in are rotated back by the phase estimate and go out; the rotated symbols also go to a phase-error detector of order M, in purple, then a loop filter that holds the frequency estimate, in teal, then the phase estimate, which sets the rotation"
+     style="max-width: 1150px; max-height: 36vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The loop rotates each symbol back by its phase estimate.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The detector measures the <span class="q1">phase error</span>, the angle from the rotated symbol to the nearest point.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The loop filter turns the error into a step in phase and a smaller change in the <span class="q2">frequency estimate</span>.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The loop never knows which point was sent. It only needs the order <span class="math notranslate nohighlight">\(M\)</span>, so it knows where the points are.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The <strong>Costas Loop</strong> keeps an estimate of the carrier’s phase and rotates each incoming symbol back by it. A <strong>phase detector</strong> then measures how far the rotated symbol sits from the nearest constellation point, without knowing which point was sent. For BPSK it uses the product <span class="math notranslate nohighlight">\(I \times Q\)</span>, which is zero on the I axis. For QPSK GNU Radio’s detector uses the signs of <span class="math notranslate nohighlight">\(I\)</span> and <span class="math notranslate nohighlight">\(Q\)</span> to find the nearest point, and for 8PSK it also checks which of <span class="math notranslate nohighlight">\(|I|\)</span> and <span class="math notranslate nohighlight">\(|Q|\)</span> is larger; that is why the loop needs the order <span class="math notranslate nohighlight">\(M\)</span>, and why the points have to sit where the detector expects them.</p>
+<p>A <strong>loop filter</strong> turns the error into two corrections, a small step in phase and a smaller change in frequency, as Symbol Sync did for timing in Lesson 9. The frequency part makes the loop follow a constant offset with no lasting phase error. The block’s second output is that frequency estimate, in radians per symbol, and the flowgraph scales it by <span class="math notranslate nohighlight">\(R_s/2\pi\)</span> to plot it in hertz. The loop bandwidth, 0.02 here, sets how fast the loop responds: a wider loop locks faster from a larger offset but lets more noise into the phase estimate.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-the-loop-finds-the-offset">
+<div class="wrap docutils container">
+<p class="rubric">The Loop Finds the Offset</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L15-run-acquire.png"
+     alt="The Costas Loop frequency estimate of the L15 link with QPSK at noise amplitude 0.5 and a 200 Hz frequency offset: it rises from 0 to 200 Hz in about 0.7 s and stays there. The Lines label reads 136 correct of 137 received in 7 s"
+     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The offset is 200 Hz, and the loop starts at 0 Hz.</p>
+</div>
+<div class="step docutils container">
+<p class="step-label">The estimate climbs to 200 Hz and settles in about 0.7 s.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[0.7 \times 4000 = 2800\text{ symbols}\]</div>
+</div>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Until it settles, the constellation turns and packets fail. After that, every line arrives.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The time a loop takes to lock is its <strong>acquisition time</strong>. The offsets it can lock from are its <strong>pull-in range</strong>.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Here the frequency offset is 200 Hz, and the loop starts from 0 Hz. The plot shows the frequency estimate climbing to 200 Hz and settling there in about 0.7 s, about 2,800 symbols. Until it settles the constellation keeps turning and the packets fail; after that the four clusters hold still and every line arrives.</p>
+<p>The time a loop takes to lock is its <strong>acquisition time</strong>, and the range of offsets from which it locks at all is its <strong>pull-in range</strong>. Both depend on the loop bandwidth, the constellation, and the noise.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-a-big-offset-gives-false-lock">
+<div class="wrap docutils container">
+<p class="rubric">A Big Offset Gives False Lock</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L15-run-nolock.png"
+     alt="The L15 link with QPSK at noise amplitude 0.5 and a 450 Hz frequency offset: the Costas Loop output shows eight clusters instead of four, the frequency estimate settles at about minus 50 Hz instead of 450 Hz, the Received label says waiting for a packet, and no line has arrived"
+     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The offset is 450 Hz, but the estimate settles at <span class="math notranslate nohighlight">\(-50\)</span> Hz. The loop is 500 Hz off.</p>
+</div>
+<div class="step docutils container">
+<p class="step-label">So the symbols still turn, by half the angle between neighboring QPSK points each time.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[360° \times \frac{500}{4000} = 45°\]</div>
+</div>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">They alternate between the four QPSK points and the four positions halfway between, which makes eight clusters.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The phase error averages to zero there, so the loop stays. This is a <strong>false lock</strong>, and no text arrives.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>At 450 Hz the QPSK loop does not lock. Its estimate settles near −50 Hz, 500 Hz from the true offset. The symbols then keep turning by 45° each, so they alternate between the four QPSK positions and the four positions between them, and the plot shows eight clusters. The detector’s error averages to zero there, so the loop stays. This is a <strong>false lock</strong>, and no packet arrives.</p>
+<p>Every Costas Loop has a limit like this, and 8PSK’s is narrower than QPSK’s. A real receiver therefore corrects most of the frequency error before the Costas Loop, often with a frequency-locked loop such as GNU Radio’s <strong>FLL Band-Edge</strong> block, and leaves the Costas Loop only the last few tens of hertz. Two separate radios can differ by tens of kilohertz, far beyond any Costas Loop’s range. One Pluto that receives its own transmission has almost no offset, because its transmitter and receiver share the same reference.</p>
+</div>
+</div>
+</div>
+<div class="frame viz-frame cut docutils container" id="frame-carrier-recovery-explorer">
+<div class="wrap docutils container">
+<p class="rubric">Carrier Recovery Explorer</p>
+<div class="depth docutils container">
+<p>The explorer runs GNU Radio’s Costas Loop algorithm at one sample per symbol for 10 s at 4,000 symbols per second. The left panel shows the loop’s output for the last 600 symbols, with the ideal points as purple rings; the right panel shows the frequency estimate, with the true offset dashed in teal. A readout with a dashed border means the loop did not lock or the data is wrong. Its loop bandwidth is 0.04, twice the link’s, so it locks faster and from farther away than the flowgraphs do. Start with QPSK at 100 Hz and watch the loop lock within a fraction of a second, then raise the offset until it no longer locks.</p>
+</div>
+<div class="stage docutils container">
+<div class="present docutils container">
+<iframe src="../../viz/psk-carrier.html"
+        width="100%" height="450"
+        style="border: 1px solid #cddce9; border-radius: 6px;"
+        loading="lazy"
+        title="Carrier recovery explorer: the Costas Loop locking to BPSK, QPSK, or 8PSK symbols with a chosen frequency offset, channel phase, and noise, with its frequency estimate, its lock rotation, and whether the data comes out right with and without differential coding">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-four-clusters-but-no-text">
+<div class="wrap docutils container">
+<p class="rubric">Four Clusters but No Text</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L15-run-ambiguity.png"
+     alt="The L15 link with QPSK, no frequency offset, differential coding off, and the channel phase at 90 degrees: the Symbol Sync and Costas Loop outputs both show four clean clusters, but the Received label still says waiting for a packet and the Lines label reads 0 correct of 0 received in 8 s"
+     style="max-width: min(540px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">We remove the frequency offset and set the channel phase to 90°, with differential coding off.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The loop locks and the clusters look perfect, but no text arrives.</p>
+</div>
+<div class="step docutils container">
+<p class="step-label">QPSK turned by 90° looks the same as before, so the loop can lock in any of four positions.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\frac{360°}{M} = \frac{360°}{4} = 90°\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>This is the <strong>phase ambiguity</strong>. Here every decision is one point off, so the receiver never finds the access code.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The figure removes the frequency offset, turns the channel phase to 90°, and switches differential coding off. The Costas Loop locks and the four clusters look perfect, yet no packet arrives. The loop has no way to tell which point is which: a QPSK constellation turned by 90° looks exactly like the original, so the loop can lock in any of <span class="math notranslate nohighlight">\(M\)</span> positions. Every decision is then one point off, every bit pattern changes, and the access code never matches.</p>
+<p>This is the <strong>phase ambiguity</strong> that Lesson 10’s PlutoSDR link met as a polarity switch. A BPSK loop can lock right side up or upside down. A QPSK loop can lock in 4 positions and an 8PSK loop in 8, so on a real radio, where the channel phase is random, the text would arrive only on the runs that happen to lock in the right one.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-send-the-change-in-phase">
+<div class="wrap docutils container">
+<p class="rubric">Send the Change in Phase</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L15-diff.svg"
+     alt="Two rows of five QPSK phase indexes. Sent: 0, 1, 3, 3, 2. Received, one point off: 1, 2, 0, 0, 3. Purple arrows from each index to the next carry the change, mod 4, and they read 1, 2, 0, 3 in both rows"
+     style="max-width: 560px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The <strong>Differential Encoder</strong> adds each new index to the last one it sent, mod 4, so the data is the <span class="q1">change</span>.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">A loop one point off adds 1 to every index.</p>
+</div>
+<div class="step docutils container">
+<p class="step-label">The <strong>Differential Decoder</strong> subtracts the index before, so the added 1 cancels.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} 2 - 1 &amp;= \class{q1}{1} \\ 0 - 2 = -2 &amp;= \class{q1}{2} \pmod 4 \end{aligned}\end{split}\]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The rows hold different indexes and the same changes, 1, 2, 0, 3, so the text arrives from any of the four positions.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p><strong>Differential coding</strong> removes the ambiguity. The <strong>Differential Encoder</strong> adds each new phase index to the last one it sent, mod <span class="math notranslate nohighlight">\(M\)</span>, so the data rides on the change in phase from one symbol to the next. The <strong>Differential Decoder</strong> subtracts the index before it from each received index, mod <span class="math notranslate nohighlight">\(M\)</span>. A loop that locked one step off adds 1 to every received index, and the differences do not change. The table shows QPSK: the data 1, 2, 0, 3 arrives as the changes whatever the rotation. The differential-encoding tutorial in the references works the same idea for bits.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Index sent</p></th>
+<th class="head text-center"><p>0</p></th>
+<th class="head text-center"><p>1</p></th>
+<th class="head text-center"><p>3</p></th>
+<th class="head text-center"><p>3</p></th>
+<th class="head text-center"><p>2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Received, one step off</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>2</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>3</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Change, mod 4</p></td>
+<td class="text-center"><p>–</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>2</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Differential coding has one drawback in noise. One wrong decision corrupts two differences, the one into it and the one out of it, so one wrong decision corrupts two symbols of data. It also has a second advantage: noise can make the Costas Loop slip to another rotation now and then, and without differential coding every later decision is then wrong, while with it the slip corrupts only the symbols where it happens. In the flowgraph the encoder and decoder each sit beside a <strong>Selector</strong>, and the variable <code class="docutils literal notranslate"><span class="pre">diff</span></code>, 1 or 0, picks the coded or the uncoded path at both ends; change it and run the flowgraph again.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-noise-merges-8psk-first">
+<div class="wrap docutils container">
+<p class="rubric">Noise Merges 8PSK First</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">BPSK’s two clouds stay far apart, and every line arrives.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L15-noise-bpsk.png"
+     alt="The Costas Loop output at noise amplitude 0.8: BPSK shows two well-separated clouds. The Lines label reads 208 correct of 208 received in 19 s"
+     style="max-width: min(360px, 100%); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">QPSK’s four clouds nearly touch, and some lines arrive with a wrong character.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L15-noise-qpsk.png"
+     alt="The Costas Loop output at noise amplitude 0.8: QPSK shows four clouds with narrow gaps between them. The Lines label reads 376 correct of 410 received in 19 s"
+     style="max-width: min(360px, 100%); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">8PSK’s eight clouds merge into a ring, and almost no line arrives whole.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L15-noise-8psk.png"
+     alt="The Costas Loop output at noise amplitude 0.8: 8PSK shows eight clouds merged into a ring. The Lines label reads 1 correct of 188 received in 19 s"
+     style="max-width: min(360px, 100%); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The noise is the same in all three. More bits per symbol put the points closer together, so they need a quieter channel.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The figure runs the link three times with the noise amplitude at 0.8 and no frequency offset, changing only <code class="docutils literal notranslate"><span class="pre">M</span></code>. The noise spreads every point into a cloud of the same size. BPSK’s two points are far apart, so its clouds stay separate and every line arrives. QPSK’s clouds grow toward each other, a few symbols cross, and a few lines arrive with a wrong character. 8PSK’s eight clouds merge into a ring, the decoder picks the wrong point again and again, and almost no line arrives intact.</p>
+<p>More bits per symbol put the points closer together, so the same channel that carries BPSK cleanly can be too noisy for 8PSK. Try it in <code class="docutils literal notranslate"><span class="pre">L15-psk-link.grc</span></code> by raising the noise amplitude a step at a time and watching the clouds grow and the Received label break up.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-mpsk-on-a-real-radio">
+<div class="wrap docutils container">
+<p class="rubric">mPSK on a Real Radio</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L15-chain-pluto.png"
+     alt="The radio end of the L15 PlutoSDR flowgraph in GNU Radio Companion. Top row: a Multiply Const of 0.5, a Rational Resampler up by 32, and a PlutoSDR Sink at 915 MHz with 60 dB of attenuation. Bottom row: a PlutoSDR Source at 915 MHz, a Rational Resampler down by 32, an AGC3, the matched filter, and Symbol Sync"
+     style="max-width: 1150px; max-height: 42vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The PlutoSDR replaces the Channel Model, with a cable from its TX port to its RX port.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The resamplers go up by 32, to 1.024 MS/s, and back down.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">An <strong>AGC</strong> holds the received level near amplitude 1.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The carrier’s phase is new on every run, so differential coding decides whether text arrives.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p><code class="docutils literal notranslate"><span class="pre">L15-psk-pluto.grc</span></code> moves this link onto a PlutoSDR, and I run it as a demonstration. The transmit half ends at a PlutoSDR Sink at 915 MHz instead of the Channel Model, and the receive half starts at a PlutoSDR Source, with the same matched filter, Symbol Sync, Costas Loop, decoder, and text search. As in L10 and L12, a Rational Resampler raises the 32 kHz stream by 32, to 1.024 MS/s, on the way out and lowers it again on the way in, and an <strong>AGC</strong> after it holds the received level near amplitude 1 at any attenuation. The radio supplies the phase ambiguity on its own: every time the flowgraph starts, the carrier arrives with a new phase, and differential coding decides whether the text still arrives. The figure shows only the blocks around the radio.</p>
+<p>In class we transmit only into a cable, into a shielded enclosure, or at very low power in an ISM band, and only when the lesson says to. This demonstration is the only thing in the lesson that transmits. It sends from the Pluto’s TX port through a cable into its own RX port, with the TX attenuation at 60 dB and never below 30 dB.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-downloads">
+<div class="wrap docutils container">
+<p class="rubric">Downloads</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../grc/L15-psk-tx.grc" download>L15-psk-tx.grc</a>: random BPSK, QPSK, or 8PSK symbols shaped by the RRC filter, with the constellation, I and Q, and the spectrum. No hardware needed.</p></li>
+<li><p><a class="doc-link" href="../../grc/L15-psk-link.grc" download>L15-psk-link.grc</a>: the whole text link, with sliders for the noise amplitude, frequency offset, channel phase, and clock error, a variable that turns differential coding on or off, constellations before and after the Costas Loop, its frequency estimate, and the received text. No hardware needed.</p></li>
+<li><p><a class="doc-link" href="../../grc/L15-psk-multipath.grc" download>L15-psk-multipath.grc</a>: QPSK from a Constellation Modulator through a Channel Model with four tap sliders, as in the tutorial’s fourth stage, with the spectrum and the constellation before and after a Linear Equalizer. No hardware needed.</p></li>
+<li><p><a class="doc-link" href="../../grc/L15-psk-pluto.grc" download>L15-psk-pluto.grc</a>: the link on one PlutoSDR at 915 MHz, for the demonstration. It transmits, so run it only with a cable between the TX and RX ports and only while I am in the room.</p></li>
+<li><p><a class="doc-link" href="https://wiki.gnuradio.org/index.php/Guided_Tutorial_PSK_Demodulation" target="_blank" rel="noopener">GNU Radio wiki: Guided Tutorial PSK Demodulation</a>: the tutorial this lesson follows. Its last flowgraph, <code class="docutils literal notranslate"><span class="pre">mpsk_stage6.grc</span></code>, ships with GNU Radio in <code class="docutils literal notranslate"><span class="pre">share/gnuradio/examples/digital</span></code>.</p></li>
+<li><p><a class="doc-link" href="https://pysdr.org/content/digital_modulation.html" target="_blank" rel="noopener">PySDR: Digital Modulation</a> and <a class="doc-link" href="https://pysdr.org/content/sync.html" target="_blank" rel="noopener">PySDR: Synchronization</a>: background on constellations, timing, and carrier recovery.</p></li>
+<li><p><a class="doc-link" href="../../legacy/refs/differential-encoding-tutorial.pdf" target="_blank" rel="noopener">Differential encoding tutorial (PDF)</a></p></li>
+</ul>
+<p>Open a <code class="docutils literal notranslate"><span class="pre">.grc</span></code> file from GRC’s File menu, or run <code class="docutils literal notranslate"><span class="pre">gnuradio-companion</span> <span class="pre">L15-psk-link.grc</span></code> from the radioconda prompt. To change the constellation in the link, double-click the variable <code class="docutils literal notranslate"><span class="pre">M</span></code>, set it to 2, 4, or 8, and run the flowgraph again; the Costas Loop’s order and every table follow it. The variable <code class="docutils literal notranslate"><span class="pre">diff</span></code> works the same way: 1 turns differential coding on and 0 turns it off. The Text Sink is an Embedded Python Block saved inside the <code class="docutils literal notranslate"><span class="pre">.grc</span></code> file.</p>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-summary">
+<div class="wrap docutils container">
+<p class="rubric">Summary</p>
+<p>mPSK sends <span class="math notranslate nohighlight">\(\log_2 M\)</span> bits per symbol on the carrier’s phase. Symbol Sync recovers the timing, a Costas Loop removes the frequency and phase error, and differential coding removes the <span class="math notranslate nohighlight">\(360°/M\)</span> ambiguity.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Idea</p></th>
+<th class="head text-left"><p>What it is</p></th>
+<th class="head text-left"><p>Number to remember</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>mPSK</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(M\)</span> phases on a circle</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k = \log_2 M\)</span> bits per symbol</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Bandwidth</p></td>
+<td class="text-left"><p>set by the symbol rate, not <span class="math notranslate nohighlight">\(M\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\((1 + \alpha) R_s\)</span> = 5.4 kHz at 4 kbaud</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Gray map</p></td>
+<td class="text-left"><p>neighbors differ in one bit</p></td>
+<td class="text-left"><p>label of index <span class="math notranslate nohighlight">\(i\)</span> is <span class="math notranslate nohighlight">\(i \oplus (i \gg 1)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Receiver order</p></td>
+<td class="text-left"><p>matched filter, Symbol Sync, Costas Loop, decoder</p></td>
+<td class="text-left"><p>timing before carrier</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Frequency offset</p></td>
+<td class="text-left"><p>turns the points <span class="math notranslate nohighlight">\(360° \Delta f/R_s\)</span> a symbol</p></td>
+<td class="text-left"><p>50 Hz is 4.5° a symbol at 4 kbaud</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Costas Loop</p></td>
+<td class="text-left"><p>phase detector of order <span class="math notranslate nohighlight">\(M\)</span>, loop filter</p></td>
+<td class="text-left"><p>pull-in range shrinks as <span class="math notranslate nohighlight">\(M\)</span> grows</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Phase ambiguity</p></td>
+<td class="text-left"><p>the loop can lock in any of <span class="math notranslate nohighlight">\(M\)</span> rotations</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(360°/M\)</span> apart</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Differential coding</p></td>
+<td class="text-left"><p>data on the change of phase</p></td>
+<td class="text-left"><p>one wrong decision corrupts two symbols</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Noise</p></td>
+<td class="text-left"><p>spreads each point into a cloud</p></td>
+<td class="text-left"><p>watch the clouds and the Received label</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-preparing-for-assignment-15">
+<div class="wrap docutils container">
+<p class="rubric">Preparing for Assignment 15</p>
+<p>In Assignment 15 you get a recording of a PSK signal you have not seen, and you build the receiver that reads it. Three frames in this lesson do most of the preparing:</p>
+<ul class="simple">
+<li><p>“Every M Fills the Same Band” ties the width of the spectrum to the symbol rate.</p></li>
+<li><p>“The mPSK Receiver” gives the order of the blocks.</p></li>
+<li><p>“A Big Offset Gives False Lock” shows what a carrier that is too far off looks like.</p></li>
+<li><p><a class="doc-link" href="../../labs/ECE448_Lab_L15_MPSK_blank.pdf" target="_blank" rel="noopener">Assignment 15 brief (PDF)</a></p></li>
+<li><p><a class="doc-link" href="../L15-lab-mpsk/index.html">Assignment 15 page</a></p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-s-next">
+<div class="wrap docutils container">
+<p class="rubric">What’s Next</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Assignment 15 is an unknown PSK signal. Work out what it is, and read its message.</p></li>
+<li><p>Lesson 16 hops the carrier itself from channel to channel.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Today we built both ends of the link, so the receiver knew every setting. In Assignment 15 you have only a recording. You work out its modulation, its symbol rate, and its carrier, and you build the receiver that turns it into text.</p>
+<p>Lesson 16 turns to frequency hopping, where the transmitter moves its carrier from channel to channel many times a second and the receiver has to follow it. Lesson 20 returns to constellations with QAM and OFDM.</p>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./module06/L15-mpsk"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+</main>
+
+<script src="../../_static/shell.js?v=ac36f07766"></script>
+<script src="../../_static/frames.js?v=7efeb93d8d"></script>
+<script src="../../_static/ink.js?v=0c247a7ce3"></script><script src="../../_static/records.js?v=759b8ce532"></script><script src="../../_static/viz-autosize.js?v=4fe0c4e159"></script>
+</body>
+</html>

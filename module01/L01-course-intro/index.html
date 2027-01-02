@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en" data-mode="read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1 - Course Introduction &mdash; ECE 448 — Software Defined Radios</title>
+<meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+<link rel="icon" href="../../_static/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap"><link rel="stylesheet" href="../../_static/custom.css?v=9126bea742">
+<link rel="stylesheet" href="../../_static/shell.css?v=ede2a42dba">
+<link rel="stylesheet" href="../../_static/frames.css?v=130260833e">
+</head>
+<body>
+
+<div class="rail"><span id="railfill"></span></div>
+
+<div class="laser" id="laser" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="index" id="index" role="dialog" aria-label="Jump to a frame or another lesson">
+  <button class="index-close" id="btnIndexClose" type="button" aria-label="Close">&times;</button>
+  <div class="wrap">
+    <div class="index-cols">
+      <div class="index-here">
+        <h2>This lesson</h2>
+        <ol id="indexlist"></ol>
+      </div>
+      <div class="index-toc">
+        <h2>Course</h2>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1 — Foundations of Detection &amp; Link Budgets</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Module 1 overview</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">L1 — Course Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L02-noise-figure-link-budget/index.html">L2 — Noise Figure and Link Budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L03-signal-space/index.html">L3 — Signal Space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2 — SDR &amp; GNU Radio Foundations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/index.html">Module 2 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L04-sdr-introduction/index.html">L4 — SDR Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-gnu-radio-intro/index.html">L5 — GNU Radio Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-lab-first-flowgraphs/index.html">Assignment 5 — First Flowgraphs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3 — Analog Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/index.html">Module 3 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-am-simulation/index.html">L6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-lab-am-simulation/index.html">Assignment 6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-am-fm-receivers/index.html">L7 — AM and FM Receivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-lab-am-fm-receivers/index.html">Assignment 7 — AM and FM Receivers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4 — Digital Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/index.html">Module 4 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-fsk/index.html">L8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-lab-fsk/index.html">Assignment 8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L09-pam-theory/index.html">L9 — PAM Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-ascii-pam/index.html">L10 — ASCII over PAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-lab-pam-link/index.html">Assignment 10 — PAM, End to End</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5 — Custom Blocks &amp; Midterm</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/index.html">Module 5 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-custom-blocks/index.html">L11 — Out-of-Tree Modules and Custom Blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-lab-custom-block/index.html">Assignment 11 — Signal Gate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/midterm/index.html">Midterm — Fox Hunt and CTF</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6 — Waveform Applications &amp; RF Reverse Engineering</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/index.html">Module 6 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L12-cw/index.html">L12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L12-lab-cw/index.html">Assignment 12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L13-dtmf/index.html">L13 — DTMF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L13-lab-dtmf/index.html">Assignment 13 — Dial by Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L14-hd-radio/index.html">L14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L14-lab-hd-radio/index.html">Assignment 14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L15-mpsk/index.html">L15 — mPSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L15-lab-mpsk/index.html">Assignment 15 — Read an Unknown Signal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L16-fhss/index.html">L16 — Frequency Hopping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L16-lab-fhss/index.html">Assignment 16 — Hunt the Hopper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L17-rf-reverse-engineering/index.html">L17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L17-lab-rf-reverse-engineering/index.html">Assignment 17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L18-adsb/index.html">L18 — ADS-B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L18-lab-adsb/index.html">Assignment 18 — Track Aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L19-ais/index.html">L19 — AIS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module06/L19-lab-ais/index.html">Assignment 19 — Find the Ships</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7 — Final Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/index.html">Module 7 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-qam-ofdm/index.html">L20 — QAM and OFDM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-lab-ofdm-pluto/index.html">Assignment 20 — OFDM on the Pluto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/final-project/index.html">Final Project</a></li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+</div><div class="hud">
+<div class="hud-group">
+  <button id="btnSite" class="site" type="button"
+          aria-expanded="false" aria-controls="sitepop"
+          title="Elsewhere on this site">ECE 448</button>
+</div>
+<div class="pop" id="sitepop" role="group" aria-label="Site" hidden>
+  <a href="https://livethisdream.github.io/">Home</a>
+  <a href="https://livethisdream.github.io/ece343/intro.html">ECE 343</a>
+  <a href="https://livethisdream.github.io/ece444/intro.html">ECE 444</a>
+  <a href="../../intro.html" aria-current="page">ECE 448</a>
+  <a href="https://livethisdream.github.io/projects">Projects</a>
+  <button class="pop-help" type="button" data-help>Help<kbd>?</kbd></button>
+</div>
+
+  <div class="hud-group hud-mid"><button id="btnMode" type="button" aria-expanded="false" aria-controls="modepop"
+            title="How the lesson is laid out (P)">read</button>
+    <button id="btnTools" type="button" aria-expanded="false" aria-controls="toolspop"
+            title="Presenter tools">tools</button>
+  </div>
+
+  <div class="hud-group"><button id="btnIndex" class="counter" type="button" aria-pressed="false"
+            title="Contents (G) · double-tap for the top"><b id="cur">1</b>/<span id="tot">0</span></button>
+  </div><div class="pop" id="modepop" role="group" aria-label="View mode" hidden>
+    <button id="btnPresent" class="choice" type="button" aria-pressed="false">
+      present<span class="pop-note">one frame at a time</span></button>
+    <button id="btnRead" class="choice" type="button" aria-pressed="true">
+      read<span class="pop-note">the whole lesson, continuous</span></button>
+  </div><div class="pop" id="toolspop" role="group" aria-label="Presenter tools" hidden>
+    <button id="btnLaser" type="button" aria-pressed="false">laser<kbd>L</kbd></button>
+    <button id="btnSpot" type="button" aria-pressed="false">spotlight<kbd>S</kbd></button>
+    <button id="btnInk" type="button" aria-pressed="false">pen<kbd>W</kbd></button>
+    <button id="btnFull" type="button">fullscreen<kbd>F</kbd></button>
+    <button id="btnHelp" type="button" data-help>help<kbd>?</kbd></button>
+  </div>
+</div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="help-card">
+    <button class="help-close" id="btnHelpClose" type="button" aria-label="Close help">&times;</button>
+    <h2 id="helpTitle">Getting around</h2>
+    <p class="help-lead">Everything is in the bar at the bottom of the screen.</p>
+    <dl class="help-list">
+      <dt><span class="help-chip">ECE 448</span></dt>
+      <dd>The other course sites, the home page, and this help.</dd>
+      <dt><span class="help-chip">read</span></dt>
+      <dd><b>Read</b> shows the whole lesson as one page. <b>Present</b> shows one frame at a time, for class.<span class="help-keys"> <kbd>P</kbd> switches.</span></dd>
+      <dt><span class="help-chip">tools</span></dt>
+      <dd>Laser pointer<span class="help-keys"> <kbd>L</kbd></span>, spotlight<span class="help-keys"> <kbd>S</kbd></span>, and fullscreen<span class="help-keys"> <kbd>F</kbd></span>. The pen<span class="help-keys"> <kbd>W</kbd></span> writes on a slide in present mode: <kbd>1</kbd>&ndash;<kbd>4</kbd> pick a color, <kbd>E</kbd> erases, <kbd>Z</kbd> undoes, <kbd>C</kbd> clears the slide, <kbd>B</kbd> gives a blank board, and <kbd>X</kbd> exports the slides with their ink as a PDF.</dd>
+      <dt><span class="help-chip">3/9</span></dt>
+      <dd>Where you are in the lesson. Tap it for every frame here and every lesson in the course<span class="help-keys"> <kbd>G</kbd></span>. Double-tap to go back to the top.</dd>
+    </dl>
+    <h3 class="help-keys">Presenting</h3>
+    <p class="help-keys"><kbd>&rarr;</kbd> or <kbd>Space</kbd> next step or frame, <kbd>&larr;</kbd> back, <kbd>D</kbd> this frame&rsquo;s detail, <kbd>Esc</kbd> close a panel.</p>
+    <h3>Printing</h3>
+    <p>Print from present mode for the slides, one frame a page. Print from read mode for the whole lesson.</p>
+    <p class="help-foot"><span class="help-keys">Press <kbd>?</kbd> to open this again.</span><span class="help-touch">Open this again from the ECE 448 menu.</span></p>
+  </div>
+</div>
+
+<div class="help-hint" id="helpHint" hidden>
+  <button id="btnHintOpen" type="button" data-help>New here? How the bar works</button>
+  <button id="btnHintClose" class="help-hint-close" type="button" aria-label="Dismiss">&times;</button>
+</div><main class="deck bd-article" id="deck" tabindex="-1">
+<section class="tex2jax_ignore mathjax_ignore" id="l1-course-introduction">
+<h1>L1 - Course Introduction<a class="headerlink" href="#l1-course-introduction" title="Permalink to this heading">#</a></h1>
+<div class="frame title-frame title-art docutils container" id="frame-1">
+<div class="wrap docutils container">
+<h1 class="frame-title">Course Introduction</h1>
+<div class="title-rule"></div>
+<p>Today we turn on a light with software, tour the radio spectrum, and see what you will build this semester.</p>
+<p>Module 1: Foundations of Detection &amp; Link Budgets · Lesson 1</p>
+<div class="title-hero"><img src="../../viz/img/L01-hero.svg" alt=""></div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-turn-on-the-light">
+<div class="wrap docutils container">
+<p class="rubric">Turn On the Light</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L01-light.svg"
+     alt="Two rows. In the first, the fan's remote sends a burst of pulses and the fan's light comes on. In the second, a laptop and a PlutoSDR send the same burst, and the light comes on again"
+     style="max-width: 620px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">I press a button on the fan’s remote. It sends a <span class="q1">burst</span> of radio pulses, and the light comes on.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">I put the remote away and run a program. A small radio, the <strong>PlutoSDR</strong>, sends the <span class="q1">same burst</span>.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The light answers again. The fan checks only the pulses, and the pulses match.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>In Assignment 17, you build this transmitter yourself.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The remote is a transmitter that does one thing: each button sends its own pattern of short radio pulses, and the receiver in the fan compares what it hears with the patterns it knows. Nothing in the pattern says which transmitter sent it. To build a second transmitter, we need to know only three things about the signal: its frequency, how the pulses carry the bits, and which bits belong to which button.</p>
+<p>In Lesson 17 we find all three from a recording, with no manual, and then you build the transmitter in GNU Radio. The fan in our classroom is the only real device we transmit to, at very low power. Everything else you transmit in this course goes into a cable, or, if I say so, over the air at 915 MHz at low power.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-tour-the-spectrum">
+<div class="wrap docutils container">
+<p class="rubric">Tour the Spectrum</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L01-tour-map.svg"
+     alt="A frequency axis from 70 MHz to 6 GHz, the range of the PlutoSDR, with seven numbered stops: 1 FM near 100 MHz, 2 weather radio near 162 MHz, 3 remotes near 434 MHz, 4 cellular at 751 MHz, 5 aircraft at 1090 MHz, 6 GPS at 1575 MHz, and 7 Wi-Fi at 2437 MHz"
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">One PlutoSDR reaches all seven <span class="q1">stops</span>.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">We change one number, the center frequency, to move between them.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">At each stop, tell me what you see before I name it.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Think about the last hour. Cellular data, Wi-Fi, Bluetooth earbuds, a car key fob, a badge, and GPS on your phone are all radio links, and aircraft overhead have been reporting their positions the whole time. We cannot hear any of it because our ears respond to sound, not to radio waves. A receiver and a screen let us look.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Stop</p></th>
+<th class="head text-left"><p>We tune to</p></th>
+<th class="head text-left"><p>What to look for</p></th>
+<th class="head text-left"><p>When we build it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>1. Broadcast FM</p></td>
+<td class="text-left"><p>100.1 MHz</p></td>
+<td class="text-left"><p>several stations, always on, each about 200 kHz wide</p></td>
+<td class="text-left"><p>Lesson 7</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>2. NOAA weather radio</p></td>
+<td class="text-left"><p>162.475 MHz</p></td>
+<td class="text-left"><p>one narrow line, a voice that never stops</p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>3. Remotes</p></td>
+<td class="text-left"><p>433.72 MHz</p></td>
+<td class="text-left"><p>nothing, until someone presses a button</p></td>
+<td class="text-left"><p>Lessons 11 and 17</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>4. Cellular</p></td>
+<td class="text-left"><p>751 MHz</p></td>
+<td class="text-left"><p>one signal wider than the screen</p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>5. Aircraft</p></td>
+<td class="text-left"><p>1090 MHz</p></td>
+<td class="text-left"><p>short streaks all the way across</p></td>
+<td class="text-left"><p>Lesson 18</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>6. GPS</p></td>
+<td class="text-left"><p>1575.42 MHz</p></td>
+<td class="text-left"><p>only noise</p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>7. Wi-Fi and Bluetooth</p></td>
+<td class="text-left"><p>2437 MHz</p></td>
+<td class="text-left"><p>bursts of several widths that come and go</p></td>
+<td class="text-left"><p>Lesson 20</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>We tune 200 kHz below the remotes because the PlutoSDR draws a small spike of its own at the exact frequency it receives. Lesson 5 explains it.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-read-the-screen">
+<div class="wrap docutils container">
+<p class="rubric">Read the Screen</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L01-tour-window.jpg"
+     alt="SDR Flex at 100.1 MHz, labeled Simulated. The spectrum on top shows three FM stations as bumps, and the waterfall below shows the same three as vertical stripes. The middle station is selected, and a menu beside it lists what to do with it, including WBFM broadcast"
+     style="max-width: 760px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The <strong>spectrum</strong> on top shows how strong the signal is at each frequency, right now.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The <strong>waterfall</strong> below shows the same thing over the last few seconds, with color for strength.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Drag across a station, pick a receiver from the menu, and we hear it.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The program is <a class="doc-link" href="https://livethisdream.github.io/sdr-flex/" target="_blank" rel="noopener">SDR Flex</a>, which I wrote for looking at signals. Each station is a bump on the spectrum and a stripe on the waterfall, and the strongest one is the tallest bump. Almost every receiver you build this semester starts with these two displays.</p>
+<p>When we drag across a station and pick <strong>WBFM broadcast</strong>, SDR Flex connects three steps that turn that slice of spectrum into sound. Those steps run in <strong>GNU Radio</strong>, and a chain of them is called a <strong>flowgraph</strong>. In Lesson 7 you build the FM flowgraph yourself.</p>
+<p>Some signals are too short for the waterfall. An aircraft message lasts about a ten-thousandth of a second, and the waterfall skips most of them. In class we switch to the <strong>whole</strong> view, where each row keeps the strongest thing that happened in its slice of time:</p>
+<p><img src="../../viz/img/L01-tour-aircraft.jpg"
+     alt="Simulated whole view at 1090 MHz: dozens of thin horizontal streaks, one for each group of aircraft messages"
+     style="max-width: 760px; width: 100%; display: block; margin: 0 auto;"></p>
+<p>You can take the same tour from your room. Once you have installed GNU Radio in Lesson 5, run <a class="doc-link" href="../../grc/L01-spectrum-tour.grc" download>L01-spectrum-tour.grc</a> with your own PlutoSDR. It shows the same spectrum and waterfall, and its bottom plot of strength against time catches the aircraft:</p>
+<p><img src="../../viz/img/L01-tour-grc.png"
+     alt="The spectrum tour flowgraph running in GNU Radio at stop 1, labeled Simulated. The Spectrum and Waterfall plots show three FM stations, and the Peak amplitude plot below shows a steady level over 200 ms"
+     style="max-width: 640px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-steady-bursty-or-hidden">
+<div class="wrap docutils container">
+<p class="rubric">Steady, Bursty, or Hidden</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">A <strong>steady</strong> signal is a stripe. FM stations never stop transmitting.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L01-tour-steady.jpg"
+     alt="Simulated waterfall at 100.1 MHz: three solid vertical stripes, one for each FM station"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">A <strong>bursty</strong> signal is a row of streaks. A remote transmits only while someone presses it.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L01-tour-bursts.jpg"
+     alt="Simulated waterfall near 433.92 MHz: short horizontal streaks at one frequency, with gaps between them"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">A <strong>hidden</strong> signal looks like noise. GPS is there, but it arrives weaker than the noise.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L01-tour-hidden.jpg"
+     alt="Simulated waterfall at 1575.42 MHz: speckled noise and no visible signal"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>How a signal looks over time is the first clue to what it is.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Your phone receives GPS anyway, because it knows each satellite’s code and adds up thousands of samples against that code until the signal rises out of the noise. So an empty waterfall does not mean an empty band. Lesson 17 uses these same clues, along with the signal’s frequency and width, to identify a signal no one has told us about.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-why-software">
+<div class="wrap docutils container">
+<p class="rubric">Why Software?</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L01-two-radios.svg"
+     alt="Two receivers. The hardware radio runs from an antenna through a front end, a filter, a demodulator, and a decoder, each its own circuit, to one job. The software radio runs from an antenna through a front end and an ADC into one block of software that filters, demodulates, and decodes, drawn in teal, to any job"
+     style="max-width: 1100px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">A traditional radio builds each part as a circuit, so a new job needs new hardware.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">A <strong>software defined radio</strong> (SDR) turns the signal into numbers early. <span class="q2">Software</span> does the rest.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">A new job needs only new <span class="q2">software</span>.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The tour used one radio for seven kinds of signal because only the software had to change.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Every radio has a <strong>front end</strong>, the amplifiers and filters that prepare the weak signal from the antenna. In a traditional radio, circuits then select one channel, recover the message (the <strong>demodulator</strong>), and turn it into sound or data (the decoder). The factory tunes them for one job, such as broadcast FM.</p>
+<p>An SDR puts an <strong>analog-to-digital converter</strong> (ADC) as close to the antenna as it can. To transmit, it puts a digital-to-analog converter (DAC) there. Everything between the converter and the user runs as software. With the right flowgraph, the same PlutoSDR is an FM radio, an aircraft receiver, a spectrum analyzer, or the remote for a ceiling fan. Lesson 4 opens the box and follows a signal through it.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-why-this-matters-to-you">
+<div class="wrap docutils container">
+<p class="rubric">Why This Matters to You</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Mission</p></th>
+<th class="head text-left"><p>What software radios do there</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Communications</p></td>
+<td class="text-left"><p>tactical radios, data links, SATCOM</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Electronic warfare</p></td>
+<td class="text-left"><p>direction finding, jamming, protection</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Signals intelligence</p></td>
+<td class="text-left"><p>collection and analysis</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Radar</p></td>
+<td class="text-left"><p>cognitive and adaptive radar</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Test</p></td>
+<td class="text-left"><p>spectrum monitoring, waveform checks</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Modern militaries use software radios because they can change what a radio does without replacing it. When a new signal appears, a software update can teach a fielded radio to handle it. The PlutoSDR you will use is a smaller relative of the radios on aircraft, on satellites, and in electronic warfare pods.</p>
+<p>By the end of this course you will have built receivers and transmitters for real signals, the same class of software that runs on systems you may one day operate, specify, or defend against. ECE 444 covers the antennas and the beamforming side of radar.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-you-will-build">
+<div class="wrap docutils container">
+<p class="rubric">What You Will Build</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px;">
+<div style="text-align: center;"><img src="../../viz/img/L07-wbfm-rx.png" alt="The Lesson 7 FM receiver running: the received band, the demodulated signal, and the audio, labeled Simulated" style="height: min(22vh, 24vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">FM radio, Lesson 7</div></div>
+<div style="text-align: center;"><img src="../../viz/img/L10-link-clean.png" alt="The Lesson 10 link running: an eye diagram, two rows of received points, and the line of text it received" style="height: min(22vh, 24vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">Text over a cable, Lesson 10</div></div>
+<div style="text-align: center;"><img src="../../viz/img/L16-link-clean.png" alt="The Lesson 16 link running: short dashes hop among eight channels, and the receiver lines them up" style="height: min(22vh, 24vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">Frequency hopping, Lesson 16</div></div>
+<div style="text-align: center;"><img src="../../viz/img/L17-run.png" alt="The Lesson 17 flowgraph reading the pulses of a remote, labeled Simulated" style="height: min(22vh, 24vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">Remotes, Lesson 17</div></div>
+<div style="text-align: center;"><img src="../../viz/img/L18-run.png" alt="The Lesson 18 receiver running, labeled Simulated: aircraft pulses above a list of four aircraft with altitude, speed, and position" style="height: min(22vh, 24vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">Aircraft, Lesson 18</div></div>
+<div style="text-align: center;"><img src="../../viz/img/L19-ais-burst.png" alt="The start of one ship message in the Lesson 19 receiver, labeled Simulated" style="height: min(22vh, 24vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">Ships, Lesson 19</div></div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>These are windows from the flowgraphs of this course. Each one starts as an empty canvas in GNU Radio and ends up receiving a station, a line of text, a button press, or a position report. Lesson 20 adds the signal that Wi-Fi and cellular use.</p>
+<p>ECE 447 teaches the theory behind these systems: the math of modulation, coding, and channel capacity. This course uses only as much theory as the radio needs. We turn the noise up and see what happens to the signal, and you build the receiver instead of drawing its block diagram.</p>
+<p>I issue each of you a <strong>PlutoSDR</strong>, which transmits and receives from 70 MHz to 6 GHz in the mode we use. <strong>GNU Radio</strong> is the free software that runs it.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-two-ideas-to-keep">
+<div class="wrap docutils container">
+<p class="rubric">Two Ideas to Keep</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label"><strong>A signal is a list of numbers.</strong> Once we have the numbers, a program can do the rest.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L01-samples.svg"
+     alt="A smooth wave with 17 evenly spaced dots on it, above the first five of those values: 0.00, 0.52, 0.81, 0.79, 0.50"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label"><strong>Real radios are messy.</strong> What <span class="q1">arrives</span> is weaker, late, and noisy, and your receiver has to cope.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L01-messy.svg"
+     alt="The sent wave, dashed gray, with the received samples in purple: smaller, slightly late, and scattered by noise"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The radio measures the signal millions of times a second, and each measurement is a <strong>sample</strong>. GNU Radio receives the stream of samples, and every block in a flowgraph does arithmetic on it. In practice each sample is a pair of numbers, which Lesson 4 explains.</p>
+<p>The second idea is where the work is. Noise, a transmitter and a receiver whose clocks disagree, and echoes off buildings all change the signal on its way. A flowgraph that works perfectly in simulation often fails on its first try over a real radio, and finding out why is much of what you will learn here.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-course-roadmap">
+<div class="wrap docutils container">
+<p class="rubric">Course Roadmap</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Module</p></th>
+<th class="head text-left"><p>What we do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>1</p></td>
+<td class="text-left"><p>Link budgets and signal space</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>2</p></td>
+<td class="text-left"><p>SDRs and GNU Radio</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>3</p></td>
+<td class="text-left"><p>AM and FM</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>4</p></td>
+<td class="text-left"><p>Digital: FSK and PAM</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>5</p></td>
+<td class="text-left"><p>Custom blocks, midterm</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>6</p></td>
+<td class="text-left"><p>Real signals and reverse engineering</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>7</p></td>
+<td class="text-left"><p>QAM, OFDM, final project</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The course has seven modules and twenty lessons. Modules 1 and 2 give you the tools, Modules 3 and 4 build the basic kinds of modulation, and Modules 5 and 6 use them on real signals. Module 7 ends with a final project that you define. The <a class="reference internal" href="../../syllabus.html"><span class="doc std std-doc">syllabus</span></a> has the full schedule.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-how-you-are-graded">
+<div class="wrap docutils container">
+<p class="rubric">How You Are Graded</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Component</p></th>
+<th class="head text-center"><p>Weight</p></th>
+<th class="head text-left"><p>What it is</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Final project</p></td>
+<td class="text-center"><p>40%</p></td>
+<td class="text-left"><p>a radio you choose and build</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Assignments</p></td>
+<td class="text-center"><p>25%</p></td>
+<td class="text-left"><p>one per lesson, graded 1 or 0</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Engagement</p></td>
+<td class="text-center"><p>20%</p></td>
+<td class="text-left"><p>EI, peer review, improving the course</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Midterm</p></td>
+<td class="text-center"><p>15%</p></td>
+<td class="text-left"><p>a fox hunt and a capture-the-flag</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Every lesson after this one has one assignment. You finish what we started in class, change it, or build the other half of it. A 1 means you have mastered it. A 0 means not yet: you may use the feedback to revise it, unless the work is blank, incomplete, or significantly late.</p>
+<p>The midterm is individual and take-home. In the fox hunt you find a hidden 915 MHz transmitter with your PlutoSDR, and in the capture-the-flag you decode recordings of unknown signals. For the final project you write your own success criteria. The <a class="reference internal" href="../../syllabus.html"><span class="doc std std-doc">syllabus</span></a> has the details.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-using-generative-ai">
+<div class="wrap docutils container">
+<p class="rubric">Using Generative AI</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Work</p></th>
+<th class="head text-center"><p>USAFA level</p></th>
+<th class="head text-left"><p>What you may do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Studying</p></td>
+<td class="text-center"><p>no limit</p></td>
+<td class="text-left"><p>Ask AI to explain any topic</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Assignments, midterm</p></td>
+<td class="text-center"><p>3</p></td>
+<td class="text-left"><p>Do the work yourself, then ask AI for feedback</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Final project</p></td>
+<td class="text-center"><p>4</p></td>
+<td class="text-left"><p>Draft with AI, then test, revise, and explain</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>I am pro-AI. I highly encourage you to use generative AI to learn the material outside your graded work, for example to explain a topic or a block that is unclear. Check what it tells you against the lesson and your own flowgraph, because these tools often get RF problems and GNU Radio flowgraphs wrong.</p>
+<p>On graded work, USAFA defines seven levels of use, from Level 0, no AI in any manner, to Level 6, unrestricted. Each assignment states its level in its instructions. At Level 3 you do the work yourself, then may ask AI for feedback on it and make your own corrections. At Level 4 AI may also help draft the work, and you must be able to explain every block and every line of it. Name any AI tool you used, and how you used it, in your Documentation statement. The <a class="reference internal" href="../../syllabus.html"><span class="doc std std-doc">syllabus</span></a> lists all seven levels.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-radios-radar-and-high-power">
+<div class="wrap docutils container">
+<p class="rubric">Radios, Radar, and High Power</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px;">
+<div style="text-align: center;"><img src="../../viz/img/L01-photo-duty-stations.jpg" alt="Map of duty stations: USAFA in Colorado, Kirtland AFB in New Mexico, Wright-Patterson AFB in Ohio, and Hanscom AFB in Massachusetts" style="height: min(22vh, 24vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">Where I have been stationed</div></div>
+<div style="text-align: center;"><img src="../../viz/img/L01-photo-nr-ots.jpg" alt="Neil Rogers at Officer Training School" style="height: min(22vh, 24vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">Officer Training School</div></div>
+<div style="text-align: center;"><img src="../../viz/img/L01-photo-ads2.jpg" alt="The Active Denial System 2 on its truck" style="height: min(22vh, 24vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">Active Denial System 2</div></div>
+<div style="text-align: center;"><img src="../../viz/img/L01-photo-ig-team.jpg" alt="Five Airmen of the 379th AEW on deployment" style="height: min(22vh, 24vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">Deployed with the 379th AEW</div></div>
+<div style="text-align: center;"><img src="../../viz/img/L01-photo-e8c.jpg" alt="An E-8C Joint STARS in flight" style="height: min(22vh, 24vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">E-8C Joint STARS</div></div>
+<div style="text-align: center;"><img src="../../viz/img/L01-photo-rogers-uas-lab.jpg" alt="Neil Rogers in the UAS lab at USAFA" style="height: min(22vh, 24vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">Academy Center for UAS Research</div></div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>I retired from the Air Force as a lieutenant colonel. My degrees are a BS from TU and an MSEE and a PhD from AFIT. I was stationed at Kirtland AFB with AFRL Directed Energy, where I was the section chief for Active Denial and High-Power Sources; at Wright-Patterson AFB with NASIC and twice with AFIT; at Hanscom AFB with AFLCMC; and here in DF. I directed the Academy Center for UAS Research through 2025.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-i-do-now">
+<div class="wrap docutils container">
+<p class="rubric">What I Do Now</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px;">
+<div style="text-align: center;"><img src="../../viz/img/L01-photo-usafa-retirement.jpg" alt="Neil Rogers in service dress among cadets, holding a sign that reads Congrats, No More Blues" style="height: min(44vh, 40vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">Retired from active duty</div></div>
+<div style="text-align: center;"><img src="../../viz/img/L01-photo-nr-adi.jpg" alt="Neil Rogers at an Analog Devices booth" style="height: min(44vh, 40vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">Now at Analog Devices</div></div>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>I hold the Erdle Chair here at USAFA, and I am a field applications engineer at <strong>Analog Devices</strong>. I work with the team that designs the <strong>ADALM-PLUTO</strong>, the radio you will use in this course. When your PlutoSDR does something strange, tell me, because I can ask the people who built it.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-off-the-clock">
+<div class="wrap docutils container">
+<p class="rubric">Off the Clock</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px;">
+<div style="text-align: center;"><img src="../../viz/img/L01-photo-fam-newhouse.jpg" alt="The Rogers family in their new house" style="height: min(38vh, 30vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">Four kids, 11 to 17, and a house to fix up</div></div>
+<div style="text-align: center;"><img src="../../viz/img/L01-photo-cf-dying.jpg" alt="Neil Rogers flat on the gym floor after a CrossFit workout" style="height: min(38vh, 30vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">CrossFit</div></div>
+<div style="text-align: center;"><img src="../../viz/img/L01-photo-trace-guitar.jpg" alt="Neil Rogers playing guitar on stage" style="height: min(38vh, 30vw); width: 100%; object-fit: contain; display: block; margin: 0 auto;"><div style="font-size: 0.8em; line-height: 1.25; margin-top: 5px;">Guitar with the band at Trace, my church</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-how-we-work-together">
+<div class="wrap docutils container">
+<p class="rubric">How We Work Together</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p><strong>We are learning this together.</strong> I will say when I don’t know.</p></li>
+<li><p><strong>Mistakes are part of learning.</strong> Make them here.</p></li>
+<li><p><strong>Ask questions.</strong> No question is dumb.</p></li>
+<li><p><strong>Your turn:</strong> your name, your career plans, and a signal you want to decode.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>If something does not make sense to you, it probably does not make sense to someone else in the room either, so ask. When you introduce yourself, tell us too whether you have worked with radios, signal processing, or programming before. Any answer is fine, including none.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-join-our-discord">
+<div class="wrap docutils container">
+<p class="rubric">Join Our Discord</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>I will share the invite in class.</p></li>
+<li><p><strong>Set your nickname to your actual name</strong>, so we all know who is talking.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>To change your nickname, open our server in Discord, click the server’s name, and choose <strong>Edit Server Profile</strong>. On a phone, tap the server’s name first. Type your name under <strong>Server Nickname</strong> and save. It changes only in our server, so your name everywhere else on Discord stays the same.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-s-next">
+<div class="wrap docutils container">
+<p class="rubric">What’s Next</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Lesson 2 asks whether a signal will arrive strong enough to use.</p></li>
+<li><p>It also has your first assignment.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>There is no assignment for this lesson. Before Lesson 2, read the <a class="reference internal" href="../../syllabus.html"><span class="doc std std-doc">syllabus</span></a>, and count the radio links you use in one day. Bring the one you would most like to take apart.</p>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./module01/L01-course-intro"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+</main>
+
+<script src="../../_static/shell.js?v=ac36f07766"></script>
+<script src="../../_static/frames.js?v=7efeb93d8d"></script>
+<script src="../../_static/ink.js?v=0c247a7ce3"></script><script src="../../_static/records.js?v=759b8ce532"></script><script src="../../_static/viz-autosize.js?v=4fe0c4e159"></script>
+</body>
+</html>

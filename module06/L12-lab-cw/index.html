@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en" data-mode="read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 12 — CW &mdash; ECE 448 — Software Defined Radios</title>
+<meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+<link rel="icon" href="../../_static/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap"><link rel="stylesheet" href="../../_static/custom.css?v=9126bea742">
+<link rel="stylesheet" href="../../_static/shell.css?v=ede2a42dba">
+<link rel="stylesheet" href="../../_static/frames.css?v=130260833e">
+</head>
+<body>
+
+<div class="rail"><span id="railfill"></span></div>
+
+<div class="laser" id="laser" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="index" id="index" role="dialog" aria-label="Jump to a frame or another lesson">
+  <button class="index-close" id="btnIndexClose" type="button" aria-label="Close">&times;</button>
+  <div class="wrap">
+    <div class="index-cols">
+      <div class="index-here">
+        <h2>This lesson</h2>
+        <ol id="indexlist"></ol>
+      </div>
+      <div class="index-toc">
+        <h2>Course</h2>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1 — Foundations of Detection &amp; Link Budgets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/index.html">Module 1 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L01-course-intro/index.html">L1 — Course Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L02-noise-figure-link-budget/index.html">L2 — Noise Figure and Link Budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L03-signal-space/index.html">L3 — Signal Space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2 — SDR &amp; GNU Radio Foundations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/index.html">Module 2 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L04-sdr-introduction/index.html">L4 — SDR Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-gnu-radio-intro/index.html">L5 — GNU Radio Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-lab-first-flowgraphs/index.html">Assignment 5 — First Flowgraphs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3 — Analog Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/index.html">Module 3 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-am-simulation/index.html">L6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-lab-am-simulation/index.html">Assignment 6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-am-fm-receivers/index.html">L7 — AM and FM Receivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-lab-am-fm-receivers/index.html">Assignment 7 — AM and FM Receivers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4 — Digital Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/index.html">Module 4 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-fsk/index.html">L8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-lab-fsk/index.html">Assignment 8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L09-pam-theory/index.html">L9 — PAM Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-ascii-pam/index.html">L10 — ASCII over PAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-lab-pam-link/index.html">Assignment 10 — PAM, End to End</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5 — Custom Blocks &amp; Midterm</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/index.html">Module 5 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-custom-blocks/index.html">L11 — Out-of-Tree Modules and Custom Blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-lab-custom-block/index.html">Assignment 11 — Signal Gate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/midterm/index.html">Midterm — Fox Hunt and CTF</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6 — Waveform Applications &amp; RF Reverse Engineering</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Module 6 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-cw/index.html">L12 — CW</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Assignment 12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-dtmf/index.html">L13 — DTMF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-lab-dtmf/index.html">Assignment 13 — Dial by Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-hd-radio/index.html">L14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-lab-hd-radio/index.html">Assignment 14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-mpsk/index.html">L15 — mPSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-lab-mpsk/index.html">Assignment 15 — Read an Unknown Signal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-fhss/index.html">L16 — Frequency Hopping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-lab-fhss/index.html">Assignment 16 — Hunt the Hopper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-rf-reverse-engineering/index.html">L17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-lab-rf-reverse-engineering/index.html">Assignment 17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L18-adsb/index.html">L18 — ADS-B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L18-lab-adsb/index.html">Assignment 18 — Track Aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-ais/index.html">L19 — AIS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-lab-ais/index.html">Assignment 19 — Find the Ships</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7 — Final Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/index.html">Module 7 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-qam-ofdm/index.html">L20 — QAM and OFDM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-lab-ofdm-pluto/index.html">Assignment 20 — OFDM on the Pluto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/final-project/index.html">Final Project</a></li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+</div><div class="hud">
+<div class="hud-group">
+  <button id="btnSite" class="site" type="button"
+          aria-expanded="false" aria-controls="sitepop"
+          title="Elsewhere on this site">ECE 448</button>
+</div>
+<div class="pop" id="sitepop" role="group" aria-label="Site" hidden>
+  <a href="https://livethisdream.github.io/">Home</a>
+  <a href="https://livethisdream.github.io/ece343/intro.html">ECE 343</a>
+  <a href="https://livethisdream.github.io/ece444/intro.html">ECE 444</a>
+  <a href="../../intro.html" aria-current="page">ECE 448</a>
+  <a href="https://livethisdream.github.io/projects">Projects</a>
+  <button class="pop-help" type="button" data-help>Help<kbd>?</kbd></button>
+</div>
+
+  <div class="hud-group hud-mid"><button id="btnMode" type="button" aria-expanded="false" aria-controls="modepop"
+            title="How the lesson is laid out (P)">read</button>
+    <button id="btnTools" type="button" aria-expanded="false" aria-controls="toolspop"
+            title="Presenter tools">tools</button>
+  </div>
+
+  <div class="hud-group"><button id="btnIndex" class="counter" type="button" aria-pressed="false"
+            title="Contents (G) · double-tap for the top"><b id="cur">1</b>/<span id="tot">0</span></button>
+  </div><div class="pop" id="modepop" role="group" aria-label="View mode" hidden>
+    <button id="btnPresent" class="choice" type="button" aria-pressed="false">
+      present<span class="pop-note">one frame at a time</span></button>
+    <button id="btnRead" class="choice" type="button" aria-pressed="true">
+      read<span class="pop-note">the whole lesson, continuous</span></button>
+  </div><div class="pop" id="toolspop" role="group" aria-label="Presenter tools" hidden>
+    <button id="btnLaser" type="button" aria-pressed="false">laser<kbd>L</kbd></button>
+    <button id="btnSpot" type="button" aria-pressed="false">spotlight<kbd>S</kbd></button>
+    <button id="btnInk" type="button" aria-pressed="false">pen<kbd>W</kbd></button>
+    <button id="btnFull" type="button">fullscreen<kbd>F</kbd></button>
+    <button id="btnHelp" type="button" data-help>help<kbd>?</kbd></button>
+  </div>
+</div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="help-card">
+    <button class="help-close" id="btnHelpClose" type="button" aria-label="Close help">&times;</button>
+    <h2 id="helpTitle">Getting around</h2>
+    <p class="help-lead">Everything is in the bar at the bottom of the screen.</p>
+    <dl class="help-list">
+      <dt><span class="help-chip">ECE 448</span></dt>
+      <dd>The other course sites, the home page, and this help.</dd>
+      <dt><span class="help-chip">read</span></dt>
+      <dd><b>Read</b> shows the whole lesson as one page. <b>Present</b> shows one frame at a time, for class.<span class="help-keys"> <kbd>P</kbd> switches.</span></dd>
+      <dt><span class="help-chip">tools</span></dt>
+      <dd>Laser pointer<span class="help-keys"> <kbd>L</kbd></span>, spotlight<span class="help-keys"> <kbd>S</kbd></span>, and fullscreen<span class="help-keys"> <kbd>F</kbd></span>. The pen<span class="help-keys"> <kbd>W</kbd></span> writes on a slide in present mode: <kbd>1</kbd>&ndash;<kbd>4</kbd> pick a color, <kbd>E</kbd> erases, <kbd>Z</kbd> undoes, <kbd>C</kbd> clears the slide, <kbd>B</kbd> gives a blank board, and <kbd>X</kbd> exports the slides with their ink as a PDF.</dd>
+      <dt><span class="help-chip">3/9</span></dt>
+      <dd>Where you are in the lesson. Tap it for every frame here and every lesson in the course<span class="help-keys"> <kbd>G</kbd></span>. Double-tap to go back to the top.</dd>
+    </dl>
+    <h3 class="help-keys">Presenting</h3>
+    <p class="help-keys"><kbd>&rarr;</kbd> or <kbd>Space</kbd> next step or frame, <kbd>&larr;</kbd> back, <kbd>D</kbd> this frame&rsquo;s detail, <kbd>Esc</kbd> close a panel.</p>
+    <h3>Printing</h3>
+    <p>Print from present mode for the slides, one frame a page. Print from read mode for the whole lesson.</p>
+    <p class="help-foot"><span class="help-keys">Press <kbd>?</kbd> to open this again.</span><span class="help-touch">Open this again from the ECE 448 menu.</span></p>
+  </div>
+</div>
+
+<div class="help-hint" id="helpHint" hidden>
+  <button id="btnHintOpen" type="button" data-help>New here? How the bar works</button>
+  <button id="btnHintClose" class="help-hint-close" type="button" aria-label="Dismiss">&times;</button>
+</div><main class="deck bd-article" id="deck" tabindex="-1">
+<section class="tex2jax_ignore mathjax_ignore" id="assignment-12-cw">
+<h1>Assignment 12 — CW<a class="headerlink" href="#assignment-12-cw" title="Permalink to this heading">#</a></h1>
+<div class="frame title-frame docutils container" id="frame-1">
+<div class="wrap docutils container">
+<h1 class="frame-title">CW</h1>
+<div class="title-rule"></div>
+<p>Build a CW decoder, and use it to copy a message sent through a PlutoSDR.</p>
+<p>Module 6: Waveform Applications &amp; RF Reverse Engineering · Assignment 12</p>
+</div>
+</div>
+<div class="frame docutils container" id="frame-learning-objectives">
+<div class="wrap docutils container">
+<p class="rubric">Learning Objectives</p>
+<ol class="lo-list" style="--module: '6'">
+  <li>I can transmit and receive CW (Morse) using GNU Radio and decode a received CW stream.</li>
+</ol>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-your-job">
+<div class="wrap docutils container">
+<p class="rubric">Your Job</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L12-lab-job.svg"
+     alt="Six boxes in a loop. Along the top, your line goes to the Morse Keyer and then to the PlutoSDR's TX port. A cable at 915 MHz leads down to the PlutoSDR's RX port. Along the bottom, the receiver passes the key to your decoder, in purple. A dashed arrow leads from your decoder back up to your line, marked: the same?"
+     style="max-width: 900px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present docutils container">
+<ul class="simple">
+<li><p>In class we built the sender and followed the receiver as far as the key.</p></li>
+<li><p>Build the <span class="q1">decoder</span> that turns the key into text.</p></li>
+<li><p>Send a line of your own through a PlutoSDR, and read it back.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The CW Decoder in your two flowgraphs is empty, and you write it. Everything else works already. Start in <code class="docutils literal notranslate"><span class="pre">L12-cw-link.grc</span></code>, which simulates the radio and needs only your laptop. Once your decoder copies the message there, paste its code into the empty CW Decoder in <code class="docutils literal notranslate"><span class="pre">L12-cw-pluto.grc</span></code> and send a line of your own through a real radio.</p>
+<p>In Assignment 11 you wrote a gate that opens and closes with the signal. This block is written the same way: it takes in samples as they arrive, and it remembers what it needs from one call of <code class="docutils literal notranslate"><span class="pre">work()</span></code> to the next.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-your-decoder-does">
+<div class="wrap docutils container">
+<p class="rubric">What Your Decoder Does</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L12-assignment-start.png"
+     alt="The link flowgraph running with an empty decoder. The envelope sits near 0.64 in each mark and near 0.04 in each space, the key is a clean row of short and long pulses with short and long gaps between them, and the Received label reads: listening"
+     style="max-width: min(560px, 100%); max-height: min(50vh, 68vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present docutils container">
+<ul class="simple">
+<li><p>The key arrives, the red trace. Text should come out.</p></li>
+<li><p>It copies any line, at any speed you set.</p></li>
+<li><p>It ignores the short changes that noise makes.</p></li>
+<li><p>An autograder checks all three.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The key reaches <code class="docutils literal notranslate"><span class="pre">work()</span></code> as 1s and 0s, <code class="docutils literal notranslate"><span class="pre">self.samp_rate</span></code> of them a second. Your code adds the letters to <code class="docutils literal notranslate"><span class="pre">self.out</span></code>, with one space between words. The lesson’s frame “The Decoder Measures Length” gives the rules for telling a dit from a dah, a letter from a word, and a real change from noise. The block already has the table <code class="docutils literal notranslate"><span class="pre">LETTERS</span></code>, which turns a string such as <code class="docutils literal notranslate"><span class="pre">.-</span></code> into <code class="docutils literal notranslate"><span class="pre">A</span></code>, and the function <code class="docutils literal notranslate"><span class="pre">text()</span></code>, which hands the last 60 characters of <code class="docutils literal notranslate"><span class="pre">self.out</span></code> to the Received label. The rest is up to you.</p>
+<p><strong>The autograder.</strong> Upload <code class="docutils literal notranslate"><span class="pre">L12-cw-link.grc</span></code>, with your decoder in it, to Assignment 12 on Gradescope, as often as you like. Upload that one file only, not the PlutoSDR flowgraph. The autograder sends lines you haven’t seen, at several speeds, with the Sender speed and the Decoder speed always the same. It also turns the noise up to 3.5 with the threshold at 0.35. It counts spaces as well as letters, and it doesn’t mind if the first few letters are wrong.</p>
+<p>It finds things by name, so keep the block’s ID, <code class="docutils literal notranslate"><span class="pre">epy_block_1</span></code>, the function name <code class="docutils literal notranslate"><span class="pre">text()</span></code>, and the variables <code class="docutils literal notranslate"><span class="pre">msg</span></code>, <code class="docutils literal notranslate"><span class="pre">wpm</span></code>, <code class="docutils literal notranslate"><span class="pre">rx_wpm</span></code>, <code class="docutils literal notranslate"><span class="pre">noise</span></code>, and <code class="docutils literal notranslate"><span class="pre">thr</span></code>.</p>
+</div>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-you-turn-in">
+<div class="wrap docutils container">
+<p class="rubric">What You Turn In</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<p>A report, with your flowgraphs:</p>
+<ol class="arabic simple">
+<li><p><strong>The decoder</strong>, and how it works.</p></li>
+<li><p><strong>The proof</strong>: your own line, through the PlutoSDR.</p></li>
+<li><p><strong>What didn’t work</strong>.</p></li>
+<li><p><strong>The human operator</strong>: what a person does that your block doesn’t.</p></li>
+</ol>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Write it for an engineer who knows GNU Radio but not Morse code.</p>
+<ol class="arabic simple">
+<li><p><strong>The decoder.</strong> Follow one letter through your code, from the key to the Received label. Say what the decoder has to remember from one call of <code class="docutils literal notranslate"><span class="pre">work()</span></code> to the next, and why.</p></li>
+<li><p><strong>The proof.</strong> Show a screenshot of <code class="docutils literal notranslate"><span class="pre">L12-cw-pluto.grc</span></code> with the line you typed and the same line in the Received label. Send something other than <code class="docutils literal notranslate"><span class="pre">USAFA</span> <span class="pre">ECE</span> <span class="pre">448</span></code>.</p></li>
+<li><p><strong>What didn’t work.</strong> Describe at least one wrong turn and how you found out.</p></li>
+<li><p><strong>The human operator.</strong> In class, noise made our decoder print <code class="docutils literal notranslate"><span class="pre">USAFS</span> <span class="pre">ECE</span> <span class="pre">447</span></code>. A skilled operator, listening to the same signal, can often copy what a decoder like yours can’t. What does the person use that your block doesn’t? Pick one of those things and describe how you would build it into the decoder. Then describe a message that your new decoder would get wrong and the old one would get right.</p></li>
+</ol>
+<p>Attach both <code class="docutils literal notranslate"><span class="pre">.grc</span></code> files, and include a screenshot of the code you wrote. End with a documentation statement. The assignment is graded 1 or 0. It earns the 1 when your decoder passes every check in the autograder, all four parts are there, and your evidence supports what you say. You may revise it after my feedback.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-if-you-re-stuck">
+<div class="wrap docutils container">
+<p class="rubric">If You’re Stuck</p>
+<p>Try a problem on your own before you read its hint.</p>
+<ul class="simple">
+<li><p><strong>I don’t know where to start.</strong> Print how long each mark and each space lasts, and nothing else. Compare the list with the red trace, and pick out the U and the S of <code class="docutils literal notranslate"><span class="pre">USAFA</span></code> by eye. Your code has to do the same.</p></li>
+<li><p><strong>The label never leaves “(listening)”.</strong> Nothing has reached <code class="docutils literal notranslate"><span class="pre">self.out</span></code>. Check that the red trace is moving, then print what <code class="docutils literal notranslate"><span class="pre">work()</span></code> receives.</p></li>
+<li><p><strong>Letters break apart at random, even with no noise.</strong> GNU Radio hands <code class="docutils literal notranslate"><span class="pre">work()</span></code> the key in pieces, and a mark can start in one call and end in the next. Look for something you keep in a local variable that belongs in <code class="docutils literal notranslate"><span class="pre">self</span></code>, as in Lesson 11.</p></li>
+<li><p><strong>All the letters of a word run together, or the text fills with spaces.</strong> A letter ends while the key is still up, not when the next mark starts. Check when you decide it, and how many times.</p></li>
+<li><p><strong>It copies 20 WPM and nothing else.</strong> Look at where you work out the length of a dit. The Decoder speed slider changes <code class="docutils literal notranslate"><span class="pre">self.wpm</span></code> while the flowgraph runs.</p></li>
+<li><p><strong>It stops partway with an error.</strong> Noise can make a pattern that is not in <code class="docutils literal notranslate"><span class="pre">LETTERS</span></code>.</p></li>
+<li><p><strong>It fails only when I turn the noise up.</strong> Zoom in on the red trace and look for a gap in the middle of a mark, or a spike in the middle of a space. Then think about what each one does to your count, not only to your list of dits and dahs.</p></li>
+<li><p><strong>It works in the simulation, but not on the PlutoSDR.</strong> Look at the waterfall for the broken line at +5 kHz, then at the envelope. The threshold, drawn in red there, should sit halfway between the marks and the spaces. If you see no marks, raise the RX gain a little at a time.</p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-on-the-air">
+<div class="wrap docutils container">
+<p class="rubric">On the Air</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>One PlutoSDR, its TX port to its own RX port, by cable, at 915 MHz.</p></li>
+<li><p>Start at 60 dB of attenuation. Never go below 30 dB.</p></li>
+<li><p>Transmit only while I am in the room.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<ol class="arabic simple">
+<li><p><strong>Connect the cable.</strong> With the PlutoSDR unplugged, connect its TX port to its RX port with a short SMA cable, and no antenna.</p></li>
+<li><p><strong>Leave the slider’s range alone.</strong> The TX attenuation slider in <code class="docutils literal notranslate"><span class="pre">L12-cw-pluto.grc</span></code> runs from 30 to 89 dB and starts at 60. A Pluto’s input is rated to only a few dBm, and the transmitter can put out more than that.</p></li>
+<li><p><strong>Send your line.</strong> Type it into the Message box and press Enter. Letters, digits, and simple punctuation work. Keep it under 25 characters, so the Received label can show it whole.</p></li>
+<li><p><strong>Finish.</strong> Stop the flowgraph and unplug the PlutoSDR before you disconnect the cable.</p></li>
+</ol>
+<p><img src="../../viz/img/L12-pluto-sim.png"
+     alt="L12-cw-pluto.grc run in simulation, labeled SIMULATED on the figure, with a model of the cable in place of the PlutoSDR: the waterfall shows the keyed carrier at plus 5 kHz, the envelope sits near 0.64 during marks and near 0.01 between them, the red threshold line sits halfway at 0.33, and the Received label repeats USAFA ECE 448"
+     style="max-width: 720px; width: 100%; display: block; margin: 12px auto;"></p>
+<p>The figure shows a working link. It is a simulation, with a model of the cable in place of the radio. Your levels may differ a little from these, so set the threshold from your own envelope.</p>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-brief">
+<div class="wrap docutils container">
+<p class="rubric">Brief</p>
+<p><strong>Generative AI: Level 3</strong> (syllabus, Generative AI). Write the decoder and the report yourself. You may then ask an AI tool for feedback, such as help finding a bug, and make your own fixes. Name the tool and what it did in your documentation statement.</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../labs/ECE448_Lab_L12_CW_blank.pdf" target="_blank" rel="noopener">Assignment 12 brief (PDF)</a>: this page on one sheet.</p></li>
+<li><p><a class="doc-link" href="../../grc/L12-cw-link.grc" download>L12-cw-link.grc</a>: the link from class, with an empty CW Decoder. No hardware needed.</p></li>
+<li><p><a class="doc-link" href="../../grc/L12-cw-pluto.grc" download>L12-cw-pluto.grc</a>: the same link through a PlutoSDR and a cable, also with an empty CW Decoder.</p></li>
+<li><p>GNU Radio wiki: <a class="doc-link" href="https://wiki.gnuradio.org/index.php/Embedded_Python_Block" target="_blank" rel="noopener">Embedded Python Block</a>.</p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-s-next">
+<div class="wrap docutils container">
+<p class="rubric">What’s Next</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>Lesson 13 decodes DTMF, two tones at a time.</p></li>
+<li><p>Lesson 17 receives other on-off keyed signals: remotes.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Turn in your report before Lesson 13. A telephone keypad sends two tones for each key, so the receiver has to find which two of eight are present. In Lesson 17 we come back to on-off keying, because many remotes key a carrier the way today’s sender does.</p>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./module06/L12-lab-cw"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+</main>
+
+<script src="../../_static/shell.js?v=ac36f07766"></script>
+<script src="../../_static/frames.js?v=7efeb93d8d"></script>
+<script src="../../_static/ink.js?v=0c247a7ce3"></script><script src="../../_static/records.js?v=759b8ce532"></script><script src="../../_static/viz-autosize.js?v=4fe0c4e159"></script>
+</body>
+</html>

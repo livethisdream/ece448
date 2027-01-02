@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en" data-mode="read">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L18 - ADS-B &mdash; ECE 448 — Software Defined Radios</title>
+<meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+<link rel="icon" href="../../_static/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap"><link rel="stylesheet" href="../../_static/custom.css?v=9126bea742">
+<link rel="stylesheet" href="../../_static/shell.css?v=ede2a42dba">
+<link rel="stylesheet" href="../../_static/frames.css?v=130260833e">
+<script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "processEscapes": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+</head>
+<body>
+
+<div class="rail"><span id="railfill"></span></div>
+
+<div class="laser" id="laser" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<div class="index" id="index" role="dialog" aria-label="Jump to a frame or another lesson">
+  <button class="index-close" id="btnIndexClose" type="button" aria-label="Close">&times;</button>
+  <div class="wrap">
+    <div class="index-cols">
+      <div class="index-here">
+        <h2>This lesson</h2>
+        <ol id="indexlist"></ol>
+      </div>
+      <div class="index-toc">
+        <h2>Course</h2>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../syllabus.html">Syllabus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1 — Foundations of Detection &amp; Link Budgets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/index.html">Module 1 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L01-course-intro/index.html">L1 — Course Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L02-noise-figure-link-budget/index.html">L2 — Noise Figure and Link Budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module01/L03-signal-space/index.html">L3 — Signal Space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2 — SDR &amp; GNU Radio Foundations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/index.html">Module 2 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L04-sdr-introduction/index.html">L4 — SDR Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-gnu-radio-intro/index.html">L5 — GNU Radio Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module02/L05-lab-first-flowgraphs/index.html">Assignment 5 — First Flowgraphs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3 — Analog Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/index.html">Module 3 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-am-simulation/index.html">L6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L06-lab-am-simulation/index.html">Assignment 6 — AM Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-am-fm-receivers/index.html">L7 — AM and FM Receivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module03/L07-lab-am-fm-receivers/index.html">Assignment 7 — AM and FM Receivers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 4 — Digital Modulation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/index.html">Module 4 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-fsk/index.html">L8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L08-lab-fsk/index.html">Assignment 8 — FSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L09-pam-theory/index.html">L9 — PAM Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-ascii-pam/index.html">L10 — ASCII over PAM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module04/L10-lab-pam-link/index.html">Assignment 10 — PAM, End to End</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 5 — Custom Blocks &amp; Midterm</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/index.html">Module 5 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-custom-blocks/index.html">L11 — Out-of-Tree Modules and Custom Blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/L11-lab-custom-block/index.html">Assignment 11 — Signal Gate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module05/midterm/index.html">Midterm — Fox Hunt and CTF</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 6 — Waveform Applications &amp; RF Reverse Engineering</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Module 6 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-cw/index.html">L12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L12-lab-cw/index.html">Assignment 12 — CW</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-dtmf/index.html">L13 — DTMF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L13-lab-dtmf/index.html">Assignment 13 — Dial by Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-hd-radio/index.html">L14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L14-lab-hd-radio/index.html">Assignment 14 — HD Radio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-mpsk/index.html">L15 — mPSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L15-lab-mpsk/index.html">Assignment 15 — Read an Unknown Signal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-fhss/index.html">L16 — Frequency Hopping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L16-lab-fhss/index.html">Assignment 16 — Hunt the Hopper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-rf-reverse-engineering/index.html">L17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L17-lab-rf-reverse-engineering/index.html">Assignment 17 — RF Reverse Engineering</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">L18 — ADS-B</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L18-lab-adsb/index.html">Assignment 18 — Track Aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-ais/index.html">L19 — AIS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../L19-lab-ais/index.html">Assignment 19 — Find the Ships</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 7 — Final Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/index.html">Module 7 overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-qam-ofdm/index.html">L20 — QAM and OFDM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/L20-lab-ofdm-pluto/index.html">Assignment 20 — OFDM on the Pluto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module07/final-project/index.html">Final Project</a></li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+</div><div class="hud">
+<div class="hud-group">
+  <button id="btnSite" class="site" type="button"
+          aria-expanded="false" aria-controls="sitepop"
+          title="Elsewhere on this site">ECE 448</button>
+</div>
+<div class="pop" id="sitepop" role="group" aria-label="Site" hidden>
+  <a href="https://livethisdream.github.io/">Home</a>
+  <a href="https://livethisdream.github.io/ece343/intro.html">ECE 343</a>
+  <a href="https://livethisdream.github.io/ece444/intro.html">ECE 444</a>
+  <a href="../../intro.html" aria-current="page">ECE 448</a>
+  <a href="https://livethisdream.github.io/projects">Projects</a>
+  <button class="pop-help" type="button" data-help>Help<kbd>?</kbd></button>
+</div>
+
+  <div class="hud-group hud-mid"><button id="btnMode" type="button" aria-expanded="false" aria-controls="modepop"
+            title="How the lesson is laid out (P)">read</button>
+    <button id="btnTools" type="button" aria-expanded="false" aria-controls="toolspop"
+            title="Presenter tools">tools</button>
+  </div>
+
+  <div class="hud-group"><button id="btnIndex" class="counter" type="button" aria-pressed="false"
+            title="Contents (G) · double-tap for the top"><b id="cur">1</b>/<span id="tot">0</span></button>
+  </div><div class="pop" id="modepop" role="group" aria-label="View mode" hidden>
+    <button id="btnPresent" class="choice" type="button" aria-pressed="false">
+      present<span class="pop-note">one frame at a time</span></button>
+    <button id="btnRead" class="choice" type="button" aria-pressed="true">
+      read<span class="pop-note">the whole lesson, continuous</span></button>
+  </div><div class="pop" id="toolspop" role="group" aria-label="Presenter tools" hidden>
+    <button id="btnLaser" type="button" aria-pressed="false">laser<kbd>L</kbd></button>
+    <button id="btnSpot" type="button" aria-pressed="false">spotlight<kbd>S</kbd></button>
+    <button id="btnInk" type="button" aria-pressed="false">pen<kbd>W</kbd></button>
+    <button id="btnFull" type="button">fullscreen<kbd>F</kbd></button>
+    <button id="btnHelp" type="button" data-help>help<kbd>?</kbd></button>
+  </div>
+</div>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="help-card">
+    <button class="help-close" id="btnHelpClose" type="button" aria-label="Close help">&times;</button>
+    <h2 id="helpTitle">Getting around</h2>
+    <p class="help-lead">Everything is in the bar at the bottom of the screen.</p>
+    <dl class="help-list">
+      <dt><span class="help-chip">ECE 448</span></dt>
+      <dd>The other course sites, the home page, and this help.</dd>
+      <dt><span class="help-chip">read</span></dt>
+      <dd><b>Read</b> shows the whole lesson as one page. <b>Present</b> shows one frame at a time, for class.<span class="help-keys"> <kbd>P</kbd> switches.</span></dd>
+      <dt><span class="help-chip">tools</span></dt>
+      <dd>Laser pointer<span class="help-keys"> <kbd>L</kbd></span>, spotlight<span class="help-keys"> <kbd>S</kbd></span>, and fullscreen<span class="help-keys"> <kbd>F</kbd></span>. The pen<span class="help-keys"> <kbd>W</kbd></span> writes on a slide in present mode: <kbd>1</kbd>&ndash;<kbd>4</kbd> pick a color, <kbd>E</kbd> erases, <kbd>Z</kbd> undoes, <kbd>C</kbd> clears the slide, <kbd>B</kbd> gives a blank board, and <kbd>X</kbd> exports the slides with their ink as a PDF.</dd>
+      <dt><span class="help-chip">3/9</span></dt>
+      <dd>Where you are in the lesson. Tap it for every frame here and every lesson in the course<span class="help-keys"> <kbd>G</kbd></span>. Double-tap to go back to the top.</dd>
+    </dl>
+    <h3 class="help-keys">Presenting</h3>
+    <p class="help-keys"><kbd>&rarr;</kbd> or <kbd>Space</kbd> next step or frame, <kbd>&larr;</kbd> back, <kbd>D</kbd> this frame&rsquo;s detail, <kbd>Esc</kbd> close a panel.</p>
+    <h3>Printing</h3>
+    <p>Print from present mode for the slides, one frame a page. Print from read mode for the whole lesson.</p>
+    <p class="help-foot"><span class="help-keys">Press <kbd>?</kbd> to open this again.</span><span class="help-touch">Open this again from the ECE 448 menu.</span></p>
+  </div>
+</div>
+
+<div class="help-hint" id="helpHint" hidden>
+  <button id="btnHintOpen" type="button" data-help>New here? How the bar works</button>
+  <button id="btnHintClose" class="help-hint-close" type="button" aria-label="Dismiss">&times;</button>
+</div><main class="deck bd-article" id="deck" tabindex="-1">
+<section class="tex2jax_ignore mathjax_ignore" id="l18-ads-b">
+<h1>L18 - ADS-B<a class="headerlink" href="#l18-ads-b" title="Permalink to this heading">#</a></h1>
+<div class="frame title-frame title-art docutils container" id="frame-1">
+<div class="wrap docutils container">
+<h1 class="frame-title">ADS-B</h1>
+<div class="title-rule"></div>
+<p>Today we read the messages that aircraft overhead send, from pulses at 1090 MHz to a callsign.</p>
+<p>Module 6: Waveform Applications &amp; RF Reverse Engineering · Lesson 18</p>
+<div class="title-hero"><img src="../../viz/img/L18-hero.svg" alt=""></div>
+</div>
+</div>
+<div class="frame docutils container" id="frame-learning-objectives">
+<div class="wrap docutils container">
+<p class="rubric">Learning Objectives</p>
+<ol class="lo-list" style="--module: '6'; counter-reset: lo 6">
+  <li>I can receive and decode ADS-B messages from aircraft transponders.</li>
+</ol>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-aircraft-overhead">
+<div class="wrap docutils container">
+<p class="rubric">Aircraft Overhead</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L18-run.png"
+     alt="L18-adsb-rx.grc running on the simulated recording, labeled SIMULATED: the Messages label reads 1381 bursts found, 1265 decoded; a 20 ms plot of power shows two short spikes of different heights above a flat floor; the Aircraft label lists four aircraft, ECE448, SKW3301, N731RG, and FALCON21, each with altitude, speed, track, and latitude and longitude near Colorado Springs"
+     style="max-width: min(540px, 100%); max-height: min(58vh, 68vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">Aircraft announce who and where they are, several times a second, at 1090 MHz.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Each spike is one message, 120 µs long.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label"><strong>gr-adsb</strong>, a GNU Radio module, reads each one and fills the table.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>Today we build these messages, read what is in one, and then point the receiver at the sky.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Every airliner over Colorado Springs announces its identity, altitude, position, and velocity several times a second on 1090 MHz, and a PlutoSDR at a window can hear them. The figure is today’s receiver, <code class="docutils literal notranslate"><span class="pre">L18-adsb-rx.grc</span></code>, playing a simulated recording of four aircraft near USAFA. Each spike in the plot is one message, 120 µs long, and the table below it fills in as <strong>gr-adsb</strong>, GNU Radio’s ADS-B module, decodes each message. The figure leaves out the sliders and a second plot, which zooms in on one message. To see it run, run <code class="docutils literal notranslate"><span class="pre">L18-adsb-tx.grc</span></code> first, which writes the recording, and then <code class="docutils literal notranslate"><span class="pre">L18-adsb-rx.grc</span></code>.</p>
+<p>After a first look on the air, the topics and their order follow the 2025 slides: what ADS-B is, its pulses, a generator that builds them, the message, and the tools that decode it. We build the generator in GNU Radio, decode it with gr-adsb’s blocks, then point the receiver at the sky.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-ads-b-grew-out-of-mode-s">
+<div class="wrap docutils container">
+<p class="rubric">ADS-B Grew Out of Mode S</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label"><strong>Mode S</strong>: a radar asks at 1030 MHz, and the aircraft answers at 1090 MHz.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L18-modes-s.svg"
+     alt="A radar on the ground asks an aircraft at 1030 MHz, and the aircraft answers the radar at 1090 MHz"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label"><strong>ADS-B</strong>: the aircraft sends on its own, about twice a second. Anyone can listen.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L18-modes-adsb.svg"
+     alt="One aircraft sends at 1090 MHz to a control tower, to your Pluto, and to another aircraft at once, and no one asks it"
+     style="max-width: 460px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The usual ADS-B message is a 112-bit <strong>extended squitter</strong>, and its format number is 17.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p><strong>Automatic Dependent Surveillance–Broadcast</strong> (ADS-B) lets an aircraft tell everyone around it where it is. “Automatic” means no one has to ask, “dependent” means the position comes from the aircraft’s own GPS, and “broadcast” means anyone can listen: air traffic control, other aircraft, and us.</p>
+<p>It grew out of <strong>Mode S</strong> (Mode Select), the transponder system that answers a secondary radar’s interrogation on 1030 MHz with a reply on 1090 MHz. Mode S defines many message formats, and ADS-B adds one more: an <strong>extended squitter</strong>, a 112-bit message the transponder sends without being asked. Its Downlink Format (DF) number is 17; DF 18 is the same message from a device that is not a transponder, such as a ground vehicle. In the US, small aircraft below 18,000 ft may instead use <strong>UAT</strong> on 978 MHz, a different waveform that this lesson does not cover. The 1090 MHz Riddle, by Junzi Sun, is the reference the slides use for every detail of the message.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-find-it-on-the-air">
+<div class="wrap docutils container">
+<p class="rubric">Find It on the Air</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L18-swap-source.png"
+     alt="The left side of L18-adsb-rx.grc in GNU Radio Companion: a SigMF Source and a Throttle, enabled, and below them a PlutoSDR Source at 1.09 GHz and an AGC3, both gray because they are disabled; all of them lead to one Add block, with a Noise Source"
+     style="max-width: min(540px, 100%); max-height: min(58vh, 68vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">We select the SigMF Source and the Throttle and press D. They turn gray.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">We select the PlutoSDR Source and the AGC and press E. They come on.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">With the Pluto at a window, we run it. Spikes appear, and the table fills.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>Nothing else changes. The rest of the flowgraph reads the radio the same way it read the recording.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The first look uses the same flowgraph as the rest of the lesson, with the PlutoSDR in place of the recording:</p>
+<ol class="arabic simple">
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">L18-adsb-rx.grc</span></code>, select the SigMF Source and the Throttle, and press D to disable both. Select the gray PlutoSDR Source and AGC and press E to enable them. The Pluto’s URI is <code class="docutils literal notranslate"><span class="pre">ip:192.168.2.1</span></code>, its center frequency is the variable <code class="docutils literal notranslate"><span class="pre">fc</span></code>, 1090e6, and it samples at 2 MS/s. The <strong>AGC</strong> scales the signal so the strongest recent pulses reach a power near 1, whatever the gain and the distance, so the plots and the Framer threshold keep their meaning.</p></li>
+<li><p>Put the Pluto’s antenna on its RX port and the Pluto at a window, and run the flowgraph.</p></li>
+<li><p>Watch the 20 ms plot. ADS-B is not a steady carrier: it is short spikes of power, scattered in time, more of them when aircraft are close. Each one is a message.</p></li>
+<li><p>Watch the Aircraft label. Each aircraft appears once gr-adsb has decoded a message from it, and its position appears once it has decoded an even and an odd position message, as Three Kinds of Message explains.</p></li>
+</ol>
+<p>If nothing appears in a few minutes, raise the Pluto RX gain slider and try another window. Set the Framer Threshold, near the end of the lesson, sets the gain and the Framer threshold.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-position-carries-the-bit">
+<div class="wrap docutils container">
+<p class="rubric">Position Carries the Bit</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L18-ppm.svg"
+     alt="The Mode S preamble and five data bits as 0.5 microsecond pulses: preamble pulses start at 0, 1, 3.5, and 4.5 microseconds within 8 microseconds; then the bits 1, 0, 0, 0, 1, each 1 microsecond long, where a 1, in purple, has its pulse in the first half and a 0, in teal, in the second half"
+     style="max-width: 1150px; max-height: 38vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">Four pulses, always at the same times, mark the start of a message. This is the <strong>preamble</strong>.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Then come 112 bits, 1 µs each. A <span class="q1">1</span> puts its pulse in the first half and a <span class="q2">0</span> in the second.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The receiver compares the two halves. It never needs to know how strong the aircraft is.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>This is <strong>pulse-position modulation</strong> (PPM). A whole message lasts <span class="math notranslate nohighlight">\(8 + 112 = 120\)</span> µs.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>ADS-B turns the carrier on and off, which is amplitude modulation, and the bit lives in <em>where</em> the 0.5 µs pulse sits within its 1 µs: a 1 puts the pulse in the first half and a 0 in the second. That is <strong>pulse-position modulation</strong> (PPM), and it sends 1 million bits a second. Every bit holds exactly one pulse, so a receiver decides each bit by comparing the two halves, and it never needs to know how strong the aircraft is.</p>
+<p>Each message starts with an 8 µs <strong>preamble</strong> of four pulses, at 0, 1.0, 3.5, and 4.5 µs, which no run of data bits can imitate. The 112 bits follow, so a whole message lasts 120 µs. At 2 MS/s every half bit is one sample, which we call a <strong>chip</strong>: the preamble is 16 chips and the message 224.</p>
+</div>
+</div>
+</div>
+<div class="frame viz-frame cut docutils container" id="frame-message-explorer">
+<div class="wrap docutils container">
+<p class="rubric">Message Explorer</p>
+<div class="depth docutils container">
+<p>The explorer draws three real messages as the chips a receiver sees at 2 MS/s: the identification message from Sun’s book, and a position and a velocity message from today’s generator. The receiver compares the two chips of each bit, and the parity check decides whether to keep the message. Start with the first 16 bits and watch each bit’s pulse sit in one half of its microsecond. Then raise the noise until a pulse in the wrong half wins, a bit turns purple, and the parity fails.</p>
+</div>
+<div class="stage docutils container">
+<div class="present docutils container">
+<iframe src="../../viz/adsb-ppm.html"
+        width="100%" height="473"
+        style="border: 1px solid #cddce9; border-radius: 6px;"
+        loading="lazy"
+        title="ADS-B message explorer: the preamble and pulse-position chips of a Mode S message, its five fields, and whether its parity passes as noise rises">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-build-four-aircraft">
+<div class="wrap docutils container">
+<p class="rubric">Build Four Aircraft</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L18-chain-tx.png"
+     alt="The generator in GNU Radio Companion: ADS-B Out, a Head of 1 million samples, Float To Complex, a Multiply by a 75 kHz Signal Source, an Add with a Noise Source, a Throttle, and a SigMF Sink at 2 MS/s and 1.09 GHz"
+     style="max-width: 1150px; max-height: 34vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The <strong>ADS-B Out</strong> block writes the pulses of four simulated aircraft near USAFA.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label"><strong>Multiply</strong> puts them on a carrier, 75 kHz from the center.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label"><strong>Add</strong> mixes in noise.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The <strong>SigMF Sink</strong> records half a second, about 75 messages. Nothing transmits.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p><img src="../../viz/img/L18-grc-tx.png"
+     alt="GNU Radio Companion with L18-adsb-tx.grc open: the ADS-B Out embedded block, a Head of 1 million samples, Float To Complex, a Multiply by a 75 kHz Signal Source, an Add with a Noise Source, a Throttle, and a SigMF Sink writing L18-adsb-sim.sigmf-data, with a Complex to Mag feeding a triggered QT GUI Time Sink"
+     style="max-width: 820px; width: 100%; display: block; margin: 0 auto 12px;"></p>
+<p>The slides build their test signal in steps: PPM, then AM on a carrier, then noise. <code class="docutils literal notranslate"><span class="pre">L18-adsb-tx.grc</span></code> does the same in GNU Radio. The <strong>ADS-B Out</strong> block is an Embedded Python Block, the kind the L11 lesson built, and it writes the chips of every message for four simulated aircraft near USAFA. Float To Complex and a Multiply put those chips on a carrier 75 kHz from the center, the Noise Source adds noise, and a <strong>SigMF Sink</strong> writes 0.5 s to <code class="docutils literal notranslate"><span class="pre">L18-adsb-sim.sigmf-data</span></code> with its sample rate and the 1090 MHz center frequency in <code class="docutils literal notranslate"><span class="pre">L18-adsb-sim.sigmf-meta</span></code>, whose description says Simulated.</p>
+<p>The slide shows the main chain, with its blocks moved closer together. The aircraft send ten or more times as often as real ones do, so the half second holds about 75 messages. Nothing transmits: the last block is a file sink. A second flowgraph, <code class="docutils literal notranslate"><span class="pre">L18-adsb-tx-pluto.grc</span></code>, sends the same aircraft from a PlutoSDR at 915 MHz into a cable instead, never at 1090 MHz; Fly Your Own at 915 MHz uses it.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-inside-the-ads-b-out-block">
+<div class="wrap docutils container">
+<p class="rubric">Inside the ADS-B Out Block</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># the preamble, 16 chips</span>
+<span class="n">out</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span>
+       <span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">bits</span><span class="p">:</span>     <span class="c1"># 112 bits</span>
+    <span class="k">if</span> <span class="n">x</span><span class="p">:</span>
+        <span class="n">out</span> <span class="o">+=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">out</span> <span class="o">+=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">At 2 MS/s, each half of a bit is one sample. We call it a <strong>chip</strong>.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The preamble is 16 chips, with a 1 for each of its four pulses.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Every bit adds two chips: <code class="docutils literal notranslate"><span class="pre">1,</span> <span class="pre">0</span></code> for a 1 and <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1</span></code> for a 0.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>A message is <span class="math notranslate nohighlight">\(16 + 2 \times 112 = 240\)</span> chips. To fly a fifth aircraft, add it to the <code class="docutils literal notranslate"><span class="pre">AIRCRAFT</span></code> list in the same block.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The slides’ fourth objective is to develop a PPM modulation block, and the code above is the heart of ours, written out over more lines: the preamble’s 16 chips, then two chips for each of the 112 bits. Around it, the block builds each message from the aircraft list at the top of its code, using the encodings the next two frames describe, and computes the 24 parity bits from the first 88. It then places each message at a random time, so messages from different aircraft sometimes overlap, as they do in the sky.</p>
+<p>Double-click the block in GRC and choose Open in Editor to see all of it. The list <code class="docutils literal notranslate"><span class="pre">AIRCRAFT</span></code> holds each aircraft’s address, callsign, position, altitude, speed, and heading; add a fifth aircraft there, run the generator, and the receiver shows it.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-112-bits-in-five-fields">
+<div class="wrap docutils container">
+<p class="rubric">112 Bits in Five Fields</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L18-frame.svg"
+     alt="The 112 bits of a DF17 message as five fields, not to scale: DF 5 bits, CA 3 bits, ICAO 24 bits, ME 56 bits, and PI 24 bits, with the example 8D4840D6202CC371C32CE0576098 split under them as 8D, 4840D6, 202CC371C32CE0, and 576098"
+     style="max-width: 1150px; max-height: 36vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label"><strong>DF</strong> 17 says this is ADS-B. <strong>CA</strong> says what the transponder can do.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label"><span class="q1">ICAO</span> is the aircraft’s address. No two aircraft share one.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label"><span class="q2">ME</span> is the message itself: a callsign, a position, or a velocity.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label"><strong>PI</strong> is <strong>parity</strong>: 24 bits computed from the other 88.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The receiver computes the parity again. If one bit arrived wrong, the two disagree, and the message is dropped.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Bits</p></th>
+<th class="head text-left"><p>Field</p></th>
+<th class="head text-left"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>1–5</p></td>
+<td class="text-left"><p>DF</p></td>
+<td class="text-left"><p>Downlink Format: 17 for ADS-B</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>6–8</p></td>
+<td class="text-left"><p>CA</p></td>
+<td class="text-left"><p>transponder capability</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>9–32</p></td>
+<td class="text-left"><p>ICAO</p></td>
+<td class="text-left"><p>the aircraft’s address, unique worldwide</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>33–88</p></td>
+<td class="text-left"><p>ME</p></td>
+<td class="text-left"><p>the message: identity, position, or velocity</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>89–112</p></td>
+<td class="text-left"><p>PI</p></td>
+<td class="text-left"><p>parity</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The slides’ example, <code class="docutils literal notranslate"><span class="pre">8D4840D6202CC371C32CE0576098</span></code>, comes from Sun’s book. Its first byte, 8D, is DF 17 and CA 5; the aircraft’s address is 4840D6; and its ME field decodes to the callsign KLM1023. The parity bits are computed from the first 88 with a fixed 25-bit generator, and the receiver repeats that calculation: if a single bit arrived wrong, the result disagrees and the message is dropped. gr-adsb’s Decoder does this for us.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-three-kinds-of-message">
+<div class="wrap docutils container">
+<p class="rubric">Three Kinds of Message</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label"><strong>Identification</strong> carries the callsign, up to eight characters.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L18-me-ident.svg"
+     alt="An identification message: type 1 to 4, category, and a callsign of eight 6-bit characters"
+     style="max-width: 330px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label"><strong>Position</strong> carries the altitude and where the aircraft is.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L18-me-position.svg"
+     alt="A position message: type 9 to 18, altitude, and latitude and longitude"
+     style="max-width: 330px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label"><strong>Velocity</strong> carries its speeds east and north, and its climb.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L18-me-velocity.svg"
+     alt="A velocity message: type 19, east and north speeds, and climb rate"
+     style="max-width: 330px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The first 5 bits of the ME field are its <span class="q1">type code</span>, which says how to read the rest.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Type code</p></th>
+<th class="head text-left"><p>Message</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>1–4</p></td>
+<td class="text-left"><p>identification: callsign</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>9–18</p></td>
+<td class="text-left"><p>airborne position, barometric altitude</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>19</p></td>
+<td class="text-left"><p>velocity: speed, track, climb rate</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The first 5 bits of the ME field are its <strong>type code</strong>, which says how to read the other 51. An <strong>identification</strong> message carries 3 bits for the category of aircraft, such as light or heavy, and then the callsign as eight 6-bit characters. An <strong>airborne position</strong> message carries the altitude in 25 ft steps and a compressed latitude and longitude. A <strong>velocity</strong> message carries the east and north speeds, from which the decoder finds ground speed and track, and the climb rate. Sun’s book lists every type code; these three are the ones gr-adsb’s table shows.</p>
+<p>Position takes a little care. To fit in 34 bits, it is sent in <strong>Compact Position Reporting</strong> (CPR), which gives the position within one of many zones but not which zone. Aircraft alternate two zone sizes, called even and odd, and a receiver either pairs an even and an odd message or uses a reference position it already knows within 180 nautical miles. gr-adsb pairs them: once it holds an even and an odd message from the same aircraft, received within 30 s of each other, it works out the zone and the position, wherever the receiver is. That is why an aircraft’s position appears a moment after its callsign.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-the-receiver-needs-only-power">
+<div class="wrap docutils container">
+<p class="rubric">The Receiver Needs Only Power</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L18-one-message.png"
+     alt="The triggered plot in L18-adsb-rx.grc, labeled SIMULATED: 60 microseconds of power, with the four preamble pulses first and then the first bits of one message as narrow pulses, and dashed lines at the trigger, a power of 0.3"
+     style="max-width: min(540px, 100%); max-height: min(58vh, 68vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The timing of the pulse carries the bit, so we can drop the phase.</p>
+</div>
+<div class="step docutils container">
+<p class="step-label"><strong>Complex to Mag^2</strong> gives the power of each sample.</p>
+<div class="step-body docutils container">
+<div class="math notranslate nohighlight">
+\[I^2 + Q^2\]</div>
+</div>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">A <strong>triggered</strong> Time Sink waits for the power to cross 0.3, then holds one message still.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>The first four pulses are the preamble. The bits follow, one pulse each.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p><img src="../../viz/img/L18-grc-rx.png"
+     alt="GNU Radio Companion with L18-adsb-rx.grc open: a SigMF Source and a Throttle, a disabled PlutoSDR Source and AGC3, and a Noise Source with its Added noise slider, into an Add, then Complex to Mag^2 feeding two QT GUI Time Sinks and gr-adsb's ADS-B Framer, ADS-B Demod, and ADS-B Decoder in a row; the Demod's and Decoder's message outputs go to an Aircraft Table block, and Function Probes and QT GUI Labels show its counts and table"
+     style="max-width: 820px; width: 100%; display: block; margin: 0 auto 12px;"></p>
+<p>The receiver is short, because PPM needs only the size of each sample, not its phase. The SigMF Source plays the recording and the Throttle paces it at 2 MS/s; for live signals, the PlutoSDR Source and the AGC replace both. An Add mixes in noise from the <strong>Added noise</strong> slider. <strong>Complex to Mag^2</strong> gives each sample’s power, <span class="math notranslate nohighlight">\(I^2 + Q^2\)</span>, which is the pulse train; gr-adsb’s examples use power rather than magnitude, so we do too.</p>
+<p>Two QT GUI Time Sinks show it, side by side in the running window. The left one runs freely over 20 ms, so each message is a spike. The right one is <strong>triggered</strong>: it waits until the power crosses 0.3, then freezes 60 µs starting just before that point, so we see the preamble’s four pulses and the first bits of one message, as on the slide. The three gr-adsb blocks, under ADS-B in GRC’s block list, decode it; radioconda installs them as the package <code class="docutils literal notranslate"><span class="pre">gnuradio-adsb</span></code>.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-gr-adsb-reads-the-messages">
+<div class="wrap docutils container">
+<p class="rubric">gr-adsb Reads the Messages</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L18-chain-rx.png"
+     alt="The end of L18-adsb-rx.grc in GNU Radio Companion: an ADS-B Framer with a detection threshold of 10m, an ADS-B Demod, and an ADS-B Decoder with Error Correction None, joined to an Aircraft Table by dashed message connections"
+     style="max-width: 1150px; max-height: 38vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The <strong>Framer</strong> looks for the four preamble pulses, with quiet between them.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The <strong>Demod</strong> compares the two chips of each bit. The larger one is the pulse.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">The <strong>Decoder</strong> checks the parity, then reads the fields.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">Our <strong>Aircraft Table</strong> shows what the Decoder sends it.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Each gr-adsb block does one step. The <strong>ADS-B Framer</strong> watches for power above its <strong>Detection Threshold</strong>, set by the Framer threshold slider. At each pulse it checks the next 16 chips against the preamble: chips 0, 2, 7, and 9 must be more than half as strong as the first pulse and the others weaker. A match gets a tag that marks the start of a burst. The <strong>ADS-B Demod</strong> reads the 112 chip pairs after each tag, calls a bit a 1 when the first chip of its pair is larger, and sends the bits on as a message. The <strong>ADS-B Decoder</strong> checks the parity and drops a message that fails; its Error Correction is set to None, so it does not try to repair one. It then reads the extended-squitter fields (DF 17, and DF 18 from devices that are not transponders) and keeps a list of aircraft.</p>
+<p>With its Print Level set to Verbose, the Decoder prints every field of every message in the GRC console, for example <code class="docutils literal notranslate"><span class="pre">Callsign:</span> <span class="pre">KLM1023</span></code>; on the air the console fills quickly, so read the table. The console’s Heading is measured counterclockwise from east, and the Aircraft Table turns it into a compass track, the number a flight tracker shows. The Decoder’s Brief setting draws a live table in a terminal window instead, which GRC’s console cannot show. Our <strong>Aircraft Table</strong> block decodes nothing; it shows what the Decoder sends it. The Messages label counts the bursts the Demod found and the messages the Decoder decoded into an identity, a position, or a velocity, and both start over when a slider moves.</p>
+<p>The slides list three tools, and one of them, <strong>gr-adsb</strong>, by Matt Hostetter, is what we use: an out-of-tree GNU Radio module that radioconda packages as <code class="docutils literal notranslate"><span class="pre">gnuradio-adsb</span></code>. On the recording it lists all four aircraft with the callsigns, altitudes, speeds, tracks, and positions in the generator’s <code class="docutils literal notranslate"><span class="pre">AIRCRAFT</span></code> list. <strong>gr-air-modes</strong>, by Nick Foster, is the other GNU Radio module for Mode S; its <code class="docutils literal notranslate"><span class="pre">modes_rx</span></code> program decodes from a radio and can feed a map, and we name it here so you know it when you see it. Optional: outside GNU Radio, dump1090 and SDRangel, the slides’ other two tools, decode ADS-B, and SDR Flex or GQRX with an RTL-SDR gives the same first look as the Pluto.</p>
+</div>
+</div>
+</div>
+<div class="frame compare cut docutils container" id="frame-noise-hides-weak-aircraft">
+<div class="wrap docutils container">
+<p class="rubric">Noise Hides Weak Aircraft</p>
+<div class="stage docutils container">
+<div class="present steps docutils container">
+<div class="step docutils container">
+<p class="step-label">With no added noise, all four aircraft are in the table.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L18-run.png"
+     alt="L18-adsb-rx.grc running on the simulated recording, labeled SIMULATED: the Messages label reads 1381 bursts found, 1265 decoded; a 20 ms plot of power shows two short spikes of different heights above a flat floor; the Aircraft label lists four aircraft, ECE448, SKW3301, N731RG, and FALCON21, each with altitude, speed, track, and latitude and longitude near Colorado Springs"
+     style="max-width: min(470px, 100%); max-height: min(46vh, 52vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+<div class="step docutils container">
+<p class="step-label">At 0.15, only the two strongest stand clear of the noise.</p>
+<div class="step-body docutils container">
+<p><img src="../../viz/img/L18-run-noise.png"
+     alt="The same flowgraph with the added noise at 0.15, labeled SIMULATED: the noise fills the bottom of the 20 ms plot, with peaks above 0.2 and two spikes well above it; the Messages label reads 131 bursts found, 26 decoded; the table lists only ECE448 and FALCON21"
+     style="max-width: min(470px, 100%); max-height: min(46vh, 52vw); width: auto; display: block; margin: 0 auto;"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>Raise the Framer threshold to 0.1, above most of the noise, and the strong two decode about twenty times as often.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p>The figure raises the added noise to 0.15. The floor of the 20 ms plot climbs until only the two strongest aircraft stand clearly above it. The weaker two still send, but a noise peak now beats a pulse in some chip pair of almost every message, the parity fails, and they drop out of the table. Even the strong two decode less often: the Framer’s threshold, 0.01, is now below the noise, so the Framer sees pulses everywhere and finds fewer real preambles.</p>
+<p>Now raise the Framer threshold to 0.1, above most of the noise and below the strong pulses. The two strong aircraft then decode about twenty times as often, and the weak two stay gone, because their pulses no longer stand above the threshold. A real receiver sees the same thing with distance. A nearby aircraft decodes cleanly, a distant one decodes only now and then, and one past the horizon not at all.</p>
+</div>
+</div>
+</div>
+<div class="frame cut step-frame docutils container" id="frame-set-the-framer-threshold">
+<div class="wrap docutils container">
+<p class="rubric">Set the Framer Threshold</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L18-threshold.svg"
+     alt="A sketch of 20 ms of received power: noise along the bottom, four pulses of different heights, and the Framer threshold, a purple line, above the noise and below the shortest pulse"
+     style="max-width: 600px; width: 100%; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">We start the Pluto RX gain near 50 dB. The AGC brings the strongest pulses near 1.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">We put the <span class="q1">threshold</span> above the noise and below the spikes.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">If many bursts are found but few decode, it is too low.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">If weak aircraft never appear, it is too high.</p>
+</div>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>With the PlutoSDR Source and AGC enabled and <code class="docutils literal notranslate"><span class="pre">fc</span></code> at 1090e6, start the Pluto RX gain near 50 dB. The AGC brings the strongest pulses near a power of 1. Read the noise floor on the 20 ms plot and set the Framer threshold above it and below the spikes; if the Messages label counts bursts but few decode, the threshold is too low, and if weak aircraft never appear, it is too high. Live traffic needs a trigger level of its own: lower the right-hand time sink’s trigger level, in its settings, until it freezes on preambles and not on noise. A quarter wavelength at 1090 MHz is about 6.9 cm, so a small antenna works, and a window facing the approach to Colorado Springs or Denver works best.</p>
+</div>
+</div>
+</div>
+<div class="frame figure-first cut step-frame docutils container" id="frame-fly-your-own-at-915-mhz">
+<div class="wrap docutils container">
+<p class="rubric">Fly Your Own at 915 MHz</p>
+<div class="stage with-steps docutils container">
+<div class="present docutils container">
+<p><img src="../../viz/img/L18-chain-pluto.png"
+     alt="The main chain of L18-adsb-tx-pluto.grc in GNU Radio Companion: ADS-B Out, Float To Complex, a Multiply by a 75 kHz Signal Source, a Multiply Const of 0.5, and a PlutoSDR Sink at 915 MHz and 2 MS/s with 60 dB of TX attenuation"
+     style="max-width: 1150px; max-height: 33vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;"></p>
+</div>
+<div class="present steps docutils container">
+<div class="step bare docutils container">
+<p class="step-label">The generator’s aircraft leave a Pluto at 915 MHz, into a cable.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">In <code class="docutils literal notranslate"><span class="pre">L18-adsb-rx.grc</span></code>, we set <code class="docutils literal notranslate"><span class="pre">fc</span></code> to 915e6 and enable the PlutoSDR Source and AGC. The four aircraft fill the table.</p>
+</div>
+<div class="step bare docutils container">
+<p class="step-label">We never set the TX attenuation below 30 dB.</p>
+</div>
+</div>
+</div>
+<div class="takeaway docutils container">
+<p>We never transmit on 1090 MHz. Aircraft depend on it to avoid each other, and nothing in a message proves who sent it.</p>
+</div>
+<div class="depth depth-cut docutils container">
+<p><img src="../../viz/img/L18-grc-tx-pluto.png"
+     alt="GNU Radio Companion with L18-adsb-tx-pluto.grc open: the ADS-B Out embedded block, Float To Complex, a Multiply by a 75 kHz Signal Source, a Multiply Const of 0.5, and a PlutoSDR Sink at 915 MHz with its TX attenuation from a slider that runs from 30 to 89 dB, default 60, with a Complex to Mag feeding a QT GUI Time Sink"
+     style="max-width: 760px; width: 100%; display: block; margin: 0 auto 12px;"></p>
+<p>We never transmit on 1090 MHz. <code class="docutils literal notranslate"><span class="pre">L18-adsb-tx-pluto.grc</span></code> sends the generator’s aircraft from a PlutoSDR at 915 MHz instead, into a cable from the Pluto’s TX port to a Pluto’s RX port: its own, or a second Pluto’s. Or, if I say so, it goes over the air at 915 MHz at low power. Run it, set <code class="docutils literal notranslate"><span class="pre">fc</span></code> in <code class="docutils literal notranslate"><span class="pre">L18-adsb-rx.grc</span></code> to 915e6, and run the receiver with its PlutoSDR Source and AGC enabled; the generator’s aircraft fill the table at the default settings. With two Plutos on one laptop, give each flowgraph its Pluto’s <code class="docutils literal notranslate"><span class="pre">usb:</span></code> URI, as Lesson 17 does. On one Pluto, the transmitter and receiver share one sample-rate clock, so keep both at 2 MS/s, start the transmitter first, and expect a brief glitch when the receiver starts. Never set TX attenuation below 30 dB or change the slider’s range.</p>
+<p>Anyone may receive ADS-B. Transmitting it is another matter: 1090 MHz carries the replies that air traffic control and collision-avoidance systems depend on, and nothing in a message proves who sent it, which is why false targets are a research topic (the Magazu AFIT thesis linked below).</p>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-downloads">
+<div class="wrap docutils container">
+<p class="rubric">Downloads</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../grc/L18-adsb-tx.grc" download>L18-adsb-tx.grc</a>: the ADS-B Out generator. Writes <code class="docutils literal notranslate"><span class="pre">L18-adsb-sim.sigmf-data</span></code> and <code class="docutils literal notranslate"><span class="pre">.sigmf-meta</span></code>, 0.5 s (8 MB) of four simulated aircraft at 2 MS/s, then stops. Run it once. No hardware needed.</p></li>
+<li><p><a class="doc-link" href="../../grc/L18-adsb-tx-pluto.grc" download>L18-adsb-tx-pluto.grc</a>: the same generator, sent from a PlutoSDR at 915 MHz into a cable, or, if I say so, over the air at 915 MHz at low power. Runs until you stop it. Needs a PlutoSDR.</p></li>
+<li><p><a class="doc-link" href="../../grc/L18-adsb-rx.grc" download>L18-adsb-rx.grc</a>: the receiver, with the pulse plots, gr-adsb’s Framer, Demod, and Decoder, the Aircraft Table, the Added noise and Framer threshold sliders, and a disabled PlutoSDR Source and AGC for live signals. Needs gr-adsb, which radioconda includes.</p></li>
+</ul>
+<p>Put the flowgraphs in one folder and run the generator first; GRC runs a flowgraph from its own folder, so the receiver finds the recording there. The ADS-B Out and Aircraft Table blocks are Embedded Python Blocks saved inside the <code class="docutils literal notranslate"><span class="pre">.grc</span></code> files. If GRC marks the ADS-B blocks red, gr-adsb is missing: in the radioconda prompt, <code class="docutils literal notranslate"><span class="pre">mamba</span> <span class="pre">install</span> <span class="pre">gnuradio-adsb</span></code>, then restart GRC. GRC 3.10 marks the SigMF Source (Minimal) and SigMF Sink (Minimal) blocks as deprecated and shows a warning when the flowgraph loads; the warning is expected and harmless, and both blocks work.</p>
+<p><strong>What this lesson follows.</strong> The topics and their order come from the slides. The hands-on steps follow the references the slides list and the documentation of the tools:</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../legacy/L35-adsb.pdf" target="_blank" rel="noopener">ADS-B slides (PDF)</a></p></li>
+<li><p><a class="doc-link" href="../../legacy/refs/1090_Riddle.pdf" target="_blank" rel="noopener">The 1090 Megahertz Riddle, Junzi Sun (PDF)</a>: the message, the type codes, the parity, and CPR. The slides also cite the DRWXR and HABR ADS-B decoding write-ups, which cover the same ground as Sun’s book and are not repeated here. Sun’s earlier version is the <a class="doc-link" href="../../legacy/refs/adsb-decode-guide.pdf" target="_blank" rel="noopener">ADS-B Decoding Guide (PDF)</a>.</p></li>
+<li><p><a class="doc-link" href="../../legacy/refs/adsb_magazu_usaf.pdf" target="_blank" rel="noopener">Magazu, AFIT thesis on ADS-B false targets (PDF)</a>: why ADS-B is open to spoofing.</p></li>
+<li><p><a href="https://github.com/mhostetter/gr-adsb" target="_blank" rel="noopener">gr-adsb and its README</a>, the module our receiver uses, with its example flowgraphs, and <a href="https://github.com/bistromath/gr-air-modes" target="_blank" rel="noopener">gr-air-modes</a>, the other GNU Radio module.</p></li>
+<li><p><a href="https://wiki.gnuradio.org/index.php/Embedded_Python_Block" target="_blank" rel="noopener">GNU Radio wiki, Embedded Python Block</a>, for the ADS-B Out and Aircraft Table blocks, and the wiki pages of the other blocks, which have the same names as the blocks, including PlutoSDR Source and PlutoSDR Sink.</p></li>
+</ul>
+</div>
+</div>
+<div class="frame read-only docutils container" id="frame-summary">
+<div class="wrap docutils container">
+<p class="rubric">Summary</p>
+<p>ADS-B sends 112-bit messages on 1090 MHz as pulses: each bit is one 0.5 µs pulse in the first or second half of its microsecond. The receiver finds the preamble, compares chip pairs, and keeps messages whose parity checks.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Idea</p></th>
+<th class="head text-left"><p>What to know</p></th>
+<th class="head text-left"><p>In GNU Radio</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>ADS-B</p></td>
+<td class="text-left"><p>Mode S extended squitter, DF 17, 1090 MHz</p></td>
+<td class="text-left"><p>the PlutoSDR Source at 1090 MHz</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>PPM</p></td>
+<td class="text-left"><p>1 µs a bit; a 1 is pulse then quiet</p></td>
+<td class="text-left"><p>2 MS/s: two chips a bit</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Preamble</p></td>
+<td class="text-left"><p>pulses at 0, 1.0, 3.5, 4.5 µs</p></td>
+<td class="text-left"><p>the ADS-B Framer and its threshold</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Message</p></td>
+<td class="text-left"><p>DF, CA, ICAO, ME, PI: 112 bits</p></td>
+<td class="text-left"><p>the ADS-B Demod and Decoder</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Type code</p></td>
+<td class="text-left"><p>1–4 callsign, 9–18 position, 19 velocity</p></td>
+<td class="text-left"><p>the Aircraft Table</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Parity</p></td>
+<td class="text-left"><p>24 bits; a failed message is dropped</p></td>
+<td class="text-left"><p>the Messages label</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Noise</p></td>
+<td class="text-left"><p>weak aircraft drop out first</p></td>
+<td class="text-left"><p>the Added noise slider</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Your own aircraft</p></td>
+<td class="text-left"><p>sent at 915 MHz, never 1090</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">L18-adsb-tx-pluto.grc</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Modules</p></td>
+<td class="text-left"><p>gr-adsb, gr-air-modes</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">gnuradio-adsb</span></code> in radioconda</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="frame read-only doc-links docutils container" id="frame-preparing-for-assignment-18">
+<div class="wrap docutils container">
+<p class="rubric">Preparing for Assignment 18</p>
+<p>In Assignment 18 you build an ADS-B receiver on your PlutoSDR and list the aircraft overhead. The brief is one page, with no steps to follow. Read it before you start, and find a window or an open spot outside with a wide view of the sky.</p>
+<ul class="simple">
+<li><p><a class="doc-link" href="../../labs/ECE448_Lab_L18_ADSB_blank.pdf" target="_blank" rel="noopener">Assignment 18 brief (PDF)</a></p></li>
+</ul>
+</div>
+</div>
+<div class="frame cut docutils container" id="frame-what-s-next">
+<div class="wrap docutils container">
+<p class="rubric">What’s Next</p>
+<div class="stage docutils container">
+<div class="present docutils container">
+<ul class="simple">
+<li><p>In Assignment 18 you build your own receiver and track real aircraft.</p></li>
+<li><p>Lesson 19 decodes AIS, the ships’ version of ADS-B.</p></li>
+</ul>
+</div>
+</div>
+<div class="depth depth-cut docutils container">
+<p>Today we built ADS-B messages as pulses, received them as power with a triggered plot, and decoded them with gr-adsb, whose blocks find the preamble, compare chip pairs, and check the parity. In Assignment 18 you build the receiver yourself, run it on the sky, and check your aircraft against a public flight tracker.</p>
+<p>Lesson 19 turns to <strong>AIS</strong>, which does the same job for ships on VHF, with FM in place of pulses and a CRC in place of Mode S parity.</p>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./module06/L18-adsb"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+</main>
+
+<script src="../../_static/shell.js?v=ac36f07766"></script>
+<script src="../../_static/frames.js?v=7efeb93d8d"></script>
+<script src="../../_static/ink.js?v=0c247a7ce3"></script><script src="../../_static/records.js?v=759b8ce532"></script><script src="../../_static/viz-autosize.js?v=4fe0c4e159"></script>
+</body>
+</html>
