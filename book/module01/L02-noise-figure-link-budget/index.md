@@ -163,7 +163,7 @@ $$\begin{aligned} L_p = {} &20\log_{10} f_\text{Hz} \\ &+ 20\log_{10} R_\text{m}
 For the system in the table, at 3.7 GHz over 80 km, the path loss is $191.4 + 98.1 - 147.55 = 141.9$ dB. The received power is then $50.8 + 30.8 + 24.5 - 141.9 = -35.8$ dBm. Every link budget in this course is this sum, with more terms for the losses a real link adds.
 ::::
 
-::::{frame} Twice the Distance Costs 6 dB
+::::{frame} Doubling the Distance Adds 6 dB
 :::{present}
 <img src="../../viz/img/L02-path-loss.svg"
      alt="Free-space path loss against distance from 0.5 to 30 km for 915 MHz, 2.45 GHz, and 5.8 GHz: three parallel lines on a logarithmic distance axis. At 3 km they read 101.2, 109.8, and 117.3 dB. A step on the top line shows that doubling the distance adds 6 dB"
@@ -506,7 +506,7 @@ The hands-on step, reading SNR off a spectrum display, is a demo I run with the 
 | Margin | received $-$ sensitivity | design for about 10 dB |
 ::::
 
-::::{frame} Assignment 2: 915 MHz Drone Link
+::::{frame} Assignment: A Drone Link at 915 MHz
 :::{present}
 <img src="../../viz/img/L02-assignment.svg"
      alt="A ground station antenna on the left and two drones to its right. The near drone is 3 kilometers away, the link from class. The far drone is at an unknown distance R, drawn in purple, where the margin is 10 dB. Both links are at 915 MHz"
