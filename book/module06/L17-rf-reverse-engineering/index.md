@@ -300,6 +300,51 @@ Reading every press the same way gives one 16-bit word per button:
 The first byte is the same for every button, so it identifies the remote, the way the DIP switches inside a real fan remote pick its code. The third nibble counts up with the buttons. The last nibble is the third one with every bit flipped, so a receiver can reject a frame whose two nibbles disagree.
 ::::
 
+::::{frame} Find a Real Address
+:class: figure-first
+
+:::{present}
+<img src="../../viz/img/L17-hunter.svg"
+     alt="The first frame of three recordings of a real Hunter remote, lined up bit by bit. With the switches at 0011 the bits are 11, 0011, 0000111; at 1001 they are 11, 0110, 0000111; at 1010 they are 11, 1010, 0000111. The middle four bits, in teal, are labeled address, and the last seven, in purple, command"
+     style="max-width: 1000px; max-height: 38vh; width: 100%; object-fit: contain; display: block; margin: 0 auto;">
+:::
+:::{step} One button on a real Hunter remote, recorded at three settings of its address switches.
+:::
+:::{step} Four bits change, so they are the <span class="q2">address</span>.
+:::
+:::{step} The last seven stay the same. They are the <span class="q1">command</span>.
+:::
+:::{takeaway}
+Here a short pulse is a 1 and a long pulse is a 0, the opposite of our Simulated remote.
+:::
+
+These are real recordings of a Hunter ceiling-fan remote, not simulations. Each holds one press of the same button, and each file is named for the setting of the four address switches: `L17-hunter-0011`, `L17-hunter-1001`, and `L17-hunter-1010`. The figure shows the first frame of each. On the Simulated remote we kept the address and compared buttons. Here we keep the button and compare addresses, and the same idea finds the fields.
+
+The address on the air is not the switch setting as written. Reverse the four bits and flip each one, and 0110 becomes 1001, 1010 stays 1010, and 0011 stays 0011, which are the three switch settings. Which pulse we call a 1 is our choice, because the remote has no label for it. We use short for 1, and the encoder has to use the same choice.
+::::
+
+::::{frame} Decode the Hunter Remote
+:class: read-only
+
+<img src="../../viz/img/L17-hunter-run.png"
+     alt="L17-hunter.grc running on the recording with the switches at 0011: sliders for the carrier offset, envelope gain, and threshold; the envelope over 40 ms with frames of 13 pulses; and the line Last frame: 13 bits: 1100110000111, with the bit length and the quiet before it"
+     style="max-width: 640px; width: 100%; display: block; margin: 0 auto 12px;">
+
+Open `L17-hunter.grc` with the three recordings in the same folder, and change `rec` to switch between them. The chain is the one in `L17-chips.grc`, with the carrier offset at &minus;85 kHz and the threshold at 0.15. The last block is new. The Chip Reader doesn't work on this remote, because it counts chips of one fixed length, and this remote's clock slows down during a press. In the recording with the switches at 0011 a bit lasts 0.56 ms in the first frame and 0.69 ms in the sixth.
+
+The **Pulse Reader** measures the bit length in every frame instead. In the three frames on the slide before this, every pulse ends on a grid line, so the spacing of the falling edges is one bit. A pulse shorter than half a bit is a 1, and a longer one is a 0. In chips, a 1 is `001` and a 0 is `011`, with the off chips first. The Chip Reader would drop the off chips that start the frame, which is one more reason to read pulses.
+
+| Field | Bits | What we see |
+| :-- | :-: | :-- |
+| Start | 2 | `11` in every frame |
+| Address | 4 | set by the switches |
+| Command | 7 | `0000111` for this button |
+
+One press repeats the frame, with 6.7 ms of quiet after the first one and more after each one that follows. After the repeats, the remote sends the same start and address with the command `1111111`, its **end-of-transmission** code. Look for it at the end of the 1001 and 1010 recordings. The last frames of a press are weak, so expect a few lines with the wrong number of bits.
+
+The recordings do not say which button this is. I think it is the light, and we find out when we send it to the fan. The meta files also have no center frequency, because it was not saved. The remote is near 350 MHz.
+::::
+
 ::::{frame} The 2025 Questions
 :class: read-only
 
@@ -456,13 +501,15 @@ The last step puts the encoder on a radio. `L17-fan-tx-pluto.grc` is the simulat
 
 You transmit into a cable, or, if I say so, over the air at 915 MHz at low power, and only when the lesson says to. The one exception is the real fan in our classroom: there you may transmit on the fan remote's own frequency. Don't transmit on it anywhere else, not in your room, at home, or at another fan. 915 MHz is in the U.S. 902 to 928 MHz ISM band; the remote's 350 MHz is an FCC Part 15 frequency, not an ISM band. The TX attenuation slider opens at 60 dB and cannot go below 30 dB; connect an antenna to this flowgraph only for the classroom fan, or when I say so.
 
-The 2025 class ended by operating the fan, and this one does too. I go first: I turn on the light from my own encoder, over the air, a few meters from the fan, at the lowest power that still works it. The Hunter remote is not our Simulated one, so it has its own carrier, chip length, and bits. We decode its capture together in class, with the same steps. In Assignment 17 you build the encoder for it and transmit, and the bonus is turning on the light yourself. Start at 60 dB of attenuation, lower it a little at a time until the light responds, and stop the flowgraph as soon as it does. The fan answers a transmitter it has never seen, which is the point of the lesson: a fixed code has no way to tell the two apart. The cadet Pluto flowgraphs have been compiled but not run on a radio, so Assignment 17 is their first run on hardware.
+The 2025 class ended by operating the fan, and this one does too. I go first: I turn on the light from my own encoder, over the air, a few meters from the fan, at the lowest power that still works it. The Hunter remote is not our Simulated one, so it has its own carrier, chip length, and bits. We decode its recordings together in class, with the same steps. In Assignment 17 I give you an address and a command, you build the encoder that sends them, and the bonus is working the fan yourself. Start at 60 dB of attenuation, lower it a little at a time until the light responds, and stop the flowgraph as soon as it does. The fan answers a transmitter it has never seen, which is the point of the lesson: a fixed code has no way to tell the two apart. The cadet Pluto flowgraphs have been compiled but not run on a radio, so Assignment 17 is their first run on hardware.
 ::::
 
 ::::{frame} Downloads
 :class: read-only doc-links
 
 - <a class="doc-link" href="../../grc/L17-fan-remote.sigmf-data" download>L17-fan-remote.sigmf-data</a> and <a class="doc-link" href="../../grc/L17-fan-remote.sigmf-meta" download>L17-fan-remote.sigmf-meta</a>: the Simulated fan remote, one press of each button, 200 kS/s centered at 350 MHz, 3.9 MB. Keep the two files in the same folder.
+- <a class="doc-link" href="../../grc/L17-hunter-0011.sigmf-data" download>L17-hunter-0011</a>, <a class="doc-link" href="../../grc/L17-hunter-1001.sigmf-data" download>-1001</a>, and <a class="doc-link" href="../../grc/L17-hunter-1010.sigmf-data" download>-1010</a> (.sigmf-data), with <a class="doc-link" href="../../grc/L17-hunter-0011.sigmf-meta" download>0011</a>, <a class="doc-link" href="../../grc/L17-hunter-1001.sigmf-meta" download>1001</a>, and <a class="doc-link" href="../../grc/L17-hunter-1010.sigmf-meta" download>1010</a> meta files: three recordings of a real Hunter remote, 0.27 s each at 960 kS/s, 2.1 MB each.
+- <a class="doc-link" href="../../grc/L17-hunter.grc" download>L17-hunter.grc</a>: the envelope of a Hunter recording, with the Pulse Reader, which prints one line of bits per frame. Needs the recording in the same folder. No hardware needed.
 - <a class="doc-link" href="../../grc/L17-sigmf-view.grc" download>L17-sigmf-view.grc</a>: a SigMF recording's spectrum and waterfall, a carrier-offset slider, and the envelope after the shift. Set `rec`, `samp_rate`, and `fc` from the meta file. No hardware needed.
 - <a class="doc-link" href="../../grc/L17-chips.grc" download>L17-chips.grc</a>: a SigMF recording's envelope after the shift, with an envelope gain, a threshold, and the Chip Reader, which prints one line of chips per burst. Set `rec`, `samp_rate`, and `fc` from the meta file. No hardware needed.
 - <a class="doc-link" href="../../grc/L17-decode.grc" download>L17-decode.grc</a>: the Chip Reader on the fan remote's recording, with a noise slider and an empty Button Decoder, which you can write to name each button. Needs the recording in the same folder. No hardware needed.
@@ -500,7 +547,7 @@ Reverse engineering runs in five steps: find the carrier, identify the modulatio
 ::::{frame} Preparing for Assignment 17
 :class: read-only doc-links
 
-In Assignment 17 you build an encoder for our classroom's Hunter remote and transmit it. The brief is one page, with no steps to follow. Read it before we start, and bring the protocol we worked out in class: the carrier, the chip length, how chips make a bit, the word for each button, and how many frames one press sends.
+In Assignment 17 you build an encoder for our classroom's Hunter remote and transmit it. The brief is one page, with no steps to follow. Read it before we start, and bring the protocol we worked out in class: the carrier, the bit length, how a pulse makes a bit, the fields of a frame, and how a press ends. I will give you the address and the command to send.
 
 - <a class="doc-link" href="../../labs/ECE448_Lab_L17_RFReverseEngineering_blank.pdf" target="_blank" rel="noopener">Assignment 17 brief (PDF)</a>
 ::::
@@ -511,7 +558,7 @@ In Assignment 17 you build an encoder for our classroom's Hunter remote and tran
 - Lessons 18 and 19 decode signals whose formats are published: ADS-B and AIS.
 :::
 
-In Assignment 17 you take the Hunter protocol we decode in class and build its encoder from standard blocks. You send it at 915 MHz through a cable to a second PlutoSDR, and check that the chips that arrive match the remote's. The bonus is turning on the light.
+In Assignment 17 you take the Hunter protocol we decode in class and build its encoder from standard blocks. You send it at 915 MHz through a cable to a second PlutoSDR, and check that the bits that arrive match the remote's. The bonus is turning on the light.
 
 Lessons 18 and 19 receive aircraft and ship transponders. Their formats are public standards, so there the work is building and running the receiver rather than discovering the format.
 ::::

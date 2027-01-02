@@ -1,0 +1,16 @@
+{
+  "global": {
+    "core:datatype": "cf32_le",
+    "core:sample_rate": 960000.0,
+    "core:version": "1.0.0",
+    "core:sha512": "91b0f5646f75026e111c60a24a4f592339b5db249c7f79bb18a82eee6c85c6297410afb58159b7b89cdea1cba11a27eeb88b4f5aa69abf570b75fd62a7b59646",
+    "core:author": "ECE 448",
+    "core:description": "A real Hunter ceiling-fan remote, one press of one button, with its address switches at 1010. Recorded over the air near 350 MHz; the exact center frequency was not saved."
+  },
+  "captures": [
+    {
+      "core:sample_start": 0
+    }
+  ],
+  "annotations": []
+}
