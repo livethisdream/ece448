@@ -318,7 +318,7 @@ The first byte is the same for every button, so it identifies the remote, the wa
 Here a short pulse is a 1 and a long pulse is a 0, the opposite of our Simulated remote.
 :::
 
-These are real recordings of a Hunter ceiling-fan remote, not simulations. Each holds one press of the same button, and each file is named for the setting of the four address switches: `L17-hunter-0011`, `L17-hunter-1001`, and `L17-hunter-1010`. The figure shows the first frame of each. On the Simulated remote we kept the address and compared buttons. Here we keep the button and compare addresses, and the same idea finds the fields.
+These are real recordings of a Hunter ceiling-fan remote, not simulations. I made them with a PlutoSDR and demonstrated them on a PlutoSDR at GRCon 2026. Each holds one press of the same button, and each file is named for the setting of the four address switches: `L17-hunter-0011`, `L17-hunter-1001`, and `L17-hunter-1010`. The figure shows the first frame of each. On the Simulated remote we kept the address and compared buttons. Here we keep the button and compare addresses, and the same idea finds the fields.
 
 The address on the air is not the switch setting as written. Reverse the four bits and flip each one, and 0110 becomes 1001, 1010 stays 1010, and 0011 stays 0011, which are the three switch settings. Which pulse we call a 1 is our choice, because the remote has no label for it. We use short for 1, and the encoder has to use the same choice.
 ::::

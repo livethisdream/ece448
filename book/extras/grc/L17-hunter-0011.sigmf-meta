@@ -3,6 +3,7 @@
     "core:datatype": "cf32_le",
     "core:sample_rate": 960000.0,
     "core:version": "1.0.0",
+    "core:hw": "PlutoSDR",
     "core:sha512": "fcef8ca53fc06fa438c4a4a29ffbf99985ba402410788d75905c66b3f354163b128ed916cc2c47f4d103088277f58596ebfb3d2d687c814e76443cdf049bd3ca",
     "core:author": "ECE 448",
     "core:description": "A real Hunter ceiling-fan remote, one press of one button, with its address switches at 0011. Recorded over the air near 350 MHz; the exact center frequency was not saved."
