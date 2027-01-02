@@ -11,6 +11,8 @@
                      distance, and Manchester.
   L17-frame        : one frame of the Simulated fan remote's Light button: the
                      on and off chips, the bits, and the three fields.
+  L17-hunter       : the first frame of each real Hunter remote recording,
+                     L17-hunter-{0011,1001,1010}.sigmf-data, lined up bit by bit.
   L17-noise-*      : the same frame in weak and strong noise, read as the Chip
                      Reader reads it, with the groups it breaks.
   L17-transmit     : the encoder on one PlutoSDR, a cable, and a second
@@ -23,7 +25,7 @@
 Color: navy is the signal. In L17-lab-job purple is what
 the cadet sends and teal what receives it. In L17-enc-* and L17-noise-* a bit that is 1 is
 purple and a bit that is 0 teal; in L17-frame the command is purple and the
-check teal; in L17-tune-low and L17-transmit purple is the device's signal and
+check teal; in L17-hunter the command is purple and the address teal; in L17-tune-low and L17-transmit purple is the device's signal and
 teal the Pluto's own spike or the second Pluto.
 
 The GNU Radio screenshots are not generated here. They are GNU Radio's own
@@ -226,6 +228,35 @@ def frame():
     write("L17-frame", fig)
 
 
+def hunter():
+    """The first frame of each real recording: envelope, bits, and fields."""
+    fs, rows = 960e3, ("0011", "1001", "1010")
+    fig, ax = plt.subplots(figsize=(13.4, 5.0))
+    for k, name in enumerate(rows):
+        x = np.fromfile(ROOT / f"book/extras/grc/L17-hunter-{name}.sigmf-data", np.complex64)[:int(0.05 * fs)]
+        env = np.convolve(np.abs(x), np.ones(40) / 40, "same")
+        on = (env > 0.15).astype(int)
+        up, down = np.flatnonzero(np.diff(on) == 1)[:13], np.flatnonzero(np.diff(on) == -1)[:13]
+        bit = np.median(np.diff(down))
+        bits = ["1" if b - a < bit / 2 else "0" for a, b in zip(up, down)]
+        start = down[0] - bit                      # every bit ends on a falling edge
+        i = np.arange(int(start), int(start + 13 * bit) + 1, 6)
+        base = 2 * (2 - k)
+        ax.plot((i - start) / bit, base + env[i] / env[i].max(), color=NAVY, lw=2)
+        for n, b in enumerate(bits):
+            color = TEAL if 2 <= n < 6 else PURPLE if n >= 6 else INK
+            ax.text(n + 0.5, base + 1.32, b, ha="center", va="center", color=color, fontsize=22)
+        ax.text(-0.25, base + 0.45, f"switches\n{name}", ha="right", va="center", color=INK, fontsize=17)
+        print(name, "".join(bits), f"{1e3 * bit / fs:.3f} ms")
+    for n in range(14):
+        ax.plot([n, n], [0, 5.1], color=RULE, lw=1, zorder=0)
+    for a, b, label, color in ((0, 2, "start", INK), (2, 6, "address", TEAL), (6, 13, "command", PURPLE)):
+        ax.plot([a + 0.1, b - 0.1], [5.75, 5.75], color=color, lw=3)
+        ax.text((a + b) / 2, 5.87, label, ha="center", va="bottom", color=color, fontsize=20)
+    ax.set_xlim(-1.9, 13.1); ax.set_ylim(-0.1, 6.5); ax.axis("off")
+    write("L17-hunter", fig)
+
+
 def noise():
     """The last eight bits of the Light frame, command and check, as pulse-decoder.html and the Chip Reader read them."""
     chips = np.repeat(sum((PWM[b] for b in light_bits()), []), 80)
@@ -321,5 +352,5 @@ def sigid():
 
 
 if __name__ == "__main__":
-    for draw in (process, tune_low, modulations, encodings, frame, noise, transmit, lab_job, sigid):
+    for draw in (process, tune_low, modulations, encodings, frame, hunter, noise, transmit, lab_job, sigid):
         draw()

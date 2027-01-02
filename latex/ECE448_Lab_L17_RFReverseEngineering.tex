@@ -114,22 +114,24 @@ ASSIGNMENT 17 - RF REVERSE ENGINEERING \\
 an unknown signal: identify its modulation, symbol rate, and payload structure, and transmit
 a signal its receiver accepts.}
 
-\textbf{Your job.} In class we decoded the Hunter remote that works the ceiling fan in our classroom.
-Now send what it sends. Build an encoder that turns a button into the remote's signal, transmit it from
-a PlutoSDR, and prove that what arrives matches the remote. Build it yourself from standard blocks, not
-from the hier block in \texttt{L17-encoder.grc}. It should send any button you choose, and it should
-send one press and then go quiet, as the remote does. The rest is up to you.
+\textbf{Your job.} In class we decoded recordings of a Hunter ceiling-fan remote. Now send what it
+sends. I give you a 4-bit address and a 7-bit command. Build an encoder that turns them into the remote's
+signal, transmit it from a PlutoSDR, and prove that what arrives matches the remote. Build it yourself from standard blocks, not
+from the hier block in \texttt{L17-encoder.grc}. It should send any address and command you set.
+It should send one press, end it with the end-of-transmission code, and then go quiet, as the remote does. The rest is up to you.
 
 \textbf{What you turn in.} A report, as long as it needs to be, before Lesson 18. Write it for an
 engineer who has never seen this remote and wants to build one that works the same fan.
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
-\item \textbf{The protocol.} Everything a transmitter has to get right. We worked it out
+\item \textbf{The protocol.} Everything a transmitter has to get right, including the
+address and command I gave you. We worked it out
 together, so state it and don't re-derive it.
-\item \textbf{The encoder.} Follow one button through your flowgraph, from its bits to the antenna port.
+\item \textbf{The encoder.} Follow one frame through your flowgraph, from its bits to the antenna port.
 Say what each block does, and how it sends one press and stops.
-\item \textbf{The proof.} Send your signal from one PlutoSDR to another at 915 MHz. Show the chips that
-arrive beside the capture's, for at least two buttons, and compare the pause between frames.
+\item \textbf{The proof.} Send your signal from one PlutoSDR to another at 915 MHz. Read what arrives in
+\texttt{L17-hunter.grc} twice: with one recording's address and command, beside that recording's bits, and
+with the address and command I gave you. Compare the bit length and the quiet between frames.
 \item \textbf{What didn't work.} At least one wrong turn, and how you found out.
 \item \textbf{The weakness.} Explain why a fan would obey a transmitter it has never met. Then propose
 a change to the remote and the fan that would stop you, and describe how you might attack your own
@@ -144,7 +146,7 @@ what you say. You may revise it after my feedback.
 \textbf{On the air.} Transmit only while I am in the room. For the proof, connect the two radios with a
 cable and no antenna. Start at 60 dB of TX attenuation, and never go below 30 dB.
 
-\textbf{Bonus: turn on the light.} Once your chips match, send your Light command to the fan in our
+\textbf{Bonus: turn on the light.} Once your bits match, send the command I gave you to the fan in our
 classroom on the remote's own frequency, with the same limits. Stop as soon as the light responds. Don't
 transmit on that frequency anywhere else.
 
