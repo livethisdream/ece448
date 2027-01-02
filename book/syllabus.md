@@ -283,7 +283,7 @@ advantage of your classmates.
 
 ### 3. Assignment availability & late work
 
-All work will be available through Teams, the course website, and/or Gradescope.
+All work will be available through the course website and/or Gradescope.
 A **24-hour grace period** is generally observed, after which **25% of available
 points will be deducted for each calendar day** the graded assignment is late.
 I may waive part or all of this penalty for legitimate, pre-coordinated
