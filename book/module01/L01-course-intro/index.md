@@ -290,6 +290,20 @@ I hold the Erdle Chair here at USAFA, and I am a field applications engineer at 
 If something does not make sense to you, it probably does not make sense to someone else in the room either, so ask. When you introduce yourself, tell us too whether you have worked with radios, signal processing, or programming before. Any answer is fine, including none.
 ::::
 
+::::{frame} Join Our Discord
+:::{present}
+<img src="../../viz/img/L01-discord-qr.png"
+     alt="QR code that opens the ECE 448 Discord invite, discord.gg/btDrpUCs6"
+     style="max-width: min(380px, 100%); max-height: 48vh; width: auto; display: block; margin: 0 auto;">
+:::
+:::{present}
+- Scan the code, or open <a href="https://discord.gg/btDrpUCs6" target="_blank" rel="noopener">discord.gg/btDrpUCs6</a>.
+- **Set your nickname to your actual name**, so we all know who is talking.
+:::
+
+To change your nickname, open our server in Discord, click the server's name, and choose **Edit Server Profile**. On a phone, tap the server's name first. Type your name under **Server Nickname** and save. It changes only in our server, so your name everywhere else on Discord stays the same.
+::::
+
 ::::{frame} What's Next
 :::{present}
 - Lesson 2 asks whether a signal will arrive strong enough to use.
